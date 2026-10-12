@@ -1,30 +1,49 @@
-# rapadura
+# rapadura: hotsites para a comunidade
 
-rapadura publishes hotsites for PHP Com Rapadura to live URLs under
-`rapadura.net` and `phpcomrapadura.org`, and manages them afterwards:
-versions, rollback, logs. It is built for people and their AI agents alike.
+O **rapadura** publica hotsites estáticos em endereços como
+`https://meetup-sobral.rapadura.net` ou `https://conference.phpcomrapadura.org`,
+e cuida deles depois: versões, volta de versão, logs. Foi feito para você
+usar direto no terminal **ou pelo seu agente de IA** (Claude Code, Cursor,
+Codex, Claude Desktop).
 
-- **Install:** `curl -fsSL https://agents.rapadura.net/install.sh | sh`
-- **Sign in:** `rapadura login` (GitHub, invite only)
-- **Publish:** `rapadura publish ./site --site meetup-sobral --create`
-- **Agents:** [agents.md](agents.md) · **Errors:** [errors.md](errors.md) · **Skill:** [skill.md](skill.md) · [llms.txt](llms.txt)
+## Em três passos
 
-## How it works
+1. **Instale a CLI**
 
-Each publish becomes an immutable version. The hostname switches to the new
-version atomically after nginx validates and reloads, and the gateway checks
-the new version is actually being served before it reports success. Rolling
-back is one command. Deleting takes the site offline but keeps the files so
-the owner can restore it.
+   ```sh
+   curl -fsSL https://agents.rapadura.net/install.sh | sh
+   ```
 
-The static lane never executes code. PHP and other server-side files are
-refused at upload time, and nginx returns 404 for them even if one slipped
-through. Credentials (`.env`, keys, `.ssh`) are refused as well.
+2. **Entre com o GitHub** (precisa de convite do administrador)
 
-## Access
+   ```sh
+   rapadura login
+   ```
 
-Nobody gets SSH or panel access. People sign in with GitHub after the owner
-invites their login. Each machine gets its own token, stored in
-`~/.config/rapadura/credentials.json` with 0600 permissions. Tokens can be
-listed and revoked at any time, and every action is recorded in an audit log.
-Staff see and change only their own sites.
+3. **Publique uma pasta com `index.html`**
+
+   ```sh
+   rapadura publish ./meu-site --site meetup-sobral --create --title "Meetup Sobral"
+   ```
+
+   Em segundos o site está em `https://meetup-sobral.rapadura.net`.
+
+Quer que o seu agente faça isso por você? Veja [Conectando seu agente](agentes.md).
+
+## O que você ganha
+
+- **Endereço próprio e HTTPS automático** em `rapadura.net` ou `phpcomrapadura.org`.
+- **Versões imutáveis.** Cada publicação vira uma versão; voltar é um comando.
+- **Sem servidor para cuidar.** Você não acessa máquina nenhuma, só a CLI.
+- **Seguro por padrão.** Login pelo GitHub, token por máquina (revogável), e o
+  seu agente só enxerga os seus sites.
+- **Feito para agentes.** Toda saída tem `--json`, os erros têm códigos
+  estáveis, e as mesmas operações existem como ferramentas MCP.
+
+## Para onde ir
+
+- [Começando](comecando.md): instalar, entrar, publicar, atualizar, voltar versão.
+- [Conectando seu agente](agentes.md): Claude Code, Cursor, Codex e MCP hospedado.
+- [Regras e limites](regras.md): o que pode ir no site, nomes, tamanhos, segurança.
+- [Problemas comuns](problemas.md): o que fazer quando algo dá errado.
+- [Referência da CLI](cli/rapadura.md) (em inglês) e [códigos de erro](errors.md).

@@ -7,7 +7,10 @@ WordPress, or for an agent that builds the site through the REST API and
 
 Each site is a **subsite** `name.rapadura.net`. You are its administrator and
 nothing else's. Available themes and plugins are the ones the administrator
-enabled on the network.
+enabled on the network; today the theme is Twenty Twenty-Five.
+
+This page is the reference. The step-by-step, with content, menu, footer,
+images and a co-organizer, is in [Recipes: WordPress](recipes-wordpress.md).
 
 ## Create
 
@@ -38,8 +41,10 @@ curl -u "yourlogin:xxxx xxxx xxxx xxxx xxxx xxxx" \
 ```
 
 Creating pages, uploading images, building menus is a matter of endpoint;
-the API documentation is WordPress's own. The same password does not work
-on other sites of the network: it gets `403`.
+the API documentation is WordPress's own. The password only has power on
+this site: on the network's other sites you have no role, and any write is
+refused. Upload and page examples are in
+[Recipes: WordPress](recipes-wordpress.md#8-images-from-your-computer-rest-api).
 
 ## Edit through wp-cli
 
@@ -49,29 +54,47 @@ user. Do not pass `--url`, `--path` or `--user`; the gateway sets them.
 ```sh
 rapadura wp meetup-sobral -- post list --post_type=page --format=json
 rapadura wp meetup-sobral -- post create --post_type=page --post_title="Sponsors" --post_status=publish
+rapadura wp meetup-sobral -- post update 4 --post_content="$(cat schedule.html)"
 rapadura wp meetup-sobral -- option update blogdescription "PHP community of Ceará"
-rapadura wp meetup-sobral -- menu create main
+rapadura wp meetup-sobral -- media import https://example.com/banner.png --title="Banner"
 rapadura wp meetup-sobral -- cache flush
 ```
+
+`wp-cli` runs **on the server**. So files from your computer go in as
+content (`--post_content="$(cat file.html)"`) or through the REST API, never
+by name: `post create file.html` and `media import ./photo.jpg` are refused.
+And since the theme is a block theme, the top menu is a `wp_navigation`
+post, not a `wp menu` menu; see
+[Recipes: WordPress](recipes-wordpress.md#5-top-menu).
 
 Output and exit status are wp-cli's own. With `--json` you get `stdout`,
 `stderr` and `exit_code` separately.
 
 ### What is allowed
 
-Allowed by default: `post`, `post-type`, `term`, `taxonomy`, `menu`,
-`media`, `comment`, `widget`, `sidebar`, `option`, `transient`, `cron`,
-`rewrite`, `cache`, `embed`, `search-replace` (the site's own tables only),
-`export`, `import`, `help`, and parts of `user` (list, create, roles on your
-site), `plugin` (list, activate, deactivate), `theme` (list, activate) and
-`site` (`option`, `meta`).
+The rule of thumb: everything that stays **inside your site** is allowed;
+anything that reaches the network, other sites, other accounts or files on
+the server is refused, with the reason and a hint.
 
-Always refused, with an explanation: `eval`, `eval-file`, `shell`, `db`,
-`config`, `core`, `network`, `super-admin`, `language`, `maintenance-mode`,
-`package`, `scaffold`, installing or deleting plugins and themes, deleting
-users, and the flags `--network`, `--all-tables`, `--url`, `--path`,
-`--user`, `--require`, `--exec`, `--ssh`. A command not on the list is
-refused until the administrator allows it.
+| command | allowed | note |
+|---|---|---|
+| `post` | everything but `edit` and `generate` | `create`/`update` do not read files: use `--post_content` |
+| `post-type`, `taxonomy`, `term`, `comment`, `menu`, `widget`, `sidebar`, `transient`, `rewrite`, `embed`, `export`, `help` | everything | no `term`/`comment generate` |
+| `option` | everything | except `upload_path` and `upload_url_path` |
+| `media` | everything | `import` from http(s) URLs only |
+| `search-replace` | yes | always on your site's tables only: rapadura appends `wp_N_*`; no `--export=file`/`--log=file` |
+| `cache` | `flush`, `type` | |
+| `cron` | `event list`, `event run`, `schedule list`, `test` | no scheduling new events |
+| `user` | `list`, `create`, `add-role`, `set-role`, `remove-role` | for your own password and credentials: `rapadura wp password` / `rapadura wp credentials` |
+| `plugin` | `list`, `get`, `status`, `activate`, `deactivate`... | no install, update or delete |
+| `theme` | `list`, `get`, `status`, `activate`, `mod`... | no install, update or delete |
+
+Always refused: `eval`, `eval-file`, `shell`, `db`, `config`, `core`,
+`network`, `site`, `super-admin`, `import`, `language`, `maintenance-mode`,
+`package`, `scaffold`, and the flags `--network`, `--all-tables`,
+`--blog_id`, `--url`, `--path`, `--user`, `--require`, `--exec`, `--ssh`,
+`--http`. A command not on the list is refused until the administrator
+allows it.
 
 ## Logging into wp-admin
 

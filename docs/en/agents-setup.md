@@ -13,8 +13,9 @@ If your agent runs commands on your computer (Claude Code, Codex CLI, Cursor
 in agent mode), the installed and logged-in CLI is enough. Ask in plain
 language:
 
-> Publish the `./dist` folder as the `meetup-sobral` hotsite on rapadura,
-> create it if needed, and tell me the address.
+```prompt
+Publish the ./dist folder as the meetup-sobral hotsite on rapadura, create it if needed, and tell me the address.
+```
 
 The agent will run something like
 `rapadura publish ./dist --site meetup-sobral --create --json` and read the
@@ -90,7 +91,28 @@ on the [roadmap](roadmap.md).
 | `list_versions`, `rollback_site` | history and rollback |
 | `delete_site` | take offline; the agent should confirm with you first |
 | `site_logs` | last lines of the access log |
+| `list_blueprints`, `create_wp_site` | starter layouts and creating a WordPress site |
+| `wp_cli` | run a `wp-cli` command on your WordPress site, within the policy |
+| `wp_credentials`, `wp_reset_password` | a new application password (REST API) or wp-admin password; the agent should ask first |
 
 Every write returns a **receipt** read back from the server: address,
 version, what changed, warnings. Ask the agent for the address and the
 version, not just "done".
+
+## Prompts to try
+
+Once connected, start with one of these. More examples, with the commands
+the agent will run, are in [Recipes: static sites](recipes-static.md) and
+[Recipes: WordPress](recipes-wordpress.md).
+
+```prompt
+Who am I on rapadura, and which sites do I have? Show each one's address and version.
+```
+
+```prompt
+Build a hotsite for the November PHP Sobral meetup (date, venue, topic and a sign-up link), publish it on rapadura as meetup-sobral-nov and tell me the address.
+```
+
+```prompt
+Create a WordPress site on rapadura called meetup-sobral with the meetup blueprint, replace the home page's placeholder text with the next meetup's details and send me the site's link.
+```

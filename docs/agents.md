@@ -68,3 +68,5 @@ clients that cannot send headers (claude.ai connectors) is planned; see
   gives a subsite on rapadura.net with an application password for the REST
   API, and `wp_cli` / `rapadura wp <site> -- …` runs policy-filtered wp-cli
   pinned to that site. Details: [en/wordpress.md](en/wordpress.md).
+- Worked examples with real output: [en/recipes-static.md](en/recipes-static.md)
+  and [en/recipes-wordpress.md](en/recipes-wordpress.md).

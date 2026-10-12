@@ -5,7 +5,11 @@ multisite de `rapadura.net`. Serve para quem prefere editar conteúdo no
 WordPress, ou para o agente montar o site pela API REST e pelo `wp-cli`.
 
 Cada site é um **subsite** `nome.rapadura.net`. Você é administrador só dele.
-O tema e os plugins disponíveis são os que o administrador liberou na rede.
+O tema e os plugins disponíveis são os que o administrador liberou na rede;
+hoje o tema é o Twenty Twenty-Five.
+
+Esta página é a referência. O passo a passo, com conteúdo, menu, rodapé,
+imagens e co-organizador, está em [Receitas: WordPress](receitas-wordpress.md).
 
 ## Criar
 
@@ -36,8 +40,9 @@ curl -u "seulogin:xxxx xxxx xxxx xxxx xxxx xxxx" \
 ```
 
 Para criar páginas, enviar imagens, montar menus, mude o endpoint. A
-documentação da API é a do WordPress mesmo. A mesma senha não funciona nos
-outros sites da rede: dá `403`.
+documentação da API é a do WordPress mesmo. A senha só tem poder neste site:
+nos outros sites da rede você não tem papel, e qualquer escrita é recusada.
+Exemplos de upload e de páginas em [Receitas: WordPress](receitas-wordpress.md#8-imagens-do-seu-computador-api-rest).
 
 ## Editar pelo wp-cli
 
@@ -47,30 +52,46 @@ usuário. Não passe `--url`, `--path` nem `--user`; o gateway define.
 ```sh
 rapadura wp meetup-sobral -- post list --post_type=page --format=json
 rapadura wp meetup-sobral -- post create --post_type=page --post_title="Patrocínio" --post_status=publish
+rapadura wp meetup-sobral -- post update 4 --post_content="$(cat programacao.html)"
 rapadura wp meetup-sobral -- option update blogdescription "Comunidade PHP do Ceará"
-rapadura wp meetup-sobral -- menu create principal
-rapadura wp meetup-sobral -- media import ./banner.png --title="Banner"   # o arquivo precisa estar no servidor; prefira a REST para upload
+rapadura wp meetup-sobral -- media import https://exemplo.com/banner.png --title="Banner"
 rapadura wp meetup-sobral -- cache flush
 ```
+
+O `wp-cli` roda **no servidor**. Por isso, arquivos do seu computador entram
+como conteúdo (`--post_content="$(cat arquivo.html)"`) ou pela API REST,
+nunca pelo nome: `post create arquivo.html` e `media import ./foto.jpg` são
+recusados. E como o tema é de blocos, o menu do topo é um post
+`wp_navigation`, não um menu do `wp menu`; veja
+[Receitas: WordPress](receitas-wordpress.md#5-menu-do-topo).
 
 A saída e o código de saída são os do `wp-cli`. Com `--json` você recebe
 `stdout`, `stderr` e `exit_code` separados.
 
 ### O que é permitido
 
-Comandos liberados por padrão: `post`, `post-type`, `term`, `taxonomy`,
-`menu`, `media`, `comment`, `widget`, `sidebar`, `option`, `transient`,
-`cron`, `rewrite`, `cache`, `embed`, `search-replace` (só nas tabelas do
-site), `export`, `import`, `help`, e partes de `user` (listar, criar, papéis
-no seu site), `plugin` (listar, ativar, desativar), `theme` (listar, ativar)
-e `site` (`option`, `meta`).
+A regra geral: tudo que fica **dentro do seu site** é liberado; tudo que
+alcança a rede, outros sites, outras contas ou arquivos do servidor é
+recusado, com o motivo e uma dica.
 
-Recusados sempre, com explicação: `eval`, `eval-file`, `shell`, `db`,
-`config`, `core`, `network`, `super-admin`, `language`, `maintenance-mode`,
-`package`, `scaffold`, instalação ou remoção de plugins e temas, exclusão de
-usuários, e as flags `--network`, `--all-tables`, `--url`, `--path`,
-`--user`, `--require`, `--exec`, `--ssh`. Comando que não está na lista é
-recusado até o administrador liberar.
+| comando | liberado | observação |
+|---|---|---|
+| `post` | tudo, menos `edit` e `generate` | `create`/`update` não leem arquivo: use `--post_content` |
+| `post-type`, `taxonomy`, `term`, `comment`, `menu`, `widget`, `sidebar`, `transient`, `rewrite`, `embed`, `export`, `help` | tudo | `term`/`comment generate` não |
+| `option` | tudo | menos `upload_path` e `upload_url_path` |
+| `media` | tudo | `import` só de URLs http(s) |
+| `search-replace` | sim | sempre só nas tabelas do seu site: o rapadura acrescenta `wp_N_*`; sem `--export=arquivo`/`--log=arquivo` |
+| `cache` | `flush`, `type` | |
+| `cron` | `event list`, `event run`, `schedule list`, `test` | agendar eventos novos não |
+| `user` | `list`, `create`, `add-role`, `set-role`, `remove-role` | para a sua senha e credenciais: `rapadura wp password` / `rapadura wp credentials` |
+| `plugin` | `list`, `get`, `status`, `activate`, `deactivate`... | instalar, atualizar ou remover não |
+| `theme` | `list`, `get`, `status`, `activate`, `mod`... | instalar, atualizar ou remover não |
+
+Recusados sempre: `eval`, `eval-file`, `shell`, `db`, `config`, `core`,
+`network`, `site`, `super-admin`, `import`, `language`, `maintenance-mode`,
+`package`, `scaffold`, e as flags `--network`, `--all-tables`, `--blog_id`,
+`--url`, `--path`, `--user`, `--require`, `--exec`, `--ssh`, `--http`.
+Comando que não está na lista é recusado até o administrador liberar.
 
 ## Entrar no wp-admin
 

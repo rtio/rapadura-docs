@@ -44,7 +44,9 @@ Want your agent to do it for you? See [Connecting your agent](agents-setup.md).
 
 - [Getting started](getting-started.md): install, sign in, publish, update, roll back.
 - [Connecting your agent](agents-setup.md): Claude Code, Cursor, Codex and hosted MCP.
+- [Recipes: static sites](recipes-static.md): plain HTML, Astro and other generators, redirects, GitHub Actions.
 - [WordPress sites](wordpress.md): subsites on the rapadura.net multisite, REST API and wp-cli through the agent.
+- [Recipes: WordPress](recipes-wordpress.md): content, menu, footer, images and a co-organizer, step by step.
 - [Rules and limits](rules.md): what can go in a site, names, sizes, security.
 - [Troubleshooting](troubleshooting.md): what to do when something fails.
 - [What's next](roadmap.md): approvals, custom domains, restore and more.

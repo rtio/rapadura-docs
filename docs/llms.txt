@@ -14,7 +14,9 @@
 - [Connecting your agent](https://agents.rapadura.net/docs/en/agents-setup.md)
 - [Rules and limits](https://agents.rapadura.net/docs/en/rules.md)
 - [Troubleshooting](https://agents.rapadura.net/docs/en/troubleshooting.md)
+- [Recipes: static sites (plain HTML, generators, redirects, GitHub Actions)](https://agents.rapadura.net/docs/en/recipes-static.md)
 - [WordPress sites: create, REST API, wp-cli policy](https://agents.rapadura.net/docs/en/wordpress.md)
+- [Recipes: WordPress (content from files, block-theme menu and footer, media, REST, co-organizer, backup)](https://agents.rapadura.net/docs/en/recipes-wordpress.md)
 - [What's next](https://agents.rapadura.net/docs/en/roadmap.md)
 
 ## For people (Portuguese)
@@ -23,7 +25,9 @@
 - [Conectando seu agente](https://agents.rapadura.net/docs/pt/agentes.md)
 - [Regras e limites](https://agents.rapadura.net/docs/pt/regras.md)
 - [Problemas comuns](https://agents.rapadura.net/docs/pt/problemas.md)
+- [Receitas: sites estáticos](https://agents.rapadura.net/docs/pt/receitas-estaticos.md)
 - [Sites WordPress](https://agents.rapadura.net/docs/pt/wordpress.md)
+- [Receitas: WordPress](https://agents.rapadura.net/docs/pt/receitas-wordpress.md)
 - [O que vem por aí](https://agents.rapadura.net/docs/pt/roadmap.md)
 
 ## Quick start

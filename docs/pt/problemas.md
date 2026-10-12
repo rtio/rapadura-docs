@@ -43,6 +43,25 @@ O servidor recusou a configuração ou a verificação pós-publicação falhou.
 A versão anterior continua no ar. Tente de novo; se persistir, mande a
 mensagem completa ao administrador.
 
+## `wp_refused`
+
+O comando do `wp-cli` saiu da política: alcança a rede, outro site, outra
+conta ou um arquivo no servidor. A mensagem diz o motivo e quase sempre traz
+a dica. Os casos mais comuns:
+
+- `post create arquivo.html` ou `media import ./foto.jpg`: o caminho seria
+  lido no servidor. Use `--post_content="$(cat arquivo.html)"` e, para
+  imagens, a API REST ou uma URL.
+- `user update` para trocar senha: use `rapadura wp password <site>`.
+- `plugin install`, `theme install`: peça ao administrador.
+
+A lista completa está em [Sites WordPress](wordpress.md#o-que-e-permitido).
+
+## O menu que criei no WordPress não aparece
+
+O tema da rede é de blocos e não usa os menus do `wp menu`. Crie um post
+`wp_navigation`; veja [Receitas: WordPress](receitas-wordpress.md#5-menu-do-topo).
+
 ## O site não abre em HTTPS logo depois de publicar
 
 A primeira visita a um endereço novo emite o certificado e pode levar de 5 a

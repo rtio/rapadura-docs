@@ -1,0 +1,327 @@
+# Recipes: WordPress
+
+By the end of this page you have an event site on WordPress with real
+content, a menu, a footer, a site icon, images and a co-organizer, all from
+the terminal or through your agent. The commands were tested on the
+production multisite with a subsite administrator account, same as yours.
+
+How it works, in one line: `rapadura wp <site> -- <wp-cli command>`.
+Everything after `--` goes to `wp-cli`, already pinned to your site and your
+user. What is allowed is in [WordPress sites](wordpress.md#what-is-allowed).
+
+## 1. Create the site
+
+```sh
+rapadura wp create php-sobral-2026 --blueprint event --title "PHP Sobral 2026" --email you@example.com
+```
+
+```text
+PHP Sobral 2026 is live at https://php-sobral-2026.rapadura.net (WordPress, blueprint event).
+site: https://php-sobral-2026.rapadura.net
+  wp-admin: https://php-sobral-2026.rapadura.net/wp-admin/
+  REST: https://php-sobral-2026.rapadura.net/wp-json/wp/v2/
+  WordPress login: yourlogin
+  application password (shown once): xxxx xxxx xxxx xxxx xxxx xxxx
+  note: The application password is shown once and lets your agent use the REST API as you on this site only. Keep it like a token.
+  next: Edit content with wp-cli: rapadura wp php-sobral-2026.rapadura.net -- post list --post_type=page
+  next: Or use the REST API at https://php-sobral-2026.rapadura.net/wp-json/wp/v2/ with HTTP basic auth: yourlogin and the application password.
+  next: To log into https://php-sobral-2026.rapadura.net/wp-admin/ in a browser, set a password with: rapadura wp password php-sobral-2026.rapadura.net
+```
+
+Keep the **application password**: it is shown once and it is what gives
+access to the REST API (step 8). Lost it? `rapadura wp credentials
+php-sobral-2026` mints another. `--email` is only needed the first time.
+
+Blueprints: `blank` (empty), `event` (home, schedule, speakers, venue,
+registration), `meetup` (next meetup, past editions, give a talk) and
+`course` (about, syllabus, enroll). `rapadura wp blueprints` lists them. The
+blueprint pages are in Portuguese, with placeholder text.
+
+```prompt
+Create a WordPress site on rapadura called php-sobral-2026 with the event blueprint and the title "PHP Sobral 2026". Keep the application password in this session only, never in a file, and tell me the address and the wp-admin link.
+```
+
+## 2. See what came with it
+
+```sh
+rapadura wp php-sobral-2026 -- post list --post_type=page --fields=ID,post_title,post_name
+```
+
+```text
+ID	post_title	post_name
+7	Inscrições	inscricoes
+6	Local	local
+5	Palestrantes	palestrantes
+4	Programação	programacao
+3	Início	inicio
+2	Sample Page	sample-page
+```
+
+The blueprint pages come with placeholder text. "Sample Page" and the
+"Hello world!" post are WordPress's own; delete them if you like:
+
+```sh
+rapadura wp php-sobral-2026 -- post delete 2 1 --force
+```
+
+## 3. Replace a page's content with your own file
+
+Write the content on your computer. With block markup
+(`<!-- wp:... -->`) the editor opens each part as an editable block; plain
+HTML works too, as a "Classic" block.
+
+```html
+<!-- programacao.html -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Saturday, November 14</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><tbody>
+<tr><td>09:00</td><td>Check-in</td></tr>
+<tr><td>09:30</td><td>Opening</td></tr>
+<tr><td>10:00</td><td>PHP 8.5 in practice</td></tr>
+</tbody></table></figure>
+<!-- /wp:table -->
+```
+
+```sh
+ID=$(rapadura wp php-sobral-2026 -- post list --post_type=page --name=programacao --field=ID)
+rapadura wp php-sobral-2026 -- post update "$ID" --post_content="$(cat programacao.html)"
+```
+
+```text
+Success: Updated post 4.
+```
+
+The content travels **inside the command**, hence the `$(cat ...)`. Passing
+the file name (`post update 4 programacao.html`) does not work: `wp-cli` runs
+on the server and would look for the file there, and rapadura refuses it.
+For very large pages (above roughly 100 KB), use the REST API (step 9).
+
+## 4. Create a new page
+
+```sh
+rapadura wp php-sobral-2026 -- post create --post_type=page --post_status=publish \
+  --post_title="Sponsors" --post_name=sponsors \
+  --post_content="<!-- wp:paragraph --><p>Want to support us? Write to contato@phpcomrapadura.org.</p><!-- /wp:paragraph -->" \
+  --porcelain
+```
+
+```text
+9
+```
+
+`--porcelain` prints only the new page's ID, handy for scripts and agents.
+
+## 5. Top menu
+
+The network's theme is **Twenty Twenty-Five**, a block theme. Menus made
+with `wp menu` **do not show up** in it: the header uses a navigation block,
+which reads the site's most recent navigation post.
+
+```sh
+rapadura wp php-sobral-2026 -- post create --post_type=wp_navigation --post_status=publish \
+  --post_title="Main menu" --porcelain \
+  --post_content='<!-- wp:navigation-link {"label":"Schedule","url":"/programacao/"} /--><!-- wp:navigation-link {"label":"Speakers","url":"/palestrantes/"} /--><!-- wp:navigation-link {"label":"Venue","url":"/local/"} /--><!-- wp:navigation-link {"label":"Register","url":"/inscricoes/"} /-->'
+```
+
+```text
+11
+```
+
+To change the menu later, update that same post:
+`post update 11 --post_content='...'`.
+
+## 6. Footer
+
+The theme's default footer has sample links (Blog, About, FAQs, Shop...). To
+replace it, create your own version of the theme's "footer" part:
+
+```sh
+ID=$(rapadura wp php-sobral-2026 -- post create --post_type=wp_template_part --post_status=publish \
+  --post_name=footer --post_title=Footer --porcelain \
+  --post_content='<!-- wp:group {"layout":{"type":"constrained"}} --><div class="wp-block-group"><!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center">PHP Sobral 2026 · organized by the <a href="https://phpcomrapadura.org">PHP Com Rapadura</a> community</p><!-- /wp:paragraph --></div><!-- /wp:group -->')
+rapadura wp php-sobral-2026 -- post term set "$ID" wp_theme twentytwentyfive
+rapadura wp php-sobral-2026 -- post term set "$ID" wp_template_part_area footer
+rapadura wp php-sobral-2026 -- cache flush
+```
+
+```text
+Success: Set term.
+Success: Set term.
+Success: The cache was flushed.
+```
+
+The two `post term set` lines tie the part to the theme and to the footer
+area; without them WordPress ignores the post. To go back to the original
+footer, delete the post (`post delete "$ID" --force`).
+
+## 7. Title, tagline and icon
+
+```sh
+rapadura wp php-sobral-2026 -- option update blogname "PHP Sobral 2026"
+rapadura wp php-sobral-2026 -- option update blogdescription "The PHP meetup of the Ceará backlands"
+ICON=$(rapadura wp php-sobral-2026 -- media import https://www.php.net/images/logos/new-php-logo.png --title="Logo" --porcelain)
+rapadura wp php-sobral-2026 -- option update site_icon "$ICON"
+```
+
+`media import` takes **http(s) addresses**: the server downloads the image.
+For a file on your computer, use the REST API (next step).
+
+## 8. Images from your computer (REST API)
+
+With the login and the application password from step 1:
+
+```sh
+export WP_SITE=https://php-sobral-2026.rapadura.net
+export WP_AUTH="yourlogin:xxxx xxxx xxxx xxxx xxxx xxxx"
+
+curl -s -u "$WP_AUTH" \
+  -H "Content-Disposition: attachment; filename=palco.png" \
+  -H "Content-Type: image/png" \
+  --data-binary @palco.png \
+  "$WP_SITE/wp-json/wp/v2/media" | jq '{id, source_url}'
+```
+
+```text
+{
+  "id": 15,
+  "source_url": "https://php-sobral-2026.rapadura.net/wp-content/uploads/sites/7/2026/10/palco.png"
+}
+```
+
+To put the image on a page, use `source_url` in an image block:
+
+```html
+<!-- wp:image --><figure class="wp-block-image"><img src="https://php-sobral-2026.rapadura.net/wp-content/uploads/sites/7/2026/10/palco.png" alt="The PHP Sobral stage"/></figure><!-- /wp:image -->
+```
+
+Upload space per site is 100 MB.
+
+## 9. Pages through the REST API
+
+The same application password creates and edits pages. Good for agents that
+prefer HTTP, and for large content.
+
+```sh
+# list
+curl -s -u "$WP_AUTH" "$WP_SITE/wp-json/wp/v2/pages?per_page=50&_fields=id,slug,title"
+
+# create
+curl -s -u "$WP_AUTH" -H "Content-Type: application/json" \
+  -d '{"title":"Code of conduct","slug":"conduct","status":"publish","content":"<!-- wp:paragraph --><p>Respect above all.</p><!-- /wp:paragraph -->"}' \
+  "$WP_SITE/wp-json/wp/v2/pages" | jq '{id, link}'
+
+# update (page 14)
+curl -s -u "$WP_AUTH" -H "Content-Type: application/json" \
+  -d '{"status":"draft"}' "$WP_SITE/wp-json/wp/v2/pages/14" | jq '{id, status}'
+```
+
+The password only has power on this site: on the network's other sites you
+have no role, and any write or read of private content is refused. The full
+reference is the [WordPress REST API](https://developer.wordpress.org/rest-api/reference/).
+
+## 10. Bring in a co-organizer
+
+```sh
+rapadura wp php-sobral-2026 -- user create maria maria@example.com --role=editor
+```
+
+```text
+Success: Created user 6.
+Password: [REDACTED]
+```
+
+The password is shown once; send it to the person over a safe channel. The
+login takes lowercase letters and digits only. Roles: `editor` (all
+content), `author` (their own posts), `administrator` (the whole site,
+appearance included). To change it later: `user set-role maria author`.
+
+## 11. Draft, unpublish, delete
+
+```sh
+rapadura wp php-sobral-2026 -- post update 14 --post_status=draft   # offline, kept
+rapadura wp php-sobral-2026 -- post delete 14                       # to the trash
+rapadura wp php-sobral-2026 -- post delete 14 --force               # gone for good
+```
+
+## 12. Back up the content
+
+```sh
+rapadura wp php-sobral-2026 -- export --stdout > php-sobral-2026.xml
+```
+
+The file is a WXR with pages, posts, menus and references to the images. To
+restore it on another site: activate the importer
+(`plugin activate wordpress-importer`) and use **Tools › Import** in
+wp-admin.
+
+## 13. Replace a string across the site
+
+Always with `--dry-run` first:
+
+```sh
+rapadura wp php-sobral-2026 -- search-replace "2025" "2026" --dry-run
+rapadura wp php-sobral-2026 -- search-replace "2025" "2026"
+```
+
+rapadura always limits `search-replace` to your site's tables
+(`wp_7_posts`, `wp_7_options`...). The output lists each table and how many
+replacements it got.
+
+## 14. For agents: JSON output
+
+With `--json` before the `--`, the answer separates output, errors and exit
+status:
+
+```sh
+rapadura --json wp php-sobral-2026 -- option get blogname
+```
+
+```text
+{
+  "host": "php-sobral-2026.rapadura.net",
+  "args": [
+    "option",
+    "get",
+    "blogname"
+  ],
+  "stdout": "PHP Sobral 2026\n",
+  "stderr": "",
+  "exit_code": 0,
+  "duration": "1.2s"
+}
+```
+
+Over MCP, the `wp_cli` tool takes the same arguments as a list:
+`["option", "get", "blogname"]`.
+
+## What you cannot do, and what to do instead
+
+| I want to | what happens | do this |
+|---|---|---|
+| install a plugin or theme | refused | ask the administrator; today only Twenty Twenty-Five is enabled |
+| `media import ./photo.jpg` | refused: the path would be read on the server | REST API (step 8) or a URL |
+| `post create page.html` | refused, same reason | `--post_content="$(cat page.html)"` |
+| `wp menu create` | works, but the theme does not show it | a `wp_navigation` post (step 5) |
+| change my password or credentials | `user update` is refused | `rapadura wp password` / `rapadura wp credentials` |
+| touch another site or the network | refused | only your own site is reachable |
+
+## Ready-made prompts
+
+```prompt
+On the php-sobral-2026 WordPress site on rapadura, replace the placeholder text of every blueprint page with real content about PHP Sobral 2026 (November 14, Sobral, Ceará). Use WordPress block markup, delete the Sample Page and Hello world, and show me the final list of pages.
+```
+
+```prompt
+Build the top menu of php-sobral-2026 with Schedule, Speakers, Venue and Register, and replace the theme's default footer with one line saying "organized by the PHP Com Rapadura community". Check by opening the home page.
+```
+
+```prompt
+Upload the photos in ./photos to the php-sobral-2026 media library through the REST API, using the application password I will paste, and create a "Gallery" page with all of them.
+```
+
+```prompt
+Back up the content of php-sobral-2026 to php-sobral-2026.xml and tell me how many pages and images it has.
+```

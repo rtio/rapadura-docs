@@ -42,6 +42,25 @@ The server refused the configuration or the post-publish check failed. The
 previous version is still live. Try again; if it persists, send the full
 message to the administrator.
 
+## `wp_refused`
+
+The `wp-cli` command stepped outside the policy: it reaches the network,
+another site, another account or a file on the server. The message says why
+and almost always carries a hint. The usual cases:
+
+- `post create file.html` or `media import ./photo.jpg`: the path would be
+  read on the server. Use `--post_content="$(cat file.html)"` and, for
+  images, the REST API or a URL.
+- `user update` to change a password: use `rapadura wp password <site>`.
+- `plugin install`, `theme install`: ask the administrator.
+
+The full list is in [WordPress sites](wordpress.md#what-is-allowed).
+
+## The menu I created in WordPress does not show up
+
+The network's theme is a block theme and does not use `wp menu` menus.
+Create a `wp_navigation` post; see [Recipes: WordPress](recipes-wordpress.md#5-top-menu).
+
 ## The site does not open over HTTPS right after publishing
 
 The first visit to a new address issues the certificate and can take 5 to 15

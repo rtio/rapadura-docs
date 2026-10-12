@@ -13,8 +13,9 @@ Se o seu agente roda comandos no seu computador (Claude Code, Codex CLI,
 Cursor em modo agente), basta a CLI estar instalada e logada. Peça em
 português mesmo:
 
-> Publique a pasta `./dist` como o hotsite `meetup-sobral` no rapadura, crie
-> se não existir, e me diga o endereço.
+```prompt
+Publique a pasta ./dist como o hotsite meetup-sobral no rapadura, crie se não existir, e me diga o endereço.
+```
 
 O agente vai rodar algo como `rapadura publish ./dist --site meetup-sobral --create --json`
 e ler o recibo. Para ensiná-lo de uma vez, aponte para o arquivo de
@@ -89,7 +90,28 @@ no plano.
 | `list_versions`, `rollback_site` | histórico e volta de versão |
 | `delete_site` | tira do ar; o agente deve confirmar com você antes |
 | `site_logs` | últimas linhas do log de acesso |
+| `list_blueprints`, `create_wp_site` | modelos e criação de um site WordPress |
+| `wp_cli` | roda um comando do `wp-cli` no seu site WordPress, dentro da política |
+| `wp_credentials`, `wp_reset_password` | nova senha de aplicativo (API REST) ou do wp-admin; o agente deve pedir antes |
 
 Toda escrita devolve um **recibo** lido de volta do servidor: endereço,
 versão, o que mudou e avisos. Peça ao agente para te dizer o endereço e a
 versão, não só "pronto".
+
+## Prompts para testar
+
+Depois de conectar, comece por um destes. Mais exemplos, com os comandos que
+o agente vai rodar, em [Receitas: sites estáticos](receitas-estaticos.md) e
+[Receitas: WordPress](receitas-wordpress.md).
+
+```prompt
+Quem sou eu no rapadura, e quais sites eu tenho? Mostre o endereço e a versão de cada um.
+```
+
+```prompt
+Crie um hotsite para o meetup PHP Sobral de novembro (data, local, tema e um link de inscrição), publique no rapadura como meetup-sobral-nov e me diga o endereço.
+```
+
+```prompt
+Crie um site WordPress no rapadura chamado meetup-sobral com o blueprint meetup, troque o texto de exemplo da página inicial pelos dados do próximo encontro e me mande o link do site.
+```

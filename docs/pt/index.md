@@ -44,7 +44,9 @@ Quer que o seu agente faça isso por você? Veja [Conectando seu agente](agentes
 
 - [Começando](comecando.md): instalar, entrar, publicar, atualizar, voltar versão.
 - [Conectando seu agente](agentes.md): Claude Code, Cursor, Codex e MCP hospedado.
+- [Receitas: sites estáticos](receitas-estaticos.md): HTML puro, Astro e outros geradores, redirecionamentos, GitHub Actions.
 - [Sites WordPress](wordpress.md): subsites no multisite de rapadura.net, API REST e wp-cli pelo agente.
+- [Receitas: WordPress](receitas-wordpress.md): conteúdo, menu, rodapé, imagens e co-organizador, passo a passo.
 - [Regras e limites](regras.md): o que pode ir no site, nomes, tamanhos, segurança.
 - [Problemas comuns](problemas.md): o que fazer quando algo dá errado.
 - [O que vem por aí](roadmap.md): aprovações, domínio próprio, restauração e mais.

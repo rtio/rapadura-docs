@@ -51,6 +51,30 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
 - Tokens are secrets. Never print `RAPADURA_TOKEN`, the credentials file, or
   a bootstrap token into chat or logs.
 
+## WordPress in practice
+
+- wp-cli runs on the server. Send content inline: `--post_content="$(cat page.html)"`
+  (or the whole string as one element of the `wp_cli` args). File paths are
+  refused (`post create <file>`, `post update <id> <file>`, `media import ./x`).
+  Upload local images with the REST API (`POST /wp-json/wp/v2/media`, basic auth
+  with the application password); `media import <https-url>` also works.
+- Write content as block markup (`<!-- wp:paragraph --><p>…</p><!-- /wp:paragraph -->`).
+  `--porcelain` returns the new ID. Find a page with
+  `post list --post_type=page --name=<slug> --field=ID`.
+- The theme is Twenty Twenty-Five (block theme). `wp menu` menus do not show:
+  the header reads the latest `wp_navigation` post
+  (`post create --post_type=wp_navigation --post_status=publish --post_content='<!-- wp:navigation-link {"label":"…","url":"/…/"} /-->…'`).
+  Replace the footer with a `wp_template_part` post named `footer`, then
+  `post term set <id> wp_theme twentytwentyfive` and
+  `post term set <id> wp_template_part_area footer`, then `cache flush`.
+- `search-replace`: run with `--dry-run` first; rapadura pins it to the site's tables.
+- Refused by policy: `site`, `import`, `db`, `user update/meta/get/application-password`,
+  `cache get/set`, `--blog_id`. For the person's own account use
+  `rapadura wp password` / `rapadura wp credentials` (or `wp_reset_password` /
+  `wp_credentials`), and ask them first.
+- Worked examples: https://agents.rapadura.net/docs/en/recipes-wordpress.md
+  and https://agents.rapadura.net/docs/en/recipes-static.md
+
 ## Errors
 
 Stable codes: see https://agents.rapadura.net/docs/errors.md. The common ones:

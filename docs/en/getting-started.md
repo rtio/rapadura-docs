@@ -77,8 +77,20 @@ rapadura publish ./dist --site meetup-sobral --create --title "Meetup Sobral 202
 - `--title` is only a friendly label shown in receipts.
 
 The answer is a **receipt**: the address, the version number, how many files
-went up, and next steps. The first HTTPS visit may take a few seconds while
-the certificate is issued.
+went up, and next steps.
+
+```text
+Packed 12 files (0.4 MB), uploading...
+Created meetup-sobral.rapadura.net
+Meetup Sobral 2026 is live at https://meetup-sobral.rapadura.net (version 1).
+  live: https://meetup-sobral.rapadura.net
+  version: 1 (12 files, 0.4 MB)
+  next: Open https://meetup-sobral.rapadura.net to confirm the result; the first HTTPS visit may take a few seconds while the certificate is issued.
+  next: Publish again to the same site to update it. Roll back any time with: rapadura rollback meetup-sobral.rapadura.net 1
+```
+
+The first HTTPS visit may take a few seconds while the certificate is
+issued.
 
 ## 5. Update, roll back, inspect
 
@@ -104,4 +116,11 @@ The files are kept for a while and the administrator can restore them.
 Run `rapadura login` again on the new machine. Each one gets its own token.
 In CI, or for an agent that cannot open a browser, export `RAPADURA_TOKEN`
 with a valid token instead of using the credentials file. Never commit a
-token, paste it into chat, or write it to a log.
+token, paste it into chat, or write it to a log. A complete GitHub Actions
+example is in [Recipes: static sites](recipes-static.md#publish-on-every-push-github-actions).
+
+## Next steps
+
+- [Recipes: static sites](recipes-static.md): plain HTML, generators, redirects, CI.
+- [Recipes: WordPress](recipes-wordpress.md): a complete event site through `wp-cli` and the REST API.
+- [Connecting your agent](agents-setup.md): to ask for all of this in plain language.

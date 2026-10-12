@@ -46,7 +46,8 @@ claude mcp add --transport http rapadura https://agents.rapadura.net/mcp \
 
 On the hosted lane `publish_site` takes files inline (`files: [{path, content}]`,
 base64 for binaries) since the gateway cannot read your disk. OAuth sign-in for
-clients that cannot send headers (claude.ai connectors) is planned.
+clients that cannot send headers (claude.ai connectors) is planned; see
+[en/roadmap.md](en/roadmap.md).
 
 ## What an agent should know
 
@@ -61,4 +62,6 @@ clients that cannot send headers (claude.ai connectors) is planned.
 - Deletion is soft and reversible by the owner, but ask the person before
   calling `delete_site`.
 - Nothing server-side runs. If a site needs PHP or a database, it belongs on
-  the WordPress lane, which is coming next, not here.
+  the WordPress lane on the rapadura.net multisite, which is planned and not
+  available yet (see [en/roadmap.md](en/roadmap.md)). There is no `wp`
+  command or tool today; do not try to call one.

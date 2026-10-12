@@ -1,49 +1,40 @@
-# rapadura: hotsites para a comunidade
+# rapadura
 
-O **rapadura** publica hotsites estáticos em endereços como
-`https://meetup-sobral.rapadura.net` ou `https://conference.phpcomrapadura.org`,
-e cuida deles depois: versões, volta de versão, logs. Foi feito para você
-usar direto no terminal **ou pelo seu agente de IA** (Claude Code, Cursor,
-Codex, Claude Desktop).
+<div class="cards">
+<div class="card">
+<h2>Português</h2>
+<p>Hotsites para a comunidade PHP Com Rapadura: publique uma pasta e receba um endereço com HTTPS, pelo terminal ou pelo seu agente de IA.</p>
+<ul>
+<li><a href="pt/index.html">Início</a></li>
+<li><a href="pt/comecando.html">Começando</a></li>
+<li><a href="pt/agentes.html">Conectando seu agente</a></li>
+<li><a href="pt/roadmap.html">O que vem por aí</a></li>
+</ul>
+</div>
+<div class="card">
+<h2>English</h2>
+<p>Hotsites for the PHP Com Rapadura community: publish a folder and get an HTTPS address, from the terminal or through your AI agent.</p>
+<ul>
+<li><a href="en/index.html">Overview</a></li>
+<li><a href="en/getting-started.html">Getting started</a></li>
+<li><a href="en/agents-setup.html">Connecting your agent</a></li>
+<li><a href="en/roadmap.html">What's next</a></li>
+</ul>
+</div>
+<div class="card">
+<h2>For agents · para agentes</h2>
+<p>Machine-readable entry points, English.</p>
+<ul>
+<li><a href="agents.html">Agent reference</a></li>
+<li><a href="errors.html">Error codes</a></li>
+<li><a href="skill.md">skill.md</a> · <a href="llms.txt">llms.txt</a></li>
+<li><a href="cli/rapadura.html">CLI reference</a></li>
+</ul>
+</div>
+</div>
 
-## Em três passos
-
-1. **Instale a CLI**
-
-   ```sh
-   curl -fsSL https://agents.rapadura.net/install.sh | sh
-   ```
-
-2. **Entre com o GitHub** (precisa de convite do administrador)
-
-   ```sh
-   rapadura login
-   ```
-
-3. **Publique uma pasta com `index.html`**
-
-   ```sh
-   rapadura publish ./meu-site --site meetup-sobral --create --title "Meetup Sobral"
-   ```
-
-   Em segundos o site está em `https://meetup-sobral.rapadura.net`.
-
-Quer que o seu agente faça isso por você? Veja [Conectando seu agente](agentes.md).
-
-## O que você ganha
-
-- **Endereço próprio e HTTPS automático** em `rapadura.net` ou `phpcomrapadura.org`.
-- **Versões imutáveis.** Cada publicação vira uma versão; voltar é um comando.
-- **Sem servidor para cuidar.** Você não acessa máquina nenhuma, só a CLI.
-- **Seguro por padrão.** Login pelo GitHub, token por máquina (revogável), e o
-  seu agente só enxerga os seus sites.
-- **Feito para agentes.** Toda saída tem `--json`, os erros têm códigos
-  estáveis, e as mesmas operações existem como ferramentas MCP.
-
-## Para onde ir
-
-- [Começando](comecando.md): instalar, entrar, publicar, atualizar, voltar versão.
-- [Conectando seu agente](agentes.md): Claude Code, Cursor, Codex e MCP hospedado.
-- [Regras e limites](regras.md): o que pode ir no site, nomes, tamanhos, segurança.
-- [Problemas comuns](problemas.md): o que fazer quando algo dá errado.
-- [Referência da CLI](cli/rapadura.md) (em inglês) e [códigos de erro](errors.md).
+```sh
+curl -fsSL https://agents.rapadura.net/install.sh | sh
+rapadura login
+rapadura publish ./site --site meu-evento --create
+```

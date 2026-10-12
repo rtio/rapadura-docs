@@ -1,7 +1,7 @@
 # Problemas comuns
 
 Todo erro vem com um **código estável**, uma mensagem e, quase sempre, uma
-dica. A lista completa, em inglês, está em [errors.md](errors.md). Aqui vão os
+dica. A lista completa, em inglês, está em [errors.md](../errors.md). Aqui vão os
 que mais aparecem.
 
 ## `not logged in` / `unauthorized`

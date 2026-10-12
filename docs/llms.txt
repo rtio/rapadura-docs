@@ -1,6 +1,6 @@
 # rapadura
 
-> Static hotsite hosting for PHP Com Rapadura, operated through a CLI and MCP tools. Publishes directories to https://<slug>.rapadura.net or https://<slug>.phpcomrapadura.org as immutable versions with one-call rollback. Invite-only GitHub login; per-machine revocable tokens; audit log. The static lane never executes server-side code.
+> Static hotsite hosting for PHP Com Rapadura, operated through a CLI and MCP tools. Publishes directories to https://<slug>.rapadura.net or https://<slug>.phpcomrapadura.org as immutable versions with one-call rollback. Invite-only GitHub login; per-machine revocable tokens; audit log. The static lane never executes server-side code. A WordPress lane on the rapadura.net multisite (with a policy-filtered wp-cli passthrough) is planned but NOT available yet; do not call wp tools.
 
 ## For agents (English)
 - [Agent reference: CLI, stdio MCP, hosted MCP, tool list](https://agents.rapadura.net/docs/agents.md)
@@ -8,12 +8,21 @@
 - [Agent skill](https://agents.rapadura.net/skill.md)
 - [CLI reference](https://agents.rapadura.net/docs/cli/rapadura.md)
 
+## For people (English)
+- [Overview](https://agents.rapadura.net/docs/en/index.md)
+- [Getting started](https://agents.rapadura.net/docs/en/getting-started.md)
+- [Connecting your agent](https://agents.rapadura.net/docs/en/agents-setup.md)
+- [Rules and limits](https://agents.rapadura.net/docs/en/rules.md)
+- [Troubleshooting](https://agents.rapadura.net/docs/en/troubleshooting.md)
+- [What's next: WordPress multisite lane, wp-cli passthrough (not available yet)](https://agents.rapadura.net/docs/en/roadmap.md)
+
 ## For people (Portuguese)
-- [Início](https://agents.rapadura.net/docs/index.md)
-- [Começando](https://agents.rapadura.net/docs/comecando.md)
-- [Conectando seu agente](https://agents.rapadura.net/docs/agentes.md)
-- [Regras e limites](https://agents.rapadura.net/docs/regras.md)
-- [Problemas comuns](https://agents.rapadura.net/docs/problemas.md)
+- [Início](https://agents.rapadura.net/docs/pt/index.md)
+- [Começando](https://agents.rapadura.net/docs/pt/comecando.md)
+- [Conectando seu agente](https://agents.rapadura.net/docs/pt/agentes.md)
+- [Regras e limites](https://agents.rapadura.net/docs/pt/regras.md)
+- [Problemas comuns](https://agents.rapadura.net/docs/pt/problemas.md)
+- [O que vem por aí](https://agents.rapadura.net/docs/pt/roadmap.md)
 
 ## Quick start
 - Install: curl -fsSL https://agents.rapadura.net/install.sh | sh

@@ -38,6 +38,9 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
   files; fix the directory, do not look for a workaround.
 - Do not call `delete_site` or `rapadura sites delete` without the person's
   explicit confirmation. Deletion is soft, but it takes the site offline now.
+- There is no WordPress or wp-cli lane yet. If asked for a WordPress site or
+  a `wp` command, say it is planned (docs/en/roadmap.md) and offer a static
+  hotsite instead.
 - Report from receipts, not from intent. If a call fails, relay `error.code`,
   `error.message` and `error.hint` verbatim.
 - Tokens are secrets. Never print `RAPADURA_TOKEN`, the credentials file, or

@@ -44,7 +44,8 @@ Quer que o seu agente faça isso por você? Veja [Conectando seu agente](agentes
 
 - [Começando](comecando.md): instalar, entrar, publicar, atualizar, voltar versão.
 - [Conectando seu agente](agentes.md): Claude Code, Cursor, Codex e MCP hospedado.
+- [Sites WordPress](wordpress.md): subsites no multisite de rapadura.net, API REST e wp-cli pelo agente.
 - [Regras e limites](regras.md): o que pode ir no site, nomes, tamanhos, segurança.
 - [Problemas comuns](problemas.md): o que fazer quando algo dá errado.
-- [O que vem por aí](roadmap.md): a trilha WordPress no multisite de rapadura.net, wp-cli pelo agente, e mais.
+- [O que vem por aí](roadmap.md): aprovações, domínio próprio, restauração e mais.
 - [Referência da CLI](../cli/rapadura.md) (em inglês) e [códigos de erro](../errors.md).

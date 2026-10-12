@@ -1,6 +1,6 @@
 ---
 name: rapadura
-description: Publish and manage static hotsites on rapadura.net / phpcomrapadura.org through the rapadura CLI or MCP tools. Use when asked to publish, host, update, roll back or inspect a hotsite, landing page or event page for PHP Com Rapadura.
+description: Publish and manage static hotsites on rapadura.net / phpcomrapadura.org and WordPress subsites on rapadura.net through the rapadura CLI or MCP tools. Use when asked to publish, host, update, roll back or inspect a hotsite, landing page, event page or WordPress site for PHP Com Rapadura.
 ---
 
 # rapadura
@@ -38,9 +38,12 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
   files; fix the directory, do not look for a workaround.
 - Do not call `delete_site` or `rapadura sites delete` without the person's
   explicit confirmation. Deletion is soft, but it takes the site offline now.
-- There is no WordPress or wp-cli lane yet. If asked for a WordPress site or
-  a `wp` command, say it is planned (docs/en/roadmap.md) and offer a static
-  hotsite instead.
+- WordPress lane: `rapadura wp create <slug> --blueprint event|meetup|course|blank
+  --title "..." [--email ...]` (or `create_wp_site`) returns the live URL and an
+  application password shown once. Then `rapadura wp <site> -- <wp-cli args>`
+  (or `wp_cli`) for content, pinned to that site; or the REST API with the
+  application password. No `--url/--path/--user`; eval/db/core/plugin install
+  are refused by policy. WordPress sites have no versions or rollback.
 - Report from receipts, not from intent. If a call fails, relay `error.code`,
   `error.message` and `error.hint` verbatim.
 - Tokens are secrets. Never print `RAPADURA_TOKEN`, the credentials file, or

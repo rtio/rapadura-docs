@@ -31,7 +31,9 @@ claude mcp add rapadura -- rapadura mcp
 
 Tools: `whoami`, `list_zones`, `list_sites`, `show_site`, `create_site`,
 `publish_site` (with `path` or inline `files`), `list_versions`,
-`rollback_site`, `delete_site`, `site_logs`.
+`rollback_site`, `delete_site`, `site_logs`; WordPress lane:
+`list_blueprints`, `create_wp_site`, `wp_cli`, `wp_credentials`,
+`wp_reset_password`.
 
 ## 3. Hosted MCP (no install)
 
@@ -61,7 +63,8 @@ clients that cannot send headers (claude.ai connectors) is planned; see
   certificate is issued.
 - Deletion is soft and reversible by the owner, but ask the person before
   calling `delete_site`.
-- Nothing server-side runs. If a site needs PHP or a database, it belongs on
-  the WordPress lane on the rapadura.net multisite, which is planned and not
-  available yet (see [en/roadmap.md](en/roadmap.md)). There is no `wp`
-  command or tool today; do not try to call one.
+- Nothing server-side runs on the static lane. If a site needs PHP or a
+  database, use the WordPress lane: `create_wp_site` / `rapadura wp create`
+  gives a subsite on rapadura.net with an application password for the REST
+  API, and `wp_cli` / `rapadura wp <site> -- …` runs policy-filtered wp-cli
+  pinned to that site. Details: [en/wordpress.md](en/wordpress.md).

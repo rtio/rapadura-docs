@@ -20,6 +20,8 @@ change meaning.
 | `archive_invalid` | 400 | not a zip, unsafe paths, symlinks, or empty | rebuild the archive |
 | `archive_too_large` | 413 | over the size limit | `rapadura zones` shows limits |
 | `publish_failed` | 500 | nginx refused the config or verification failed; previous version kept | read the message, retry, or report to the owner |
+| `wp_refused` | 403 | the wp-cli command or flag is outside the staff policy | read the message; ask the owner to allow it |
+| `wp_unavailable` | 503 | the WordPress lane is not enabled on this gateway | ask the owner |
 | `rate_limited` | 429 | too many requests | wait a minute |
 | `device_pending` | 202 | login not yet approved | keep polling |
 | `device_denied` | 403 | login denied on GitHub | run login again |

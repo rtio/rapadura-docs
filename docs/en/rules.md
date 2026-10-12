@@ -10,7 +10,7 @@ at the root becomes the error page.
 files are refused at upload time, and even if one slipped through the server
 answers 404 for them. This is deliberate: hotsites are static. If a project
 needs PHP or a database it belongs on the WordPress lane on the rapadura.net
-multisite, which is the next step. See [What's next](roadmap.md).
+multisite. See [WordPress sites](wordpress.md).
 
 **Secrets are refused.** `.env`, keys (`.pem`, `.key`, `id_rsa`), `.ssh` and
 `.aws` folders, `wp-config.php` and the like block the whole publish, with

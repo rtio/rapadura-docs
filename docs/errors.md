@@ -7,6 +7,7 @@ change meaning.
 |---|---|---|---|
 | `unauthorized` | 401 | missing, expired or revoked token | `rapadura login` |
 | `forbidden` | 403 | token lacks the scope, or owner role required | use a publish token / ask the owner |
+| `login_unavailable` | 503 | GitHub login not enabled on the gateway yet | ask the owner for a token (`RAPADURA_TOKEN`) |
 | `not_invited` | 403 | GitHub user has no invite | owner runs `rapadura admin invite <login>` |
 | `not_found` | 404 | no such site, version or token you can see | check `rapadura sites list` |
 | `invalid_request` | 400 | malformed input | read the message |

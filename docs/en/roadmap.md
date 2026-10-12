@@ -22,7 +22,6 @@ CLI.
 - **Immutable URL per version** (`name--v3.rapadura.net`) once wildcard
   certificates are in place.
 - **Restore** a deleted site from the CLI.
-- **`_redirects`** for simple redirects on static sites.
 - **claude.ai connectors** (OAuth sign-in) for people who do not want to
   install anything.
 

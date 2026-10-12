@@ -22,7 +22,6 @@ plugins por site e restauração pela CLI.
 - **URL imutável por versão** (`nome--v3.rapadura.net`), quando os
   certificados curinga estiverem no ar.
 - **Restaurar** um site apagado pela própria CLI.
-- **`_redirects`** para redirecionamentos simples em sites estáticos.
 - **Conectores do claude.ai** (login OAuth) para quem não quer instalar nada.
 
 A ordem pode mudar conforme o que a equipe mais precisar. Peça.

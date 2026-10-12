@@ -6,6 +6,17 @@ Arquivos estáticos: HTML, CSS, JavaScript, imagens, fontes, PDF, JSON. O site
 é servido como está, com cache de uma semana para arquivos de mídia e código.
 Um `404.html` na raiz vira a página de erro.
 
+**Redirecionamentos.** Um arquivo `_redirects` na raiz, uma regra por linha,
+`origem destino [301|302]`. Só caminhos exatos, sem curingas:
+
+```
+/2019/   /                                   301
+/        https://www.sympla.com.br/evento    302
+```
+
+O arquivo em si nunca é servido. Linhas inválidas recusam a publicação com a
+lista do que está errado.
+
 **Nada roda no servidor.** Arquivos `.php`, `.cgi`, `.py`, `.sh` e similares
 são recusados na hora do upload, e mesmo que um passasse, o servidor responde
 404 para eles. Isso é de propósito: hotsites são estáticos. Se o projeto

@@ -31,6 +31,8 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
 
 ## Rules
 
+- Redirects: put a `_redirects` file at the site root, one `source target [301|302]`
+  per line, exact paths only (e.g. `/2019/ / 301`, `/ https://… 302`).
 - Slugs: lowercase letters, digits, single hyphens; no `--`. Reserved names
   (www, mail, panel, agents, …) are refused; pick another.
 - Never include `.env`, keys, `.ssh`, `wp-config.php` or any `.php` file in

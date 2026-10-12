@@ -6,6 +6,17 @@ Static files: HTML, CSS, JavaScript, images, fonts, PDF, JSON. The site is
 served as-is, with a one-week cache for media and code files. A `404.html`
 at the root becomes the error page.
 
+**Redirects.** A `_redirects` file at the root, one rule per line,
+`source target [301|302]`. Exact paths only, no wildcards:
+
+```
+/2019/   /                                   301
+/        https://www.sympla.com.br/event     302
+```
+
+The file itself is never served. Invalid lines refuse the publish with the
+list of what is wrong.
+
 **Nothing runs on the server.** `.php`, `.cgi`, `.py`, `.sh` and similar
 files are refused at upload time, and even if one slipped through the server
 answers 404 for them. This is deliberate: hotsites are static. If a project

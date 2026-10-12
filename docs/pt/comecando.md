@@ -46,7 +46,8 @@ rapadura login
 
 A CLI mostra um código e o endereço `https://github.com/login/device`. Abra o
 endereço, digite o código, autorize o aplicativo **rapadura**. A CLI percebe
-sozinha e grava um token em `~/.config/rapadura/credentials.json` (só o seu
+sozinha e grava um token em `~/.config/rapadura/credentials.json` no macOS e
+no Linux, ou em `%AppData%\rapadura\credentials.json` no Windows (só o seu
 usuário consegue ler). Cada máquina tem o seu próprio token; ele vale 90 dias
 e pode ser revogado a qualquer momento com `rapadura logout`.
 

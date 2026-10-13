@@ -79,8 +79,9 @@ recusado, com o motivo e uma dica.
 | comando | liberado | observação |
 |---|---|---|
 | `post` | tudo, menos `edit` e `generate` | `create`/`update` não leem arquivo: use `--post_content` |
-| `post-type`, `taxonomy`, `term`, `comment`, `menu`, `widget`, `sidebar`, `transient`, `rewrite`, `embed`, `export`, `help` | tudo | `term`/`comment generate` não |
-| `option` | tudo | menos `upload_path` e `upload_url_path` |
+| `post-type`, `taxonomy`, `term`, `comment`, `menu`, `widget`, `sidebar`, `transient`, `rewrite`, `embed`, `help` | tudo | `term`/`comment generate` não |
+| `export` | com `--stdout` | o WXR volta para você; gravar no servidor (`--dir`, `--filename_format`) é recusado |
+| `option` | tudo | menos alterar `upload_path`, `upload_url_path` e `active_plugins` (use `plugin activate`) |
 | `media` | tudo | `import` só de URLs http(s) |
 | `search-replace` | sim | sempre só nas tabelas do seu site: o rapadura acrescenta `wp_N_*`; sem `--export=arquivo`/`--log=arquivo` |
 | `cache` | `flush`, `type` | |

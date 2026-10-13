@@ -81,8 +81,9 @@ the server is refused, with the reason and a hint.
 | command | allowed | note |
 |---|---|---|
 | `post` | everything but `edit` and `generate` | `create`/`update` do not read files: use `--post_content` |
-| `post-type`, `taxonomy`, `term`, `comment`, `menu`, `widget`, `sidebar`, `transient`, `rewrite`, `embed`, `export`, `help` | everything | no `term`/`comment generate` |
-| `option` | everything | except `upload_path` and `upload_url_path` |
+| `post-type`, `taxonomy`, `term`, `comment`, `menu`, `widget`, `sidebar`, `transient`, `rewrite`, `embed`, `help` | everything | no `term`/`comment generate` |
+| `export` | with `--stdout` | the WXR comes back to you; writing it on the server (`--dir`, `--filename_format`) is refused |
+| `option` | everything | except changing `upload_path`, `upload_url_path` and `active_plugins` (use `plugin activate`) |
 | `media` | everything | `import` from http(s) URLs only |
 | `search-replace` | yes | always on your site's tables only: rapadura appends `wp_N_*`; no `--export=file`/`--log=file` |
 | `cache` | `flush`, `type` | |

@@ -48,9 +48,22 @@ claude mcp add --transport http rapadura https://agents.rapadura.net/mcp \
 ```
 
 On the hosted lane `publish_site` takes files inline (`files: [{path, content}]`,
-base64 for binaries) since the gateway cannot read your disk. OAuth sign-in for
-clients that cannot send headers (claude.ai connectors) is planned; see
-[en/roadmap.md](en/roadmap.md).
+base64 for binaries) since the gateway cannot read your disk.
+
+Clients that cannot send a header sign in with OAuth 2.1 instead: the gateway
+is its own authorization server. A 401 on `/mcp` points at
+`/.well-known/oauth-protected-resource/mcp`, which names the issuer
+(`https://agents.rapadura.net`, metadata at
+`/.well-known/oauth-authorization-server`); clients register themselves at
+`/oauth/register` (RFC 7591), send the person to `/oauth/authorize` with PKCE
+S256, and exchange the code at `/oauth/token` for a one-hour access token plus
+a rotating refresh token good for 90 days. The person signs in with GitHub
+under the same invite-only rule and approves on a consent page. In claude.ai:
+Settings → Connectors → Add custom connector → URL
+`https://agents.rapadura.net/mcp` → Connect → sign in → Approve. Claude Code:
+`claude mcp add --transport http rapadura https://agents.rapadura.net/mcp`,
+then `/mcp` to sign in. The access token is an ordinary rapadura token named
+`oauth:<client>`, visible and revocable with `rapadura admin tokens`.
 
 ## What an agent should know
 

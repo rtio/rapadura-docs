@@ -22,8 +22,14 @@ está no ar: `rapadura domain add` mapeia um domínio seu para um hotsite
 [Regras e limites](regras.md#nomes). Domínio próprio para subsites
 WordPress continua no plano.
 
+## Entregue: conectores do claude.ai
+
+O MCP hospedado faz login por OAuth, então claude.ai, Claude Desktop e Claude
+Code conectam sem token para colar. Veja
+[Conectando seu agente](agentes.md#3-mcp-hospedado-sem-instalar-nada).
+
 ## Também no plano
 
-- **Conectores do claude.ai** (login OAuth) para quem não quer instalar nada.
-
-A ordem pode mudar conforme o que a equipe mais precisar. Peça.
+A lista está vazia por enquanto. Ideias e pedidos vão para as
+[issues no GitHub](https://github.com/rtio/rapadura/issues); a ordem segue o
+que a equipe mais precisar. Peça.

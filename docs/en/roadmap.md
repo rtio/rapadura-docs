@@ -22,9 +22,14 @@ first one is live: `rapadura domain add` maps a domain you own to a
 [Rules and limits](rules.md#names). Custom domains for WordPress subsites
 are still planned.
 
+## Shipped: claude.ai connectors
+
+The hosted MCP endpoint signs people in with OAuth, so claude.ai, Claude
+Desktop and Claude Code connect without a token to paste. See
+[Connecting your agent](agents-setup.md#3-hosted-mcp-nothing-to-install).
+
 ## Also planned
 
-- **claude.ai connectors** (OAuth sign-in) for people who do not want to
-  install anything.
-
-The order may change with what the team needs most. Ask.
+The list is empty for now. Ideas and requests go to the project's
+[GitHub issues](https://github.com/rtio/rapadura/issues); the order follows
+what the team needs most. Ask.

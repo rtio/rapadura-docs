@@ -60,11 +60,38 @@ Se o agente reclamar que não achou o comando, use o caminho completo
 ## 3. MCP hospedado (sem instalar nada)
 
 Para agentes que rodam fora do seu computador, o gateway oferece MCP por HTTP
-em `https://agents.rapadura.net/mcp`, autenticado com o seu token. O token é o
-mesmo que o `rapadura login` grava; se precisar de um para outro lugar, faça
-login lá ou peça ao administrador.
+em `https://agents.rapadura.net/mcp`. Você entra pelo navegador (OAuth, do
+jeito que o claude.ai funciona) ou com o token que o `rapadura login` grava.
+
+**claude.ai e Claude Desktop (conector personalizado)**
+
+1. No claude.ai, abra **Settings → Connectors** e escolha **Add custom
+   connector**.
+2. Dê o nome `rapadura` e informe a URL `https://agents.rapadura.net/mcp`.
+   Deixe o client id e o secret de OAuth (opções avançadas) em branco: o
+   conector se registra sozinho no gateway.
+3. Clique em **Add** e depois em **Connect**. Abre uma página do rapadura:
+   entre com o GitHub (vale o mesmo convite da CLI) e aperte **Approve**.
+4. De volta ao claude.ai, ative o conector numa conversa e peça o que
+   quiser. O Claude Desktop mostra os mesmos conectores quando você está
+   logado no claude.ai.
+
+A aprovação cria um token chamado `oauth:Claude`, que aparece em
+`rapadura admin tokens` e pode ser cortado com `rapadura admin revoke-token`;
+desconectar o conector no claude.ai também o revoga. Ele se renova sozinho
+por até 90 dias sem perguntar de novo. O conector não ganha nada que o seu
+próprio login da CLI não faça, e cada ação fica registrada no seu nome.
 
 **Claude Code**
+
+Adicione o servidor sem cabeçalho e entre pelo navegador:
+
+```sh
+claude mcp add --transport http rapadura https://agents.rapadura.net/mcp
+```
+
+Depois, dentro do Claude Code, rode `/mcp`, escolha `rapadura` e siga o link
+de login. Ou pule o navegador e passe o seu token da CLI:
 
 ```sh
 claude mcp add --transport http rapadura https://agents.rapadura.net/mcp \
@@ -75,8 +102,10 @@ Nessa modalidade o gateway não lê o seu disco: o `publish_site` recebe os
 arquivos inline (`files: [{path, content}]`). Serve bem para o agente que
 escreve o HTML na hora.
 
-Conectores do **claude.ai** (que exigem OAuth) ainda não são suportados; está
-no plano.
+O login pelo navegador exige que o OAuth app do GitHub do gateway esteja
+configurado para a web (o owner define `RAPADURA_GITHUB_CLIENT_SECRET`, como
+para a página de aprovações). Sem isso, a página de login responde 503 e
+explica o motivo; o cabeçalho com token continua funcionando.
 
 ## O que as ferramentas fazem
 

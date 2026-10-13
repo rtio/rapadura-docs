@@ -42,7 +42,7 @@ for at most 3 minutes.
 
 ```sh
 rapadura artisan suite -- about
-rapadura artisan suite -- route:list --path=eventos
+rapadura artisan suite -- route:list --path=cfp
 rapadura artisan suite -- migrate:status
 rapadura artisan suite -- db:show --counts
 rapadura artisan suite -- config:cache

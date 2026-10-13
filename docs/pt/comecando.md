@@ -21,24 +21,29 @@ curl -fsSL https://agents.rapadura.net/install.sh | sh
 ```
 
 O instalador coloca o binário em `~/.local/bin/rapadura` e avisa se essa
-pasta ainda não está no seu `PATH`. Para confirmar:
+pasta ainda não está no seu `PATH`. Antes de substituir uma instalação,
+confere o binário exato com o arquivo `SHA256SUMS` da versão. Para confirmar:
 
 ```sh
 rapadura --version
 ```
 
-**Windows (PowerShell)**
+**Download manual (incluindo Windows).** Baixe o binário para seu sistema e
+`SHA256SUMS` em <https://agents.rapadura.net/dl/>. Antes de executar, compare o
+SHA-256 com a entrada do nome exato do arquivo no manifesto:
 
 ```powershell
-New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\rapadura" | Out-Null
-Invoke-WebRequest https://agents.rapadura.net/dl/rapadura_windows_amd64.exe -OutFile "$env:LOCALAPPDATA\rapadura\rapadura.exe"
+Get-FileHash .\rapadura_windows_amd64.exe -Algorithm SHA256
 ```
 
-Depois adicione `%LOCALAPPDATA%\rapadura` ao PATH, ou chame o executável pelo
-caminho completo.
+Depois de conferir o digest, coloque o executável em uma pasta do seu PATH.
 
-**Download manual.** Todos os binários e as somas SHA-256 estão em
-<https://agents.rapadura.net/dl/>.
+O binário e o manifesto vêm do mesmo servidor. Se você tem um digest de versão
+verificado por outro canal, defina `RAPADURA_SHA256` ao executar uma cópia salva
+do instalador; ele precisa corresponder ao binário da plataforma escolhida.
+Isso também confere o manifesto com esse valor. Checksums sozinhos não protegem
+contra um servidor comprometido que fornece os dois arquivos (ou um instalador
+alterado).
 
 ## 3. Entre com o GitHub
 
@@ -115,7 +120,9 @@ rapadura sites delete meetup-sobral --yes
 ```
 
 Os arquivos ficam guardados por um tempo; enquanto existirem,
-`rapadura sites restore meetup-sobral` traz o site de volta.
+`rapadura sites restore meetup-sobral` traz o site de volta. Sites apagados
+continuam contando na sua cota enquanto estiverem guardados; peça ao owner
+para remover um site de vez para liberar a vaga.
 
 ## 6. Em outra máquina, ou em CI
 

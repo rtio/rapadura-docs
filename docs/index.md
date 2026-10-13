@@ -73,7 +73,7 @@ rapadura publish ./site --site meetup-sobral --create</code></pre>
 </div>
 <div>
 <h3>A WordPress site</h3>
-<p>A subsite on the rapadura.net network, with pages, menu and footer in place. The agent edits it through <code>wp-cli</code> or the REST API, on your site only.</p>
+<p>A subsite on the rapadura.net network, with pages, menu and footer in place. The agent edits its pages through restricted <code>wp-cli</code> commands or the REST API. REST credentials have access to every site assigned to your WordPress account.</p>
 <p class="ask">“Create a WordPress site for the November meetup with the meetup blueprint and fill in the home page.”</p>
 <p><a href="en/recipes-wordpress.html">Recipes: WordPress</a></p>
 </div>

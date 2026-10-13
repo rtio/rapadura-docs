@@ -15,12 +15,12 @@ change meaning.
 | <a id="slug_reserved"></a>`slug_reserved` | 409 | slug is reserved (www, mail, panel, …) | pick another |
 | <a id="slug_taken"></a>`slug_taken` | 409 | hostname exists, is held after deletion, or belongs to another site on the server | pick another |
 | <a id="zone_unknown"></a>`zone_unknown` | 400 | zone not served | `rapadura zones` |
-| <a id="quota_exceeded"></a>`quota_exceeded` | 429 | too many sites for this user | delete one or ask the owner |
+| <a id="quota_exceeded"></a>`quota_exceeded` | 429 | too many retained sites for this user, including deleted sites | ask the owner to purge a deleted site or raise the limit |
 | <a id="archive_forbidden_file"></a>`archive_forbidden_file` | 400 | credentials or server-side code in the upload | publish only the public output directory |
 | <a id="archive_invalid"></a>`archive_invalid` | 400 | not a zip, unsafe paths, symlinks, or empty | rebuild the archive |
 | <a id="archive_too_large"></a>`archive_too_large` | 413 | over the size limit | `rapadura zones` shows limits |
 | <a id="publish_failed"></a>`publish_failed` | 500 | nginx refused the config or verification failed; previous version kept | read the message, retry, or report to the owner |
-| <a id="wp_refused"></a>`wp_refused` | 403 | the wp-cli command or flag is outside the staff policy | read the message; ask the owner to allow it |
+| <a id="wp_refused"></a>`wp_refused` | 403 | the wp-cli command or flag is outside the staff policy | use a supported command; ask the owner for operations outside the gateway policy |
 | <a id="wp_unavailable"></a>`wp_unavailable` | 503 | the WordPress lane is not enabled on this gateway | ask the owner |
 | <a id="artisan_refused"></a>`artisan_refused` | 403 | the artisan command or flag is outside the policy | read the message and hint; the list is in [Laravel apps](en/laravel.md#what-is-allowed) |
 | <a id="artisan_unavailable"></a>`artisan_unavailable` | 503 | the Laravel lane is not enabled on this gateway, or the server's list of apps cannot be read | ask the owner |

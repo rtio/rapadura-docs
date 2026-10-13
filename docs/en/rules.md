@@ -56,7 +56,7 @@ hyphens and dots.
 
 | what | default |
 |---|---|
-| sites per person | 20 |
+| retained sites per person (including deleted sites) | 20 |
 | size per site | 500 MB |
 | size per file | 100 MB |
 | files per site | 20,000 |
@@ -64,11 +64,16 @@ hyphens and dots.
 
 `rapadura zones` shows the values in force. Need more? Ask the administrator.
 
+Taking a site offline keeps its files and its quota slot. The administrator
+must permanently purge it before that slot becomes available for a new site.
+
 ## Security and access
 
 - Nobody gets SSH, a panel or a server password. Only the CLI.
 - Login is through GitHub, by invitation. Each machine gets its own token,
   stored in `~/.config/rapadura/credentials.json` with `0600` permissions.
+- Once linked, an account is identified by its numeric GitHub ID. Claiming
+  another person's former username does not give access to their account.
 - Tokens expire after 90 days and can be revoked at any time
   (`rapadura logout` revokes the current machine's).
 - You see and change only your own sites. The administrator sees all.

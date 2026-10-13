@@ -1,9 +1,9 @@
 # Receitas: WordPress
 
-Ao final desta página você tem um site de evento no WordPress com conteúdo
-de verdade, menu, rodapé, ícone, imagens e um co-organizador, tudo pelo
-terminal ou pelo seu agente. Os comandos foram testados no multisite de
-produção com uma conta de administrador de subsite, igual à sua.
+Monte um site de evento com conteúdo, menu, rodapé, ícone e imagens.
+Os exemplos de páginas usam a política restrita do gateway; aparência e
+exportação usam o wp-admin, e contas novas exigem administração confiável.
+As saídas são ilustrativas: use os IDs e o login do seu próprio recibo.
 
 Como funciona em uma linha: `rapadura wp <site> -- <comando do wp-cli>`.
 Tudo depois de `--` vai para o `wp-cli`, já preso ao seu site e ao seu
@@ -60,12 +60,9 @@ As páginas do blueprint vêm com texto de exemplo. O blueprint também já
 montou o menu do topo (passo 5) e o rodapé (passo 6), e apagou a "Sample
 Page" e o post "Hello world!" que o WordPress cria em todo site novo.
 
-O blueprint `blank` não faz nada disso: o site fica como o WordPress criou.
-Para apagar os dois exemplos num site `blank`:
-
-```sh
-rapadura wp php-sobral-2026 -- post delete 2 1 --force
-```
+O blueprint `blank` deixa o conteúdo inicial do WordPress. Para apagar
+esses exemplos, use Posts e Páginas no wp-admin; o gateway não aceita
+`post delete`.
 
 ## 3. Trocar o conteúdo de uma página por um arquivo seu
 
@@ -89,7 +86,7 @@ simples também funciona, como um bloco "Clássico".
 ```
 
 ```sh
-ID=$(rapadura wp php-sobral-2026 -- post list --post_type=page --name=programacao --field=ID)
+ID=$(rapadura wp php-sobral-2026 -- post list --post_type=page --fields=ID,post_name --format=json | jq -r '.[] | select(.post_name == "programacao") | .ID')
 rapadura wp php-sobral-2026 -- post update "$ID" --post_content="$(cat programacao.html)"
 ```
 
@@ -119,78 +116,33 @@ rapadura wp php-sobral-2026 -- post create --post_type=page --post_status=publis
 
 ## 5. Menu do topo
 
-O tema da rede é o **Twenty Twenty-Five**, um tema de blocos. Nele, menus
-criados com `wp menu` **não aparecem**: o cabeçalho usa um bloco de
-navegação, que lê o post de navegação mais recente do site.
+O tema da rede é Twenty Twenty-Five, um tema de blocos. O blueprint já
+criou a navegação "Menu principal", com links para as páginas. Abra o
+Editor do site no wp-admin para mudar itens, ordem ou rótulos no bloco
+de navegação. Num site `blank`, crie a navegação nesse editor.
 
-O blueprint já criou esse post, "Menu principal", com um link para cada
-página menos a inicial, na ordem do blueprint. Para mudar itens, ordem ou
-nomes, atualize o post com a lista inteira, um `navigation-link` por item:
-
-```sh
-MENU=$(rapadura wp php-sobral-2026 -- post list --post_type=wp_navigation --field=ID)
-rapadura wp php-sobral-2026 -- post update "$MENU" \
-  --post_content='<!-- wp:navigation-link {"label":"Programação","url":"/programacao/"} /--><!-- wp:navigation-link {"label":"Palestrantes","url":"/palestrantes/"} /--><!-- wp:navigation-link {"label":"Local","url":"/local/"} /--><!-- wp:navigation-link {"label":"Inscreva-se","url":"/inscricoes/"} /-->'
-```
-
-```text
-Success: Updated post 8.
-```
-
-Num site `blank` ainda não há esse post. Crie com o mesmo conteúdo:
-
-```sh
-rapadura wp php-sobral-2026 -- post create --post_type=wp_navigation --post_status=publish \
-  --post_title="Menu principal" --post_content='<!-- wp:navigation-link {"label":"Programação","url":"/programacao/"} /-->' --porcelain
-```
+O gateway só permite posts e páginas comuns: comandos genéricos não
+podem listar, criar ou alterar posts `wp_navigation`.
 
 ## 6. Rodapé
 
-O rodapé padrão do tema traz links de exemplo (Blog, About, FAQs, Shop...).
-O blueprint já trocou esse rodapé por uma linha com o título do site:
-"PHP Sobral 2026 · uma realização da comunidade PHP Com Rapadura". Ele é a
-sua versão da parte "footer" do tema, um post `wp_template_part`. Para
-mudar o texto, atualize esse post:
+O blueprint cria uma parte de template de rodapé com o título do site.
+Use o Editor do site no wp-admin para mudar o texto ou restaurar o rodapé
+do tema. Num site `blank`, personalize o rodapé nesse editor.
 
-```sh
-ID=$(rapadura wp php-sobral-2026 -- post list --post_type=wp_template_part --name=footer --field=ID)
-rapadura wp php-sobral-2026 -- post update "$ID" \
-  --post_content='<!-- wp:group {"layout":{"type":"constrained"}} --><div class="wp-block-group"><!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center">PHP Sobral 2026 · 14 de novembro · <a href="https://phpcomrapadura.org">PHP Com Rapadura</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->'
-rapadura wp php-sobral-2026 -- cache flush
-```
-
-```text
-Success: Updated post 9.
-Success: The cache was flushed.
-```
-
-Num site `blank` o rodapé ainda é o do tema. Crie a sua versão e ligue-a ao
-tema e à área de rodapé; sem as duas linhas de `post term set` o WordPress
-ignora o post:
-
-```sh
-ID=$(rapadura wp php-sobral-2026 -- post create --post_type=wp_template_part --post_status=publish \
-  --post_name=footer --post_title=Footer --porcelain \
-  --post_content='<!-- wp:group {"layout":{"type":"constrained"}} --><div class="wp-block-group"><!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center">PHP Sobral 2026 · uma realização da comunidade <a href="https://phpcomrapadura.org">PHP Com Rapadura</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->')
-rapadura wp php-sobral-2026 -- post term set "$ID" wp_theme twentytwentyfive
-rapadura wp php-sobral-2026 -- post term set "$ID" wp_template_part_area footer
-rapadura wp php-sobral-2026 -- cache flush
-```
-
-Para voltar ao rodapé original do tema, em qualquer site, apague o post
-(`post delete "$ID" --force`).
+O gateway não aceita alterações em posts `wp_template_part`, termos ou
+cache. A criação inicial do blueprint usa o fluxo confiável do servidor.
 
 ## 7. Título, descrição e ícone
 
 ```sh
 rapadura wp php-sobral-2026 -- option update blogname "PHP Sobral 2026"
 rapadura wp php-sobral-2026 -- option update blogdescription "O encontro PHP do sertão cearense"
-ICON=$(rapadura wp php-sobral-2026 -- media import https://www.php.net/images/logos/new-php-logo.png --title="Logo" --porcelain)
-rapadura wp php-sobral-2026 -- option update site_icon "$ICON"
 ```
 
-`media import` aceita **endereços http(s)**: o servidor baixa a imagem. Para
-um arquivo do seu computador, use a API REST (próximo passo).
+Escolha o ícone do site no wp-admin. Envie imagens locais pela API REST
+(próximo passo); `media import` e alterações em `site_icon` não são
+permitidos pelo gateway.
 
 ## 8. Imagens do seu computador (API REST)
 
@@ -254,55 +206,43 @@ A senha é da sua conta no WordPress, não deste site só: vale em todo site da
 rede onde você tem papel (os seus) e não tem permissão nenhuma no resto. A
 referência completa é a da [API REST do WordPress](https://developer.wordpress.org/rest-api/reference/).
 
-## 10. Chamar um co-organizador
+## 10. Trazer um co-organizador
+
+Peça ao administrador da rede para preparar a conta verificada da pessoa
+e atribuir o papel apropriado no site: `editor` para conteúdo, `author`
+para os próprios posts ou `administrator` para administração do subsite.
+
+O gateway recusa todos os comandos de gestão de usuários. Um convite do
+Rapadura não transfere a propriedade do site nem atribui automaticamente
+permissões no WordPress. Não compartilhe sua senha de aplicativo: ela
+dá acesso a todos os sites atribuídos à sua conta.
+
+## 11. Rascunho, despublicar e apagar
 
 ```sh
-rapadura wp php-sobral-2026 -- user create maria maria@exemplo.com --role=editor
+rapadura wp php-sobral-2026 -- post update 16 --post_status=draft
 ```
 
-```text
-Success: Created user 6.
-Password: [REDACTED]
-```
+Isso mantém a página fora do ar. Para mandar para a lixeira ou apagar de
+vez, use Posts ou Páginas no wp-admin; `post delete` é recusado no gateway.
 
-A senha aparece uma vez; mande para a pessoa por um canal seguro. O login
-aceita só letras minúsculas e números. Papéis: `editor` (todo o conteúdo),
-`author` (os próprios posts), `administrator` (o site inteiro, inclusive
-aparência). Para mudar depois: `user set-role maria author`.
+## 12. Fazer backup do conteúdo
 
-## 11. Rascunho, despublicar, apagar
+Use **Ferramentas › Exportar** no wp-admin e baixe o arquivo WXR. Ele traz
+posts, páginas e referências às imagens; guarde as imagens separadamente
+se precisar de um backup completo.
 
-```sh
-rapadura wp php-sobral-2026 -- post update 16 --post_status=draft   # tira do ar, mantém
-rapadura wp php-sobral-2026 -- post delete 16                       # vai para a lixeira
-rapadura wp php-sobral-2026 -- post delete 16 --force               # apaga de vez
-```
-
-## 12. Backup do conteúdo
-
-```sh
-rapadura wp php-sobral-2026 -- export --stdout > php-sobral-2026.xml
-```
-
-Sempre com `--stdout`: gravar o arquivo no servidor (`--dir`) é recusado.
-
-O arquivo é um WXR com páginas, posts, menus e referências às imagens. Para
-restaurar em outro site: ative o importador
-(`plugin activate wordpress-importer`) e use **Ferramentas › Importar** no
-wp-admin.
+Para restaurar em outro site, use **Ferramentas › Importar** no wp-admin.
+Se o importador não estiver disponível, peça ao administrador da rede
+para habilitá-lo. Exportação e mudanças de plugins são recusadas pelo gateway.
 
 ## 13. Trocar um texto no site inteiro
 
-Sempre primeiro com `--dry-run`:
-
-```sh
-rapadura wp php-sobral-2026 -- search-replace "2025" "2026" --dry-run
-rapadura wp php-sobral-2026 -- search-replace "2025" "2026"
-```
-
-O rapadura sempre limita o `search-replace` às tabelas do seu site
-(`wp_7_posts`, `wp_7_options`...). A saída lista cada tabela e quantas
-trocas houve.
+Liste as páginas com `post list --post_type=page --format=json`, leia o
+conteúdo com `post get <id> --field=post_content` e atualize as páginas
+selecionadas com `post update <id> --post_content=...`. Revise a troca
+antes de publicar. Para mudanças em todo o banco, peça ao administrador
+do servidor; o gateway recusa `search-replace`.
 
 ## 14. Para agentes: saída em JSON
 
@@ -335,9 +275,9 @@ Pelo MCP, a ferramenta `wp_cli` recebe os mesmos argumentos como lista:
 | quero | o que acontece | faça assim |
 |---|---|---|
 | instalar um plugin ou tema | recusado | peça ao administrador; hoje só o Twenty Twenty-Five está liberado |
-| `media import ./foto.jpg` | recusado: o caminho seria lido no servidor | API REST (passo 8) ou uma URL |
+| `media import` | recusado pelo gateway | API REST (passo 8) |
 | `post create pagina.html` | recusado, pelo mesmo motivo | `--post_content="$(cat pagina.html)"` |
-| `wp menu create` | funciona, mas não aparece no tema | post `wp_navigation` (passo 5) |
+| mudar o menu ou rodapé | posts internos são recusados pelo gateway | Editor do site no wp-admin (passos 5 e 6) |
 | trocar a senha ou as credenciais | `user update` é recusado | `rapadura wp password` / `rapadura wp credentials` |
 | mexer em outro site ou na rede | recusado | só o seu site é alcançável |
 
@@ -356,5 +296,5 @@ Envie as fotos da pasta ./fotos para a biblioteca de mídia do php-sobral-2026 p
 ```
 
 ```prompt
-Faça um backup do conteúdo do php-sobral-2026 em php-sobral-2026.xml e me diga quantas páginas e imagens ele tem.
+Oriente-me a exportar o conteúdo de php-sobral-2026 pelo wp-admin e guardar também os arquivos de imagem.
 ```

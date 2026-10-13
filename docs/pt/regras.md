@@ -56,7 +56,7 @@ hifens e pontos.
 
 | o quê | padrão |
 |---|---|
-| sites por pessoa | 20 |
+| sites guardados por pessoa (incluindo os apagados) | 20 |
 | tamanho por site | 500 MB |
 | tamanho por arquivo | 100 MB |
 | arquivos por site | 20.000 |
@@ -65,11 +65,17 @@ hifens e pontos.
 `rapadura zones` mostra os valores em vigor. Precisa de mais? Fale com o
 administrador.
 
+Tirar um site do ar mantém os arquivos e a vaga na cota. O administrador
+precisa removê-lo definitivamente antes de essa vaga ficar disponível para
+um site novo.
+
 ## Segurança e acesso
 
 - Ninguém recebe SSH, painel ou senha de servidor. Só a CLI.
 - Login é pelo GitHub, por convite. Cada máquina ganha um token próprio,
   guardado em `~/.config/rapadura/credentials.json` com permissão `0600`.
+- Depois de vinculada, a conta é identificada pelo ID numérico do GitHub.
+  Registrar o antigo nome de outra pessoa não dá acesso à conta dela.
 - Tokens expiram em 90 dias e podem ser revogados a qualquer hora
   (`rapadura logout` revoga o da máquina atual).
 - Você só enxerga e altera os seus sites. O administrador enxerga todos.

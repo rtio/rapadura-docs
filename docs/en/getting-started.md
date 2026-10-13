@@ -21,24 +21,28 @@ curl -fsSL https://agents.rapadura.net/install.sh | sh
 ```
 
 The installer puts the binary in `~/.local/bin/rapadura` and tells you if that
-directory is not on your `PATH` yet. To confirm:
+directory is not on your `PATH` yet. It verifies the exact binary against the
+release's `SHA256SUMS` before replacing an existing installation. To confirm:
 
 ```sh
 rapadura --version
 ```
 
-**Windows (PowerShell)**
+**Manual download (including Windows).** Download the binary for your system
+and `SHA256SUMS` from <https://agents.rapadura.net/dl/>. Before running it,
+compare its SHA-256 digest to the exact filename entry in the manifest:
 
 ```powershell
-New-Item -ItemType Directory -Force "$env:LOCALAPPDATA\rapadura" | Out-Null
-Invoke-WebRequest https://agents.rapadura.net/dl/rapadura_windows_amd64.exe -OutFile "$env:LOCALAPPDATA\rapadura\rapadura.exe"
+Get-FileHash .\rapadura_windows_amd64.exe -Algorithm SHA256
 ```
 
-Then add `%LOCALAPPDATA%\rapadura` to your PATH, or call the executable by
-its full path.
+After verifying the digest, place the executable in a directory on your PATH.
 
-**Manual download.** All binaries and SHA-256 sums are at
-<https://agents.rapadura.net/dl/>.
+The binary and manifest come from the same host. For an independently verified
+release digest, set `RAPADURA_SHA256` when running a saved copy of the installer;
+it must match the selected platform's binary. This also checks the manifest
+against that pin. Checksums alone do not protect against a compromised host
+that serves both files (or a modified installer).
 
 ## 3. Sign in with GitHub
 
@@ -115,7 +119,9 @@ rapadura sites delete meetup-sobral --yes
 ```
 
 The files are kept for a while; as long as they exist,
-`rapadura sites restore meetup-sobral` brings the site back.
+`rapadura sites restore meetup-sobral` brings the site back. Deleted sites
+still count toward your quota while retained; ask the owner to purge a site
+to free the slot.
 
 ## 6. On another machine, or in CI
 

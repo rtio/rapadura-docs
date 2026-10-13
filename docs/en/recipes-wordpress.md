@@ -1,9 +1,9 @@
 # Recipes: WordPress
 
-By the end of this page you have an event site on WordPress with real
-content, a menu, a footer, a site icon, images and a co-organizer, all from
-the terminal or through your agent. The commands were tested on the
-production multisite with a subsite administrator account, same as yours.
+Build an event site with content, a menu, a footer, an icon and images.
+Page examples use the restricted gateway policy; appearance and exports
+use wp-admin, and new accounts require trusted administration. Output is
+illustrative: use the IDs and login from your own receipt.
 
 How it works, in one line: `rapadura wp <site> -- <wp-cli command>`.
 Everything after `--` goes to `wp-cli`, already pinned to your site and your
@@ -60,12 +60,9 @@ The blueprint pages come with placeholder text. The blueprint has also set
 up the top menu (step 5) and the footer (step 6), and deleted the "Sample
 Page" and "Hello world!" post WordPress puts on every new site.
 
-The `blank` blueprint does none of this: the site stays as WordPress made
-it. To delete the two samples on a `blank` site:
-
-```sh
-rapadura wp php-sobral-2026 -- post delete 2 1 --force
-```
+The `blank` blueprint keeps WordPress's initial content. Delete those
+samples through Posts and Pages in wp-admin; the gateway refuses
+`post delete`.
 
 ## 3. Replace a page's content with your own file
 
@@ -89,7 +86,7 @@ HTML works too, as a "Classic" block.
 ```
 
 ```sh
-ID=$(rapadura wp php-sobral-2026 -- post list --post_type=page --name=programacao --field=ID)
+ID=$(rapadura wp php-sobral-2026 -- post list --post_type=page --fields=ID,post_name --format=json | jq -r '.[] | select(.post_name == "programacao") | .ID')
 rapadura wp php-sobral-2026 -- post update "$ID" --post_content="$(cat programacao.html)"
 ```
 
@@ -119,80 +116,32 @@ rapadura wp php-sobral-2026 -- post create --post_type=page --post_status=publis
 
 ## 5. Top menu
 
-The network's theme is **Twenty Twenty-Five**, a block theme. Menus made
-with `wp menu` **do not show up** in it: the header uses a navigation block,
-which reads the site's most recent navigation post.
+The network uses Twenty Twenty-Five, a block theme. The blueprint already
+creates "Menu principal" navigation with page links. Open WordPress's Site
+Editor in wp-admin to change items, order or labels in its navigation
+block. On a `blank` site, create the navigation there.
 
-The blueprint has already created that post, "Menu principal", with a link
-to every page except the home page, labeled with the page titles in
-blueprint order. To change items, order or labels, update the post with the
-whole list, one `navigation-link` per item:
-
-```sh
-MENU=$(rapadura wp php-sobral-2026 -- post list --post_type=wp_navigation --field=ID)
-rapadura wp php-sobral-2026 -- post update "$MENU" \
-  --post_content='<!-- wp:navigation-link {"label":"Schedule","url":"/programacao/"} /--><!-- wp:navigation-link {"label":"Speakers","url":"/palestrantes/"} /--><!-- wp:navigation-link {"label":"Venue","url":"/local/"} /--><!-- wp:navigation-link {"label":"Register","url":"/inscricoes/"} /-->'
-```
-
-```text
-Success: Updated post 8.
-```
-
-A `blank` site has no such post yet. Create it with the same content:
-
-```sh
-rapadura wp php-sobral-2026 -- post create --post_type=wp_navigation --post_status=publish \
-  --post_title="Main menu" --post_content='<!-- wp:navigation-link {"label":"Schedule","url":"/programacao/"} /-->' --porcelain
-```
+The gateway permits ordinary posts and pages only: generic commands
+cannot list, create or update `wp_navigation` posts.
 
 ## 6. Footer
 
-The theme's default footer has sample links (Blog, About, FAQs, Shop...).
-The blueprint has already replaced it with one line carrying the site title,
-in Portuguese like the rest of the blueprint: "PHP Sobral 2026 · uma
-realização da comunidade PHP Com Rapadura". It is your own version of the
-theme's "footer" part, a `wp_template_part` post. To change the text,
-update that post:
+The blueprint creates a footer template part with the site title. Use
+WordPress's Site Editor in wp-admin to edit its text or restore the theme
+footer. On a `blank` site, customize its footer in that editor.
 
-```sh
-ID=$(rapadura wp php-sobral-2026 -- post list --post_type=wp_template_part --name=footer --field=ID)
-rapadura wp php-sobral-2026 -- post update "$ID" \
-  --post_content='<!-- wp:group {"layout":{"type":"constrained"}} --><div class="wp-block-group"><!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center">PHP Sobral 2026 · organized by the <a href="https://phpcomrapadura.org">PHP Com Rapadura</a> community</p><!-- /wp:paragraph --></div><!-- /wp:group -->'
-rapadura wp php-sobral-2026 -- cache flush
-```
-
-```text
-Success: Updated post 9.
-Success: The cache was flushed.
-```
-
-On a `blank` site the footer is still the theme's. Create your own version
-and tie it to the theme and to the footer area; without the two
-`post term set` lines WordPress ignores the post:
-
-```sh
-ID=$(rapadura wp php-sobral-2026 -- post create --post_type=wp_template_part --post_status=publish \
-  --post_name=footer --post_title=Footer --porcelain \
-  --post_content='<!-- wp:group {"layout":{"type":"constrained"}} --><div class="wp-block-group"><!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center">PHP Sobral 2026 · organized by the <a href="https://phpcomrapadura.org">PHP Com Rapadura</a> community</p><!-- /wp:paragraph --></div><!-- /wp:group -->')
-rapadura wp php-sobral-2026 -- post term set "$ID" wp_theme twentytwentyfive
-rapadura wp php-sobral-2026 -- post term set "$ID" wp_template_part_area footer
-rapadura wp php-sobral-2026 -- cache flush
-```
-
-To go back to the theme's original footer, on any site, delete the post
-(`post delete "$ID" --force`).
+The gateway refuses template-part posts, term changes and cache commands.
+Initial blueprint setup runs through trusted server provisioning.
 
 ## 7. Title, tagline and icon
 
 ```sh
 rapadura wp php-sobral-2026 -- option update blogname "PHP Sobral 2026"
 rapadura wp php-sobral-2026 -- option update blogdescription "The PHP meetup of the Ceará backlands"
-ICON=$(rapadura wp php-sobral-2026 -- media import https://www.php.net/images/logos/new-php-logo.png --title="Logo" --porcelain)
-rapadura wp php-sobral-2026 -- option update site_icon "$ICON"
 ```
 
-`media import` takes **http(s) addresses**: the server downloads the image.
-For a file on your computer, use the REST API (next step).
+Set the site icon in wp-admin. Upload local images through the REST API
+(next step); the gateway refuses media import and `site_icon` changes.
 
 ## 8. Images from your computer (REST API)
 
@@ -259,53 +208,41 @@ and has no permissions anywhere else. The full reference is the
 
 ## 10. Bring in a co-organizer
 
-```sh
-rapadura wp php-sobral-2026 -- user create maria maria@example.com --role=editor
-```
+Ask the network administrator to prepare the person's verified account
+and assign the appropriate site role: `editor` for content, `author` for
+their own posts, or `administrator` for subsite administration.
 
-```text
-Success: Created user 6.
-Password: [REDACTED]
-```
-
-The password is shown once; send it to the person over a safe channel. The
-login takes lowercase letters and digits only. Roles: `editor` (all
-content), `author` (their own posts), `administrator` (the whole site,
-appearance included). To change it later: `user set-role maria author`.
+The gateway refuses all user-management commands. A Rapadura invitation
+does not transfer site ownership or automatically grant WordPress access.
+Do not share your application password: it grants access to every site
+assigned to your account.
 
 ## 11. Draft, unpublish, delete
 
 ```sh
-rapadura wp php-sobral-2026 -- post update 16 --post_status=draft   # offline, kept
-rapadura wp php-sobral-2026 -- post delete 16                       # to the trash
-rapadura wp php-sobral-2026 -- post delete 16 --force               # gone for good
+rapadura wp php-sobral-2026 -- post update 16 --post_status=draft
 ```
+
+This keeps the page offline. To trash or permanently delete content, use
+Posts or Pages in wp-admin; the gateway refuses `post delete`.
 
 ## 12. Back up the content
 
-```sh
-rapadura wp php-sobral-2026 -- export --stdout > php-sobral-2026.xml
-```
+Use **Tools › Export** in wp-admin to download a WXR file. It contains
+posts, pages and image references; retain the image files separately if
+you need a complete backup.
 
-Always `--stdout`: writing the file on the server (`--dir`) is refused.
-
-The file is a WXR with pages, posts, menus and references to the images. To
-restore it on another site: activate the importer
-(`plugin activate wordpress-importer`) and use **Tools › Import** in
-wp-admin.
+To restore content on another site, use **Tools › Import** in wp-admin.
+Ask the network administrator to enable the importer if it is unavailable.
+The gateway refuses exports and plugin changes.
 
 ## 13. Replace a string across the site
 
-Always with `--dry-run` first:
-
-```sh
-rapadura wp php-sobral-2026 -- search-replace "2025" "2026" --dry-run
-rapadura wp php-sobral-2026 -- search-replace "2025" "2026"
-```
-
-rapadura always limits `search-replace` to your site's tables
-(`wp_7_posts`, `wp_7_options`...). The output lists each table and how many
-replacements it got.
+List pages with `post list --post_type=page --format=json`, read content
+with `post get <id> --field=post_content`, and update selected pages with
+`post update <id> --post_content=...`. Review replacements before publishing.
+For database-wide changes, ask the server administrator; the gateway
+refuses `search-replace`.
 
 ## 14. For agents: JSON output
 
@@ -339,9 +276,9 @@ Over MCP, the `wp_cli` tool takes the same arguments as a list:
 | I want to | what happens | do this |
 |---|---|---|
 | install a plugin or theme | refused | ask the administrator; today only Twenty Twenty-Five is enabled |
-| `media import ./photo.jpg` | refused: the path would be read on the server | REST API (step 8) or a URL |
+| `media import` | refused by the gateway | REST API (step 8) |
 | `post create page.html` | refused, same reason | `--post_content="$(cat page.html)"` |
-| `wp menu create` | works, but the theme does not show it | a `wp_navigation` post (step 5) |
+| change the menu or footer | internal post types are refused by the gateway | Site Editor in wp-admin (steps 5 and 6) |
 | change my password or credentials | `user update` is refused | `rapadura wp password` / `rapadura wp credentials` |
 | touch another site or the network | refused | only your own site is reachable |
 
@@ -360,5 +297,5 @@ Upload the photos in ./photos to the php-sobral-2026 media library through the R
 ```
 
 ```prompt
-Back up the content of php-sobral-2026 to php-sobral-2026.xml and tell me how many pages and images it has.
+Guide me through exporting php-sobral-2026 content in wp-admin and keeping its image files too.
 ```

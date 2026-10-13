@@ -58,8 +58,10 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
   --title "..." [--email ...]` (or `create_wp_site`) returns the live URL and an
   application password shown once. Then `rapadura wp <site> -- <wp-cli args>`
   (or `wp_cli`) for content, pinned to that site; or the REST API with the
-  application password. No `--url/--path/--user`; eval/db/core/plugin install
-  are refused by policy. WordPress sites have no versions or rollback.
+  application password. This credential has the WordPress user's access
+  across the network, not just the requested site. Do not share it with an
+  agent that needs access to only one of that user's sites. WordPress sites
+  have no versions or rollback.
 - Report from receipts, not from intent. If a call fails, relay `error.code`,
   `error.message` and `error.hint` verbatim.
 - Tokens are secrets. Never print `RAPADURA_TOKEN`, the credentials file, or
@@ -67,31 +69,24 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
 
 ## WordPress in practice
 
-- wp-cli runs on the server. Send content inline: `--post_content="$(cat page.html)"`
-  (or the whole string as one element of the `wp_cli` args). File paths are
-  refused (`post create <file>`, `post update <id> <file>`, `media import ./x`).
-  Upload local images with the REST API (`POST /wp-json/wp/v2/media`, basic auth
-  with the application password); `media import <https-url>` also works.
-- Write content as block markup (`<!-- wp:paragraph --><p>…</p><!-- /wp:paragraph -->`).
-  `--porcelain` returns the new ID. Find a page with
-  `post list --post_type=page --name=<slug> --field=ID`.
-- The theme is Twenty Twenty-Five (block theme). `wp menu` menus do not show:
-  the header reads the latest `wp_navigation` post. Every blueprint except
-  `blank` already creates that post ("Menu principal", one link per non-home
-  page) and a `footer` template part with the site title, and deletes
-  WordPress's sample post and page. To change them, `post update` the existing
-  posts (`post list --post_type=wp_navigation --field=ID`,
-  `post list --post_type=wp_template_part --name=footer --field=ID`), then
-  `cache flush`; do not create a second footer. On a `blank` site create them:
-  `post create --post_type=wp_navigation --post_status=publish --post_content='<!-- wp:navigation-link {"label":"…","url":"/…/"} /-->…'`,
-  and a `wp_template_part` post named `footer`, then
-  `post term set <id> wp_theme twentytwentyfive` and
-  `post term set <id> wp_template_part_area footer`, then `cache flush`.
-- `search-replace`: run with `--dry-run` first; rapadura pins it to the site's tables.
-- Refused by policy: `site`, `import`, `db`, `user update/meta/get/application-password`,
-  `cache get/set`, `--blog_id`. For the person's own account use
-  `rapadura wp password` / `rapadura wp credentials` (or `wp_reset_password` /
-  `wp_credentials`), and ask them first.
+- WP-CLI accepts only validated post/page list/get/create/update, title/tagline
+  options, and installed plugin/theme inspection. Put operands before explicit
+  `--name=value` flags; `--porcelain` is supported for post creation.
+- Send content inline with `--post_content="$(cat page.html)"` (or one string
+  element of the `wp_cli` args). Find a page with
+  `post list --post_type=page --fields=ID,post_name --format=json`, then select
+  the matching slug locally. File inputs and arbitrary query flags are refused.
+- Upload images with the WordPress REST API (`POST /wp-json/wp/v2/media`, basic
+  auth with the application password). Gateway media import is refused.
+- Every non-blank blueprint prepares navigation and a footer and removes the
+  sample post/page through trusted provisioning. Edit navigation and template
+  parts in WordPress's Site Editor; generic gateway commands cannot target them.
+- Plugin/theme mutations, user management, cache operations, exports and
+  search-replace are refused, including for owners. Use wp-admin for supported
+  site content tasks and trusted server administration for network changes.
+- For the person's own account use `rapadura wp password` / `rapadura wp
+  credentials` (or `wp_reset_password` / `wp_credentials`), and ask them first.
+  Application passwords retain the network user's access across assigned sites.
 - Worked examples: https://agents.rapadura.net/docs/en/recipes-wordpress.md
   and https://agents.rapadura.net/docs/en/recipes-static.md
 

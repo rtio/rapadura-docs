@@ -78,7 +78,8 @@ then `/mcp` to sign in. The access token is an ordinary rapadura token named
 - The first HTTPS visit to a new hostname can take a few seconds while the
   certificate is issued.
 - Deletion is soft and reversible with `restore_site`, but ask the person
-  before calling `delete_site`.
+  before calling `delete_site`. Deleted sites still occupy quota while
+  retained; only an owner purge frees the slot.
 - A custom domain for a static site is a request, not a write:
   `rapadura domain add <site> <domain>` / `request_domain` files it for the
   owner's approval and the receipt says which DNS record to create (an A
@@ -88,7 +89,9 @@ then `/mcp` to sign in. The access token is an ordinary rapadura token named
   database, use the WordPress lane: `create_wp_site` / `rapadura wp create`
   gives a subsite on rapadura.net with an application password for the REST
   API, and `wp_cli` / `rapadura wp <site> -- …` runs policy-filtered wp-cli
-  pinned to that site. Details: [en/wordpress.md](en/wordpress.md).
+  pinned to that site. The application password authenticates as the network
+  WordPress user on every site that user can access; selecting a site does
+  not limit the credential. Details: [en/wordpress.md](en/wordpress.md).
 - The PHP com Rapadura community site itself is a Laravel app, `suite`, at
   https://phpcomrapadura.org (the old WordPress site is at
   legacy.phpcomrapadura.org; novo.phpcomrapadura.org redirects to the apex).

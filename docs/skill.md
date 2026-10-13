@@ -14,6 +14,9 @@ one call. Nothing server-side runs: HTML, CSS, JS, images, fonts, JSON only.
 - **CLI available** (`rapadura --version` works): use it, always with `--json`.
 - **MCP tools available** (`publish_site`, `list_sites`, …): use them. On the
   hosted lane pass files inline; on the local lane pass `path`.
+- **claude.ai / Claude Desktop:** the person adds a custom connector with the
+  URL `https://agents.rapadura.net/mcp` (Settings → Connectors) and approves
+  the GitHub sign-in once; the tools then appear as MCP tools.
 - **Neither:** install with `curl -fsSL https://agents.rapadura.net/install.sh | sh`
   and run `rapadura login` (the person completes GitHub's device page).
 

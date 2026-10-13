@@ -9,7 +9,7 @@ change meaning.
 | <a id="forbidden"></a>`forbidden` | 403 | token lacks the scope, or owner role required | use a publish token / ask the owner |
 | <a id="login_unavailable"></a>`login_unavailable` | 503 | GitHub login not enabled on the gateway yet | ask the owner for a token (`RAPADURA_TOKEN`) |
 | <a id="not_invited"></a>`not_invited` | 403 | GitHub user has no invite | owner runs `rapadura admin invite <login>` |
-| <a id="not_found"></a>`not_found` | 404 | no such site, version or token you can see | check `rapadura sites list` |
+| <a id="not_found"></a>`not_found` | 404 | no such site, version, token or Laravel app you can see | check `rapadura sites list` / `rapadura artisan apps` |
 | <a id="invalid_request"></a>`invalid_request` | 400 | malformed input | read the message |
 | <a id="invalid_slug"></a>`invalid_slug` | 400 | slug has bad characters, length or `--` | lowercase, digits, single hyphens |
 | <a id="slug_reserved"></a>`slug_reserved` | 409 | slug is reserved (www, mail, panel, …) | pick another |
@@ -22,6 +22,8 @@ change meaning.
 | <a id="publish_failed"></a>`publish_failed` | 500 | nginx refused the config or verification failed; previous version kept | read the message, retry, or report to the owner |
 | <a id="wp_refused"></a>`wp_refused` | 403 | the wp-cli command or flag is outside the staff policy | read the message; ask the owner to allow it |
 | <a id="wp_unavailable"></a>`wp_unavailable` | 503 | the WordPress lane is not enabled on this gateway | ask the owner |
+| <a id="artisan_refused"></a>`artisan_refused` | 403 | the artisan command or flag is outside the policy | read the message and hint; the list is in [Laravel apps](en/laravel.md#what-is-allowed) |
+| <a id="artisan_unavailable"></a>`artisan_unavailable` | 503 | the Laravel lane is not enabled on this gateway, or the server's list of apps cannot be read | ask the owner |
 | <a id="rate_limited"></a>`rate_limited` | 429 | too many requests on one token, or too many failed sign-ins from one address | wait the seconds in the `Retry-After` header (the hint says it too) |
 | <a id="device_pending"></a>`device_pending` | 202 | login not yet approved | keep polling |
 | <a id="device_denied"></a>`device_denied` | 403 | login denied on GitHub | run login again |

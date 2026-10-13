@@ -122,6 +122,7 @@ explica o motivo; o cabeçalho com token continua funcionando.
 | `list_blueprints`, `create_wp_site` | modelos e criação de um site WordPress |
 | `wp_cli` | roda um comando do `wp-cli` no seu site WordPress, dentro da política |
 | `wp_credentials`, `wp_reset_password` | nova senha de aplicativo (API REST) ou do wp-admin; o agente deve pedir antes |
+| `list_apps`, `artisan` | os apps Laravel que você pode operar (o site da comunidade é o `suite`) e um comando do `artisan` em um deles, dentro da política |
 
 Toda escrita devolve um **recibo** lido de volta do servidor: endereço,
 versão, o que mudou e avisos. Peça ao agente para te dizer o endereço e a

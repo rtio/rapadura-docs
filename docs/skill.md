@@ -1,6 +1,6 @@
 ---
 name: rapadura
-description: Publish and manage static hotsites on rapadura.net / phpcomrapadura.org and WordPress subsites on rapadura.net through the rapadura CLI or MCP tools. Use when asked to publish, host, update, roll back or inspect a hotsite, landing page, event page or WordPress site for PHP Com Rapadura.
+description: Publish and manage static hotsites on rapadura.net / phpcomrapadura.org and WordPress subsites on rapadura.net, and operate the Laravel community site (phpcomrapadura.org) with artisan, through the rapadura CLI or MCP tools. Use when asked to publish, host, update, roll back or inspect a hotsite, landing page, event page or WordPress site for PHP Com Rapadura, or to inspect, clear caches of or put into maintenance the community site.
 ---
 
 # rapadura
@@ -44,7 +44,6 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
 - Do not call `delete_site` or `rapadura sites delete` without the person's
   explicit confirmation. Deletion is soft, but it takes the site offline now;
   `rapadura sites restore <slug>` (or `restore_site`) brings it back.
-  explicit confirmation. Deletion is soft, but it takes the site offline now.
 - Custom domain for a static site: `rapadura domain add <site> <domain> --reason "…"`
   (or `request_domain`) files a request the owner must approve; relay the DNS
   instruction from the receipt (A record to the edge IP), say the certificate
@@ -91,10 +90,35 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
 - Worked examples: https://agents.rapadura.net/docs/en/recipes-wordpress.md
   and https://agents.rapadura.net/docs/en/recipes-static.md
 
+## The community site (Laravel)
+
+- The phpcomrapadura.org community site is the Laravel app `suite` (today at
+  https://novo.phpcomrapadura.org). It is not a hotsite: do not publish to it.
+  Code changes go through its repository (PHPcomRapadura/suite); a merge to
+  `main` deploys and migrates on its own.
+- `rapadura artisan apps --json` (or `list_apps`) lists the apps the person may
+  operate. An app missing from the list answers `not_found`: the owner grants
+  access, the agent cannot.
+- `rapadura artisan suite -- <artisan args> --json` (or `artisan` with
+  `{"app":"suite","args":[...]}`) runs artisan as the app's user, without
+  prompts. Allowed: `about`, `env`, `list`, `help`, `route:list`,
+  `migrate:status`, `schedule:list`, `event:list`, `db:show`, `db:table`,
+  `optimize[:clear]`, `config|route|view|event:cache|clear`, `clear-compiled`,
+  `cache:clear`, `cache:forget`, `down`, `up`, `auth:clear-resets`,
+  `sanctum:prune-expired`. Write names in full (no abbreviations), never pass
+  `--env`. Refused: `tinker`, `migrate*` (except `migrate:status`), `db`,
+  `db:seed`, `db:wipe`, `config:show`, `key:generate`, `make:*`, `*:publish`,
+  `queue:*`, `schedule:*` (except `schedule:list`).
+- `down` takes the site offline for everyone: ask the person first, offer
+  `--secret=<word>` so they can still see it, and remember `up`. After the
+  administrator changes `.env`, `config:cache` applies it.
+- Details: https://agents.rapadura.net/docs/en/laravel.md
+
 ## Errors
 
 Stable codes: see https://agents.rapadura.net/docs/errors.md. The common ones:
 `unauthorized` → run `rapadura login`; `slug_taken` / `slug_reserved` /
 `invalid_slug` → choose another slug; `archive_forbidden_file` → remove the
 listed files; `publish_failed` → the previous version is still live, retry or
-report.
+report; `wp_refused` / `artisan_refused` → the command is outside the policy,
+relay the reason and hint, do not look for a workaround.

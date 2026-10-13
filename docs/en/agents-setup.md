@@ -124,6 +124,7 @@ token header keeps working.
 | `list_blueprints`, `create_wp_site` | starter layouts and creating a WordPress site |
 | `wp_cli` | run a `wp-cli` command on your WordPress site, within the policy |
 | `wp_credentials`, `wp_reset_password` | a new application password (REST API) or wp-admin password; the agent should ask first |
+| `list_apps`, `artisan` | the Laravel apps you may operate (the community site is `suite`) and an `artisan` command on one, within the policy |
 
 Every write returns a **receipt** read back from the server: address,
 version, what changed, warnings. Ask the agent for the address and the

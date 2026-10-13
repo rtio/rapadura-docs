@@ -57,6 +57,25 @@ a dica. Os casos mais comuns:
 
 A lista completa está em [Sites WordPress](wordpress.md#o-que-e-permitido).
 
+## `artisan_refused`
+
+O comando do artisan rodaria código, mexeria no banco, na versão ou nos
+segredos, ou não está na lista. Os casos mais comuns:
+
+- `tinker`: não está disponível. Peça um comando a quem mantém o app, ou ao
+  administrador o que você precisa saber.
+- `migrate`: as migrations rodam sozinhas a cada deploy, depois de um dump
+  do banco. O `migrate:status` mostra em que pé estão.
+- `config:show`: mostra senhas. O `about` mostra a configuração sem segredos.
+- Uma abreviação (`mig:st`, `tink`): escreva o nome inteiro do comando.
+
+A lista completa está em [Apps Laravel](laravel.md#o-que-e-permitido).
+
+## `not_found` em um app Laravel
+
+Você não tem acesso a esse app, ou ele não existe (a resposta é a mesma).
+`rapadura artisan apps` lista os seus; quem libera acesso é o owner.
+
 ## O menu que criei no WordPress não aparece
 
 O tema da rede é de blocos e não usa os menus do `wp menu`. Crie um post

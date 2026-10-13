@@ -33,8 +33,9 @@ Tools: `whoami`, `list_zones`, `list_sites`, `show_site`, `create_site`,
 `publish_site` (with `path` or inline `files`), `list_versions`,
 `rollback_site`, `delete_site`, `restore_site`, `site_logs`; WordPress lane:
 `list_blueprints`, `create_wp_site`, `wp_cli`, `wp_credentials`,
-`wp_reset_password`; approvals: `request_domain` (asks the owner to map a
-custom domain to a static site), `list_approvals`.
+`wp_reset_password`; Laravel lane: `list_apps`, `artisan`; approvals:
+`request_domain` (asks the owner to map a custom domain to a static site),
+`list_approvals`.
 
 ## 3. Hosted MCP (no install)
 
@@ -77,8 +78,6 @@ then `/mcp` to sign in. The access token is an ordinary rapadura token named
   certificate is issued.
 - Deletion is soft and reversible with `restore_site`, but ask the person
   before calling `delete_site`.
-- Deletion is soft and reversible by the owner, but ask the person before
-  calling `delete_site`.
 - A custom domain for a static site is a request, not a write:
   `rapadura domain add <site> <domain>` / `request_domain` files it for the
   owner's approval and the receipt says which DNS record to create (an A
@@ -89,5 +88,16 @@ then `/mcp` to sign in. The access token is an ordinary rapadura token named
   gives a subsite on rapadura.net with an application password for the REST
   API, and `wp_cli` / `rapadura wp <site> -- …` runs policy-filtered wp-cli
   pinned to that site. Details: [en/wordpress.md](en/wordpress.md).
+- The PHP com Rapadura community site itself is a Laravel app, `suite`
+  (today https://novo.phpcomrapadura.org, soon https://phpcomrapadura.org).
+  `list_apps` / `rapadura artisan apps` shows the apps the person may
+  operate; `artisan` / `rapadura artisan suite -- <args>` runs
+  policy-filtered artisan there: inspect (`about`, `route:list`,
+  `migrate:status`, `db:show`), caches (`config:cache`, `cache:clear`,
+  `optimize`), maintenance (`down`, `up`). Code, migrations and secrets are
+  out of reach (`tinker`, `migrate`, `make:*`, `config:show` are refused);
+  code changes go through the app's repository, whose merges deploy
+  themselves. Ask before `down`: it takes the site offline for everyone.
+  Details: [en/laravel.md](en/laravel.md).
 - Worked examples with real output: [en/recipes-static.md](en/recipes-static.md)
   and [en/recipes-wordpress.md](en/recipes-wordpress.md).

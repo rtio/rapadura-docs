@@ -1,8 +1,8 @@
 # O que vem por aí
 
 Esta página existe para você não procurar o que ainda não está pronto. Hoje o
-rapadura tem **duas trilhas: hotsites estáticos e sites WordPress**
-(veja [Sites WordPress](wordpress.md)). Tudo que está nas outras
+rapadura tem **três trilhas: hotsites estáticos, sites WordPress e apps
+Laravel** (veja [Sites WordPress](wordpress.md) e [Apps Laravel](laravel.md)). Tudo que está nas outras
 páginas funciona agora. O que está aqui **ainda não existe**; se o seu agente
 tentar, vai receber `not_found` ou `invalid_request`.
 
@@ -12,6 +12,13 @@ Criação de subsites a partir de modelos, senha de aplicativo para a API
 REST, `wp-cli` pelo agente com lista de permissões: está no ar. A
 documentação está em [Sites WordPress](wordpress.md). O que ainda falta
 dessa trilha: domínio próprio para subsites (com aprovação).
+
+## Entregue: artisan no site da comunidade
+
+O site do PHP com Rapadura roda em Laravel, e o `rapadura artisan` opera ele
+sem SSH: inspeção, caches e modo de manutenção, dentro de uma política e com
+acesso por app liberado pelo owner. Veja [Apps Laravel](laravel.md). O
+deploy continua passando pelo repositório do app.
 
 ## Entregue: aprovações e domínio próprio para sites estáticos
 

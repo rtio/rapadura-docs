@@ -56,6 +56,26 @@ and almost always carries a hint. The usual cases:
 
 The full list is in [WordPress sites](wordpress.md#what-is-allowed).
 
+## `artisan_refused`
+
+The artisan command would run code, change the database, the release or the
+secrets, or it is not on the list. The usual cases:
+
+- `tinker`: not available. Ask the app's maintainers for a command, or the
+  administrator for what you need to know.
+- `migrate`: migrations run by themselves with each deploy, after a database
+  dump. `migrate:status` shows where they stand.
+- `config:show`: it prints passwords. `about` shows the configuration without
+  secrets.
+- An abbreviation (`mig:st`, `tink`): write the command's full name.
+
+The full list is in [Laravel apps](laravel.md#what-is-allowed).
+
+## `not_found` for a Laravel app
+
+You have no access to that app, or it does not exist (the answer is the
+same). `rapadura artisan apps` lists yours; access is granted by the owner.
+
 ## The menu I created in WordPress does not show up
 
 The network's theme is a block theme and does not use `wp menu` menus.

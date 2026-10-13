@@ -66,7 +66,7 @@ and `artisan` (`{"app": "suite", "args": ["route:list", "--json"]}`).
 |---|---|
 | looking at the app | `about`, `env`, `list`, `help`, `inspire`, `route:list`, `migrate:status`, `schedule:list`, `event:list`, `db:show`, `db:table` |
 | caches | `optimize`, `optimize:clear`, `config:cache`, `config:clear`, `route:cache`, `route:clear`, `view:cache`, `view:clear`, `event:cache`, `event:clear`, `clear-compiled`, `cache:clear`, `cache:forget` |
-| maintenance mode | `down`, `up` |
+| maintenance mode | `down` (with `--retry=`, `--refresh=`, `--secret=`, `--with-secret` and `--redirect=/a-path-on-the-site`), `up` |
 | housekeeping | `auth:clear-resets`, `sanctum:prune-expired` |
 
 Command names must be written in full: artisan accepts abbreviations
@@ -85,6 +85,8 @@ Always refused, with the reason in the error:
 | `model:show` | it instantiates any class by name |
 | any argument starting with `--env` (`--env=local`, `schedule:list --environment=…`) | Laravel reads it as the environment, which the server fixes |
 | `migrate:status --path`, `--realpath` | they read migrations from another directory |
+| `down --redirect=<another site>`, `down --refresh=<anything but seconds>`, `down --render`, `down --status` | the site would send every visitor elsewhere; options are written with `=` |
+| `cache:clear <store>`, `cache:clear --locks` | only the default cache store; `--locks` also empties the database that holds the sessions (everyone is logged out) |
 
 A command that is on neither list is refused until the owner adds it
 (`artisan_refused`, with the list in the hint). The policy binds the owner
@@ -100,7 +102,7 @@ too: anything beyond it is done on the server.
   your browser through. Every deploy ends with `up`, so a merge to `main`
   brings the site back even if someone put it down by hand.
 - **No secrets in the output.** `about`, `db:show` and `db:table` show
-  drivers, the database name, user and table sizes, never passwords.
+  drivers, the database name, host, user and table sizes, not passwords.
 - **Audit.** Every command, refused or not, lands in the audit log as
   `artisan.run`, with the values of `--secret=` and similar flags hidden.
 

@@ -104,9 +104,11 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
   prompts. Allowed: `about`, `env`, `list`, `help`, `route:list`,
   `migrate:status`, `schedule:list`, `event:list`, `db:show`, `db:table`,
   `optimize[:clear]`, `config|route|view|event:cache|clear`, `clear-compiled`,
-  `cache:clear`, `cache:forget`, `down`, `up`, `auth:clear-resets`,
-  `sanctum:prune-expired`. Write names in full (no abbreviations), never pass
-  `--env`. Refused: `tinker`, `migrate*` (except `migrate:status`), `db`,
+  `cache:clear` (default store, no `--locks`), `cache:forget`, `down`
+  (`--retry=`, `--refresh=`, `--secret=`, `--with-secret`,
+  `--redirect=/local-path`), `up`, `auth:clear-resets`,
+  `sanctum:prune-expired`. Write names in full (no abbreviations), options
+  with `=`, never pass `--env`. Refused: `tinker`, `migrate*` (except `migrate:status`), `db`,
   `db:seed`, `db:wipe`, `config:show`, `key:generate`, `make:*`, `*:publish`,
   `queue:*`, `schedule:*` (except `schedule:list`).
 - `down` takes the site offline for everyone: ask the person first, offer

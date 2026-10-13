@@ -66,7 +66,7 @@ A saída e o código de saída são os do artisan. Com `--json` você recebe
 |---|---|
 | olhar o app | `about`, `env`, `list`, `help`, `inspire`, `route:list`, `migrate:status`, `schedule:list`, `event:list`, `db:show`, `db:table` |
 | caches | `optimize`, `optimize:clear`, `config:cache`, `config:clear`, `route:cache`, `route:clear`, `view:cache`, `view:clear`, `event:cache`, `event:clear`, `clear-compiled`, `cache:clear`, `cache:forget` |
-| modo de manutenção | `down`, `up` |
+| modo de manutenção | `down` (com `--retry=`, `--refresh=`, `--secret=`, `--with-secret` e `--redirect=/um-caminho-do-site`), `up` |
 | limpeza | `auth:clear-resets`, `sanctum:prune-expired` |
 
 Escreva o nome do comando inteiro: o artisan aceita abreviações (`tink` roda
@@ -85,6 +85,8 @@ Recusados sempre, com o motivo no erro:
 | `model:show` | instancia qualquer classe pelo nome |
 | qualquer argumento que comece com `--env` (`--env=local`, `schedule:list --environment=…`) | o Laravel lê como o ambiente, que o servidor define |
 | `migrate:status --path`, `--realpath` | leem migrations de outro diretório |
+| `down --redirect=<outro site>`, `down --refresh=<o que não for segundos>`, `down --render`, `down --status` | o site mandaria todo visitante para outro lugar; as opções vão com `=` |
+| `cache:clear <store>`, `cache:clear --locks` | só o cache padrão; o `--locks` também esvazia o banco que guarda as sessões (todo mundo sai da conta) |
 
 Comando que não está em nenhuma das listas é recusado até o owner liberar
 (`artisan_refused`, com a lista na dica). A política vale para o owner
@@ -100,7 +102,7 @@ também: o que passar dela é feito no servidor.
   vez libera o seu navegador. Todo deploy termina com `up`, então um merge na
   `main` traz o site de volta mesmo que alguém tenha tirado do ar à mão.
 - **Sem segredos na saída.** `about`, `db:show` e `db:table` mostram
-  drivers, nome do banco, usuário e tamanho das tabelas, nunca senhas.
+  drivers, nome do banco, host, usuário e tamanho das tabelas, não senhas.
 - **Auditoria.** Todo comando, recusado ou não, vai para o log de auditoria
   como `artisan.run`, com os valores de `--secret=` e parecidos escondidos.
 

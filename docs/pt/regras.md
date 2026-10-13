@@ -40,6 +40,18 @@ silêncio.
   entre outros) e nomes já usados por outro site no servidor são recusados.
 - Um nome apagado recentemente fica reservado para restauração; escolha outro.
 
+**Domínio próprio.** Um hotsite estático também pode responder por um
+domínio seu, como `www.meuevento.com.br`. Peça com
+`rapadura domain add <site> <domínio>` (ou a ferramenta `request_domain`): o
+pedido fica pendente até o owner aprovar, e a resposta diz qual registro
+criar no DNS (um `A` apontando para o edge). Depois da aprovação, o
+certificado sai sozinho na primeira visita. `rapadura domain list` e
+`rapadura domain remove` não precisam de aprovação. Vale só para sites
+estáticos por enquanto. São recusados nomes dentro de `rapadura.net` ou
+`phpcomrapadura.org` (isso é um site, não um domínio), nomes já usados por
+outro site no servidor e qualquer coisa além de letras minúsculas, dígitos,
+hifens e pontos.
+
 ## Limites
 
 | o quê | padrão |

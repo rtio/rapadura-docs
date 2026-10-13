@@ -13,11 +13,17 @@ REST, `wp-cli` pelo agente com lista de permissões: está no ar. A
 documentação está em [Sites WordPress](wordpress.md). O que ainda falta
 dessa trilha: domínio próprio para subsites (com aprovação).
 
+## Entregue: aprovações e domínio próprio para sites estáticos
+
+Operações que só o owner pode liberar ficam pendentes até ele aprovar na
+página `/approvals` ou com `rapadura approvals approve`. A primeira delas
+está no ar: `rapadura domain add` mapeia um domínio seu para um hotsite
+**estático**. Veja [Administração](admin.md#aprovacoes) e
+[Regras e limites](regras.md#nomes). Domínio próprio para subsites
+WordPress continua no plano.
+
 ## Também no plano
 
-- **Aprovações.** Operações sensíveis (apagar o site de outra pessoa, mapear
-  domínio, subir cota) pausam até o administrador aprovar numa página
-  própria. Publicação do dia a dia nunca pede aprovação.
 - **Conectores do claude.ai** (login OAuth) para quem não quer instalar nada.
 
 A ordem pode mudar conforme o que a equipe mais precisar. Peça.

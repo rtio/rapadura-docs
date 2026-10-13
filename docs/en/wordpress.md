@@ -88,8 +88,14 @@ the server is refused, with the reason and a hint.
 | `cache` | `flush`, `type` | |
 | `cron` | `event list`, `event run`, `schedule list`, `test` | no scheduling new events |
 | `user` | `list`, `create`, `add-role`, `set-role`, `remove-role` | for your own password and credentials: `rapadura wp password` / `rapadura wp credentials` |
-| `plugin` | `list`, `get`, `status`, `activate`, `deactivate`... | no install, update or delete |
+| `plugin` | `list`, `get`, `status`, `activate`, `deactivate`... | no install, update or delete; `activate` only from the list below |
 | `theme` | `list`, `get`, `status`, `activate`, `mod`... | no install, update or delete |
+
+`plugin activate` follows a list. The administrator may set the plugins
+allowed on your site; when the site has no list of its own, the network's
+list applies. A plugin outside the list is refused with `wp_refused` and the
+hint names the allowed ones; `--all` is refused whenever a list applies.
+`rapadura sites show <site>` shows your site's list.
 
 Always refused: `eval`, `eval-file`, `shell`, `db`, `config`, `core`,
 `network`, `site`, `super-admin`, `import`, `language`, `maintenance-mode`,

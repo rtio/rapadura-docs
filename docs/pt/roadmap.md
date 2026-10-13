@@ -11,8 +11,8 @@ tentar, vai receber `not_found` ou `invalid_request`.
 Criação de subsites a partir de modelos, senha de aplicativo para a API
 REST, `wp-cli` pelo agente com lista de permissões: está no ar. A
 documentação está em [Sites WordPress](wordpress.md). O que ainda falta
-dessa trilha: domínio próprio para subsites (com aprovação), lista de
-plugins por site e restauração pela CLI.
+dessa trilha: domínio próprio para subsites (com aprovação) e restauração
+pela CLI.
 
 ## Também no plano
 

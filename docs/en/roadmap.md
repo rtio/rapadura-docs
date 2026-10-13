@@ -11,8 +11,7 @@ What is listed here **does not exist yet**; if your agent tries, it gets
 Subsites from blueprints, an application password for the REST API, and
 policy-filtered `wp-cli` through the agent are live. Documentation is in
 [WordPress sites](wordpress.md). Still missing on this lane: custom domains
-for subsites (with approval), per-site plugin lists, and restore from the
-CLI.
+for subsites (with approval) and restore from the CLI.
 
 ## Also planned
 

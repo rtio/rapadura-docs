@@ -39,7 +39,8 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
   the publish directory. The upload is refused with the list of offending
   files; fix the directory, do not look for a workaround.
 - Do not call `delete_site` or `rapadura sites delete` without the person's
-  explicit confirmation. Deletion is soft, but it takes the site offline now.
+  explicit confirmation. Deletion is soft, but it takes the site offline now;
+  `rapadura sites restore <slug>` (or `restore_site`) brings it back.
 - WordPress lane: `rapadura wp create <slug> --blueprint event|meetup|course|blank
   --title "..." [--email ...]` (or `create_wp_site`) returns the live URL and an
   application password shown once. Then `rapadura wp <site> -- <wp-cli args>`

@@ -103,13 +103,17 @@ rapadura sites show meetup-sobral                                    # detalhes 
 rapadura logs meetup-sobral -n 50                                    # últimos acessos
 ```
 
+Cada versão também tem um endereço próprio e permanente
+(`meetup-sobral--v3.rapadura.net`), mostrado no recibo e em `rapadura versions`.
+
 Para tirar um site do ar:
 
 ```sh
 rapadura sites delete meetup-sobral --yes
 ```
 
-Os arquivos ficam guardados por um tempo e o administrador consegue restaurar.
+Os arquivos ficam guardados por um tempo; enquanto existirem,
+`rapadura sites restore meetup-sobral` traz o site de volta.
 
 ## 6. Em outra máquina, ou em CI
 

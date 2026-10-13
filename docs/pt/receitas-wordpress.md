@@ -54,11 +54,14 @@ ID	post_title	post_name
 5	Palestrantes	palestrantes
 4	Programação	programacao
 3	Início	inicio
-2	Sample Page	sample-page
 ```
 
-As páginas do blueprint vêm com texto de exemplo. A "Sample Page" e o post
-"Hello world!" são do WordPress; apague se não quiser:
+As páginas do blueprint vêm com texto de exemplo. O blueprint também já
+montou o menu do topo (passo 5) e o rodapé (passo 6), e apagou a "Sample
+Page" e o post "Hello world!" que o WordPress cria em todo site novo.
+
+O blueprint `blank` não faz nada disso: o site fica como o WordPress criou.
+Para apagar os dois exemplos num site `blank`:
 
 ```sh
 rapadura wp php-sobral-2026 -- post delete 2 1 --force
@@ -109,7 +112,7 @@ rapadura wp php-sobral-2026 -- post create --post_type=page --post_status=publis
 ```
 
 ```text
-9
+11
 ```
 
 `--porcelain` devolve só o ID da página criada, bom para scripts e agentes.
@@ -120,23 +123,50 @@ O tema da rede é o **Twenty Twenty-Five**, um tema de blocos. Nele, menus
 criados com `wp menu` **não aparecem**: o cabeçalho usa um bloco de
 navegação, que lê o post de navegação mais recente do site.
 
+O blueprint já criou esse post, "Menu principal", com um link para cada
+página menos a inicial, na ordem do blueprint. Para mudar itens, ordem ou
+nomes, atualize o post com a lista inteira, um `navigation-link` por item:
+
 ```sh
-rapadura wp php-sobral-2026 -- post create --post_type=wp_navigation --post_status=publish \
-  --post_title="Menu principal" --porcelain \
+MENU=$(rapadura wp php-sobral-2026 -- post list --post_type=wp_navigation --field=ID)
+rapadura wp php-sobral-2026 -- post update "$MENU" \
   --post_content='<!-- wp:navigation-link {"label":"Programação","url":"/programacao/"} /--><!-- wp:navigation-link {"label":"Palestrantes","url":"/palestrantes/"} /--><!-- wp:navigation-link {"label":"Local","url":"/local/"} /--><!-- wp:navigation-link {"label":"Inscreva-se","url":"/inscricoes/"} /-->'
 ```
 
 ```text
-11
+Success: Updated post 8.
 ```
 
-Para mudar o menu depois, atualize esse mesmo post:
-`post update 11 --post_content='...'`.
+Num site `blank` ainda não há esse post. Crie com o mesmo conteúdo:
+
+```sh
+rapadura wp php-sobral-2026 -- post create --post_type=wp_navigation --post_status=publish \
+  --post_title="Menu principal" --post_content='<!-- wp:navigation-link {"label":"Programação","url":"/programacao/"} /-->' --porcelain
+```
 
 ## 6. Rodapé
 
 O rodapé padrão do tema traz links de exemplo (Blog, About, FAQs, Shop...).
-Para trocar, crie a sua versão da parte "footer" do tema:
+O blueprint já trocou esse rodapé por uma linha com o título do site:
+"PHP Sobral 2026 · uma realização da comunidade PHP Com Rapadura". Ele é a
+sua versão da parte "footer" do tema, um post `wp_template_part`. Para
+mudar o texto, atualize esse post:
+
+```sh
+ID=$(rapadura wp php-sobral-2026 -- post list --post_type=wp_template_part --name=footer --field=ID)
+rapadura wp php-sobral-2026 -- post update "$ID" \
+  --post_content='<!-- wp:group {"layout":{"type":"constrained"}} --><div class="wp-block-group"><!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center">PHP Sobral 2026 · 14 de novembro · <a href="https://phpcomrapadura.org">PHP Com Rapadura</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->'
+rapadura wp php-sobral-2026 -- cache flush
+```
+
+```text
+Success: Updated post 9.
+Success: The cache was flushed.
+```
+
+Num site `blank` o rodapé ainda é o do tema. Crie a sua versão e ligue-a ao
+tema e à área de rodapé; sem as duas linhas de `post term set` o WordPress
+ignora o post:
 
 ```sh
 ID=$(rapadura wp php-sobral-2026 -- post create --post_type=wp_template_part --post_status=publish \
@@ -147,15 +177,8 @@ rapadura wp php-sobral-2026 -- post term set "$ID" wp_template_part_area footer
 rapadura wp php-sobral-2026 -- cache flush
 ```
 
-```text
-Success: Set term.
-Success: Set term.
-Success: The cache was flushed.
-```
-
-As duas linhas de `post term set` ligam a parte ao tema e à área de rodapé;
-sem elas o WordPress ignora o post. Para voltar ao rodapé original, apague o
-post (`post delete "$ID" --force`).
+Para voltar ao rodapé original do tema, em qualquer site, apague o post
+(`post delete "$ID" --force`).
 
 ## 7. Título, descrição e ícone
 
@@ -310,11 +333,11 @@ Pelo MCP, a ferramenta `wp_cli` recebe os mesmos argumentos como lista:
 ## Prompts prontos
 
 ```prompt
-No site WordPress php-sobral-2026 do rapadura, substitua o texto de exemplo de todas as páginas do blueprint por conteúdo de verdade sobre o PHP Sobral 2026 (14 de novembro, Sobral, Ceará). Use a marcação de blocos do WordPress, apague a Sample Page e o Hello world, e me mostre a lista final de páginas.
+No site WordPress php-sobral-2026 do rapadura, substitua o texto de exemplo de todas as páginas do blueprint por conteúdo de verdade sobre o PHP Sobral 2026 (14 de novembro, Sobral, Ceará). Use a marcação de blocos do WordPress e me mostre a lista final de páginas.
 ```
 
 ```prompt
-Monte o menu do topo do php-sobral-2026 com Programação, Palestrantes, Local e Inscreva-se, e troque o rodapé padrão do tema por uma linha com "uma realização da comunidade PHP Com Rapadura". Confira abrindo a página inicial.
+No php-sobral-2026, troque o item "Inscrições" do menu do topo por "Inscreva-se", acrescente um link para a página Patrocinadores e coloque a data do evento no rodapé. Confira abrindo a página inicial.
 ```
 
 ```prompt

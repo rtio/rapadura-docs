@@ -54,11 +54,14 @@ ID	post_title	post_name
 5	Palestrantes	palestrantes
 4	Programação	programacao
 3	Início	inicio
-2	Sample Page	sample-page
 ```
 
-The blueprint pages come with placeholder text. "Sample Page" and the
-"Hello world!" post are WordPress's own; delete them if you like:
+The blueprint pages come with placeholder text. The blueprint has also set
+up the top menu (step 5) and the footer (step 6), and deleted the "Sample
+Page" and "Hello world!" post WordPress puts on every new site.
+
+The `blank` blueprint does none of this: the site stays as WordPress made
+it. To delete the two samples on a `blank` site:
 
 ```sh
 rapadura wp php-sobral-2026 -- post delete 2 1 --force
@@ -109,7 +112,7 @@ rapadura wp php-sobral-2026 -- post create --post_type=page --post_status=publis
 ```
 
 ```text
-9
+11
 ```
 
 `--porcelain` prints only the new page's ID, handy for scripts and agents.
@@ -120,23 +123,52 @@ The network's theme is **Twenty Twenty-Five**, a block theme. Menus made
 with `wp menu` **do not show up** in it: the header uses a navigation block,
 which reads the site's most recent navigation post.
 
+The blueprint has already created that post, "Menu principal", with a link
+to every page except the home page, labeled with the page titles in
+blueprint order. To change items, order or labels, update the post with the
+whole list, one `navigation-link` per item:
+
 ```sh
-rapadura wp php-sobral-2026 -- post create --post_type=wp_navigation --post_status=publish \
-  --post_title="Main menu" --porcelain \
+MENU=$(rapadura wp php-sobral-2026 -- post list --post_type=wp_navigation --field=ID)
+rapadura wp php-sobral-2026 -- post update "$MENU" \
   --post_content='<!-- wp:navigation-link {"label":"Schedule","url":"/programacao/"} /--><!-- wp:navigation-link {"label":"Speakers","url":"/palestrantes/"} /--><!-- wp:navigation-link {"label":"Venue","url":"/local/"} /--><!-- wp:navigation-link {"label":"Register","url":"/inscricoes/"} /-->'
 ```
 
 ```text
-11
+Success: Updated post 8.
 ```
 
-To change the menu later, update that same post:
-`post update 11 --post_content='...'`.
+A `blank` site has no such post yet. Create it with the same content:
+
+```sh
+rapadura wp php-sobral-2026 -- post create --post_type=wp_navigation --post_status=publish \
+  --post_title="Main menu" --post_content='<!-- wp:navigation-link {"label":"Schedule","url":"/programacao/"} /-->' --porcelain
+```
 
 ## 6. Footer
 
-The theme's default footer has sample links (Blog, About, FAQs, Shop...). To
-replace it, create your own version of the theme's "footer" part:
+The theme's default footer has sample links (Blog, About, FAQs, Shop...).
+The blueprint has already replaced it with one line carrying the site title,
+in Portuguese like the rest of the blueprint: "PHP Sobral 2026 · uma
+realização da comunidade PHP Com Rapadura". It is your own version of the
+theme's "footer" part, a `wp_template_part` post. To change the text,
+update that post:
+
+```sh
+ID=$(rapadura wp php-sobral-2026 -- post list --post_type=wp_template_part --name=footer --field=ID)
+rapadura wp php-sobral-2026 -- post update "$ID" \
+  --post_content='<!-- wp:group {"layout":{"type":"constrained"}} --><div class="wp-block-group"><!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center">PHP Sobral 2026 · organized by the <a href="https://phpcomrapadura.org">PHP Com Rapadura</a> community</p><!-- /wp:paragraph --></div><!-- /wp:group -->'
+rapadura wp php-sobral-2026 -- cache flush
+```
+
+```text
+Success: Updated post 9.
+Success: The cache was flushed.
+```
+
+On a `blank` site the footer is still the theme's. Create your own version
+and tie it to the theme and to the footer area; without the two
+`post term set` lines WordPress ignores the post:
 
 ```sh
 ID=$(rapadura wp php-sobral-2026 -- post create --post_type=wp_template_part --post_status=publish \
@@ -147,15 +179,8 @@ rapadura wp php-sobral-2026 -- post term set "$ID" wp_template_part_area footer
 rapadura wp php-sobral-2026 -- cache flush
 ```
 
-```text
-Success: Set term.
-Success: Set term.
-Success: The cache was flushed.
-```
-
-The two `post term set` lines tie the part to the theme and to the footer
-area; without them WordPress ignores the post. To go back to the original
-footer, delete the post (`post delete "$ID" --force`).
+To go back to the theme's original footer, on any site, delete the post
+(`post delete "$ID" --force`).
 
 ## 7. Title, tagline and icon
 
@@ -311,11 +336,11 @@ Over MCP, the `wp_cli` tool takes the same arguments as a list:
 ## Ready-made prompts
 
 ```prompt
-On the php-sobral-2026 WordPress site on rapadura, replace the placeholder text of every blueprint page with real content about PHP Sobral 2026 (November 14, Sobral, Ceará). Use WordPress block markup, delete the Sample Page and Hello world, and show me the final list of pages.
+On the php-sobral-2026 WordPress site on rapadura, replace the placeholder text of every blueprint page with real content about PHP Sobral 2026 (November 14, Sobral, Ceará). Use WordPress block markup and show me the final list of pages.
 ```
 
 ```prompt
-Build the top menu of php-sobral-2026 with Schedule, Speakers, Venue and Register, and replace the theme's default footer with one line saying "organized by the PHP Com Rapadura community". Check by opening the home page.
+On php-sobral-2026, relabel the top menu in English (Schedule, Speakers, Venue, Register), add a link to the Sponsors page, and change the footer to say "organized by the PHP Com Rapadura community". Check by opening the home page.
 ```
 
 ```prompt

@@ -62,9 +62,15 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
   `--porcelain` returns the new ID. Find a page with
   `post list --post_type=page --name=<slug> --field=ID`.
 - The theme is Twenty Twenty-Five (block theme). `wp menu` menus do not show:
-  the header reads the latest `wp_navigation` post
-  (`post create --post_type=wp_navigation --post_status=publish --post_content='<!-- wp:navigation-link {"label":"…","url":"/…/"} /-->…'`).
-  Replace the footer with a `wp_template_part` post named `footer`, then
+  the header reads the latest `wp_navigation` post. Every blueprint except
+  `blank` already creates that post ("Menu principal", one link per non-home
+  page) and a `footer` template part with the site title, and deletes
+  WordPress's sample post and page. To change them, `post update` the existing
+  posts (`post list --post_type=wp_navigation --field=ID`,
+  `post list --post_type=wp_template_part --name=footer --field=ID`), then
+  `cache flush`; do not create a second footer. On a `blank` site create them:
+  `post create --post_type=wp_navigation --post_status=publish --post_content='<!-- wp:navigation-link {"label":"…","url":"/…/"} /-->…'`,
+  and a `wp_template_part` post named `footer`, then
   `post term set <id> wp_theme twentytwentyfive` and
   `post term set <id> wp_template_part_area footer`, then `cache flush`.
 - `search-replace`: run with `--dry-run` first; rapadura pins it to the site's tables.

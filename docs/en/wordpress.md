@@ -21,7 +21,9 @@ rapadura wp create meetup-sobral --blueprint event --title "Meetup Sobral" --ema
 
 - `--blueprint`: `blank` (just the site), `event` (home, schedule, speakers,
   venue, registration), `meetup`, `course`. Pages come with placeholder text
-  for the agent to replace.
+  for the agent to replace. Except for `blank`, the blueprint also sets up
+  the top menu and the footer and deletes WordPress's "Sample Page" and
+  "Hello world!".
 - `--email`: needed the first time only. It becomes your WordPress account's
   email and is remembered.
 

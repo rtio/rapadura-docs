@@ -38,10 +38,12 @@
 </div>
 
 <h2>Prefere o terminal</h2>
+<div class="terminal">
 <pre><code class="language-sh">curl -fsSL https://agents.rapadura.net/install.sh | sh
 rapadura login
 rapadura publish ./site --site meetup-sobral --create</code></pre>
 <p>O passo a passo está em <a href="pt/comecando.html">Começando</a>, e o resto da documentação em <a href="pt/index.html">Início</a>. Para agentes: <a href="setup.md">setup.md</a>, <a href="skill.md">skill.md</a>, <a href="llms.txt">llms.txt</a>, a <a href="agents.html">referência para agentes</a> e os <a href="errors.html">códigos de erro</a>.</p>
+</div>
 </section>
 
 <section class="l l-en" lang="en">
@@ -84,8 +86,10 @@ rapadura publish ./site --site meetup-sobral --create</code></pre>
 </div>
 
 <h2>Rather use the terminal</h2>
+<div class="terminal">
 <pre><code class="language-sh">curl -fsSL https://agents.rapadura.net/install.sh | sh
 rapadura login
 rapadura publish ./site --site meetup-sobral --create</code></pre>
 <p>The walkthrough is in <a href="en/getting-started.html">Getting started</a>, and the rest of the documentation starts at the <a href="en/index.html">Overview</a>. For agents: <a href="setup.md">setup.md</a>, <a href="skill.md">skill.md</a>, <a href="llms.txt">llms.txt</a>, the <a href="agents.html">agent reference</a> and the <a href="errors.html">error codes</a>.</p>
+</div>
 </section>

@@ -123,7 +123,7 @@ rapadura sites delete meetup-sobral --yes
 ```
 
 O site é **arquivado**, não apagado: visitantes veem um aviso, o conteúdo
-fica guardado e o administrador pode restaurar.
+fica guardado e `rapadura sites restore meetup-sobral` traz tudo de volta.
 
 ## Limites e cuidados
 

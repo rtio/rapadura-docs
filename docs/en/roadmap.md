@@ -11,17 +11,13 @@ What is listed here **does not exist yet**; if your agent tries, it gets
 Subsites from blueprints, an application password for the REST API, and
 policy-filtered `wp-cli` through the agent are live. Documentation is in
 [WordPress sites](wordpress.md). Still missing on this lane: custom domains
-for subsites (with approval), per-site plugin lists, and restore from the
-CLI.
+for subsites (with approval) and per-site plugin lists.
 
 ## Also planned
 
 - **Approvals.** Sensitive operations (deleting someone else's site, mapping
   a domain, raising a quota) pause until the administrator approves on a
   dedicated page. Day-to-day publishing never asks.
-- **Immutable URL per version** (`name--v3.rapadura.net`) once wildcard
-  certificates are in place.
-- **Restore** a deleted site from the CLI.
 - **claude.ai connectors** (OAuth sign-in) for people who do not want to
   install anything.
 

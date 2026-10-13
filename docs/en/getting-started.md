@@ -103,13 +103,17 @@ rapadura sites show meetup-sobral                              # one site in det
 rapadura logs meetup-sobral -n 50                              # recent requests
 ```
 
+Every version also has its own permanent address
+(`meetup-sobral--v3.rapadura.net`), shown in the receipt and in `rapadura versions`.
+
 To take a site offline:
 
 ```sh
 rapadura sites delete meetup-sobral --yes
 ```
 
-The files are kept for a while and the administrator can restore them.
+The files are kept for a while; as long as they exist,
+`rapadura sites restore meetup-sobral` brings the site back.
 
 ## 6. On another machine, or in CI
 

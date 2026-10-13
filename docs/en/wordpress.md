@@ -126,7 +126,7 @@ rapadura sites delete meetup-sobral --yes
 ```
 
 The site is **archived**, not deleted: visitors see a notice, the content is
-kept, and the administrator can restore it.
+kept, and `rapadura sites restore meetup-sobral` brings it all back.
 
 ## Limits and caveats
 

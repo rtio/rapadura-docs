@@ -31,7 +31,7 @@ claude mcp add rapadura -- rapadura mcp
 
 Tools: `whoami`, `list_zones`, `list_sites`, `show_site`, `create_site`,
 `publish_site` (with `path` or inline `files`), `list_versions`,
-`rollback_site`, `delete_site`, `site_logs`; WordPress lane:
+`rollback_site`, `delete_site`, `restore_site`, `site_logs`; WordPress lane:
 `list_blueprints`, `create_wp_site`, `wp_cli`, `wp_credentials`,
 `wp_reset_password`.
 
@@ -61,8 +61,8 @@ clients that cannot send headers (claude.ai connectors) is planned; see
   the request alone.
 - The first HTTPS visit to a new hostname can take a few seconds while the
   certificate is issued.
-- Deletion is soft and reversible by the owner, but ask the person before
-  calling `delete_site`.
+- Deletion is soft and reversible with `restore_site`, but ask the person
+  before calling `delete_site`.
 - Nothing server-side runs on the static lane. If a site needs PHP or a
   database, use the WordPress lane: `create_wp_site` / `rapadura wp create`
   gives a subsite on rapadura.net with an application password for the REST

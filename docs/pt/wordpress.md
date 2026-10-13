@@ -86,8 +86,14 @@ recusado, com o motivo e uma dica.
 | `cache` | `flush`, `type` | |
 | `cron` | `event list`, `event run`, `schedule list`, `test` | agendar eventos novos não |
 | `user` | `list`, `create`, `add-role`, `set-role`, `remove-role` | para a sua senha e credenciais: `rapadura wp password` / `rapadura wp credentials` |
-| `plugin` | `list`, `get`, `status`, `activate`, `deactivate`... | instalar, atualizar ou remover não |
+| `plugin` | `list`, `get`, `status`, `activate`, `deactivate`... | instalar, atualizar ou remover não; `activate` só da lista abaixo |
 | `theme` | `list`, `get`, `status`, `activate`, `mod`... | instalar, atualizar ou remover não |
+
+`plugin activate` segue uma lista. O administrador pode definir os plugins
+liberados no seu site; quando o site não tem lista própria, vale a lista da
+rede. Plugin fora da lista é recusado com `wp_refused`, e a dica nomeia os
+liberados; `--all` é recusado sempre que há lista. `rapadura sites show
+<site>` mostra a lista do seu site.
 
 Recusados sempre: `eval`, `eval-file`, `shell`, `db`, `config`, `core`,
 `network`, `site`, `super-admin`, `import`, `language`, `maintenance-mode`,

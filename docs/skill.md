@@ -40,6 +40,11 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
   files; fix the directory, do not look for a workaround.
 - Do not call `delete_site` or `rapadura sites delete` without the person's
   explicit confirmation. Deletion is soft, but it takes the site offline now.
+- Custom domain for a static site: `rapadura domain add <site> <domain> --reason "…"`
+  (or `request_domain`) files a request the owner must approve; relay the DNS
+  instruction from the receipt (A record to the edge IP), say the certificate
+  is issued on the first visit after approval, and follow up with
+  `rapadura approvals` / `list_approvals`. Do not say the domain is live.
 - WordPress lane: `rapadura wp create <slug> --blueprint event|meetup|course|blank
   --title "..." [--email ...]` (or `create_wp_site`) returns the live URL and an
   application password shown once. Then `rapadura wp <site> -- <wp-cli args>`

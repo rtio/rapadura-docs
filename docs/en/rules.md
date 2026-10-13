@@ -41,6 +41,17 @@ silently.
   refused.
 - A recently deleted name is held for restore; choose another.
 
+**Custom domain.** A static hotsite can also answer at a domain you own,
+like `www.myevent.com.br`. Ask with `rapadura domain add <site> <domain>`
+(or the `request_domain` tool): the request waits for the owner's approval,
+and the reply says which DNS record to create (an `A` record pointing at the
+edge). After approval the certificate is issued on its own at the first
+visit. `rapadura domain list` and `rapadura domain remove` need no approval.
+Static sites only for now. Refused: names under `rapadura.net` or
+`phpcomrapadura.org` (that is a site, not a domain), names already used by
+another site on the server, and anything beyond lowercase letters, digits,
+hyphens and dots.
+
 ## Limits
 
 | what | default |

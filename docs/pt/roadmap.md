@@ -14,11 +14,17 @@ documentação está em [Sites WordPress](wordpress.md). O que ainda falta
 dessa trilha: domínio próprio para subsites (com aprovação), lista de
 plugins por site e restauração pela CLI.
 
+## Entregue: aprovações e domínio próprio para sites estáticos
+
+Operações que só o owner pode liberar ficam pendentes até ele aprovar na
+página `/approvals` ou com `rapadura approvals approve`. A primeira delas
+está no ar: `rapadura domain add` mapeia um domínio seu para um hotsite
+**estático**. Veja [Administração](admin.md#aprovacoes) e
+[Regras e limites](regras.md#nomes). Domínio próprio para subsites
+WordPress continua no plano.
+
 ## Também no plano
 
-- **Aprovações.** Operações sensíveis (apagar o site de outra pessoa, mapear
-  domínio, subir cota) pausam até o administrador aprovar numa página
-  própria. Publicação do dia a dia nunca pede aprovação.
 - **URL imutável por versão** (`nome--v3.rapadura.net`), quando os
   certificados curinga estiverem no ar.
 - **Restaurar** um site apagado pela própria CLI.

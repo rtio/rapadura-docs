@@ -33,7 +33,8 @@ Tools: `whoami`, `list_zones`, `list_sites`, `show_site`, `create_site`,
 `publish_site` (with `path` or inline `files`), `list_versions`,
 `rollback_site`, `delete_site`, `site_logs`; WordPress lane:
 `list_blueprints`, `create_wp_site`, `wp_cli`, `wp_credentials`,
-`wp_reset_password`.
+`wp_reset_password`; approvals: `request_domain` (asks the owner to map a
+custom domain to a static site), `list_approvals`.
 
 ## 3. Hosted MCP (no install)
 
@@ -63,6 +64,11 @@ clients that cannot send headers (claude.ai connectors) is planned; see
   certificate is issued.
 - Deletion is soft and reversible by the owner, but ask the person before
   calling `delete_site`.
+- A custom domain for a static site is a request, not a write:
+  `rapadura domain add <site> <domain>` / `request_domain` files it for the
+  owner's approval and the receipt says which DNS record to create (an A
+  record to the edge); follow it with `rapadura approvals` / `list_approvals`
+  and never report the domain as live before it is approved.
 - Nothing server-side runs on the static lane. If a site needs PHP or a
   database, use the WordPress lane: `create_wp_site` / `rapadura wp create`
   gives a subsite on rapadura.net with an application password for the REST

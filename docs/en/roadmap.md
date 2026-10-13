@@ -14,11 +14,17 @@ policy-filtered `wp-cli` through the agent are live. Documentation is in
 for subsites (with approval), per-site plugin lists, and restore from the
 CLI.
 
+## Shipped: approvals and custom domains for static sites
+
+Operations only the owner may allow stay pending until the owner approves
+them on the `/approvals` page or with `rapadura approvals approve`. The
+first one is live: `rapadura domain add` maps a domain you own to a
+**static** hotsite. See [Administration](admin.md#approvals) and
+[Rules and limits](rules.md#names). Custom domains for WordPress subsites
+are still planned.
+
 ## Also planned
 
-- **Approvals.** Sensitive operations (deleting someone else's site, mapping
-  a domain, raising a quota) pause until the administrator approves on a
-  dedicated page. Day-to-day publishing never asks.
 - **Immutable URL per version** (`name--v3.rapadura.net`) once wildcard
   certificates are in place.
 - **Restore** a deleted site from the CLI.

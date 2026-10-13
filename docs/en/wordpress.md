@@ -126,6 +126,10 @@ rapadura wp credentials meetup-sobral
 Mints another application password. Older ones keep working until you revoke
 them in your WordPress profile.
 
+An application password belongs to your WordPress account, not to one site:
+it works on every site of the network where you have a role (your own sites)
+and has no permissions anywhere else.
+
 ## Taking a site offline
 
 ```sh

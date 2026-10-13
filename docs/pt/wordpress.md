@@ -123,6 +123,10 @@ rapadura wp credentials meetup-sobral
 Gera outra senha de aplicativo. As antigas continuam valendo até você
 revogar no perfil do WordPress.
 
+A senha de aplicativo é da sua conta no WordPress, não de um site: ela vale
+em todos os sites da rede onde você tem um papel (os seus sites) e não tem
+permissão em nenhum outro.
+
 ## Tirar do ar
 
 ```sh

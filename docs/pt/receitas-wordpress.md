@@ -22,7 +22,7 @@ site: https://php-sobral-2026.rapadura.net
   REST: https://php-sobral-2026.rapadura.net/wp-json/wp/v2/
   WordPress login: seulogin
   application password (shown once): xxxx xxxx xxxx xxxx xxxx xxxx
-  note: The application password is shown once and lets your agent use the REST API as you on this site only. Keep it like a token.
+  note: Shown once. It signs your agent in to the WordPress REST API as you (HTTP basic auth). Application passwords belong to your WordPress account, not to one site: it works on every site of the network where you have a role, and has no permissions anywhere else. Keep it like a token; revoke it in wp-admin › Users › Profile if it leaks.
   next: Edit content with wp-cli: rapadura wp php-sobral-2026.rapadura.net -- post list --post_type=page
   next: Or use the REST API at https://php-sobral-2026.rapadura.net/wp-json/wp/v2/ with HTTP basic auth: seulogin and the application password.
   next: To log into https://php-sobral-2026.rapadura.net/wp-admin/ in a browser, set a password with: rapadura wp password php-sobral-2026.rapadura.net

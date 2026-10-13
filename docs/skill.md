@@ -17,8 +17,10 @@ one call. Nothing server-side runs: HTML, CSS, JS, images, fonts, JSON only.
 - **claude.ai / Claude Desktop:** the person adds a custom connector with the
   URL `https://agents.rapadura.net/mcp` (Settings → Connectors) and approves
   the GitHub sign-in once; the tools then appear as MCP tools.
-- **Neither:** install with `curl -fsSL https://agents.rapadura.net/install.sh | sh`
-  and run `rapadura login` (the person completes GitHub's device page).
+- **Neither:** follow https://agents.rapadura.net/docs/setup.md: install with
+  `curl -fsSL https://agents.rapadura.net/install.sh | sh` and run
+  `rapadura login` (the person completes GitHub's device page), or, without a
+  terminal, connect the hosted MCP server.
 
 ## Publish a new hotsite
 

@@ -3,6 +3,7 @@
 > Static hotsite hosting for PHP Com Rapadura, operated through a CLI and MCP tools. Publishes directories to https://<slug>.rapadura.net or https://<slug>.phpcomrapadura.org as immutable versions with one-call rollback. Invite-only GitHub login; per-machine revocable tokens; audit log. The static lane never executes server-side code. A WordPress lane creates subsites on the rapadura.net multisite with an application password for the REST API and a policy-filtered wp-cli passthrough (`rapadura wp <site> -- ...`, MCP tool `wp_cli`). A Laravel lane runs policy-filtered artisan on the Laravel apps on the server, first of all `suite`, the phpcomrapadura.org community site (`rapadura artisan suite -- ...`, MCP tools `list_apps` and `artisan`).
 
 ## For agents (English)
+- [Setup: install the CLI, sign the person in, connect this agent (start here)](https://agents.rapadura.net/docs/setup.md)
 - [Agent reference: CLI, stdio MCP, hosted MCP, tool list](https://agents.rapadura.net/docs/agents.md)
 - [Error codes](https://agents.rapadura.net/docs/errors.md)
 - [Agent skill](https://agents.rapadura.net/skill.md)

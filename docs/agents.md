@@ -1,7 +1,8 @@
 # Connecting an agent
 
 rapadura exposes the same operations three ways. Pick the one that matches
-where the agent runs.
+where the agent runs. To set up from scratch (install, sign-in, MCP
+registration for each client), follow [setup.md](setup.md).
 
 ## 1. CLI (any agent that can run commands)
 

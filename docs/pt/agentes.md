@@ -1,11 +1,24 @@
 # Conectando seu agente
 
-Tudo que a CLI faz, o seu agente também faz. Há três maneiras, da mais simples
-para a mais independente. Em todas, o agente age **com o seu usuário**: ele
-enxerga só os seus sites e cada ação fica registrada no seu nome.
+Tudo que a CLI faz, o seu agente também faz, e funciona com qualquer agente:
+o que roda comandos no terminal usa a CLI, o que fala MCP se conecta ao
+servidor MCP do rapadura, no seu computador ou pela web. Em todos os casos o
+agente age **com o seu usuário**: ele enxerga só os seus sites e cada ação
+fica registrada no seu nome.
 
-> Em qualquer caso, instale a CLI e faça `rapadura login` uma vez
-> ([Começando](comecando.md)). É esse login que o agente reaproveita.
+## O jeito mais rápido
+
+Cole isto no seu agente. Ele lê as instruções de configuração, instala o que
+o seu ambiente permitir, acompanha você no login do GitHub e se conecta
+sozinho:
+
+```prompt
+Configure o rapadura para mim seguindo https://agents.rapadura.net/docs/setup.md. Instale a CLI se este ambiente permitir, me ajude a entrar com o GitHub e conecte o rapadura a este agente. No fim, me diga quem eu sou no rapadura e quais sites eu tenho.
+```
+
+Ele segue os passos abaixo; você também pode fazer à mão. As maneiras 1 e 2
+precisam da CLI instalada e de um `rapadura login` ([Começando](comecando.md));
+a terceira não precisa instalar nada.
 
 ## 1. Deixe o agente usar a CLI
 
@@ -31,8 +44,11 @@ upload direto das pastas do seu disco.
 **Claude Code**
 
 ```sh
-claude mcp add rapadura -- rapadura mcp
+claude mcp add --scope user rapadura -- rapadura mcp
 ```
+
+`--scope user` deixa disponível em todos os projetos; sem ele, vale só no
+projeto atual.
 
 **Cursor** (em `~/.cursor/mcp.json` ou no `.cursor/mcp.json` do projeto)
 
@@ -53,6 +69,18 @@ args = ["mcp"]
 ```json
 { "mcpServers": { "rapadura": { "command": "rapadura", "args": ["mcp"] } } }
 ```
+
+**VS Code** (`.vscode/mcp.json` no projeto, ou **MCP: Add Server** para o
+seu perfil)
+
+```json
+{ "servers": { "rapadura": { "type": "stdio", "command": "rapadura", "args": ["mcp"] } } }
+```
+
+**Gemini CLI** (`~/.gemini/settings.json`) e **Windsurf**
+(`~/.codeium/windsurf/mcp_config.json`) usam o mesmo bloco do Cursor e do
+Claude Desktop. **Qualquer outro cliente MCP**: um servidor stdio com o
+comando `rapadura` e o argumento `mcp`.
 
 Se o agente reclamar que não achou o comando, use o caminho completo
 (`~/.local/bin/rapadura`).

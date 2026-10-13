@@ -22,7 +22,7 @@ change meaning.
 | <a id="publish_failed"></a>`publish_failed` | 500 | nginx refused the config or verification failed; previous version kept | read the message, retry, or report to the owner |
 | <a id="wp_refused"></a>`wp_refused` | 403 | the wp-cli command or flag is outside the staff policy | read the message; ask the owner to allow it |
 | <a id="wp_unavailable"></a>`wp_unavailable` | 503 | the WordPress lane is not enabled on this gateway | ask the owner |
-| <a id="rate_limited"></a>`rate_limited` | 429 | too many requests | wait a minute |
+| <a id="rate_limited"></a>`rate_limited` | 429 | too many requests on one token, or too many failed sign-ins from one address | wait the seconds in the `Retry-After` header (the hint says it too) |
 | <a id="device_pending"></a>`device_pending` | 202 | login not yet approved | keep polling |
 | <a id="device_denied"></a>`device_denied` | 403 | login denied on GitHub | run login again |
 | <a id="device_expired"></a>`device_expired` | 410 | login code expired or already used | run login again |

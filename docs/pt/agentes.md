@@ -118,6 +118,8 @@ explica o motivo; o cabeçalho com token continua funcionando.
 | `publish_site` | publica uma pasta (local) ou arquivos inline (hospedado); `create=true` cria antes |
 | `list_versions`, `rollback_site` | histórico e volta de versão |
 | `delete_site` | tira do ar; o agente deve confirmar com você antes |
+| `restore_site` | traz de volta um site apagado |
+| `request_domain`, `list_approvals` | pede ao owner um domínio próprio para um site estático e acompanha o pedido |
 | `site_logs` | últimas linhas do log de acesso |
 | `list_blueprints`, `create_wp_site` | modelos e criação de um site WordPress |
 | `wp_cli` | roda um comando do `wp-cli` no seu site WordPress, dentro da política |
@@ -131,8 +133,8 @@ versão, não só "pronto".
 ## Prompts para testar
 
 Depois de conectar, comece por um destes. Mais exemplos, com os comandos que
-o agente vai rodar, em [Receitas: sites estáticos](receitas-estaticos.md) e
-[Receitas: WordPress](receitas-wordpress.md).
+o agente vai rodar, em [Receitas: sites estáticos](receitas-estaticos.md),
+[Receitas: WordPress](receitas-wordpress.md) e [Apps Laravel](laravel.md#prompts-para-testar).
 
 ```prompt
 Quem sou eu no rapadura, e quais sites eu tenho? Mostre o endereço e a versão de cada um.

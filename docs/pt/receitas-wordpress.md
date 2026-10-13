@@ -49,8 +49,8 @@ rapadura wp php-sobral-2026 -- post list --post_type=page --fields=ID,post_title
 
 ```text
 ID	post_title	post_name
-7	Inscrições	inscricoes
 6	Local	local
+7	Inscrições	inscricoes
 5	Palestrantes	palestrantes
 4	Programação	programacao
 3	Início	inicio
@@ -235,14 +235,23 @@ curl -s -u "$WP_AUTH" "$WP_SITE/wp-json/wp/v2/pages?per_page=50&_fields=id,slug,
 curl -s -u "$WP_AUTH" -H "Content-Type: application/json" \
   -d '{"title":"Código de conduta","slug":"conduta","status":"publish","content":"<!-- wp:paragraph --><p>Respeito acima de tudo.</p><!-- /wp:paragraph -->"}' \
   "$WP_SITE/wp-json/wp/v2/pages" | jq '{id, link}'
-
-# atualizar (página 14)
-curl -s -u "$WP_AUTH" -H "Content-Type: application/json" \
-  -d '{"status":"draft"}' "$WP_SITE/wp-json/wp/v2/pages/14" | jq '{id, status}'
 ```
 
-A senha só tem poder neste site: nos outros sites da rede você não tem
-papel, e qualquer escrita ou leitura de conteúdo privado é recusada. A
+```text
+{
+  "id": 16,
+  "link": "https://php-sobral-2026.rapadura.net/conduta/"
+}
+```
+
+```sh
+# atualizar a página 16
+curl -s -u "$WP_AUTH" -H "Content-Type: application/json" \
+  -d '{"status":"draft"}' "$WP_SITE/wp-json/wp/v2/pages/16" | jq '{id, status}'
+```
+
+A senha é da sua conta no WordPress, não deste site só: vale em todo site da
+rede onde você tem papel (os seus) e não tem permissão nenhuma no resto. A
 referência completa é a da [API REST do WordPress](https://developer.wordpress.org/rest-api/reference/).
 
 ## 10. Chamar um co-organizador
@@ -264,9 +273,9 @@ aparência). Para mudar depois: `user set-role maria author`.
 ## 11. Rascunho, despublicar, apagar
 
 ```sh
-rapadura wp php-sobral-2026 -- post update 14 --post_status=draft   # tira do ar, mantém
-rapadura wp php-sobral-2026 -- post delete 14                       # vai para a lixeira
-rapadura wp php-sobral-2026 -- post delete 14 --force               # apaga de vez
+rapadura wp php-sobral-2026 -- post update 16 --post_status=draft   # tira do ar, mantém
+rapadura wp php-sobral-2026 -- post delete 16                       # vai para a lixeira
+rapadura wp php-sobral-2026 -- post delete 16 --force               # apaga de vez
 ```
 
 ## 12. Backup do conteúdo
@@ -274,6 +283,8 @@ rapadura wp php-sobral-2026 -- post delete 14 --force               # apaga de v
 ```sh
 rapadura wp php-sobral-2026 -- export --stdout > php-sobral-2026.xml
 ```
+
+Sempre com `--stdout`: gravar o arquivo no servidor (`--dir`) é recusado.
 
 O arquivo é um WXR com páginas, posts, menus e referências às imagens. Para
 restaurar em outro site: ative o importador

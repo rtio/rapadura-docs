@@ -83,3 +83,8 @@ versions is atomic: either the whole site changes or nothing does. Before
 reporting success the gateway validates the configuration, reloads the
 server and checks that the new version is really being served. If any step
 fails, the previous version stays live and the error comes back to you.
+
+Every retained version also answers at its own address,
+`https://<name>--v<n>.<zone>` (shown in the receipt and in
+`rapadura versions`), so you can compare versions or show one that is no
+longer live.

@@ -83,3 +83,7 @@ versão é atômica: ou o site inteiro muda, ou nada muda. Antes de dizer que
 deu certo, o gateway valida a configuração, recarrega o servidor e confere
 que a nova versão está realmente sendo servida. Se qualquer etapa falhar, a
 versão anterior continua no ar e o erro volta para você.
+
+Cada versão mantida também responde no próprio endereço,
+`https://<nome>--v<n>.<zona>` (aparece no recibo e em `rapadura versions`),
+para comparar versões ou mostrar uma que já não está no ar.

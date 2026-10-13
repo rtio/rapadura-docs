@@ -88,8 +88,9 @@ then `/mcp` to sign in. The access token is an ordinary rapadura token named
   gives a subsite on rapadura.net with an application password for the REST
   API, and `wp_cli` / `rapadura wp <site> -- …` runs policy-filtered wp-cli
   pinned to that site. Details: [en/wordpress.md](en/wordpress.md).
-- The PHP com Rapadura community site itself is a Laravel app, `suite`
-  (today https://novo.phpcomrapadura.org, soon https://phpcomrapadura.org).
+- The PHP com Rapadura community site itself is a Laravel app, `suite`, at
+  https://phpcomrapadura.org (the old WordPress site is at
+  legacy.phpcomrapadura.org; novo.phpcomrapadura.org redirects to the apex).
   `list_apps` / `rapadura artisan apps` shows the apps the person may
   operate; `artisan` / `rapadura artisan suite -- <args>` runs
   policy-filtered artisan there: inspect (`about`, `route:list`,

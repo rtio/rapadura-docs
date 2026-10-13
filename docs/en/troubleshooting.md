@@ -101,5 +101,7 @@ MCP can.
 
 ## I want a site back after deleting it
 
-The files are kept for a while. Ask the administrator to restore it and give
-them the full address.
+While its files are kept, `rapadura sites restore <name>` brings it back
+with the version that was live (WordPress sites come back with all their
+content). If the answer is `not_found`, it was removed for good; ask the
+administrator.

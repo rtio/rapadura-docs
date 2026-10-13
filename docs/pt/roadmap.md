@@ -37,6 +37,5 @@ Code conectam sem token para colar. Veja
 
 ## Também no plano
 
-A lista está vazia por enquanto. Ideias e pedidos vão para as
-[issues no GitHub](https://github.com/rtio/rapadura/issues); a ordem segue o
-que a equipe mais precisar. Peça.
+A lista está vazia por enquanto. Mande ideias e pedidos para o
+administrador; a ordem segue o que a equipe mais precisar.

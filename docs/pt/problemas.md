@@ -101,5 +101,7 @@ funcionar antes de o MCP funcionar.
 
 ## Quero o site de volta depois de apagar
 
-Os arquivos ficam guardados por um tempo. Peça ao administrador para
-restaurar; informe o endereço completo.
+Enquanto os arquivos estiverem guardados, `rapadura sites restore <nome>`
+traz o site de volta com a versão que estava no ar (sites WordPress voltam
+com todo o conteúdo). Se a resposta for `not_found`, ele foi removido de vez;
+fale com o administrador.

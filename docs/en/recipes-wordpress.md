@@ -49,8 +49,8 @@ rapadura wp php-sobral-2026 -- post list --post_type=page --fields=ID,post_title
 
 ```text
 ID	post_title	post_name
-7	Inscrições	inscricoes
 6	Local	local
+7	Inscrições	inscricoes
 5	Palestrantes	palestrantes
 4	Programação	programacao
 3	Início	inicio
@@ -237,15 +237,25 @@ curl -s -u "$WP_AUTH" "$WP_SITE/wp-json/wp/v2/pages?per_page=50&_fields=id,slug,
 curl -s -u "$WP_AUTH" -H "Content-Type: application/json" \
   -d '{"title":"Code of conduct","slug":"conduct","status":"publish","content":"<!-- wp:paragraph --><p>Respect above all.</p><!-- /wp:paragraph -->"}' \
   "$WP_SITE/wp-json/wp/v2/pages" | jq '{id, link}'
-
-# update (page 14)
-curl -s -u "$WP_AUTH" -H "Content-Type: application/json" \
-  -d '{"status":"draft"}' "$WP_SITE/wp-json/wp/v2/pages/14" | jq '{id, status}'
 ```
 
-The password only has power on this site: on the network's other sites you
-have no role, and any write or read of private content is refused. The full
-reference is the [WordPress REST API](https://developer.wordpress.org/rest-api/reference/).
+```text
+{
+  "id": 16,
+  "link": "https://php-sobral-2026.rapadura.net/conduct/"
+}
+```
+
+```sh
+# update page 16
+curl -s -u "$WP_AUTH" -H "Content-Type: application/json" \
+  -d '{"status":"draft"}' "$WP_SITE/wp-json/wp/v2/pages/16" | jq '{id, status}'
+```
+
+The password belongs to your WordPress account, not to this one site: it
+works on every site of the network where you have a role (your own sites)
+and has no permissions anywhere else. The full reference is the
+[WordPress REST API](https://developer.wordpress.org/rest-api/reference/).
 
 ## 10. Bring in a co-organizer
 
@@ -266,9 +276,9 @@ appearance included). To change it later: `user set-role maria author`.
 ## 11. Draft, unpublish, delete
 
 ```sh
-rapadura wp php-sobral-2026 -- post update 14 --post_status=draft   # offline, kept
-rapadura wp php-sobral-2026 -- post delete 14                       # to the trash
-rapadura wp php-sobral-2026 -- post delete 14 --force               # gone for good
+rapadura wp php-sobral-2026 -- post update 16 --post_status=draft   # offline, kept
+rapadura wp php-sobral-2026 -- post delete 16                       # to the trash
+rapadura wp php-sobral-2026 -- post delete 16 --force               # gone for good
 ```
 
 ## 12. Back up the content
@@ -276,6 +286,8 @@ rapadura wp php-sobral-2026 -- post delete 14 --force               # gone for g
 ```sh
 rapadura wp php-sobral-2026 -- export --stdout > php-sobral-2026.xml
 ```
+
+Always `--stdout`: writing the file on the server (`--dir`) is refused.
 
 The file is a WXR with pages, posts, menus and references to the images. To
 restore it on another site: activate the importer

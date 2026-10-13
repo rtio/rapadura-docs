@@ -25,9 +25,12 @@ one call. Nothing server-side runs: HTML, CSS, JS, images, fonts, JSON only.
 1. Build or write the site into one directory with `index.html` at its root.
 2. Run `rapadura publish ./dir --site <slug> --create --title "<title>" --json`
    or call `publish_site` with `create=true`.
-3. Read the receipt: `live_url`, `version.num`, `warnings`, `next_steps`.
-   Report the live URL and version to the person. Mention that the first HTTPS
-   visit may take a few seconds.
+3. Read the receipt: `live_url`, `version.num`, `version_url`, `warnings`,
+   `next_steps`. Report the live URL and version to the person. Mention that
+   the first HTTPS visit may take a few seconds. `version_url`
+   (`https://<slug>--v<n>.<zone>`) keeps serving that exact version while it
+   is retained: use it to compare versions or to show one that is no longer
+   live.
 
 Update: same command without `--create`. Roll back: `rapadura rollback <slug> <n>`.
 Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura logs <slug>`.
@@ -92,8 +95,8 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
 
 ## The community site (Laravel)
 
-- The phpcomrapadura.org community site is the Laravel app `suite` (today at
-  https://novo.phpcomrapadura.org). It is not a hotsite: do not publish to it.
+- The phpcomrapadura.org community site is the Laravel app `suite`, at
+  https://phpcomrapadura.org. It is not a hotsite: do not publish to it.
   Code changes go through its repository (PHPcomRapadura/suite); a merge to
   `main` deploys and migrates on its own.
 - `rapadura artisan apps --json` (or `list_apps`) lists the apps the person may

@@ -1,8 +1,10 @@
 # Laravel apps
 
 Besides hotsites and WordPress sites, the server runs **Laravel apps**. The
-first one is **`suite`**, the PHP com Rapadura community site: today at
-<https://novo.phpcomrapadura.org>, soon at <https://phpcomrapadura.org>.
+first one is **`suite`**, the PHP com Rapadura community site at
+<https://phpcomrapadura.org> (the old WordPress site lives on at
+`legacy.phpcomrapadura.org`, and `novo.phpcomrapadura.org` redirects to the
+apex).
 
 `rapadura artisan` gives you and your agent the app's `artisan`, the way
 `rapadura wp` gives `wp-cli`: no SSH, no server password, a policy that lets
@@ -27,8 +29,8 @@ rapadura artisan apps
 ```
 
 ```text
-APP    URL                              ALSO  MEMBERS
-suite  https://novo.phpcomrapadura.org  -     -
+APP    URL                         ALSO                    MEMBERS
+suite  https://phpcomrapadura.org  www.phpcomrapadura.org  -
 ```
 
 An app you have no access to answers `not_found`, the same as one that does
@@ -51,10 +53,27 @@ rapadura artisan suite -- down --retry=60 --secret=let-me-in
 rapadura artisan suite -- up
 ```
 
+```sh
+rapadura artisan suite -- about --only=environment
+```
+
+```text
+  Environment ................................................................
+  Application Name .......................................... PHP com Rapadura
+  Laravel Version .................................................... 13.34.0
+  PHP Version ......................................................... 8.4.23
+  Composer Version .................................................... 2.10.2
+  Environment ..................................................... production
+  Debug Mode ............................................................. OFF
+  URL ..................................................... phpcomrapadura.org
+  Maintenance Mode ....................................................... OFF
+  Timezone ............................................................... UTC
+  Locale ............................................................... pt_BR
+```
+
 You can name the app by any of its hosts too
-(`rapadura artisan novo.phpcomrapadura.org -- about`). The name `suite`
-stays the same when the site moves to `phpcomrapadura.org`, so scripts and
-prompts should use it.
+(`rapadura artisan phpcomrapadura.org -- about`). The name `suite` stays
+the same whatever the hosts become, so scripts and prompts should use it.
 
 Output and exit status are artisan's own. With `--json` you get `stdout`,
 `stderr` and `exit_code` separately. Through MCP the tools are `list_apps`
@@ -105,6 +124,20 @@ too: anything beyond it is done on the server.
   drivers, the database name, host, user and table sizes, not passwords.
 - **Audit.** Every command, refused or not, lands in the audit log as
   `artisan.run`, with the values of `--secret=` and similar flags hidden.
+
+## Prompts to try
+
+```prompt
+Is the community site healthy? With rapadura artisan on suite, show me the environment, whether maintenance mode is on and whether any migration is pending.
+```
+
+```prompt
+The administrator changed .env on the community site. Apply it with rapadura artisan (config:cache on suite) and confirm https://phpcomrapadura.org still answers.
+```
+
+```prompt
+Put the suite in maintenance mode with a secret bypass word, give me the bypass URL, and bring it back up only when I tell you to.
+```
 
 ## Errors
 

@@ -85,8 +85,10 @@ Created meetup-sobral.rapadura.net
 Meetup Sobral 2026 is live at https://meetup-sobral.rapadura.net (version 1).
   live: https://meetup-sobral.rapadura.net
   version: 1 (12 files, 0.4 MB)
+  version url: https://meetup-sobral--v1.rapadura.net
   next: Open https://meetup-sobral.rapadura.net to confirm the result; the first HTTPS visit may take a few seconds while the certificate is issued.
   next: Publish again to the same site to update it. Roll back any time with: rapadura rollback meetup-sobral.rapadura.net 1
+  next: Version 1 keeps its own address for as long as it is retained: https://meetup-sobral--v1.rapadura.net
 ```
 
 The first HTTPS visit may take a few seconds while the certificate is

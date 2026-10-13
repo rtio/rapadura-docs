@@ -33,8 +33,10 @@ Created php-sobral-2026.rapadura.net
 PHP Sobral 2026 is live at https://php-sobral-2026.rapadura.net (version 1).
   live: https://php-sobral-2026.rapadura.net
   version: 1 (7 files, 0.0 MB)
+  version url: https://php-sobral-2026--v1.rapadura.net
   next: Open https://php-sobral-2026.rapadura.net to confirm the result; the first HTTPS visit may take a few seconds while the certificate is issued.
   next: Publish again to the same site to update it. Roll back any time with: rapadura rollback php-sobral-2026.rapadura.net 1
+  next: Version 1 keeps its own address for as long as it is retained: https://php-sobral-2026--v1.rapadura.net
 ```
 
 What the server does with that folder:
@@ -98,10 +100,14 @@ rapadura versions php-sobral-2026
 ```
 
 ```text
-VERSION  STATUS    FILES  SIZE   BY    WHEN              MESSAGE
-v2       live      7      0.0MB  rtio  2026-10-12 19:50  registration open
-v1       archived  7      0.0MB  rtio  2026-10-12 19:50
+VERSION  STATUS    FILES  SIZE   BY    WHEN              URL                                       MESSAGE
+v2       live      7      0.0MB  rtio  2026-10-13 11:54  https://php-sobral-2026--v2.rapadura.net  registration open
+v1       archived  7      0.0MB  rtio  2026-10-13 11:54  https://php-sobral-2026--v1.rapadura.net
 ```
+
+Every version keeps its own address (`php-sobral-2026--v1.rapadura.net`)
+while it is retained: compare two versions side by side, or show someone a
+version that is no longer live (after a rollback, say).
 
 Something broke? Go back to the previous version. Nothing is rebuilt: the
 switch is instant and atomic.
@@ -117,7 +123,7 @@ php-sobral-2026.rapadura.net
   version: v1
   owner: rtio
   live: https://php-sobral-2026.rapadura.net
-  created: 2026-10-12 19:50
+  created: 2026-10-13 11:54
   title: PHP Sobral 2026
 ```
 
@@ -149,6 +155,56 @@ location: https://www.sympla.com.br/
 
 `_redirects` itself is never served, and an invalid line refuses the publish
 saying which one. For the error page, a `404.html` at the root is enough.
+
+## Take a site offline and bring it back
+
+```sh
+rapadura sites delete php-sobral-2026 --yes
+```
+
+```text
+php-sobral-2026.rapadura.net is offline. Files are kept for a while; bring it back with: rapadura sites restore php-sobral-2026.rapadura.net
+```
+
+Visitors get `410 Gone` and the name stays reserved for you. Changed your
+mind?
+
+```sh
+rapadura sites restore php-sobral-2026
+```
+
+```text
+php-sobral-2026.rapadura.net is back online at https://php-sobral-2026.rapadura.net (status live, version v1).
+```
+
+The site comes back with the version that was live and all its history.
+
+## Your own domain
+
+A static hotsite can also answer at a domain the event owns, like
+`www.phpsobral.com.br`. Ask for it; the request waits for the owner's
+approval and tells you which DNS record to create meanwhile:
+
+```sh
+rapadura domain add php-sobral-2026 www.phpsobral.com.br --reason "event domain, registered by the organizers"
+```
+
+```text
+Request #2 (domain.add www.phpsobral.com.br → php-sobral-2026.rapadura.net) is waiting for the owner's approval.
+  next: Point www.phpsobral.com.br at 168.196.105.251 (A record) — the certificate is issued automatically on first visit after approval.
+  next: Nothing changes until the owner approves; the site keeps answering at https://php-sobral-2026.rapadura.net.
+  next: The owner decides at https://agents.rapadura.net/approvals or with: rapadura approvals approve 2
+  next: Undecided, the request expires on 2026-10-20. Follow it with: rapadura approvals
+```
+
+Follow it with `rapadura approvals`; once approved, `rapadura domain list
+php-sobral-2026` shows the domain. `rapadura domain remove` detaches it with
+no approval. The rules (which names are refused, WordPress sites) are in
+[Rules and limits](rules.md#names).
+
+```prompt
+Ask rapadura to map www.phpsobral.com.br to the php-sobral-2026 hotsite, tell me exactly which DNS record I must create and how I can follow the request.
+```
 
 ## On the phpcomrapadura.org domain
 

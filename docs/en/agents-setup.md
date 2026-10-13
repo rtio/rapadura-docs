@@ -120,6 +120,8 @@ token header keeps working.
 | `publish_site` | publish a folder (local) or inline files (hosted); `create=true` creates first |
 | `list_versions`, `rollback_site` | history and rollback |
 | `delete_site` | take offline; the agent should confirm with you first |
+| `restore_site` | bring a deleted site back online |
+| `request_domain`, `list_approvals` | ask the owner to map a custom domain to a static site, and follow the request |
 | `site_logs` | last lines of the access log |
 | `list_blueprints`, `create_wp_site` | starter layouts and creating a WordPress site |
 | `wp_cli` | run a `wp-cli` command on your WordPress site, within the policy |
@@ -133,8 +135,8 @@ version, not just "done".
 ## Prompts to try
 
 Once connected, start with one of these. More examples, with the commands
-the agent will run, are in [Recipes: static sites](recipes-static.md) and
-[Recipes: WordPress](recipes-wordpress.md).
+the agent will run, are in [Recipes: static sites](recipes-static.md),
+[Recipes: WordPress](recipes-wordpress.md) and [Laravel apps](laravel.md#prompts-to-try).
 
 ```prompt
 Who am I on rapadura, and which sites do I have? Show each one's address and version.

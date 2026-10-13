@@ -37,6 +37,5 @@ Desktop and Claude Code connect without a token to paste. See
 
 ## Also planned
 
-The list is empty for now. Ideas and requests go to the project's
-[GitHub issues](https://github.com/rtio/rapadura/issues); the order follows
-what the team needs most. Ask.
+The list is empty for now. Send ideas and requests to the administrator;
+the order follows what the team needs most.

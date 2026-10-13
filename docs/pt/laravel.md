@@ -1,8 +1,10 @@
 # Apps Laravel
 
 Além dos hotsites e dos sites WordPress, o servidor roda **apps Laravel**.
-O primeiro é o **`suite`**, o site da comunidade PHP com Rapadura: hoje em
-<https://novo.phpcomrapadura.org>, em breve em <https://phpcomrapadura.org>.
+O primeiro é o **`suite`**, o site da comunidade PHP com Rapadura, em
+<https://phpcomrapadura.org> (o antigo site WordPress continua em
+`legacy.phpcomrapadura.org`, e `novo.phpcomrapadura.org` redireciona para o
+domínio principal).
 
 O `rapadura artisan` dá a você e ao seu agente o `artisan` do app, do mesmo
 jeito que o `rapadura wp` dá o `wp-cli`: sem SSH, sem senha do servidor, com
@@ -27,8 +29,8 @@ rapadura artisan apps
 ```
 
 ```text
-APP    URL                              ALSO  MEMBERS
-suite  https://novo.phpcomrapadura.org  -     -
+APP    URL                         ALSO                    MEMBERS
+suite  https://phpcomrapadura.org  www.phpcomrapadura.org  -
 ```
 
 Um app ao qual você não tem acesso responde `not_found`, igual a um que não
@@ -51,10 +53,27 @@ rapadura artisan suite -- down --retry=60 --secret=pode-entrar
 rapadura artisan suite -- up
 ```
 
+```sh
+rapadura artisan suite -- about --only=environment
+```
+
+```text
+  Environment ................................................................
+  Application Name .......................................... PHP com Rapadura
+  Laravel Version .................................................... 13.34.0
+  PHP Version ......................................................... 8.4.23
+  Composer Version .................................................... 2.10.2
+  Environment ..................................................... production
+  Debug Mode ............................................................. OFF
+  URL ..................................................... phpcomrapadura.org
+  Maintenance Mode ....................................................... OFF
+  Timezone ............................................................... UTC
+  Locale ............................................................... pt_BR
+```
+
 Dá para chamar o app por qualquer um dos endereços dele também
-(`rapadura artisan novo.phpcomrapadura.org -- about`). O nome `suite` não
-muda quando o site for para `phpcomrapadura.org`, então use ele em scripts e
-prompts.
+(`rapadura artisan phpcomrapadura.org -- about`). O nome `suite` não muda
+mesmo que os endereços mudem, então use ele em scripts e prompts.
 
 A saída e o código de saída são os do artisan. Com `--json` você recebe
 `stdout`, `stderr` e `exit_code` separados. Pelo MCP as ferramentas são
@@ -105,6 +124,20 @@ também: o que passar dela é feito no servidor.
   drivers, nome do banco, host, usuário e tamanho das tabelas, não senhas.
 - **Auditoria.** Todo comando, recusado ou não, vai para o log de auditoria
   como `artisan.run`, com os valores de `--secret=` e parecidos escondidos.
+
+## Prompts para testar
+
+```prompt
+O site da comunidade está saudável? Com o rapadura artisan no suite, me mostre o ambiente, se o modo de manutenção está ligado e se tem alguma migration pendente.
+```
+
+```prompt
+O administrador mudou o .env do site da comunidade. Aplique com o rapadura artisan (config:cache no suite) e confirme que https://phpcomrapadura.org continua respondendo.
+```
+
+```prompt
+Coloque o suite em modo de manutenção com uma palavra secreta para passar, me dê o endereço de acesso e só tire do modo de manutenção quando eu pedir.
+```
 
 ## Erros
 

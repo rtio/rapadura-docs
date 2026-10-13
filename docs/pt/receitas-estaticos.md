@@ -33,8 +33,10 @@ Created php-sobral-2026.rapadura.net
 PHP Sobral 2026 is live at https://php-sobral-2026.rapadura.net (version 1).
   live: https://php-sobral-2026.rapadura.net
   version: 1 (7 files, 0.0 MB)
+  version url: https://php-sobral-2026--v1.rapadura.net
   next: Open https://php-sobral-2026.rapadura.net to confirm the result; the first HTTPS visit may take a few seconds while the certificate is issued.
   next: Publish again to the same site to update it. Roll back any time with: rapadura rollback php-sobral-2026.rapadura.net 1
+  next: Version 1 keeps its own address for as long as it is retained: https://php-sobral-2026--v1.rapadura.net
 ```
 
 O que o servidor faz com essa pasta:
@@ -98,10 +100,15 @@ rapadura versions php-sobral-2026
 ```
 
 ```text
-VERSION  STATUS    FILES  SIZE   BY    WHEN              MESSAGE
-v2       live      7      0.0MB  rtio  2026-10-12 19:50  inscrições abertas
-v1       archived  7      0.0MB  rtio  2026-10-12 19:50
+VERSION  STATUS    FILES  SIZE   BY    WHEN              URL                                       MESSAGE
+v2       live      7      0.0MB  rtio  2026-10-13 11:54  https://php-sobral-2026--v2.rapadura.net  inscrições abertas
+v1       archived  7      0.0MB  rtio  2026-10-13 11:54  https://php-sobral-2026--v1.rapadura.net
 ```
+
+Cada versão guarda o próprio endereço (`php-sobral-2026--v1.rapadura.net`)
+enquanto for mantida: compare duas versões lado a lado, ou mostre a alguém
+uma versão que já não está no ar (depois de uma volta de versão, por
+exemplo).
 
 Algo quebrou? Volte para a versão anterior. Nada é reconstruído: a troca é
 instantânea e atômica.
@@ -117,7 +124,7 @@ php-sobral-2026.rapadura.net
   version: v1
   owner: rtio
   live: https://php-sobral-2026.rapadura.net
-  created: 2026-10-12 19:50
+  created: 2026-10-13 11:54
   title: PHP Sobral 2026
 ```
 
@@ -150,6 +157,56 @@ location: https://www.sympla.com.br/
 O `_redirects` em si nunca é servido, e uma linha inválida recusa a
 publicação dizendo qual é. Para a página de erro, basta um `404.html` na
 raiz.
+
+## Tirar do ar e trazer de volta
+
+```sh
+rapadura sites delete php-sobral-2026 --yes
+```
+
+```text
+php-sobral-2026.rapadura.net is offline. Files are kept for a while; bring it back with: rapadura sites restore php-sobral-2026.rapadura.net
+```
+
+Os visitantes recebem `410 Gone` e o nome continua reservado para você.
+Mudou de ideia?
+
+```sh
+rapadura sites restore php-sobral-2026
+```
+
+```text
+php-sobral-2026.rapadura.net is back online at https://php-sobral-2026.rapadura.net (status live, version v1).
+```
+
+O site volta com a versão que estava no ar e todo o histórico.
+
+## Um domínio próprio
+
+Um hotsite estático também pode responder num domínio do evento, como
+`www.phpsobral.com.br`. Peça; o pedido espera a aprovação do owner e já diz
+qual registro de DNS criar enquanto isso:
+
+```sh
+rapadura domain add php-sobral-2026 www.phpsobral.com.br --reason "domínio do evento, registrado pela organização"
+```
+
+```text
+Request #2 (domain.add www.phpsobral.com.br → php-sobral-2026.rapadura.net) is waiting for the owner's approval.
+  next: Point www.phpsobral.com.br at 168.196.105.251 (A record) — the certificate is issued automatically on first visit after approval.
+  next: Nothing changes until the owner approves; the site keeps answering at https://php-sobral-2026.rapadura.net.
+  next: The owner decides at https://agents.rapadura.net/approvals or with: rapadura approvals approve 2
+  next: Undecided, the request expires on 2026-10-20. Follow it with: rapadura approvals
+```
+
+Acompanhe com `rapadura approvals`; depois de aprovado,
+`rapadura domain list php-sobral-2026` mostra o domínio.
+`rapadura domain remove` desliga sem precisar de aprovação. As regras
+(nomes recusados, sites WordPress) estão em [Regras e limites](regras.md#nomes).
+
+```prompt
+Peça ao rapadura para ligar www.phpsobral.com.br ao hotsite php-sobral-2026, me diga exatamente qual registro de DNS eu preciso criar e como acompanho o pedido.
+```
 
 ## No domínio phpcomrapadura.org
 

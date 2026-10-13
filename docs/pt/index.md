@@ -1,10 +1,11 @@
 # rapadura: hotsites para a comunidade
 
 O **rapadura** publica hotsites estáticos em endereços como
-`https://meetup-sobral.rapadura.net` ou `https://conference.phpcomrapadura.org`,
-e cuida deles depois: versões, volta de versão, logs. Foi feito para você
-usar direto no terminal **ou pelo seu agente de IA** (Claude Code, Cursor,
-Codex, Claude Desktop).
+`https://meetup-sobral.rapadura.net` ou `https://php-sobral-2026.phpcomrapadura.org`,
+e cuida deles depois: versões, volta de versão, logs. Também cria sites
+WordPress na rede de rapadura.net e opera o site Laravel da comunidade,
+phpcomrapadura.org. Foi feito para você usar direto no terminal **ou pelo
+seu agente de IA** (Claude Code, Cursor, Codex, Claude Desktop, claude.ai).
 
 ## Em três passos
 
@@ -33,7 +34,12 @@ Quer que o seu agente faça isso por você? Veja [Conectando seu agente](agentes
 ## O que você ganha
 
 - **Endereço próprio e HTTPS automático** em `rapadura.net` ou `phpcomrapadura.org`.
-- **Versões imutáveis.** Cada publicação vira uma versão; voltar é um comando.
+- **Versões imutáveis.** Cada publicação vira uma versão com endereço
+  próprio; voltar é um comando, e trazer de volta um site apagado também.
+- **O domínio do seu evento**, como `www.meuevento.com.br`, ligado a um
+  hotsite depois da aprovação do owner.
+- **WordPress quando você quer um editor**, com `wp-cli` e API REST para o
+  seu agente, e **`artisan`** no site da comunidade, sem SSH.
 - **Sem servidor para cuidar.** Você não acessa máquina nenhuma, só a CLI.
 - **Seguro por padrão.** Login pelo GitHub, token por máquina (revogável), e o
   seu agente só enxerga os seus sites.
@@ -50,5 +56,5 @@ Quer que o seu agente faça isso por você? Veja [Conectando seu agente](agentes
 - [Apps Laravel](laravel.md): artisan no site da comunidade (phpcomrapadura.org) sem SSH.
 - [Regras e limites](regras.md): o que pode ir no site, nomes, tamanhos, segurança.
 - [Problemas comuns](problemas.md): o que fazer quando algo dá errado.
-- [O que vem por aí](roadmap.md): aprovações, domínio próprio, restauração e mais.
+- [O que vem por aí](roadmap.md): o que chegou há pouco e o que ainda falta.
 - [Referência da CLI](../cli/rapadura.md) (em inglês) e [códigos de erro](../errors.md).

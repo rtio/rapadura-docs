@@ -15,7 +15,7 @@ for subsites (with approval).
 
 ## Shipped: artisan on the community site
 
-The PHP com Rapadura site runs on Laravel, and `rapadura artisan` operates
+The PHP Com Rapadura site runs on Laravel, and `rapadura artisan` operates
 it without SSH: inspection, caches and maintenance mode, within a policy and
 with per-app access granted by the owner. See [Laravel apps](laravel.md).
 Deploys keep going through the app's repository.

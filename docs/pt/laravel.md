@@ -1,7 +1,7 @@
 # Apps Laravel
 
 Além dos hotsites e dos sites WordPress, o servidor roda **apps Laravel**.
-O primeiro é o **`suite`**, o site da comunidade PHP com Rapadura, em
+O primeiro é o **`suite`**, o site da comunidade PHP Com Rapadura, em
 <https://phpcomrapadura.org> (o antigo site WordPress continua em
 `legacy.phpcomrapadura.org`, e `novo.phpcomrapadura.org` redireciona para o
 domínio principal).

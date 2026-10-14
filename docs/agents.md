@@ -92,7 +92,7 @@ then `/mcp` to sign in. The access token is an ordinary rapadura token named
   pinned to that site. The application password authenticates as the network
   WordPress user on every site that user can access; selecting a site does
   not limit the credential. Details: [en/wordpress.md](en/wordpress.md).
-- The PHP com Rapadura community site itself is a Laravel app, `suite`, at
+- The PHP Com Rapadura community site itself is a Laravel app, `suite`, at
   https://phpcomrapadura.org (the old WordPress site is at
   legacy.phpcomrapadura.org; novo.phpcomrapadura.org redirects to the apex).
   `list_apps` / `rapadura artisan apps` shows the apps the person may

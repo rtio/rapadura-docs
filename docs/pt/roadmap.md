@@ -15,7 +15,7 @@ dessa trilha: domínio próprio para subsites (com aprovação).
 
 ## Entregue: artisan no site da comunidade
 
-O site do PHP com Rapadura roda em Laravel, e o `rapadura artisan` opera ele
+O site do PHP Com Rapadura roda em Laravel, e o `rapadura artisan` opera ele
 sem SSH: inspeção, caches e modo de manutenção, dentro de uma política e com
 acesso por app liberado pelo owner. Veja [Apps Laravel](laravel.md). O
 deploy continua passando pelo repositório do app.

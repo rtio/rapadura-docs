@@ -1,7 +1,7 @@
 # Laravel apps
 
 Besides hotsites and WordPress sites, the server runs **Laravel apps**. The
-first one is **`suite`**, the PHP com Rapadura community site at
+first one is **`suite`**, the PHP Com Rapadura community site at
 <https://phpcomrapadura.org> (the old WordPress site lives on at
 `legacy.phpcomrapadura.org`, and `novo.phpcomrapadura.org` redirects to the
 apex).

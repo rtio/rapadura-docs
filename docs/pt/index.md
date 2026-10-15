@@ -7,6 +7,17 @@ WordPress na rede de rapadura.net e opera o site Laravel da comunidade,
 phpcomrapadura.org. Foi feito para você usar direto no terminal **ou pelo
 seu agente de IA** (Claude Code, Cursor, Codex, Claude Desktop, claude.ai).
 
+Prefere ver antes? Este filme de três minutos mostra o que você pode pedir ao
+seu agente no rapadura.
+
+<figure class="film" id="filme" style="margin:1.5rem 0">
+<video controls preload="metadata" playsinline width="1920" height="1080" poster="../media/rapadura-pt.jpg" aria-label="rapadura: É só pedir." style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--radius);background:#000">
+<source src="../media/rapadura-pt.mp4" type="video/mp4">
+<track kind="captions" src="../media/rapadura-pt.vtt" srclang="pt-BR" label="Português">
+<a href="../media/rapadura-pt.mp4">Baixe o filme (MP4, 30 MB, 3 min)</a>
+</video>
+</figure>
+
 ## Em três passos
 
 1. **Instale a CLI**

@@ -36,7 +36,8 @@ Tools: `whoami`, `list_zones`, `list_sites`, `show_site`, `create_site`,
 `list_blueprints`, `create_wp_site`, `wp_cli`, `wp_credentials`,
 `wp_reset_password`; Laravel lane: `list_apps`, `artisan`; approvals:
 `request_domain` (asks the owner to map a custom domain to a static site),
-`list_approvals`.
+`list_approvals`; owner only: `usage_stats` (the admin page's usage
+statistics and insights).
 
 ## 3. Hosted MCP (no install)
 

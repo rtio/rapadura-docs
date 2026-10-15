@@ -148,6 +148,7 @@ explica o motivo; o cabeçalho com token continua funcionando.
 | `delete_site` | tira do ar; o agente deve confirmar com você antes |
 | `restore_site` | traz de volta um site apagado |
 | `request_domain`, `list_approvals` | pede ao owner um domínio próprio para um site estático e acompanha o pedido |
+| `usage_stats` | só para o owner: estatísticas de uso e insights, como na página de administração |
 | `site_logs` | últimas linhas do log de acesso |
 | `list_blueprints`, `create_wp_site` | modelos e criação de um site WordPress |
 | `wp_cli` | roda um comando do `wp-cli` no seu site WordPress, dentro da política |

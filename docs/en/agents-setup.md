@@ -105,9 +105,10 @@ stores.
 4. Back in claude.ai, enable the connector in a chat and ask away. Claude
    Desktop shows the same connectors once you are signed in to claude.ai.
 
-The approval creates a token named `oauth:Claude` that you can see in
-`rapadura admin tokens` and cut off with `rapadura admin revoke-token`;
-disconnecting the connector in claude.ai revokes it too. It renews itself
+The approval creates a token named `oauth:Claude` that you can see, and
+cut off, on your page <https://agents.rapadura.net/me> (the owner also sees
+it in `rapadura admin tokens`); disconnecting the connector in claude.ai
+revokes it too. It renews itself
 for up to 90 days without asking you again. Nothing is granted to the
 connector that your own CLI login could not do, and every action is logged
 under your name.
@@ -141,7 +142,7 @@ token header keeps working.
 
 | tool | purpose |
 |---|---|
-| `whoami` | who is signed in, role, scopes |
+| `whoami` | who is signed in, role, scopes, and your own overview: sites, machines and agents, recent actions and refusals, requests |
 | `list_zones` | available domains, reserved names, limits |
 | `list_sites`, `show_site` | your hotsites and their state |
 | `create_site` | reserve an address without publishing anything |
@@ -169,6 +170,10 @@ the agent will run, are in [Recipes: static sites](recipes-static.md),
 
 ```prompt
 Who am I on rapadura, and which sites do I have? Show each one's address and version.
+```
+
+```prompt
+What did my agents do on rapadura in the last 30 days, was anything refused, and which machines and agents hold a token in my name?
 ```
 
 ```prompt

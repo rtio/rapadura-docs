@@ -30,7 +30,8 @@ directories:
 claude mcp add rapadura -- rapadura mcp
 ```
 
-Tools: `whoami`, `list_zones`, `list_sites`, `show_site`, `create_site`,
+Tools: `whoami` (who is signed in, and their own overview: sites, tokens
+and connectors, recent actions and refusals, requests), `list_zones`, `list_sites`, `show_site`, `create_site`,
 `publish_site` (with `path` or inline `files`), `list_versions`,
 `rollback_site`, `delete_site`, `restore_site`, `site_logs`; WordPress lane:
 `list_blueprints`, `create_wp_site`, `wp_cli`, `wp_credentials`,

@@ -64,6 +64,16 @@ Check who you are to the system:
 rapadura whoami
 ```
 
+### Your page
+
+Everything about your account is on **<https://agents.rapadura.net/me>**:
+sign in with the same GitHub account and see your sites (state, version,
+last publish, domains), every machine and agent that holds a token in your
+name, with a **Revoke** button for each, what your agents did and what the
+policy refused, and the requests you filed with what to do next. Nothing on
+it is about anyone else. The same view from the CLI is
+`rapadura whoami --full`; your agent gets it from the `whoami` tool.
+
 ## 4. Publish
 
 Have a directory with the site's public files and an `index.html` at its
@@ -131,6 +141,8 @@ In CI, or for an agent that cannot open a browser, export `RAPADURA_TOKEN`
 with a valid token instead of using the credentials file. Never commit a
 token, paste it into chat, or write it to a log. A complete GitHub Actions
 example is in [Recipes: static sites](recipes-static.md#publish-on-every-push-github-actions).
+Every machine's token is listed on [your page](#your-page), where you can
+revoke one you no longer use.
 
 ## Next steps
 

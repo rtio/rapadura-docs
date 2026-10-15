@@ -65,6 +65,16 @@ Confira quem você é para o sistema:
 rapadura whoami
 ```
 
+### A sua página
+
+Tudo sobre a sua conta está em **<https://agents.rapadura.net/me>**: entre
+com a mesma conta do GitHub e veja os seus sites (estado, versão, última
+publicação, domínios), cada máquina e agente que tem um token no seu nome,
+com um botão **Revoke** para cada um, o que os seus agentes fizeram e o que
+a política recusou, e os pedidos que você fez com o próximo passo de cada
+um. Nada ali é sobre outra pessoa. A mesma visão pela CLI é
+`rapadura whoami --full`; o seu agente tem a ferramenta `whoami`.
+
 ## 4. Publique
 
 Tenha uma pasta com os arquivos públicos do site e um `index.html` na raiz.
@@ -132,6 +142,8 @@ próprio. Em CI ou em um agente que não pode abrir o navegador, exporte
 `RAPADURA_TOKEN` com um token válido em vez de usar o arquivo de credenciais.
 Nunca coloque o token em repositório, chat ou log. Um exemplo completo com
 GitHub Actions está em [Receitas: sites estáticos](receitas-estaticos.md#publicar-a-cada-push-github-actions).
+O token de cada máquina aparece na [sua página](#a-sua-pagina), onde você
+pode revogar um que não usa mais.
 
 ## Próximos passos
 

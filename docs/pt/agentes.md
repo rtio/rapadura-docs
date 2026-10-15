@@ -104,9 +104,10 @@ jeito que o claude.ai funciona) ou com o token que o `rapadura login` grava.
    quiser. O Claude Desktop mostra os mesmos conectores quando você está
    logado no claude.ai.
 
-A aprovação cria um token chamado `oauth:Claude`, que aparece em
-`rapadura admin tokens` e pode ser cortado com `rapadura admin revoke-token`;
-desconectar o conector no claude.ai também o revoga. Ele se renova sozinho
+A aprovação cria um token chamado `oauth:Claude`, que aparece, e pode ser
+cortado, na sua página <https://agents.rapadura.net/me> (o owner também o vê
+em `rapadura admin tokens`); desconectar o conector no claude.ai também o
+revoga. Ele se renova sozinho
 por até 90 dias sem perguntar de novo. O conector não ganha nada que o seu
 próprio login da CLI não faça, e cada ação fica registrada no seu nome.
 
@@ -139,7 +140,7 @@ explica o motivo; o cabeçalho com token continua funcionando.
 
 | ferramenta | para quê |
 |---|---|
-| `whoami` | quem está logado, papel, escopos |
+| `whoami` | quem está logado, papel, escopos, e a sua própria visão: sites, máquinas e agentes, ações recentes e recusas, pedidos |
 | `list_zones` | domínios disponíveis, nomes reservados, limites |
 | `list_sites`, `show_site` | seus hotsites e o estado de cada um |
 | `create_site` | reserva um endereço sem publicar nada |
@@ -167,6 +168,10 @@ o agente vai rodar, em [Receitas: sites estáticos](receitas-estaticos.md),
 
 ```prompt
 Quem sou eu no rapadura, e quais sites eu tenho? Mostre o endereço e a versão de cada um.
+```
+
+```prompt
+O que os meus agentes fizeram no rapadura nos últimos 30 dias, algo foi recusado, e quais máquinas e agentes têm um token no meu nome?
 ```
 
 ```prompt

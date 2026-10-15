@@ -37,6 +37,11 @@ email. See [Administration](admin.md#requests-to-join) and
 Since 0.8.0 the same page ends with **usage statistics** and insights, also
 available as `rapadura admin stats`; see [Administration](admin.md#usage).
 
+Since 0.9.0 everyone has a **personal page**, `/me`: their sites, the
+machines and agents holding a token in their name, what their agents did
+and what the policy refused, and their requests; see
+[Getting started](getting-started.md#your-page).
+
 ## Shipped: claude.ai connectors
 
 The hosted MCP endpoint signs people in with OAuth, so claude.ai, Claude

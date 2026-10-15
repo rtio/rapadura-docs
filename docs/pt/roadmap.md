@@ -36,6 +36,11 @@ Telegram e por e-mail. Veja [Administração](admin.md).
 Desde a 0.8.0 a mesma página termina com **estatísticas de uso** e insights,
 também disponíveis como `rapadura admin stats`; veja [Administração](admin.md).
 
+Desde a 0.9.0 todo mundo tem uma **página pessoal**, `/me`: os seus sites,
+as máquinas e agentes com um token no seu nome, o que os seus agentes
+fizeram e o que a política recusou, e os seus pedidos; veja
+[Começando](comecando.md#a-sua-pagina).
+
 ## Entregue: conectores do claude.ai
 
 O MCP hospedado faz login por OAuth, então claude.ai, Claude Desktop e Claude

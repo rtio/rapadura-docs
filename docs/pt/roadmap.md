@@ -33,6 +33,9 @@ Desde a 0.7.0 uma entrada com GitHub sem convite abre um **pedido de
 acesso** na mesma página, e o owner é avisado de todo pedido novo no
 Telegram e por e-mail. Veja [Administração](admin.md).
 
+Desde a 0.8.0 a mesma página termina com **estatísticas de uso** e insights,
+também disponíveis como `rapadura admin stats`; veja [Administração](admin.md).
+
 ## Entregue: conectores do claude.ai
 
 O MCP hospedado faz login por OAuth, então claude.ai, Claude Desktop e Claude

@@ -34,6 +34,9 @@ same page, and the owner hears about every new request on Telegram and by
 email. See [Administration](admin.md#requests-to-join) and
 [Notifications](admin.md#notifications).
 
+Since 0.8.0 the same page ends with **usage statistics** and insights, also
+available as `rapadura admin stats`; see [Administration](admin.md#usage).
+
 ## Shipped: claude.ai connectors
 
 The hosted MCP endpoint signs people in with OAuth, so claude.ai, Claude

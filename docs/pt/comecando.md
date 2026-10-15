@@ -7,10 +7,11 @@ o agente usa.
 
 ## 1. Peça um convite
 
-O acesso é por convite. Mande o seu **usuário do GitHub** para o
-administrador, que roda `rapadura admin invite <seu-usuario>` (veja
-[Administração](admin.md)). Sem convite, o `rapadura login` responde
-`not_invited`.
+O acesso é por convite, mas você não precisa pedir à mão: na primeira vez
+que entrar (passo 3), o administrador recebe um pedido para aprovar, e o
+`rapadura login` responde `not_invited` até lá. Depois entre de novo. O
+administrador também pode te convidar antes, com
+`rapadura admin invite <seu-usuario>` (veja [Administração](admin.md)).
 
 ## 2. Instale a CLI
 

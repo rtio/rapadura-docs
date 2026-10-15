@@ -8,7 +8,7 @@ change meaning.
 | <a id="unauthorized"></a>`unauthorized` | 401 | missing, expired or revoked token | `rapadura login` |
 | <a id="forbidden"></a>`forbidden` | 403 | token lacks the scope, or owner role required | use a publish token / ask the owner |
 | <a id="login_unavailable"></a>`login_unavailable` | 503 | GitHub login not enabled on the gateway yet | ask the owner for a token (`RAPADURA_TOKEN`) |
-| <a id="not_invited"></a>`not_invited` | 403 | GitHub user has no invite | owner runs `rapadura admin invite <login>` |
+| <a id="not_invited"></a>`not_invited` | 403 | GitHub user has no invite; the sign-in filed a request to join with the owner | sign in again once the owner approves it (`rapadura admin approve-access <login>`) |
 | <a id="not_found"></a>`not_found` | 404 | no such site, version, token or Laravel app you can see | check `rapadura sites list` / `rapadura artisan apps` |
 | <a id="invalid_request"></a>`invalid_request` | 400 | malformed input | read the message |
 | <a id="invalid_slug"></a>`invalid_slug` | 400 | slug has bad characters, length or `--` | lowercase, digits, single hyphens |

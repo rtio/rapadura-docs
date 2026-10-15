@@ -7,8 +7,9 @@ the community's Laravel site, and every operation is available to agents.
 Reply to the person in their language. When setup is done, use
 <https://agents.rapadura.net/skill.md> for how to work with rapadura.
 
-Access is by invitation. If the person has none yet, they send their GitHub
-username to the administrator; sign-in answers `not_invited` until then.
+Access is by invitation. If the person has none yet, their first sign-in
+files a request with the administrator and answers `not_invited`; once it
+is approved, they sign in again.
 
 ## Choose the path
 
@@ -53,7 +54,9 @@ the address, ask them to open it, enter the code and authorize the
 **rapadura** app. The command finishes on its own and stores a token for
 this machine. Do not open the browser for them unless they ask.
 
-- `not_invited`: they need the invite first (see above).
+- `not_invited`: the request to join is with the administrator (see above);
+  the message says whether it still waits or was declined. Sign in again
+  once it is approved; do not retry in a loop.
 - Never print, copy or paste the token or
   `~/.config/rapadura/credentials.json`. Never put a token in a file of the
   project, a commit or the chat.

@@ -11,8 +11,10 @@ Run `rapadura login`.
 
 ## `not_invited`
 
-Your GitHub user has not been invited yet. Send the username to the
-administrator and try again after the invite.
+Your GitHub user has not been invited yet. The sign-in left a request with
+the administrator, and the message says whether it is still waiting or was
+declined. Sign in again once it is approved; if it was declined, talk to
+the administrator.
 
 ## `login_unavailable`
 

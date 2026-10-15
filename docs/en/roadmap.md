@@ -29,6 +29,11 @@ first one is live: `rapadura domain add` maps a domain you own to a
 [Rules and limits](rules.md#names). Custom domains for WordPress subsites
 are still planned.
 
+Since 0.7.0 an uninvited GitHub sign-in files a **request to join** on the
+same page, and the owner hears about every new request on Telegram and by
+email. See [Administration](admin.md#requests-to-join) and
+[Notifications](admin.md#notifications).
+
 ## Shipped: claude.ai connectors
 
 The hosted MCP endpoint signs people in with OAuth, so claude.ai, Claude

@@ -29,6 +29,10 @@ está no ar: `rapadura domain add` mapeia um domínio seu para um hotsite
 [Regras e limites](regras.md#nomes). Domínio próprio para subsites
 WordPress continua no plano.
 
+Desde a 0.7.0 uma entrada com GitHub sem convite abre um **pedido de
+acesso** na mesma página, e o owner é avisado de todo pedido novo no
+Telegram e por e-mail. Veja [Administração](admin.md).
+
 ## Entregue: conectores do claude.ai
 
 O MCP hospedado faz login por OAuth, então claude.ai, Claude Desktop e Claude

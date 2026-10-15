@@ -11,8 +11,10 @@ Rode `rapadura login`.
 
 ## `not_invited`
 
-Seu usuário do GitHub ainda não foi convidado. Mande o usuário para o
-administrador e tente de novo depois do convite.
+Seu usuário do GitHub ainda não foi convidado. A entrada deixou um pedido
+para o administrador, e a mensagem diz se ele ainda espera ou foi
+recusado. Entre de novo quando for aprovado; se foi recusado, fale com o
+administrador.
 
 ## `login_unavailable`
 

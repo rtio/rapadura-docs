@@ -7,10 +7,11 @@ what the agent uses.
 
 ## 1. Ask for an invite
 
-Access is by invitation. Send your **GitHub username** to the administrator,
-who runs `rapadura admin invite <your-username>` (see
-[Administration](admin.md)). Without an invite, `rapadura login` answers
-`not_invited`.
+Access is by invitation, but you do not have to ask for one by hand: the
+first time you sign in (step 3) the administrator gets a request to approve,
+and `rapadura login` answers `not_invited` until they do. Then sign in
+again. The administrator can also invite you ahead of time with
+`rapadura admin invite <your-username>` (see [Administration](admin.md)).
 
 ## 2. Install the CLI
 

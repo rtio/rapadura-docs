@@ -34,10 +34,26 @@ similares) ou segredos (`.env`, chaves). A mensagem lista cada um. Publique
 só a pasta de saída do build, ou remova os arquivos. Não existe opção para
 forçar.
 
-## `archive_too_large` / `quota_exceeded`
+## `archive_too_large` / `quota_exceeded` / `storage_quota_exceeded`
 
-Passou do tamanho ou do número de sites. `rapadura zones` mostra os limites.
-Reduza, apague um site antigo ou peça mais ao administrador.
+Passou do tamanho, do número de sites ou do seu armazenamento (toda versão
+guardada em disco, somando todos os seus sites, apagados inclusive).
+`rapadura zones` mostra os limites e `rapadura whoami --full` quanto do seu
+armazenamento está em uso. Reduza o build, apague um site antigo e peça ao
+administrador para removê-lo de vez, ou peça mais. Um site apagado continua
+contando até ser removido de vez.
+
+## `disk_space_low`
+
+O disco do servidor chegou ao espaço livre que ele preserva para todo
+mundo; a sua publicação foi recusada antes de qualquer mudança. Tente mais
+tarde. O administrador vê isso no log do gateway; avise se persistir.
+
+## `publish_in_progress`
+
+Outra publicação ou volta do mesmo site ainda está rodando, provavelmente de
+outro terminal ou agente. Espere terminar (`rapadura versions <site>` mostra
+o que foi ao ar) e tente de novo. Os outros sites não são afetados.
 
 ## `publish_failed`
 

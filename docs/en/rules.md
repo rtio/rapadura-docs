@@ -60,11 +60,21 @@ hyphens and dots.
 | size per file | 100 MB |
 | files per site | 20,000 |
 | versions kept | 20 (older ones are pruned; the live version never) |
+| storage per person | 5 GB: every version kept on disk, across all your sites, deleted ones included |
+| free disk the server keeps | 10 GB: a publish that would eat into it is refused, nothing changes |
 
-`rapadura zones` shows the values in force. Need more? Ask the administrator.
+`rapadura zones` shows the values in force; `rapadura whoami --full` and the
+`/me` page show how much of your storage is in use. Need more? Ask the
+administrator.
 
-Taking a site offline keeps its files and its quota slot. The administrator
-must permanently purge it before that slot becomes available for a new site.
+Taking a site offline keeps its files and its quota slot, and its bytes keep
+counting against your storage. The administrator must permanently purge it
+before that slot and those bytes become available again.
+
+The server is shared, so publishing is paced too: one publish or rollback
+at a time per site (a second one is refused with `publish_in_progress`, try
+again when the first is done), and a couple of uploads unpacked at the same
+time server-wide; the rest wait their turn rather than fail.
 
 ## Security and access
 

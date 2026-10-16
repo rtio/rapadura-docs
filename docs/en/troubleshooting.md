@@ -33,10 +33,26 @@ The folder contains a file that cannot go up: server-side code (`.php` and
 similar) or secrets (`.env`, keys). The message lists each one. Publish only
 the build output directory, or remove the files. There is no override.
 
-## `archive_too_large` / `quota_exceeded`
+## `archive_too_large` / `quota_exceeded` / `storage_quota_exceeded`
 
-Over the size limit or the number of sites. `rapadura zones` shows the
-limits. Shrink, delete an old site, or ask the administrator for more.
+Over the size limit, the number of sites, or your storage budget (every
+version kept on disk across all your sites, deleted ones included).
+`rapadura zones` shows the limits and `rapadura whoami --full` how much of
+your storage is in use. Shrink the build, delete an old site and ask the
+administrator to purge it, or ask for more. A deleted site keeps counting
+until it is purged.
+
+## `disk_space_low`
+
+The server's disk is at the free space it keeps for everyone; your publish
+was refused before anything changed. Try again later. The administrator
+sees it in the gateway log; tell them if it persists.
+
+## `publish_in_progress`
+
+Another publish or rollback of the same site is still running, probably
+from another terminal or agent. Wait for it to finish (`rapadura versions
+<site>` shows what went live) and try again. Other sites are not affected.
 
 ## `publish_failed`
 

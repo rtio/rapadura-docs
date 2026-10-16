@@ -60,13 +60,22 @@ hifens e pontos.
 | tamanho por arquivo | 100 MB |
 | arquivos por site | 20.000 |
 | versões guardadas | 20 (as mais antigas são apagadas, a versão no ar nunca) |
+| armazenamento por pessoa | 5 GB: toda versão guardada em disco, somando todos os seus sites, apagados inclusive |
+| disco livre que o servidor preserva | 10 GB: uma publicação que avançaria sobre ele é recusada, nada muda |
 
-`rapadura zones` mostra os valores em vigor. Precisa de mais? Fale com o
-administrador.
+`rapadura zones` mostra os valores em vigor; `rapadura whoami --full` e a
+página `/me` mostram quanto do seu armazenamento está em uso. Precisa de
+mais? Fale com o administrador.
 
-Tirar um site do ar mantém os arquivos e a vaga na cota. O administrador
-precisa removê-lo definitivamente antes de essa vaga ficar disponível para
-um site novo.
+Tirar um site do ar mantém os arquivos e a vaga na cota, e os bytes dele
+continuam contando no seu armazenamento. O administrador precisa removê-lo
+definitivamente antes de essa vaga e esses bytes ficarem disponíveis de novo.
+
+O servidor é compartilhado, então publicar também tem ritmo: uma publicação
+ou volta por vez em cada site (uma segunda é recusada com
+`publish_in_progress`; tente de novo quando a primeira terminar), e só um
+par de uploads é descompactado ao mesmo tempo no servidor inteiro; os
+outros esperam a vez em vez de falhar.
 
 ## Segurança e acesso
 

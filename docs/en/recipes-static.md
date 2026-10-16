@@ -52,6 +52,35 @@ What the server does with that folder:
 Build a one-page hotsite for PHP Sobral 2026 (November 14, Sobral, Ceará) in ./site: intro, schedule, speakers and a sign-up button pointing at https://www.sympla.com.br/. Plain HTML and CSS, no frameworks. Then publish it on rapadura as php-sobral-2026 and tell me the address and the version.
 ```
 
+## The network badge
+
+Every hotsite carries the "Powered by Rapadura Network" badge: rapadura's
+caramel "r" and two lines of text, linking to https://rapadura.net. On
+publish, the gateway appends the badge to the root `index.html`, right
+before `</body>`, and its CSS in a `<style id="rpd-badge">` in the
+`<head>`. Only that page changes, only once, and only when it has `</body>`
+and no `.rpd-badge` element yet; every other file stays byte for byte what
+you sent. The default tone is light. For a dark footer, or to turn the
+automatic badge off, say so in the `<head>`:
+
+```html
+<meta name="rapadura-badge" content="dark">
+<meta name="rapadura-badge" content="off">
+```
+
+The values are `light`, `dark` and `off`; anything else refuses the publish
+saying what is accepted. To place the badge yourself, in your own footer,
+use the snippet below (class `rpd-badge--light` or `rpd-badge--dark`) with
+the network's stylesheet; with it on the page, the gateway adds no other.
+
+```html
+<link rel="stylesheet" href="https://agents.rapadura.net/docs/badge.css">
+<a class="rpd-badge rpd-badge--light" href="https://rapadura.net" target="_blank" rel="noopener">
+  <svg class="rpd-badge__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="15" fill="#e8884a"/><path d="M23 48V18M23 30c0-9 7-12 18-12" fill="none" stroke="#2b1a10" stroke-width="10" stroke-linecap="round"/></svg>
+  <span class="rpd-badge__text"><span class="rpd-badge__eyebrow">Powered by</span><span class="rpd-badge__name">Rapadura Network</span></span>
+</a>
+```
+
 ## With a site generator
 
 Run the build and publish **the output directory**, never the project root.

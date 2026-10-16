@@ -52,6 +52,36 @@ O que o servidor faz com essa pasta:
 Crie um hotsite de uma página para o PHP Sobral 2026 (14 de novembro, Sobral, Ceará) na pasta ./site: apresentação, programação, palestrantes e um botão de inscrição apontando para https://www.sympla.com.br/. HTML e CSS puros, sem frameworks. Depois publique no rapadura como php-sobral-2026 e me diga o endereço e a versão.
 ```
 
+## O selo da rede
+
+Todo hotsite leva o selo "Powered by Rapadura Network": o "r" caramelo do
+rapadura e duas linhas de texto, com link para https://rapadura.net. Ao
+publicar, o gateway acrescenta o selo ao fim do `index.html` da raiz, logo
+antes de `</body>`, e o CSS num `<style id="rpd-badge">` no `<head>`. Só
+essa página muda, só uma vez, e só quando ela tem `</body>` e ainda não traz
+um elemento `.rpd-badge`; os outros arquivos ficam byte a byte como você
+enviou. O tom padrão é claro. Para um rodapé escuro, ou para desligar o
+selo automático, diga no `<head>`:
+
+```html
+<meta name="rapadura-badge" content="dark">
+<meta name="rapadura-badge" content="off">
+```
+
+Os valores são `light`, `dark` e `off`; outro valor recusa a publicação
+dizendo o que aceita. Para colocar o selo onde quiser, no seu próprio
+rodapé, use o trecho abaixo (classe `rpd-badge--light` ou `rpd-badge--dark`)
+com a folha de estilo da rede; com ele na página, o gateway não acrescenta
+outro.
+
+```html
+<link rel="stylesheet" href="https://agents.rapadura.net/docs/badge.css">
+<a class="rpd-badge rpd-badge--light" href="https://rapadura.net" target="_blank" rel="noopener">
+  <svg class="rpd-badge__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="15" fill="#e8884a"/><path d="M23 48V18M23 30c0-9 7-12 18-12" fill="none" stroke="#2b1a10" stroke-width="10" stroke-linecap="round"/></svg>
+  <span class="rpd-badge__text"><span class="rpd-badge__eyebrow">Powered by</span><span class="rpd-badge__name">Rapadura Network</span></span>
+</a>
+```
+
 ## Com um gerador de sites
 
 Rode o build e publique **a pasta de saída**, nunca a raiz do projeto.

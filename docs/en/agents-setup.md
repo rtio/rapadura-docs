@@ -151,6 +151,7 @@ token header keeps working.
 | `delete_site` | take offline; the agent should confirm with you first |
 | `restore_site` | bring a deleted site back online |
 | `request_domain`, `list_approvals` | ask the owner to map a custom domain to a static site, and follow the request |
+| `list_domains`, `remove_domain` | the custom domains attached to a static site, and detaching one at once (no approval; the agent should confirm with you first) |
 | `usage_stats` | owner only: usage statistics and insights, as on the admin page |
 | `site_logs` | last lines of the access log |
 | `list_blueprints`, `create_wp_site` | starter layouts and creating a WordPress site |

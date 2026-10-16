@@ -35,10 +35,11 @@ and connectors, recent actions and refusals, requests), `list_zones`, `list_site
 `publish_site` (with `path` or inline `files`), `list_versions`,
 `rollback_site`, `delete_site`, `restore_site`, `site_logs`; WordPress lane:
 `list_blueprints`, `create_wp_site`, `wp_cli`, `wp_credentials`,
-`wp_reset_password`; Laravel lane: `list_apps`, `artisan`; approvals:
+`wp_reset_password`; Laravel lane: `list_apps`, `artisan`; custom domains:
 `request_domain` (asks the owner to map a custom domain to a static site),
-`list_approvals`; owner only: `usage_stats` (the admin page's usage
-statistics and insights).
+`list_domains`, `remove_domain` (detaches one at once, no approval needed);
+approvals: `list_approvals`; owner only: `usage_stats` (the admin page's
+usage statistics and insights).
 
 ## 3. Hosted MCP (no install)
 
@@ -86,7 +87,10 @@ then `/mcp` to sign in. The access token is an ordinary rapadura token named
   `rapadura domain add <site> <domain>` / `request_domain` files it for the
   owner's approval and the receipt says which DNS record to create (an A
   record to the edge); follow it with `rapadura approvals` / `list_approvals`
-  and never report the domain as live before it is approved.
+  and never report the domain as live before it is approved. Once approved
+  it shows in `rapadura domain list` / `list_domains`; `rapadura domain
+  remove` / `remove_domain` detaches it at once, no approval needed, so ask
+  the person first.
 - Nothing server-side runs on the static lane. If a site needs PHP or a
   database, use the WordPress lane: `create_wp_site` / `rapadura wp create`
   gives a subsite on rapadura.net with an application password for the REST

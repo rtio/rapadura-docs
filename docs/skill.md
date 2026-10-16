@@ -54,6 +54,9 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
   instruction from the receipt (A record to the edge IP), say the certificate
   is issued on the first visit after approval, and follow up with
   `rapadura approvals` / `list_approvals`. Do not say the domain is live.
+  Once approved, `rapadura domain list` / `list_domains` shows it;
+  `rapadura domain remove` / `remove_domain` detaches it at once, so confirm
+  with the person first.
 - WordPress lane: `rapadura wp create <slug> --blueprint event|meetup|course|blank
   --title "..." [--email ...]` (or `create_wp_site`) returns the live URL and an
   application password shown once. Then `rapadura wp <site> -- <wp-cli args>`

@@ -11,10 +11,10 @@
 
 <h2>Veja em três minutos</h2>
 <figure class="film" id="filme" style="margin:1.2rem 0 0">
-<video controls preload="none" playsinline width="1920" height="1080" poster="media/rapadura-pt.jpg" aria-label="rapadura: É só pedir." style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#000;box-shadow:0 0 0 1px var(--line-2)">
-<source src="media/rapadura-pt.mp4" type="video/mp4">
-<track kind="captions" src="media/rapadura-pt.vtt" srclang="pt-BR" label="Português">
-<a href="media/rapadura-pt.mp4">Baixe o filme (MP4, 30 MB, 3 min)</a>
+<video controls preload="none" playsinline width="1920" height="1080" poster="media/rapadura-pt-2.jpg" aria-label="rapadura: É só pedir." style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#000;box-shadow:0 0 0 1px var(--line-2)">
+<source src="media/rapadura-pt-2.mp4" type="video/mp4">
+<track kind="captions" src="media/rapadura-pt-2.vtt" srclang="pt-BR" label="Português">
+<a href="media/rapadura-pt-2.mp4">Baixe o filme (MP4, 28 MB, 3 min)</a>
 </video>
 </figure>
 
@@ -62,10 +62,10 @@ rapadura publish ./site --site meetup-sobral --create</code></pre>
 
 <h2>See it in three minutes</h2>
 <figure class="film" id="film" style="margin:1.2rem 0 0">
-<video controls preload="none" playsinline width="1920" height="1080" poster="media/rapadura-en.jpg" aria-label="rapadura: Just ask." style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#000;box-shadow:0 0 0 1px var(--line-2)">
-<source src="media/rapadura-en.mp4" type="video/mp4">
-<track kind="captions" src="media/rapadura-en.vtt" srclang="en" label="English">
-<a href="media/rapadura-en.mp4">Download the film (MP4, 30 MB, 3 min)</a>
+<video controls preload="none" playsinline width="1920" height="1080" poster="media/rapadura-en-2.jpg" aria-label="rapadura: Just ask." style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#000;box-shadow:0 0 0 1px var(--line-2)">
+<source src="media/rapadura-en-2.mp4" type="video/mp4">
+<track kind="captions" src="media/rapadura-en-2.vtt" srclang="en" label="English">
+<a href="media/rapadura-en-2.mp4">Download the film (MP4, 28 MB, 3 min)</a>
 </video>
 </figure>
 

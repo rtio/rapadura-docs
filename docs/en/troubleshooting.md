@@ -44,20 +44,6 @@ The server refused the configuration or the post-publish check failed. The
 previous version is still live. Try again; if it persists, send the full
 message to the administrator.
 
-## `wp_refused`
-
-The `wp-cli` command stepped outside the policy: it reaches the network,
-another site, another account or a file on the server. The message says why
-and almost always carries a hint. The usual cases:
-
-- `post create file.html` or `media import ./photo.jpg`: the path would be
-  read on the server. Use `--post_content="$(cat file.html)"` and, for
-  images, the REST API or a URL.
-- `user update` to change a password: use `rapadura wp password <site>`.
-- `plugin install`, `theme install`: ask the administrator.
-
-The full list is in [WordPress sites](wordpress.md#what-is-allowed).
-
 ## `artisan_refused`
 
 The artisan command would run code, change the database, the release or the
@@ -77,11 +63,6 @@ The full list is in [Laravel apps](laravel.md#what-is-allowed).
 
 You have no access to that app, or it does not exist (the answer is the
 same). `rapadura artisan apps` lists yours; access is granted by the owner.
-
-## The menu I created in WordPress does not show up
-
-The network's theme is a block theme and does not use `wp menu` menus.
-Create a `wp_navigation` post; see [Recipes: WordPress](recipes-wordpress.md#5-top-menu).
 
 ## The site does not open over HTTPS right after publishing
 
@@ -104,6 +85,5 @@ MCP can.
 ## I want a site back after deleting it
 
 While its files are kept, `rapadura sites restore <name>` brings it back
-with the version that was live (WordPress sites come back with all their
-content). If the answer is `not_found`, it was removed for good; ask the
-administrator.
+with the version that was live. If the answer is `not_found`, it was removed
+for good; ask the administrator.

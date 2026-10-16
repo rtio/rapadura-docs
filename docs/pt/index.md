@@ -2,9 +2,8 @@
 
 O **rapadura** publica hotsites estáticos em endereços como
 `https://meetup-sobral.rapadura.net` ou `https://php-sobral-2026.phpcomrapadura.org`,
-e cuida deles depois: versões, volta de versão, logs. Também cria sites
-WordPress na rede de rapadura.net e opera o site Laravel da comunidade,
-phpcomrapadura.org. Foi feito para você usar direto no terminal **ou pelo
+e cuida deles depois: versões, volta de versão, logs. Também opera o site
+Laravel da comunidade, phpcomrapadura.org. Foi feito para você usar direto no terminal **ou pelo
 seu agente de IA** (Claude Code, Cursor, Codex, Claude Desktop, claude.ai).
 
 Prefere ver antes? Este filme de três minutos mostra o que você pode pedir ao
@@ -49,8 +48,7 @@ Quer que o seu agente faça isso por você? Veja [Conectando seu agente](agentes
   próprio; voltar é um comando, e trazer de volta um site apagado também.
 - **O domínio do seu evento**, como `www.meuevento.com.br`, ligado a um
   hotsite depois da aprovação do owner.
-- **WordPress quando você quer um editor**, com `wp-cli` e API REST para o
-  seu agente, e **`artisan`** no site da comunidade, sem SSH.
+- **`artisan` no site da comunidade**, pelo seu agente, sem SSH.
 - **Sem servidor para cuidar.** Você não acessa máquina nenhuma, só a CLI.
 - **Seguro por padrão.** Login pelo GitHub, token por máquina (revogável), e o
   seu agente só enxerga os seus sites.
@@ -62,8 +60,6 @@ Quer que o seu agente faça isso por você? Veja [Conectando seu agente](agentes
 - [Começando](comecando.md): instalar, entrar, publicar, atualizar, voltar versão.
 - [Conectando seu agente](agentes.md): Claude Code, Cursor, Codex e MCP hospedado.
 - [Receitas: sites estáticos](receitas-estaticos.md): HTML puro, Astro e outros geradores, redirecionamentos, GitHub Actions.
-- [Sites WordPress](wordpress.md): subsites no multisite de rapadura.net, API REST e wp-cli pelo agente.
-- [Receitas: WordPress](receitas-wordpress.md): conteúdo, menu, rodapé, imagens e co-organizador, passo a passo.
 - [Apps Laravel](laravel.md): artisan no site da comunidade (phpcomrapadura.org) sem SSH.
 - [Regras e limites](regras.md): o que pode ir no site, nomes, tamanhos, segurança.
 - [Problemas comuns](problemas.md): o que fazer quando algo dá errado.

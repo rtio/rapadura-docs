@@ -148,5 +148,4 @@ pode revogar um que não usa mais.
 ## Próximos passos
 
 - [Receitas: sites estáticos](receitas-estaticos.md): HTML puro, geradores, redirecionamentos, CI.
-- [Receitas: WordPress](receitas-wordpress.md): um site de evento completo pelo `wp-cli` e pela API REST.
 - [Conectando seu agente](agentes.md): para pedir tudo isso em português.

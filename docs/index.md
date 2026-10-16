@@ -1,7 +1,7 @@
 <section class="l l-pt" lang="pt-BR">
 <div class="hero">
 <h1>Peça ao seu agente. O site vai ao ar.</h1>
-<p class="lede">O rapadura hospeda os hotsites, os sites WordPress e o site da comunidade PHP Com Rapadura. Você pede ao agente de IA que já usa; ele publica, guarda cada versão e devolve o endereço com HTTPS.</p>
+<p class="lede">O rapadura hospeda os hotsites e o site da comunidade PHP Com Rapadura. Você pede ao agente de IA que já usa; ele publica, guarda cada versão e devolve o endereço com HTTPS.</p>
 <figure class="prompt hero-prompt">
 <figcaption>Cole no seu agente para começar</figcaption>
 <pre><code class="prompt-text">Configure o rapadura para mim seguindo https://agents.rapadura.net/docs/setup.md. Instale a CLI se este ambiente permitir, me ajude a entrar com o GitHub e conecte o rapadura a este agente. No fim, me diga quem eu sou no rapadura e quais sites eu tenho.</code></pre>
@@ -33,12 +33,6 @@
 <p><a href="pt/receitas-estaticos.html">Receitas: sites estáticos</a></p>
 </div>
 <div>
-<h3>Um site WordPress</h3>
-<p>Um subsite na rede de rapadura.net, já com páginas, menu e rodapé. O agente edita pelo <code>wp-cli</code> ou pela API REST, só no seu site.</p>
-<p class="ask">“Crie um site WordPress para o meetup de novembro com o blueprint meetup e preencha a página inicial.”</p>
-<p><a href="pt/receitas-wordpress.html">Receitas: WordPress</a></p>
-</div>
-<div>
 <h3>O site da comunidade</h3>
 <p>O phpcomrapadura.org roda em Laravel. Quem tem acesso inspeciona, limpa caches e liga o modo de manutenção pelo <code>artisan</code>, sem SSH.</p>
 <p class="ask">“O phpcomrapadura.org está saudável? Tem alguma migration pendente?”</p>
@@ -58,7 +52,7 @@ rapadura publish ./site --site meetup-sobral --create</code></pre>
 <section class="l l-en" lang="en">
 <div class="hero">
 <h1>Ask your agent. The site goes live.</h1>
-<p class="lede">rapadura hosts the hotsites, the WordPress sites and the community site of PHP Com Rapadura. You ask the AI agent you already use; it publishes, keeps every version and hands you the HTTPS address.</p>
+<p class="lede">rapadura hosts the hotsites and the community site of PHP Com Rapadura. You ask the AI agent you already use; it publishes, keeps every version and hands you the HTTPS address.</p>
 <figure class="prompt hero-prompt">
 <figcaption>Paste this into your agent to start</figcaption>
 <pre><code class="prompt-text">Set up rapadura for me by following https://agents.rapadura.net/docs/setup.md. Install the CLI if this environment allows it, help me sign in with GitHub and connect rapadura to this agent. When you are done, tell me who I am on rapadura and which sites I have.</code></pre>
@@ -88,12 +82,6 @@ rapadura publish ./site --site meetup-sobral --create</code></pre>
 <p>Plain HTML or any generator's output, at <code>name.rapadura.net</code> or <code>name.phpcomrapadura.org</code>. Every publish is a version; rolling back is one command.</p>
 <p class="ask">“Build a hotsite for PHP Sobral 2026 and publish it on rapadura as php-sobral-2026.”</p>
 <p><a href="en/recipes-static.html">Recipes: static sites</a></p>
-</div>
-<div>
-<h3>A WordPress site</h3>
-<p>A subsite on the rapadura.net network, with pages, menu and footer in place. The agent edits its pages through restricted <code>wp-cli</code> commands or the REST API. REST credentials have access to every site assigned to your WordPress account.</p>
-<p class="ask">“Create a WordPress site for the November meetup with the meetup blueprint and fill in the home page.”</p>
-<p><a href="en/recipes-wordpress.html">Recipes: WordPress</a></p>
 </div>
 <div>
 <h3>The community site</h3>

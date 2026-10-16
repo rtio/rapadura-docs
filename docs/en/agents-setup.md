@@ -154,9 +154,6 @@ token header keeps working.
 | `list_domains`, `remove_domain` | the custom domains attached to a static site, and detaching one at once (no approval; the agent should confirm with you first) |
 | `usage_stats` | owner only: usage statistics and insights, as on the admin page |
 | `site_logs` | last lines of the access log |
-| `list_blueprints`, `create_wp_site` | starter layouts and creating a WordPress site |
-| `wp_cli` | run a `wp-cli` command on your WordPress site, within the policy |
-| `wp_credentials`, `wp_reset_password` | a new application password (REST API) or wp-admin password; the agent should ask first |
 | `list_apps`, `artisan` | the Laravel apps you may operate (the community site is `suite`) and an `artisan` command on one, within the policy |
 
 Every write returns a **receipt** read back from the server: address,
@@ -166,8 +163,8 @@ version, not just "done".
 ## Prompts to try
 
 Once connected, start with one of these. More examples, with the commands
-the agent will run, are in [Recipes: static sites](recipes-static.md),
-[Recipes: WordPress](recipes-wordpress.md) and [Laravel apps](laravel.md#prompts-to-try).
+the agent will run, are in [Recipes: static sites](recipes-static.md)
+and [Laravel apps](laravel.md#prompts-to-try).
 
 ```prompt
 Who am I on rapadura, and which sites do I have? Show each one's address and version.
@@ -179,8 +176,4 @@ What did my agents do on rapadura in the last 30 days, was anything refused, and
 
 ```prompt
 Build a hotsite for the November PHP Sobral meetup (date, venue, topic and a sign-up link), publish it on rapadura as meetup-sobral-nov and tell me the address.
-```
-
-```prompt
-Create a WordPress site on rapadura called meetup-sobral with the meetup blueprint, replace the home page's placeholder text with the next meetup's details and send me the site's link.
 ```

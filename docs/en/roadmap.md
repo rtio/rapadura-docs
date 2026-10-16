@@ -1,17 +1,22 @@
 # What's next
 
 This page exists so you do not look for what is not ready yet. Today rapadura
-has **three lanes: static hotsites, WordPress sites and Laravel apps**
-(see [WordPress sites](wordpress.md) and [Laravel apps](laravel.md)). Everything on the other pages works now.
+has **two lanes: static hotsites and Laravel apps** (see
+[Laravel apps](laravel.md)). Everything on the other pages works now.
 What is listed here **does not exist yet**; if your agent tries, it gets
 `not_found` or `invalid_request`.
 
-## Shipped: WordPress lane and wp-cli
+## Removed in 0.10.0: the WordPress lane
 
-Subsites from blueprints, an application password for the REST API, and
-policy-filtered `wp-cli` through the agent are live. Documentation is in
-[WordPress sites](wordpress.md). Still missing on this lane: custom domains
-for subsites (with approval).
+rapadura no longer creates WordPress sites. The lane on the rapadura.net
+multisite only ever held sample content, and nobody on the team created a
+site there, so it was retired instead of carried along. Gone with it:
+`rapadura wp` (`create`, `blueprints`, `credentials`, `password`, and
+`rapadura wp <site> -- …`), `rapadura admin wp-account` and
+`rapadura admin wp-plugins`, and the MCP tools `list_blueprints`,
+`create_wp_site`, `wp_cli`, `wp_credentials` and `wp_reset_password`
+(18 tools remain). A project that needs PHP or a database is not a hotsite;
+ask the administrator. The community site keeps its own lane, below.
 
 ## Shipped: artisan on the community site
 
@@ -26,8 +31,7 @@ Operations only the owner may allow stay pending until the owner approves
 them on the `/approvals` page or with `rapadura approvals approve`. The
 first one is live: `rapadura domain add` maps a domain you own to a
 **static** hotsite. See [Administration](admin.md#approvals) and
-[Rules and limits](rules.md#names). Custom domains for WordPress subsites
-are still planned.
+[Rules and limits](rules.md#names).
 
 Since 0.7.0 an uninvited GitHub sign-in files a **request to join** on the
 same page, and the owner hears about every new request on Telegram and by

@@ -19,9 +19,8 @@ list of what is wrong.
 
 **Nothing runs on the server.** `.php`, `.cgi`, `.py`, `.sh` and similar
 files are refused at upload time, and even if one slipped through the server
-answers 404 for them. This is deliberate: hotsites are static. If a project
-needs PHP or a database it belongs on the WordPress lane on the rapadura.net
-multisite. See [WordPress sites](wordpress.md).
+answers 404 for them. This is deliberate: hotsites are static. A project
+that needs PHP or a database is not a hotsite; talk to the administrator.
 
 **Secrets are refused.** `.env`, keys (`.pem`, `.key`, `id_rsa`), `.ssh` and
 `.aws` folders, `wp-config.php` and the like block the whole publish, with

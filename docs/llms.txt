@@ -1,6 +1,6 @@
 # rapadura
 
-> Static hotsite hosting for PHP Com Rapadura, operated through a CLI and MCP tools. Publishes directories to https://<slug>.rapadura.net or https://<slug>.phpcomrapadura.org as immutable versions with one-call rollback. Invite-only GitHub login; per-machine revocable tokens; audit log. The static lane never executes server-side code. A WordPress lane creates subsites on the rapadura.net multisite with an application password for the REST API and a policy-filtered wp-cli passthrough (`rapadura wp <site> -- ...`, MCP tool `wp_cli`). A Laravel lane runs policy-filtered artisan on the Laravel apps on the server, first of all `suite`, the phpcomrapadura.org community site (`rapadura artisan suite -- ...`, MCP tools `list_apps` and `artisan`).
+> Static hotsite hosting for PHP Com Rapadura, operated through a CLI and MCP tools. Publishes directories to https://<slug>.rapadura.net or https://<slug>.phpcomrapadura.org as immutable versions with one-call rollback. Invite-only GitHub login; per-machine revocable tokens; audit log. The static lane never executes server-side code. A Laravel lane runs policy-filtered artisan on the Laravel apps on the server, first of all `suite`, the phpcomrapadura.org community site (`rapadura artisan suite -- ...`, MCP tools `list_apps` and `artisan`).
 
 ## For agents (English)
 - [Setup: install the CLI, sign the person in, connect this agent (start here)](https://agents.rapadura.net/docs/setup.md)
@@ -16,8 +16,6 @@
 - [Rules and limits](https://agents.rapadura.net/docs/en/rules.md)
 - [Troubleshooting](https://agents.rapadura.net/docs/en/troubleshooting.md)
 - [Recipes: static sites (plain HTML, generators, redirects, GitHub Actions)](https://agents.rapadura.net/docs/en/recipes-static.md)
-- [WordPress sites: create, REST API, wp-cli policy](https://agents.rapadura.net/docs/en/wordpress.md)
-- [Recipes: WordPress (content from files, block-theme menu and footer, media, REST, co-organizer, backup)](https://agents.rapadura.net/docs/en/recipes-wordpress.md)
 - [Laravel apps: artisan on the community site, access, artisan policy](https://agents.rapadura.net/docs/en/laravel.md)
 - [What's next](https://agents.rapadura.net/docs/en/roadmap.md)
 
@@ -28,8 +26,6 @@
 - [Regras e limites](https://agents.rapadura.net/docs/pt/regras.md)
 - [Problemas comuns](https://agents.rapadura.net/docs/pt/problemas.md)
 - [Receitas: sites estáticos](https://agents.rapadura.net/docs/pt/receitas-estaticos.md)
-- [Sites WordPress](https://agents.rapadura.net/docs/pt/wordpress.md)
-- [Receitas: WordPress](https://agents.rapadura.net/docs/pt/receitas-wordpress.md)
 - [Apps Laravel](https://agents.rapadura.net/docs/pt/laravel.md)
 - [O que vem por aí](https://agents.rapadura.net/docs/pt/roadmap.md)
 

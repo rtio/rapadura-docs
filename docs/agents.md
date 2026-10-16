@@ -33,9 +33,8 @@ claude mcp add rapadura -- rapadura mcp
 Tools: `whoami` (who is signed in, and their own overview: sites, tokens
 and connectors, recent actions and refusals, requests), `list_zones`, `list_sites`, `show_site`, `create_site`,
 `publish_site` (with `path` or inline `files`), `list_versions`,
-`rollback_site`, `delete_site`, `restore_site`, `site_logs`; WordPress lane:
-`list_blueprints`, `create_wp_site`, `wp_cli`, `wp_credentials`,
-`wp_reset_password`; Laravel lane: `list_apps`, `artisan`; custom domains:
+`rollback_site`, `delete_site`, `restore_site`, `site_logs`; Laravel lane:
+`list_apps`, `artisan`; custom domains:
 `request_domain` (asks the owner to map a custom domain to a static site),
 `list_domains`, `remove_domain` (detaches one at once, no approval needed);
 approvals: `list_approvals`; owner only: `usage_stats` (the admin page's
@@ -91,13 +90,9 @@ then `/mcp` to sign in. The access token is an ordinary rapadura token named
   it shows in `rapadura domain list` / `list_domains`; `rapadura domain
   remove` / `remove_domain` detaches it at once, no approval needed, so ask
   the person first.
-- Nothing server-side runs on the static lane. If a site needs PHP or a
-  database, use the WordPress lane: `create_wp_site` / `rapadura wp create`
-  gives a subsite on rapadura.net with an application password for the REST
-  API, and `wp_cli` / `rapadura wp <site> -- …` runs policy-filtered wp-cli
-  pinned to that site. The application password authenticates as the network
-  WordPress user on every site that user can access; selecting a site does
-  not limit the credential. Details: [en/wordpress.md](en/wordpress.md).
+- Nothing server-side runs on the static lane. A site that needs PHP or a
+  database is not a hotsite; rapadura has no WordPress lane any more
+  (removed in 0.10.0), so say so and point the person to the administrator.
 - The PHP Com Rapadura community site itself is a Laravel app, `suite`, at
   https://phpcomrapadura.org (the old WordPress site is at
   legacy.phpcomrapadura.org; novo.phpcomrapadura.org redirects to the apex).
@@ -110,5 +105,4 @@ then `/mcp` to sign in. The access token is an ordinary rapadura token named
   code changes go through the app's repository, whose merges deploy
   themselves. Ask before `down`: it takes the site offline for everyone.
   Details: [en/laravel.md](en/laravel.md).
-- Worked examples with real output: [en/recipes-static.md](en/recipes-static.md)
-  and [en/recipes-wordpress.md](en/recipes-wordpress.md).
+- Worked examples with real output: [en/recipes-static.md](en/recipes-static.md).

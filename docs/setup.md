@@ -2,8 +2,8 @@
 
 You are setting up rapadura for the person you are working with. rapadura
 hosts PHP Com Rapadura's hotsites (`<name>.rapadura.net`,
-`<name>.phpcomrapadura.org`), WordPress sites on the rapadura.net network and
-the community's Laravel site, and every operation is available to agents.
+`<name>.phpcomrapadura.org`) and operates the community's Laravel site, and
+every operation is available to agents.
 Reply to the person in their language. When setup is done, use
 <https://agents.rapadura.net/skill.md> for how to work with rapadura.
 
@@ -136,9 +136,8 @@ Run `rapadura whoami` and `rapadura sites list` (or the `whoami` and
 - who they are signed in as, and their role;
 - which sites they have, with addresses, or that they have none yet;
 - what they can ask next, for example "publish this folder as a hotsite
-  called meetup-sobral", "create a WordPress site with the event blueprint",
-  "show me the versions of my site".
+  called meetup-sobral", "show me the versions of my site", "is the
+  community site healthy?".
 
 Worked examples, with the commands and their real output:
-<https://agents.rapadura.net/docs/en/recipes-static.md> and
-<https://agents.rapadura.net/docs/en/recipes-wordpress.md>.
+<https://agents.rapadura.net/docs/en/recipes-static.md>.

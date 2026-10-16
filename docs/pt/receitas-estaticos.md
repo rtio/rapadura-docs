@@ -202,7 +202,7 @@ Request #2 (domain.add www.phpsobral.com.br → php-sobral-2026.rapadura.net) is
 Acompanhe com `rapadura approvals`; depois de aprovado,
 `rapadura domain list php-sobral-2026` mostra o domínio.
 `rapadura domain remove` desliga sem precisar de aprovação. As regras
-(nomes recusados, sites WordPress) estão em [Regras e limites](regras.md#nomes).
+(nomes recusados) estão em [Regras e limites](regras.md#nomes).
 
 ```prompt
 Peça ao rapadura para ligar www.phpsobral.com.br ao hotsite php-sobral-2026, me diga exatamente qual registro de DNS eu preciso criar e como acompanho o pedido.

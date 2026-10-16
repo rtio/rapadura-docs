@@ -2,9 +2,8 @@
 
 **rapadura** publishes static hotsites to addresses like
 `https://meetup-sobral.rapadura.net` or `https://php-sobral-2026.phpcomrapadura.org`
-and looks after them afterwards: versions, rollback, logs. It also creates
-WordPress sites on the rapadura.net network and operates the community's
-Laravel site, phpcomrapadura.org. It is built to be used from the terminal
+and looks after them afterwards: versions, rollback, logs. It also operates
+the community's Laravel site, phpcomrapadura.org. It is built to be used from the terminal
 **or by your AI agent** (Claude Code, Cursor, Codex, Claude Desktop,
 claude.ai).
 
@@ -50,8 +49,7 @@ Want your agent to do it for you? See [Connecting your agent](agents-setup.md).
   rolling back is one command, and so is bringing back a deleted site.
 - **Your event's domain**, like `www.myevent.com.br`, mapped to a hotsite
   once the owner approves.
-- **WordPress when you want an editor**, with `wp-cli` and the REST API for
-  your agent, and **`artisan`** on the community site, without SSH.
+- **`artisan` on the community site**, through your agent, without SSH.
 - **No server to look after.** You never touch a machine, only the CLI.
 - **Secure by default.** GitHub login, one revocable token per machine, and
   your agent only sees your own sites.
@@ -63,8 +61,6 @@ Want your agent to do it for you? See [Connecting your agent](agents-setup.md).
 - [Getting started](getting-started.md): install, sign in, publish, update, roll back.
 - [Connecting your agent](agents-setup.md): Claude Code, Cursor, Codex and hosted MCP.
 - [Recipes: static sites](recipes-static.md): plain HTML, Astro and other generators, redirects, GitHub Actions.
-- [WordPress sites](wordpress.md): subsites on the rapadura.net multisite, REST API and wp-cli through the agent.
-- [Recipes: WordPress](recipes-wordpress.md): content, menu, footer, images and a co-organizer, step by step.
 - [Laravel apps](laravel.md): artisan on the community site (phpcomrapadura.org) without SSH.
 - [Rules and limits](rules.md): what can go in a site, names, sizes, security.
 - [Troubleshooting](troubleshooting.md): what to do when something fails.

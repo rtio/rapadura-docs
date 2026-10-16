@@ -1,13 +1,13 @@
 # Apps Laravel
 
-Além dos hotsites e dos sites WordPress, o servidor roda **apps Laravel**.
+Além dos hotsites, o servidor roda **apps Laravel**.
 O primeiro é o **`suite`**, o site da comunidade PHP Com Rapadura, em
 <https://phpcomrapadura.org> (o antigo site WordPress continua em
 `legacy.phpcomrapadura.org`, e `novo.phpcomrapadura.org` redireciona para o
 domínio principal).
 
-O `rapadura artisan` dá a você e ao seu agente o `artisan` do app, do mesmo
-jeito que o `rapadura wp` dá o `wp-cli`: sem SSH, sem senha do servidor, com
+O `rapadura artisan` dá a você e ao seu agente o `artisan` do app: sem SSH,
+sem senha do servidor, com
 uma política que deixa inspecionar e operar o app sem mexer no código, no
 banco ou nos segredos dele, e com cada comando no log de auditoria.
 

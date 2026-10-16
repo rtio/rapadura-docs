@@ -20,8 +20,6 @@ change meaning.
 | <a id="archive_invalid"></a>`archive_invalid` | 400 | not a zip, unsafe paths, symlinks, or empty | rebuild the archive |
 | <a id="archive_too_large"></a>`archive_too_large` | 413 | over the size limit | `rapadura zones` shows limits |
 | <a id="publish_failed"></a>`publish_failed` | 500 | nginx refused the config or verification failed; previous version kept | read the message, retry, or report to the owner |
-| <a id="wp_refused"></a>`wp_refused` | 403 | the wp-cli command or flag is outside the staff policy | use a supported command; ask the owner for operations outside the gateway policy |
-| <a id="wp_unavailable"></a>`wp_unavailable` | 503 | the WordPress lane is not enabled on this gateway | ask the owner |
 | <a id="artisan_refused"></a>`artisan_refused` | 403 | the artisan command or flag is outside the policy | read the message and hint; the list is in [Laravel apps](en/laravel.md#what-is-allowed) |
 | <a id="artisan_unavailable"></a>`artisan_unavailable` | 503 | the Laravel lane is not enabled on this gateway, or the server's list of apps cannot be read | ask the owner |
 | <a id="rate_limited"></a>`rate_limited` | 429 | too many requests on one token, or too many failed sign-ins from one address | wait the seconds in the `Retry-After` header (the hint says it too) |

@@ -147,5 +147,4 @@ revoke one you no longer use.
 ## Next steps
 
 - [Recipes: static sites](recipes-static.md): plain HTML, generators, redirects, CI.
-- [Recipes: WordPress](recipes-wordpress.md): a complete event site through `wp-cli` and the REST API.
 - [Connecting your agent](agents-setup.md): to ask for all of this in plain language.

@@ -45,20 +45,6 @@ O servidor recusou a configuração ou a verificação pós-publicação falhou.
 A versão anterior continua no ar. Tente de novo; se persistir, mande a
 mensagem completa ao administrador.
 
-## `wp_refused`
-
-O comando do `wp-cli` saiu da política: alcança a rede, outro site, outra
-conta ou um arquivo no servidor. A mensagem diz o motivo e quase sempre traz
-a dica. Os casos mais comuns:
-
-- `post create arquivo.html` ou `media import ./foto.jpg`: o caminho seria
-  lido no servidor. Use `--post_content="$(cat arquivo.html)"` e, para
-  imagens, a API REST ou uma URL.
-- `user update` para trocar senha: use `rapadura wp password <site>`.
-- `plugin install`, `theme install`: peça ao administrador.
-
-A lista completa está em [Sites WordPress](wordpress.md#o-que-e-permitido).
-
 ## `artisan_refused`
 
 O comando do artisan rodaria código, mexeria no banco, na versão ou nos
@@ -77,11 +63,6 @@ A lista completa está em [Apps Laravel](laravel.md#o-que-e-permitido).
 
 Você não tem acesso a esse app, ou ele não existe (a resposta é a mesma).
 `rapadura artisan apps` lista os seus; quem libera acesso é o owner.
-
-## O menu que criei no WordPress não aparece
-
-O tema da rede é de blocos e não usa os menus do `wp menu`. Crie um post
-`wp_navigation`; veja [Receitas: WordPress](receitas-wordpress.md#5-menu-do-topo).
 
 ## O site não abre em HTTPS logo depois de publicar
 
@@ -104,6 +85,5 @@ funcionar antes de o MCP funcionar.
 ## Quero o site de volta depois de apagar
 
 Enquanto os arquivos estiverem guardados, `rapadura sites restore <nome>`
-traz o site de volta com a versão que estava no ar (sites WordPress voltam
-com todo o conteúdo). Se a resposta for `not_found`, ele foi removido de vez;
-fale com o administrador.
+traz o site de volta com a versão que estava no ar. Se a resposta for
+`not_found`, ele foi removido de vez; fale com o administrador.

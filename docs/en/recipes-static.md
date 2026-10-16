@@ -199,7 +199,7 @@ Request #2 (domain.add www.phpsobral.com.br → php-sobral-2026.rapadura.net) is
 
 Follow it with `rapadura approvals`; once approved, `rapadura domain list
 php-sobral-2026` shows the domain. `rapadura domain remove` detaches it with
-no approval. The rules (which names are refused, WordPress sites) are in
+no approval. The rules (which names are refused) are in
 [Rules and limits](rules.md#names).
 
 ```prompt

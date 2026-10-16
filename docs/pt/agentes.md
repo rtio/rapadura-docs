@@ -152,9 +152,6 @@ explica o motivo; o cabeçalho com token continua funcionando.
 | `list_domains`, `remove_domain` | os domínios próprios ligados a um site estático, e desligar um na hora (sem aprovação; o agente deve confirmar com você antes) |
 | `usage_stats` | só para o owner: estatísticas de uso e insights, como na página de administração |
 | `site_logs` | últimas linhas do log de acesso |
-| `list_blueprints`, `create_wp_site` | modelos e criação de um site WordPress |
-| `wp_cli` | roda um comando do `wp-cli` no seu site WordPress, dentro da política |
-| `wp_credentials`, `wp_reset_password` | nova senha de aplicativo (API REST) ou do wp-admin; o agente deve pedir antes |
 | `list_apps`, `artisan` | os apps Laravel que você pode operar (o site da comunidade é o `suite`) e um comando do `artisan` em um deles, dentro da política |
 
 Toda escrita devolve um **recibo** lido de volta do servidor: endereço,
@@ -164,8 +161,8 @@ versão, não só "pronto".
 ## Prompts para testar
 
 Depois de conectar, comece por um destes. Mais exemplos, com os comandos que
-o agente vai rodar, em [Receitas: sites estáticos](receitas-estaticos.md),
-[Receitas: WordPress](receitas-wordpress.md) e [Apps Laravel](laravel.md#prompts-para-testar).
+o agente vai rodar, em [Receitas: sites estáticos](receitas-estaticos.md)
+e [Apps Laravel](laravel.md#prompts-para-testar).
 
 ```prompt
 Quem sou eu no rapadura, e quais sites eu tenho? Mostre o endereço e a versão de cada um.
@@ -177,8 +174,4 @@ O que os meus agentes fizeram no rapadura nos últimos 30 dias, algo foi recusad
 
 ```prompt
 Crie um hotsite para o meetup PHP Sobral de novembro (data, local, tema e um link de inscrição), publique no rapadura como meetup-sobral-nov e me diga o endereço.
-```
-
-```prompt
-Crie um site WordPress no rapadura chamado meetup-sobral com o blueprint meetup, troque o texto de exemplo da página inicial pelos dados do próximo encontro e me mande o link do site.
 ```

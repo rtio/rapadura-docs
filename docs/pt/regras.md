@@ -19,9 +19,8 @@ lista do que está errado.
 
 **Nada roda no servidor.** Arquivos `.php`, `.cgi`, `.py`, `.sh` e similares
 são recusados na hora do upload, e mesmo que um passasse, o servidor responde
-404 para eles. Isso é de propósito: hotsites são estáticos. Se o projeto
-precisa de PHP ou banco, ele pertence à trilha de WordPress no multisite de rapadura.net. Veja
-[Sites WordPress](wordpress.md).
+404 para eles. Isso é de propósito: hotsites são estáticos. Um projeto que
+precisa de PHP ou banco não é um hotsite; fale com o administrador.
 
 **Segredos são recusados.** `.env`, chaves (`.pem`, `.key`, `id_rsa`), pastas
 `.ssh`/`.aws`, `wp-config.php` e parecidos barram a publicação inteira, com a

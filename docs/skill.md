@@ -1,6 +1,6 @@
 ---
 name: rapadura
-description: Publish and manage static hotsites on rapadura.net / phpcomrapadura.org and WordPress subsites on rapadura.net, and operate the Laravel community site (phpcomrapadura.org) with artisan, through the rapadura CLI or MCP tools. Use when asked to publish, host, update, roll back or inspect a hotsite, landing page, event page or WordPress site for PHP Com Rapadura, or to inspect, clear caches of or put into maintenance the community site.
+description: Publish and manage static hotsites on rapadura.net / phpcomrapadura.org, and operate the Laravel community site (phpcomrapadura.org) with artisan, through the rapadura CLI or MCP tools. Use when asked to publish, host, update, roll back or inspect a hotsite, landing page or event page for PHP Com Rapadura, or to inspect, clear caches of or put into maintenance the community site.
 ---
 
 # rapadura
@@ -57,41 +57,15 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
   Once approved, `rapadura domain list` / `list_domains` shows it;
   `rapadura domain remove` / `remove_domain` detaches it at once, so confirm
   with the person first.
-- WordPress lane: `rapadura wp create <slug> --blueprint event|meetup|course|blank
-  --title "..." [--email ...]` (or `create_wp_site`) returns the live URL and an
-  application password shown once. Then `rapadura wp <site> -- <wp-cli args>`
-  (or `wp_cli`) for content, pinned to that site; or the REST API with the
-  application password. This credential has the WordPress user's access
-  across the network, not just the requested site. Do not share it with an
-  agent that needs access to only one of that user's sites. WordPress sites
-  have no versions or rollback.
+- A site that needs PHP or a database is not a hotsite: rapadura has no
+  WordPress lane any more (removed in 0.10.0). Say so and point the person
+  to the administrator instead of looking for a workaround.
 - Report from receipts, not from intent. If a call fails, relay `error.code`,
   `error.message` and `error.hint` verbatim.
 - Tokens are secrets. Never print `RAPADURA_TOKEN`, the credentials file, or
   a bootstrap token into chat or logs.
 
-## WordPress in practice
-
-- WP-CLI accepts only validated post/page list/get/create/update, title/tagline
-  options, and installed plugin/theme inspection. Put operands before explicit
-  `--name=value` flags; `--porcelain` is supported for post creation.
-- Send content inline with `--post_content="$(cat page.html)"` (or one string
-  element of the `wp_cli` args). Find a page with
-  `post list --post_type=page --fields=ID,post_name --format=json`, then select
-  the matching slug locally. File inputs and arbitrary query flags are refused.
-- Upload images with the WordPress REST API (`POST /wp-json/wp/v2/media`, basic
-  auth with the application password). Gateway media import is refused.
-- Every non-blank blueprint prepares navigation and a footer and removes the
-  sample post/page through trusted provisioning. Edit navigation and template
-  parts in WordPress's Site Editor; generic gateway commands cannot target them.
-- Plugin/theme mutations, user management, cache operations, exports and
-  search-replace are refused, including for owners. Use wp-admin for supported
-  site content tasks and trusted server administration for network changes.
-- For the person's own account use `rapadura wp password` / `rapadura wp
-  credentials` (or `wp_reset_password` / `wp_credentials`), and ask them first.
-  Application passwords retain the network user's access across assigned sites.
-- Worked examples: https://agents.rapadura.net/docs/en/recipes-wordpress.md
-  and https://agents.rapadura.net/docs/en/recipes-static.md
+Worked examples: https://agents.rapadura.net/docs/en/recipes-static.md
 
 ## The community site (Laravel)
 
@@ -125,5 +99,5 @@ Stable codes: see https://agents.rapadura.net/docs/errors.md. The common ones:
 `unauthorized` → run `rapadura login`; `slug_taken` / `slug_reserved` /
 `invalid_slug` → choose another slug; `archive_forbidden_file` → remove the
 listed files; `publish_failed` → the previous version is still live, retry or
-report; `wp_refused` / `artisan_refused` → the command is outside the policy,
-relay the reason and hint, do not look for a workaround.
+report; `artisan_refused` → the command is outside the policy, relay the
+reason and hint, do not look for a workaround.

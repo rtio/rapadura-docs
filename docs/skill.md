@@ -93,6 +93,30 @@ Worked examples: https://agents.rapadura.net/docs/en/recipes-static.md
   administrator changes `.env`, `config:cache` applies it.
 - Details: https://agents.rapadura.net/docs/en/laravel.md
 
+## Apps (code in a container)
+
+- An app is a site of kind `app`: `rapadura app create <slug> --runtime
+  php8.4|node22 --json` (or `create_app`), then `rapadura publish ./dir
+  --site <slug> --json` (or `publish_site`, with `runtime` when creating).
+  The source is built on the server (composer, npm); `.env`, keys and `.git`
+  are refused; `vendor/` and `node_modules/` are made there. The receipt
+  carries the build and switch times. `apps_unavailable` means the lane is
+  off on this gateway: say so, do not retry.
+- Environment: `rapadura app env list|set|unset <host>` (or `list_app_env`,
+  `set_app_env`, `unset_app_env`). Values are never shown back; listings
+  carry fingerprints. Set configuration (`APP_URL`, `MAIL_HOST`) yourself;
+  for a password or a token, tell the person to run `rapadura app env set
+  <host> KEY` themselves (prompted, not echoed) so the value never enters
+  this conversation. A change redeploys a live app at once.
+- Scheduled commands: `rapadura app cron set <host> <name> "<schedule>" --
+  <command...>` (or `set_app_cron` with the whole list); schedules `hourly`,
+  `daily`, `weekly`, `every Nm` (N ≥ 5), `every Nh`, `daily at HH:MM`. A
+  Laravel app wants `schedule "every 5m" -- php artisan schedule:run`.
+- `rapadura app logs <host>` (or `site_logs`) is what the container printed;
+  `rapadura versions`, `rollback`, `sites delete|restore` work as for a
+  hotsite. Caps are the owner's (`rapadura app caps`).
+- Details: https://agents.rapadura.net/docs/en/apps.md
+
 ## Errors
 
 Stable codes: see https://agents.rapadura.net/docs/errors.md. The common ones:
@@ -100,4 +124,6 @@ Stable codes: see https://agents.rapadura.net/docs/errors.md. The common ones:
 `invalid_slug` → choose another slug; `archive_forbidden_file` → remove the
 listed files; `publish_failed` → the previous version is still live, retry or
 report; `artisan_refused` → the command is outside the policy, relay the
-reason and hint, do not look for a workaround.
+reason and hint, do not look for a workaround; `apps_unavailable` → the apps
+lane is off on this gateway, tell the person; `app_build_busy` → another
+build is running, try again in a few minutes.

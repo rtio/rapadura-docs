@@ -61,6 +61,7 @@ Quer que o seu agente faça isso por você? Veja [Conectando seu agente](agentes
 - [Conectando seu agente](agentes.md): Claude Code, Cursor, Codex e MCP hospedado.
 - [Receitas: sites estáticos](receitas-estaticos.md): HTML puro, Astro e outros geradores, redirecionamentos, GitHub Actions.
 - [Apps Laravel](laravel.md): artisan no site da comunidade (phpcomrapadura.org) sem SSH.
+- [Apps](apps.md): seu próprio app PHP, Laravel ou Node num contêiner só dele, publicado como um hotsite.
 - [Regras e limites](regras.md): o que pode ir no site, nomes, tamanhos, segurança.
 - [Problemas comuns](problemas.md): o que fazer quando algo dá errado.
 - [O que vem por aí](roadmap.md): o que chegou há pouco e o que ainda falta.

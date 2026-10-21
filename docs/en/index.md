@@ -62,6 +62,7 @@ Want your agent to do it for you? See [Connecting your agent](agents-setup.md).
 - [Connecting your agent](agents-setup.md): Claude Code, Cursor, Codex and hosted MCP.
 - [Recipes: static sites](recipes-static.md): plain HTML, Astro and other generators, redirects, GitHub Actions.
 - [Laravel apps](laravel.md): artisan on the community site (phpcomrapadura.org) without SSH.
+- [Apps](apps.md): your own PHP, Laravel or Node app in a container of its own, published like a hotsite.
 - [Rules and limits](rules.md): what can go in a site, names, sizes, security.
 - [Troubleshooting](troubleshooting.md): what to do when something fails.
 - [What's next](roadmap.md): what shipped recently and what is still missing.

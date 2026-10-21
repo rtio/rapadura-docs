@@ -25,6 +25,9 @@ change meaning.
 | <a id="publish_failed"></a>`publish_failed` | 500 | nginx refused the config or verification failed; previous version kept | read the message, retry, or report to the owner |
 | <a id="artisan_refused"></a>`artisan_refused` | 403 | the artisan command or flag is outside the policy | read the message and hint; the list is in [Laravel apps](en/laravel.md#what-is-allowed) |
 | <a id="artisan_unavailable"></a>`artisan_unavailable` | 503 | the Laravel lane is not enabled on this gateway, or the server's list of apps cannot be read | ask the owner |
+| <a id="apps_unavailable"></a>`apps_unavailable` | 503 | the apps lane is off on this gateway (no tenants VM named) | ask the owner; hotsites work as before |
+| <a id="app_env_unavailable"></a>`app_env_unavailable` | 503 | the apps lane has no key to seal environment values with, or a stored value no longer decrypts | ask the owner (`RAPADURA_APPS_ENV_KEY`); set the key again if it was rotated |
+| <a id="app_build_busy"></a>`app_build_busy` | 503 | the tenants VM's one build slot was taken for the whole wait | try again in a few minutes; nothing was changed |
 | <a id="rate_limited"></a>`rate_limited` | 429 | too many requests on one token, or too many failed sign-ins from one address | wait the seconds in the `Retry-After` header (the hint says it too) |
 | <a id="device_pending"></a>`device_pending` | 202 | login not yet approved | keep polling |
 | <a id="device_denied"></a>`device_denied` | 403 | login denied on GitHub | run login again |

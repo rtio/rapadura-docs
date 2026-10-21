@@ -1,6 +1,6 @@
 # rapadura
 
-> Static hotsite hosting for PHP Com Rapadura, operated through a CLI and MCP tools. Publishes directories to https://<slug>.rapadura.net or https://<slug>.phpcomrapadura.org as immutable versions with one-call rollback. Invite-only GitHub login; per-machine revocable tokens; audit log. The static lane never executes server-side code. A Laravel lane runs policy-filtered artisan on the Laravel apps on the server, first of all `suite`, the phpcomrapadura.org community site (`rapadura artisan suite -- ...`, MCP tools `list_apps` and `artisan`).
+> Static hotsite hosting for PHP Com Rapadura, operated through a CLI and MCP tools. Publishes directories to https://<slug>.rapadura.net or https://<slug>.phpcomrapadura.org as immutable versions with one-call rollback. Invite-only GitHub login; per-machine revocable tokens; audit log. The static lane never executes server-side code. A Laravel lane runs policy-filtered artisan on the Laravel apps on the server, first of all `suite`, the phpcomrapadura.org community site (`rapadura artisan suite -- ...`, MCP tools `list_apps` and `artisan`). An apps lane runs a person's own PHP, Laravel or Node app in a container of its own on the tenants VM, published like a hotsite (`rapadura app create <slug> --runtime php8.4|node22`, `rapadura publish`, `rapadura app env|cron|logs`; MCP tools `create_app`, `set_app_env`, `list_app_env`, `unset_app_env`, `set_app_cron`, `list_app_cron`), when the owner has turned it on.
 
 ## For agents (English)
 - [Setup: install the CLI, sign the person in, connect this agent (start here)](https://agents.rapadura.net/docs/setup.md)
@@ -17,6 +17,7 @@
 - [Troubleshooting](https://agents.rapadura.net/docs/en/troubleshooting.md)
 - [Recipes: static sites (plain HTML, generators, redirects, GitHub Actions)](https://agents.rapadura.net/docs/en/recipes-static.md)
 - [Laravel apps: artisan on the community site, access, artisan policy](https://agents.rapadura.net/docs/en/laravel.md)
+- [Apps: your own PHP, Laravel or Node app in a container (create, publish, env, cron, logs, rollback)](https://agents.rapadura.net/docs/en/apps.md)
 - [What's next](https://agents.rapadura.net/docs/en/roadmap.md)
 
 ## For people (Portuguese)
@@ -27,6 +28,7 @@
 - [Problemas comuns](https://agents.rapadura.net/docs/pt/problemas.md)
 - [Receitas: sites estáticos](https://agents.rapadura.net/docs/pt/receitas-estaticos.md)
 - [Apps Laravel](https://agents.rapadura.net/docs/pt/laravel.md)
+- [Apps](https://agents.rapadura.net/docs/pt/apps.md)
 - [O que vem por aí](https://agents.rapadura.net/docs/pt/roadmap.md)
 
 ## Quick start
@@ -34,5 +36,6 @@
 - Login: rapadura login
 - Publish: rapadura publish ./site --site <slug> --create --json
 - Laravel: rapadura artisan apps; rapadura artisan suite -- about --json
+- Apps: rapadura app create agenda --runtime php8.4; rapadura publish ./agenda --site agenda --json; rapadura app env set agenda APP_URL=https://agenda.rapadura.net
 - MCP (local): claude mcp add rapadura -- rapadura mcp
 - MCP (hosted): https://agents.rapadura.net/mcp with Authorization: Bearer <token>

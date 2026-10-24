@@ -98,7 +98,7 @@ sets them and whether the build gets them.
 |---|---|---|
 | for | configuration: `APP_URL`, `MAIL_HOST`, `MAIL_FROM_ADDRESS`, a feature flag | a password, a token, a private key, `APP_KEY`, a URL with a password in it |
 | set by | you or your agent | you only: at a prompt, from a pipe, or on the secret page |
-| listed | with its value | as a fingerprint, never the value, to nobody (the owner included) |
+| listed | with its value | never with the value, to nobody (the owner included): you see a fingerprint, an agent only that it is set |
 | the build step | gets it at the next publish (`VITE_*`, `NEXT_PUBLIC_*`) | never: built files are often public |
 
 ```sh
@@ -141,7 +141,17 @@ at the next `rapadura publish`; the receipt says so.
 
 **The fingerprint** is the first 12 hex digits of the value's SHA-256:
 `printf %s "$value" | sha256sum` tells you whether it is the value you
-meant, and a new fingerprint tells you it changed.
+meant, and a new fingerprint tells you it changed. The CLI and the secret
+page show it to you; an agent's tools do not (they say who set the secret
+and when), since twelve digits of an unsalted hash let someone test
+guesses of a weak password.
+
+**What this does not cover.** Your app's own code reads its environment:
+that is what the environment is for. An agent that can publish code to
+the app can therefore reach its secrets through that code. Secrets keep
+values out of the tools, the API, listings, logs and builds; they do not
+make the code you deploy trustworthy. Read what your agent publishes to
+an app that holds secrets.
 
 **The rules.**
 
@@ -213,4 +223,6 @@ whether the lane is on (`apps.enabled`) and which runtimes exist.
 No tool takes a secret's value, and no tool removes a secret.
 `request_app_secret` takes the name and answers with the secret page's
 link and the command for you to run; once you have, `list_app_env` shows
-the key with its fingerprint.
+the key as a secret with who set it and when. This holds for an older
+`rapadura mcp` too: the gateway treats anything its tools send as a
+variable.

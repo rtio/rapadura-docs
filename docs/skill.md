@@ -110,8 +110,10 @@ Worked examples: https://agents.rapadura.net/docs/en/recipes-static.md
   it, and you never ask them to paste it into this conversation. Call
   `request_app_secret` (host, key) and give them the link it returns (the
   app's secret page, GitHub sign-in) or the command `rapadura app secret
-  set <host> KEY` for their own terminal. Listings show a secret's
-  fingerprint, never its value; the build never gets it.
+  set <host> KEY` for their own terminal. Your listings show that a
+  secret is set, by whom and when, never its value; the build never gets
+  it. Code you publish to the app can read its secrets: never publish
+  code that prints, logs or sends the environment.
   `app_env_looks_secret` means the name or value says secret: ask the
   person, or pass `not_secret` only when the value is truly public (a
   publishable key). `app_env_kind_conflict` means the key is a secret: no

@@ -99,7 +99,7 @@ e se o build recebe.
 |---|---|---|
 | para | configuração: `APP_URL`, `MAIL_HOST`, `MAIL_FROM_ADDRESS`, uma flag | uma senha, um token, uma chave privada, `APP_KEY`, uma URL com senha |
 | quem define | você ou seu agente | só você: num prompt, por pipe, ou na página de segredos |
-| na listagem | com o valor | como impressão digital, nunca o valor, para ninguém (nem o dono) |
+| na listagem | com o valor | nunca com o valor, para ninguém (nem o dono): você vê uma impressão digital, um agente só que ele existe |
 | o build | recebe na próxima publicação (`VITE_*`, `NEXT_PUBLIC_*`) | nunca: arquivos de build costumam ser públicos |
 
 ```sh
@@ -133,7 +133,17 @@ Vite) no próximo `rapadura publish`; o recibo avisa.
 
 **A impressão digital** são os 12 primeiros dígitos hex do SHA-256 do
 valor: `printf %s "$valor" | sha256sum` diz se é o valor que você
-queria, e uma impressão nova diz que ele mudou.
+queria, e uma impressão nova diz que ele mudou. A CLI e a página de
+segredos mostram para você; as ferramentas de um agente não (dizem quem
+definiu o segredo e quando), porque doze dígitos de um hash sem sal
+permitem testar palpites de uma senha fraca.
+
+**O que isso não cobre.** O código do seu app lê o ambiente dele: é para
+isso que o ambiente existe. Um agente que publica código no app pode,
+portanto, chegar aos segredos por esse código. Segredos mantêm valores
+fora das ferramentas, da API, das listagens, dos logs e dos builds; não
+tornam confiável o código que você publica. Leia o que seu agente publica
+num app que tem segredos.
 
 **As regras.**
 
@@ -205,4 +215,6 @@ ligada (`apps.enabled`) e quais runtimes existem.
 Nenhuma ferramenta recebe o valor de um segredo, e nenhuma remove um
 segredo. `request_app_secret` recebe o nome e responde com o link da
 página de segredos e o comando para você rodar; depois disso,
-`list_app_env` mostra a chave com a impressão digital.
+`list_app_env` mostra a chave como segredo, com quem definiu e quando.
+Isso vale também para um `rapadura mcp` mais antigo: o gateway trata
+tudo o que as ferramentas dele mandam como variável.

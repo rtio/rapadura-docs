@@ -27,6 +27,8 @@ change meaning.
 | <a id="artisan_unavailable"></a>`artisan_unavailable` | 503 | the Laravel lane is not enabled on this gateway, or the server's list of apps cannot be read | ask the owner |
 | <a id="apps_unavailable"></a>`apps_unavailable` | 503 | the apps lane is off on this gateway (no tenants VM named) | ask the owner; hotsites work as before |
 | <a id="app_env_unavailable"></a>`app_env_unavailable` | 503 | the apps lane has no key to seal environment values with, or a stored value no longer decrypts | ask the owner (`RAPADURA_APPS_ENV_KEY`); set the key again if it was rotated |
+| <a id="app_env_kind_conflict"></a>`app_env_kind_conflict` | 409 | a variable for a key that is a secret, or an unset that names the other kind (a tool's unset of a secret) | only a person removes a secret: `rapadura app secret unset <host> KEY` or the secret page; then set the variable |
+| <a id="app_env_looks_secret"></a>`app_env_looks_secret` | 400 | a variable whose name has `PASSWORD`, `SECRET`, `TOKEN`… or ends in `KEY`, or whose value is a URL with a password | set it as a secret (`rapadura app secret set`, or `request_app_secret` for an agent); if the value is public, `--not-secret` |
 | <a id="app_build_busy"></a>`app_build_busy` | 503 | the tenants VM's one build slot was taken for the whole wait | try again in a few minutes; nothing was changed |
 | <a id="rate_limited"></a>`rate_limited` | 429 | too many requests on one token, or too many failed sign-ins from one address | wait the seconds in the `Retry-After` header (the hint says it too) |
 | <a id="device_pending"></a>`device_pending` | 202 | login not yet approved | keep polling |

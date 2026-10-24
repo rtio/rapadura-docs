@@ -102,12 +102,20 @@ Worked examples: https://agents.rapadura.net/docs/en/recipes-static.md
   are refused; `vendor/` and `node_modules/` are made there. The receipt
   carries the build and switch times. `apps_unavailable` means the lane is
   off on this gateway: say so, do not retry.
-- Environment: `rapadura app env list|set|unset <host>` (or `list_app_env`,
-  `set_app_env`, `unset_app_env`). Values are never shown back; listings
-  carry fingerprints. Set configuration (`APP_URL`, `MAIL_HOST`) yourself;
-  for a password or a token, tell the person to run `rapadura app env set
-  <host> KEY` themselves (prompted, not echoed) so the value never enters
-  this conversation. A change redeploys a live app at once.
+- Variables and secrets. A variable is configuration that is not secret
+  (`APP_URL`, `MAIL_HOST`, a flag): set it yourself with `rapadura app env
+  set <host> KEY=value` (or `set_app_env`); listings show its value and the
+  build step gets it at the next publish. A secret is a password, a token,
+  a private key, `APP_KEY` or a URL with a password: only the person sets
+  it, and you never ask them to paste it into this conversation. Call
+  `request_app_secret` (host, key) and give them the link it returns (the
+  app's secret page, GitHub sign-in) or the command `rapadura app secret
+  set <host> KEY` for their own terminal. Listings show a secret's
+  fingerprint, never its value; the build never gets it.
+  `app_env_looks_secret` means the name or value says secret: ask the
+  person, or pass `not_secret` only when the value is truly public (a
+  publishable key). `app_env_kind_conflict` means the key is a secret: no
+  tool replaces or removes one. A change redeploys a live app at once.
 - Scheduled commands: `rapadura app cron set <host> <name> "<schedule>" --
   <command...>` (or `set_app_cron` with the whole list); schedules `hourly`,
   `daily`, `weekly`, `every Nm` (N ≥ 5), `every Nh`, `daily at HH:MM`. A

@@ -27,9 +27,10 @@ desligada, todo comando desta página responde `apps_unavailable`.
   capability, nenhum privilégio novo, um user namespace só dele (root lá
   dentro é ninguém aqui fora), uma rede só sua: o app de outra pessoa
   está tão longe quanto outro servidor, e a rede local é inalcançável.
-- **Um ambiente** que você define com `rapadura app env`: selado no
-  armazenamento do gateway, entregue ao servidor a cada deploy, nunca
-  mostrado de volta.
+- **Variáveis e segredos**: configuração que você define com `rapadura
+  app env` (listada com o valor, entregue ao build) e segredos que você
+  define com `rapadura app secret` (nunca mostrados de volta, fora do
+  build). O contêiner recebe os dois como variáveis de ambiente.
 - **Comandos agendados** (`rapadura app cron`), rodados dentro do seu
   contêiner pelos timers do servidor, com pelo menos cinco minutos entre
   eles.
@@ -74,13 +75,13 @@ Laravel recebe, no build, `storage/` e `bootstrap/cache` ligados a `/data`
 `DB_CONNECTION=sqlite` com `DB_DATABASE=/data/database.sqlite` a menos
 que seu ambiente diga outra coisa, `LOG_CHANNEL=stderr` (para o `app logs`
 ter os logs), cache e sessões em arquivo, `QUEUE_CONNECTION=sync`, e `php
-artisan migrate --force` quando `database/migrations` existe (defina
-`RAPADURA_MIGRATE=0` no ambiente para impedir). Defina `APP_KEY` e
-`APP_URL` com `rapadura app env` antes da primeira visita:
+artisan migrate --force` quando `database/migrations` existe (defina a
+variável `RAPADURA_MIGRATE=0` para impedir). Defina `APP_URL` (uma
+variável) e `APP_KEY` (um segredo) antes da primeira visita:
 
 ```sh
 rapadura app env set agenda APP_URL=https://agenda.rapadura.net
-php artisan key:generate --show | sed 's/^/APP_KEY=/' | cut -d= -f2- | rapadura app env set agenda APP_KEY
+php artisan key:generate --show | rapadura app secret set agenda APP_KEY
 ```
 
 ### node22
@@ -88,28 +89,71 @@ php artisan key:generate --show | sed 's/^/APP_KEY=/' | cut -d= -f2- | rapadura 
 `npm start` (ou `node server.js`, `index.js`, `app.js`) com `PORT=8080`,
 `NODE_ENV=production` e `DATA_DIR=/data`. Escute em `process.env.PORT`.
 
-## Ambiente
+## Variáveis e segredos
+
+O ambiente de um app tem dois tipos de chave. Os dois chegam ao
+contêiner como variáveis de ambiente; a diferença é quem vê, quem define
+e se o build recebe.
+
+| | variável | segredo |
+|---|---|---|
+| para | configuração: `APP_URL`, `MAIL_HOST`, `MAIL_FROM_ADDRESS`, uma flag | uma senha, um token, uma chave privada, `APP_KEY`, uma URL com senha |
+| quem define | você ou seu agente | só você: num prompt, por pipe, ou na página de segredos |
+| na listagem | com o valor | como impressão digital, nunca o valor, para ninguém (nem o dono) |
+| o build | recebe na próxima publicação (`VITE_*`, `NEXT_PUBLIC_*`) | nunca: arquivos de build costumam ser públicos |
 
 ```sh
-rapadura app env list agenda
-rapadura app env set agenda MAIL_HOST=smtp.example.org      # configuração, na linha de comando
-rapadura app env set agenda MAIL_PASSWORD                   # um segredo: pedido no terminal, sem eco
-pass show smtp | rapadura app env set agenda MAIL_PASSWORD  # ou por pipe
-rapadura app env unset agenda MAIL_PASSWORD
+rapadura app env set agenda APP_URL=https://agenda.rapadura.net   # uma variável
+rapadura app env set agenda VITE_PUSHER_APP_KEY=4f2a1c --not-secret
+rapadura app env unset agenda APP_URL
+
+rapadura app secret set agenda MAIL_PASSWORD                # pedido no terminal, sem eco
+pass show smtp | rapadura app secret set agenda MAIL_PASSWORD
+rapadura app secret unset agenda MAIL_PASSWORD
+
+rapadura app env list agenda      # todas as chaves: o valor da variável, a impressão do segredo
+rapadura app secret list agenda   # só os segredos, e o endereço da página de segredos
 ```
 
-Cada mudança é selada com uma chave que só o gateway tem, entregue ao
-servidor com o ambiente inteiro, e **aplicada na hora** quando há uma
-versão no ar: a mesma versão roda de novo num contêiner novo com o
-arquivo novo, pela mesma checagem e troca. Ninguém, por comando ou
-ferramenta nenhuma, lê um valor de volta: `env list` mostra quem definiu
-cada chave, quando, e os 12 primeiros dígitos hex do SHA-256 do valor, o
-bastante para conferir "é o que eu colei" com `sha256sum`. Um agente pode
-definir configuração; para uma senha ou um token, rode `env set CHAVE`
-você mesmo, assim o valor nunca entra na conversa do agente.
+**A página de segredos.** `https://agents.rapadura.net/apps/<host>/secrets`
+faz no navegador o que `app secret` faz no terminal: entre com o GitHub,
+informe o nome e o valor, e a página responde com a impressão digital.
+Um agente não consegue usá-la (ele tem um token, não a sua sessão no
+navegador), e é essa a ideia: quando seu agente precisa de um segredo,
+ele chama `request_app_secret` e te dá esse link, com o nome preenchido,
+e o comando da CLI. Cole o valor lá, não na conversa. Sua página `/me`
+tem o link da página de segredos de cada app.
 
-Chaves são `A-Z`, dígitos e `_`; um valor é uma linha de até 4 KiB (um
-certificado vai em base64). No máximo 100 chaves.
+**Aplicado na hora.** Cada mudança é selada no armazenamento do gateway
+(os dois tipos; só o gateway tem a chave) e entregue ao servidor com o
+ambiente inteiro; quando há uma versão no ar, a mesma versão roda de
+novo num contêiner novo com o arquivo novo, pela mesma checagem e troca.
+A mudança de uma variável só chega aos arquivos do build (um bundle do
+Vite) no próximo `rapadura publish`; o recibo avisa.
+
+**A impressão digital** são os 12 primeiros dígitos hex do SHA-256 do
+valor: `printf %s "$valor" | sha256sum` diz se é o valor que você
+queria, e uma impressão nova diz que ele mudou.
+
+**As regras.**
+
+- Uma variável nunca substitui um segredo (`app_env_kind_conflict`):
+  remova o segredo antes (`app secret unset`). Um segredo pode substituir
+  uma variável; o recibo diz que o tipo mudou.
+- Uma variável com cara de segredo é recusada (`app_env_looks_secret`):
+  um nome com `PASSWORD`, `PASS`, `PWD`, `SECRET`, `TOKEN`, `PRIVATE`,
+  `CREDENTIAL(S)` ou `APIKEY` como palavra, ou que termina em `KEY`.
+  Quando o valor é público (uma chave publicável), diga com
+  `--not-secret`. Uma URL com senha é segredo, diga você o que disser.
+- `app env set CHAVE` sem `=valor` é recusado: antes de os segredos terem
+  comando próprio, isso pedia um, e um hábito não pode transformar um
+  segredo numa variável visível.
+- `app secret set CHAVE=valor` é recusado: a linha de comando vai para o
+  histórico do shell, para o `ps` e para a conversa de um agente.
+- `PORT`, `RAPADURA_APP` e `RAPADURA_VERSION` são da plataforma;
+  `RAPADURA_MIGRATE` é seu.
+- Chaves são `A-Z`, dígitos e `_`; um valor é uma linha de até 4 KiB (um
+  certificado vai em base64). No máximo 100 chaves.
 
 ## Comandos agendados
 
@@ -152,8 +196,13 @@ rapadura app caps agenda --memory 1024 --cpus 2 --disk 4096
 ## Agentes
 
 As ferramentas MCP espelham a CLI: `create_app`, `publish_site` (com
-`runtime` ao criar), `list_app_env`, `set_app_env`, `unset_app_env`,
-`list_app_cron`, `set_app_cron`, e as ferramentas de hotsite
-`list_versions`, `rollback_site`, `site_logs`, `delete_site`,
-`restore_site` num app. `list_zones` diz se a pista está ligada
-(`apps.enabled`) e quais runtimes existem.
+`runtime` ao criar), `list_app_env`, `set_app_env` e `unset_app_env`
+(variáveis), `request_app_secret`, `list_app_cron`, `set_app_cron`, e as
+ferramentas de hotsite `list_versions`, `rollback_site`, `site_logs`,
+`delete_site`, `restore_site` num app. `list_zones` diz se a pista está
+ligada (`apps.enabled`) e quais runtimes existem.
+
+Nenhuma ferramenta recebe o valor de um segredo, e nenhuma remove um
+segredo. `request_app_secret` recebe o nome e responde com o link da
+página de segredos e o comando para você rodar; depois disso,
+`list_app_env` mostra a chave com a impressão digital.

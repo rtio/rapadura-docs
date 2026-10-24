@@ -27,8 +27,10 @@ command on this page answers `apps_unavailable`.
   No capabilities, no new privileges, its own user namespace (root inside
   is nobody outside), a network of your own: another tenant's app is as
   far from yours as another server, and the LAN is unreachable.
-- **An environment** you set with `rapadura app env`: sealed in the
-  gateway's store, handed to the server at every deploy, never shown back.
+- **Variables and secrets**: configuration you set with `rapadura app
+  env` (listed with its values, given to the build) and secrets you set
+  with `rapadura app secret` (never shown back, kept out of the build).
+  The container gets both as environment variables.
 - **Scheduled commands** (`rapadura app cron`), run inside your container
   by the server's timers, at least five minutes apart.
 - **Logs**: what your app prints (`rapadura app logs`), from the server's
@@ -72,13 +74,13 @@ into `/data` (the image is read-only), and at start the directories made,
 `DB_CONNECTION=sqlite` with `DB_DATABASE=/data/database.sqlite` unless
 your environment says otherwise, `LOG_CHANNEL=stderr` (so `app logs` has
 them), file cache and sessions, `QUEUE_CONNECTION=sync`, and `php artisan
-migrate --force` when `database/migrations` exists (set
-`RAPADURA_MIGRATE=0` in the environment to stop that). Set `APP_KEY` and
-`APP_URL` with `rapadura app env` before the first visit:
+migrate --force` when `database/migrations` exists (set the variable
+`RAPADURA_MIGRATE=0` to stop that). Set `APP_URL` (a variable) and
+`APP_KEY` (a secret) before the first visit:
 
 ```sh
 rapadura app env set agenda APP_URL=https://agenda.rapadura.net
-php artisan key:generate --show | sed 's/^/APP_KEY=/' | cut -d= -f2- | rapadura app env set agenda APP_KEY
+php artisan key:generate --show | rapadura app secret set agenda APP_KEY
 ```
 
 ### node22
@@ -86,28 +88,80 @@ php artisan key:generate --show | sed 's/^/APP_KEY=/' | cut -d= -f2- | rapadura 
 `npm start` (or `node server.js`, `index.js`, `app.js`) with `PORT=8080`,
 `NODE_ENV=production` and `DATA_DIR=/data`. Listen on `process.env.PORT`.
 
-## Environment
+## Variables and secrets
+
+An app's environment has two kinds of keys. Both reach the running
+container as environment variables; they differ in who sees them, who
+sets them and whether the build gets them.
+
+| | variable | secret |
+|---|---|---|
+| for | configuration: `APP_URL`, `MAIL_HOST`, `MAIL_FROM_ADDRESS`, a feature flag | a password, a token, a private key, `APP_KEY`, a URL with a password in it |
+| set by | you or your agent | you only: at a prompt, from a pipe, or on the secret page |
+| listed | with its value | as a fingerprint, never the value, to nobody (the owner included) |
+| the build step | gets it at the next publish (`VITE_*`, `NEXT_PUBLIC_*`) | never: built files are often public |
 
 ```sh
-rapadura app env list agenda
-rapadura app env set agenda MAIL_HOST=smtp.example.org      # configuration, on the command line
-rapadura app env set agenda MAIL_PASSWORD                   # a secret: prompted, not echoed
-pass show smtp | rapadura app env set agenda MAIL_PASSWORD  # or piped
-rapadura app env unset agenda MAIL_PASSWORD
+rapadura app env set agenda APP_URL=https://agenda.rapadura.net   # a variable
+rapadura app env set agenda VITE_PUSHER_APP_KEY=4f2a1c --not-secret
+rapadura app env unset agenda APP_URL
+
+rapadura app secret set agenda MAIL_PASSWORD                # prompted, not echoed
+pass show smtp | rapadura app secret set agenda MAIL_PASSWORD
+rapadura app secret unset agenda MAIL_PASSWORD
+
+rapadura app env list agenda      # every key: a variable's value, a secret's fingerprint
+rapadura app secret list agenda   # the secrets only, and the secret page's address
 ```
 
-Every change is sealed with a key only the gateway has, handed to the
-server with the whole environment, and **applied at once** when a version
-is live: the same version runs again in a new container with the new
-file, through the same health check and switch. Nobody, through no
-command or tool, reads a value back: `env list` shows who set each key,
-when, and the first 12 hex digits of the value's SHA-256, enough to check
-"is it what I pasted" with `sha256sum`. An agent can set configuration;
-for a password or a token, run `env set KEY` yourself so the value never
-enters the agent's conversation.
+```text
+agenda.rapadura.net: 3 environment keys
+KEY                  KIND      VALUE                        BY     WHEN
+APP_URL              variable  https://agenda.rapadura.net  maria  2026-10-23 14:02
+MAIL_PASSWORD        secret    fingerprint 3f9a1c0b2e4d     maria  2026-10-23 14:05
+VITE_PUSHER_APP_KEY  variable  4f2a1c                       maria  2026-10-23 14:06
+Applied: version 4 was redeployed with this environment.
+```
 
-Keys are `A-Z`, digits and `_`; a value is one line of at most 4 KiB
-(base64 a certificate). At most 100 keys.
+**The secret page.** `https://agents.rapadura.net/apps/<host>/secrets`
+does in the browser what `app secret` does in a terminal: sign in with
+GitHub, give the name and the value, and the page answers with the
+fingerprint. An agent cannot use it (it has a token, not your browser
+session), which is the point: when your agent needs a secret, it calls
+`request_app_secret` and gives you that link, with the name filled in,
+and the CLI command. Paste the value there, not into the conversation.
+Your `/me` page links every app to its secret page.
+
+**Applied at once.** Every change is sealed in the gateway's store (both
+kinds; only the gateway has the key) and handed to the server with the
+whole environment; when a version is live, the same version runs again
+in a new container with the new file, through the same health check and
+switch. A variable's change reaches the built files (a Vite bundle) only
+at the next `rapadura publish`; the receipt says so.
+
+**The fingerprint** is the first 12 hex digits of the value's SHA-256:
+`printf %s "$value" | sha256sum` tells you whether it is the value you
+meant, and a new fingerprint tells you it changed.
+
+**The rules.**
+
+- A variable never replaces a secret (`app_env_kind_conflict`): remove
+  the secret first (`app secret unset`). A secret may replace a variable;
+  the receipt says the kind changed.
+- A variable that looks like a secret is refused (`app_env_looks_secret`):
+  a name with `PASSWORD`, `PASS`, `PWD`, `SECRET`, `TOKEN`, `PRIVATE`,
+  `CREDENTIAL(S)` or `APIKEY` as a word, or one that ends in `KEY`. When
+  the value is public (a publishable key), say so with `--not-secret`. A
+  URL with a password in it is a secret whatever you say.
+- `app env set KEY` without `=value` is refused: before secrets had their
+  own command it prompted for one, and a habit must not turn a secret into
+  a visible variable.
+- `app secret set KEY=value` is refused: the command line lands in your
+  shell history, in `ps` and in an agent's transcript.
+- `PORT`, `RAPADURA_APP` and `RAPADURA_VERSION` are the platform's;
+  `RAPADURA_MIGRATE` is yours.
+- Keys are `A-Z`, digits and `_`; a value is one line of at most 4 KiB
+  (base64 a certificate). At most 100 keys.
 
 ## Scheduled commands
 
@@ -150,8 +204,13 @@ rapadura app caps agenda --memory 1024 --cpus 2 --disk 4096
 ## Agents
 
 The MCP tools mirror the CLI: `create_app`, `publish_site` (with
-`runtime` when creating), `list_app_env`, `set_app_env`, `unset_app_env`,
-`list_app_cron`, `set_app_cron`, and the hotsite tools `list_versions`,
-`rollback_site`, `site_logs`, `delete_site`, `restore_site` on an app.
-`list_zones` says whether the lane is on (`apps.enabled`) and which
-runtimes exist.
+`runtime` when creating), `list_app_env`, `set_app_env` and
+`unset_app_env` (variables), `request_app_secret`, `list_app_cron`,
+`set_app_cron`, and the hotsite tools `list_versions`, `rollback_site`,
+`site_logs`, `delete_site`, `restore_site` on an app. `list_zones` says
+whether the lane is on (`apps.enabled`) and which runtimes exist.
+
+No tool takes a secret's value, and no tool removes a secret.
+`request_app_secret` takes the name and answers with the secret page's
+link and the command for you to run; once you have, `list_app_env` shows
+the key with its fingerprint.

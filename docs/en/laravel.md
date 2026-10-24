@@ -46,7 +46,7 @@ for at most 3 minutes.
 rapadura artisan suite -- about
 rapadura artisan suite -- route:list --path=cfp
 rapadura artisan suite -- migrate:status
-rapadura artisan suite -- db:show --counts
+rapadura artisan suite -- db:table users
 rapadura artisan suite -- config:cache
 rapadura artisan suite -- cache:clear
 rapadura artisan suite -- down --retry=60 --secret=let-me-in
@@ -83,7 +83,7 @@ and `artisan` (`{"app": "suite", "args": ["route:list", "--json"]}`).
 
 | for | commands |
 |---|---|
-| looking at the app | `about`, `env`, `list`, `help`, `inspire`, `route:list`, `migrate:status`, `schedule:list`, `event:list`, `db:show`, `db:table` |
+| looking at the app | `about`, `env`, `list`, `help`, `inspire`, `route:list`, `migrate:status`, `schedule:list`, `event:list`, `db:table` |
 | caches | `optimize`, `optimize:clear`, `config:cache`, `config:clear`, `route:cache`, `route:clear`, `view:cache`, `view:clear`, `event:cache`, `event:clear`, `clear-compiled`, `cache:clear`, `cache:forget` |
 | maintenance mode | `down` (with `--retry=`, `--refresh=`, `--secret=`, `--with-secret` and `--redirect=/a-path-on-the-site`), `up` |
 | housekeeping | `auth:clear-resets`, `sanctum:prune-expired` |
@@ -97,8 +97,8 @@ Always refused, with the reason in the error:
 |---|---|
 | `tinker`, `invoke-serialized-closure` | they run arbitrary PHP |
 | `migrate` and `migrate:*` (except `migrate:status`), `db:seed`, `db:wipe`, `model:prune` | they change the database outside a deploy; deploys run migrations after a dump |
-| `db` | an interactive database shell; `db:show` and `db:table` describe the database |
-| `config:show`, `key:generate`, `env:encrypt`, `env:decrypt` | they read or change secrets (`config:show` prints passwords) |
+| `db` | an interactive database shell; `db:table <table>` describes a table |
+| `config:show`, `db:show`, `key:generate`, `env:encrypt`, `env:decrypt` | they read or change secrets (`config:show` prints passwords; `db:show` prints the connection's host, user and `DB_URL` as it is, a password in it included) |
 | `make:*`, `install:*`, `vendor:publish` and the other `*:publish`, `storage:link`, `schema:dump`, `package:discover` | they write code or files into the release; changes go through the repository |
 | `serve`, `dev`, `queue:*`, `schedule:*` (except `schedule:list`) | long-running processes; the server runs the app, and it has no queue workers or scheduler |
 | `model:show` | it instantiates any class by name |
@@ -120,8 +120,8 @@ too: anything beyond it is done on the server.
   503. With `--secret=<word>`, visiting `https://<host>/<word>` once lets
   your browser through. Every deploy ends with `up`, so a merge to `main`
   brings the site back even if someone put it down by hand.
-- **No secrets in the output.** `about`, `db:show` and `db:table` show
-  drivers, the database name, host, user and table sizes, not passwords.
+- **No secrets in the output.** `about` and `db:table` show drivers,
+  columns, indexes and table sizes, not passwords or connection settings.
 - **Audit.** Every command, refused or not, lands in the audit log as
   `artisan.run`, with the values of `--secret=` and similar flags hidden.
 

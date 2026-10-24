@@ -79,7 +79,7 @@ Worked examples: https://agents.rapadura.net/docs/en/recipes-static.md
 - `rapadura artisan suite -- <artisan args> --json` (or `artisan` with
   `{"app":"suite","args":[...]}`) runs artisan as the app's user, without
   prompts. Allowed: `about`, `env`, `list`, `help`, `route:list`,
-  `migrate:status`, `schedule:list`, `event:list`, `db:show`, `db:table`,
+  `migrate:status`, `schedule:list`, `event:list`, `db:table`,
   `optimize[:clear]`, `config|route|view|event:cache|clear`, `clear-compiled`,
   `cache:clear` (default store, no `--locks`), `cache:forget`, `down`
   (`--retry=`, `--refresh=`, `--secret=`, `--with-secret`,

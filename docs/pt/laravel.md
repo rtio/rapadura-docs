@@ -46,7 +46,7 @@ usuário do app, na versão que está no ar, sem perguntas
 rapadura artisan suite -- about
 rapadura artisan suite -- route:list --path=cfp
 rapadura artisan suite -- migrate:status
-rapadura artisan suite -- db:show --counts
+rapadura artisan suite -- db:table users
 rapadura artisan suite -- config:cache
 rapadura artisan suite -- cache:clear
 rapadura artisan suite -- down --retry=60 --secret=pode-entrar
@@ -83,7 +83,7 @@ A saída e o código de saída são os do artisan. Com `--json` você recebe
 
 | para | comandos |
 |---|---|
-| olhar o app | `about`, `env`, `list`, `help`, `inspire`, `route:list`, `migrate:status`, `schedule:list`, `event:list`, `db:show`, `db:table` |
+| olhar o app | `about`, `env`, `list`, `help`, `inspire`, `route:list`, `migrate:status`, `schedule:list`, `event:list`, `db:table` |
 | caches | `optimize`, `optimize:clear`, `config:cache`, `config:clear`, `route:cache`, `route:clear`, `view:cache`, `view:clear`, `event:cache`, `event:clear`, `clear-compiled`, `cache:clear`, `cache:forget` |
 | modo de manutenção | `down` (com `--retry=`, `--refresh=`, `--secret=`, `--with-secret` e `--redirect=/um-caminho-do-site`), `up` |
 | limpeza | `auth:clear-resets`, `sanctum:prune-expired` |
@@ -97,8 +97,8 @@ Recusados sempre, com o motivo no erro:
 |---|---|
 | `tinker`, `invoke-serialized-closure` | rodam PHP arbitrário |
 | `migrate` e `migrate:*` (menos `migrate:status`), `db:seed`, `db:wipe`, `model:prune` | mexem no banco fora de um deploy; o deploy roda as migrations depois de um dump |
-| `db` | shell interativo do banco; `db:show` e `db:table` descrevem o banco |
-| `config:show`, `key:generate`, `env:encrypt`, `env:decrypt` | leem ou trocam segredos (o `config:show` mostra senhas) |
+| `db` | shell interativo do banco; `db:table <tabela>` descreve uma tabela |
+| `config:show`, `db:show`, `key:generate`, `env:encrypt`, `env:decrypt` | leem ou trocam segredos (o `config:show` mostra senhas; o `db:show` mostra host, usuário e o `DB_URL` da conexão como está, com a senha que estiver nele) |
 | `make:*`, `install:*`, `vendor:publish` e os outros `*:publish`, `storage:link`, `schema:dump`, `package:discover` | escrevem código ou arquivos na versão; mudança passa pelo repositório |
 | `serve`, `dev`, `queue:*`, `schedule:*` (menos `schedule:list`) | processos longos; quem roda o app é o servidor, e ele não tem workers de fila nem agendador |
 | `model:show` | instancia qualquer classe pelo nome |
@@ -120,8 +120,8 @@ também: o que passar dela é feito no servidor.
   503. Com `--secret=<palavra>`, visitar `https://<endereço>/<palavra>` uma
   vez libera o seu navegador. Todo deploy termina com `up`, então um merge na
   `main` traz o site de volta mesmo que alguém tenha tirado do ar à mão.
-- **Sem segredos na saída.** `about`, `db:show` e `db:table` mostram
-  drivers, nome do banco, host, usuário e tamanho das tabelas, não senhas.
+- **Sem segredos na saída.** `about` e `db:table` mostram drivers,
+  colunas, índices e tamanho das tabelas, não senhas nem dados de conexão.
 - **Auditoria.** Todo comando, recusado ou não, vai para o log de auditoria
   como `artisan.run`, com os valores de `--secret=` e parecidos escondidos.
 

@@ -99,10 +99,10 @@ then `/mcp` to sign in. The access token is an ordinary rapadura token named
   `list_apps` / `rapadura artisan apps` shows the apps the person may
   operate; `artisan` / `rapadura artisan suite -- <args>` runs
   policy-filtered artisan there: inspect (`about`, `route:list`,
-  `migrate:status`, `db:show`), caches (`config:cache`, `cache:clear`,
+  `migrate:status`, `db:table`), caches (`config:cache`, `cache:clear`,
   `optimize`), maintenance (`down`, `up`). Code, migrations and secrets are
-  out of reach (`tinker`, `migrate`, `make:*`, `config:show` are refused);
-  code changes go through the app's repository, whose merges deploy
-  themselves. Ask before `down`: it takes the site offline for everyone.
+  out of reach (`tinker`, `migrate`, `make:*`, `config:show`, `db:show`
+  are refused); code changes go through the app's repository, whose merges
+  deploy themselves. Ask before `down`: it takes the site offline for everyone.
   Details: [en/laravel.md](en/laravel.md).
 - Worked examples with real output: [en/recipes-static.md](en/recipes-static.md).

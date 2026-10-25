@@ -109,7 +109,7 @@ rapadura app env set agenda VITE_PUSHER_APP_KEY=4f2a1c --not-secret
 rapadura app env unset agenda APP_URL
 
 rapadura app secret set agenda MAIL_PASSWORD                # pedido no terminal, sem eco
-pass show smtp | rapadura app secret set agenda MAIL_PASSWORD
+pass show smtp | head -n1 | rapadura app secret set agenda MAIL_PASSWORD
 rapadura app secret unset agenda MAIL_PASSWORD
 
 rapadura app env list agenda      # todas as chaves: o valor da variável, a impressão do segredo
@@ -183,7 +183,10 @@ segredos, o código dos seus agentes espera por você: veja a próxima seção.
 - `PORT`, `RAPADURA_APP` e `RAPADURA_VERSION` são da plataforma;
   `RAPADURA_MIGRATE` é seu.
 - Chaves são `A-Z`, dígitos e `_`; um valor é uma linha de até 4 KiB (um
-  certificado vai em base64). No máximo 100 chaves.
+  certificado vai em base64). No máximo 100 chaves. `app secret set`
+  recusa uma entrada de mais de uma linha em vez de guardar a primeira:
+  `head -n1` quando a primeira linha é o valor (como no `pass`),
+  `base64 -w0` quando o valor é o todo.
 
 ## Seus agentes e seus segredos
 

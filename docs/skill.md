@@ -114,6 +114,14 @@ Worked examples: https://agents.rapadura.net/docs/en/recipes-static.md
   secret is set, by whom and when, never its value; the build never gets
   it. Code you publish to the app can read its secrets: never publish
   code that prints, logs or sends the environment.
+- Your code waits on an app with secrets. When the app has a secret
+  (`show_site`: `app.code_gate` true), your `publish_site` and a
+  `set_app_cron` with a new command do not run: the receipt is a result,
+  not an error, with `pending` (the request) and says NOT live. Tell the
+  person which version or jobs wait and where they decide: `rapadura
+  approvals approve <id>` or their `/me` page. Do not publish again to get
+  around it, and never decide a request or ask for `rapadura app
+  agent-code ... allow` yourself: that choice is the person's.
   `app_env_looks_secret` means the name or value says secret: ask the
   person, or pass `not_secret` only when the value is truly public (a
   publishable key). `app_env_kind_conflict` means the key is a secret: no

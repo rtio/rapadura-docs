@@ -6,7 +6,7 @@ change meaning.
 | code | HTTP | meaning | what to do |
 |---|---|---|---|
 | <a id="unauthorized"></a>`unauthorized` | 401 | missing, expired or revoked token | `rapadura login` |
-| <a id="forbidden"></a>`forbidden` | 403 | token lacks the scope, or owner role required | use a publish token / ask the owner |
+| <a id="forbidden"></a>`forbidden` | 403 | token lacks the scope, owner role required, or an agent's tool call for what only a person does (a secret, deciding a request, `app agent-code`) | use a publish token / ask the owner / ask the person |
 | <a id="login_unavailable"></a>`login_unavailable` | 503 | GitHub login not enabled on the gateway yet | ask the owner for a token (`RAPADURA_TOKEN`) |
 | <a id="not_invited"></a>`not_invited` | 403 | GitHub user has no invite; the sign-in filed a request to join with the owner | sign in again once the owner approves it (`rapadura admin approve-access <login>`) |
 | <a id="not_found"></a>`not_found` | 404 | no such site, version, token or Laravel app you can see | check `rapadura sites list` / `rapadura artisan apps` |

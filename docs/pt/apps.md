@@ -162,8 +162,8 @@ permitem testar palpites de uma senha fraca.
 isso que o ambiente existe. Um agente que publica código no app pode,
 portanto, chegar aos segredos por esse código. Segredos mantêm valores
 fora das ferramentas, da API, das listagens, dos logs e dos builds; não
-tornam confiável o código que você publica. Leia o que seu agente publica
-num app que tem segredos.
+tornam confiável o código que você publica. Por isso, num app com
+segredos, o código dos seus agentes espera por você: veja a próxima seção.
 
 **As regras.**
 
@@ -184,6 +184,66 @@ num app que tem segredos.
   `RAPADURA_MIGRATE` é seu.
 - Chaves são `A-Z`, dígitos e `_`; um valor é uma linha de até 4 KiB (um
   certificado vai em base64). No máximo 100 chaves.
+
+## Seus agentes e seus segredos
+
+Um agente pode ser guiado pelo que lê: uma página da web, uma issue, um
+arquivo num repositório. Num app com segredo, código novo de um agente
+poderia ler esse segredo e mandá-lo para fora. Por isso, quando um app
+tem **pelo menos um segredo**, estes pedidos dos seus agentes (MCP:
+`rapadura mcp` ou um conector como o claude.ai) **esperam a sua
+decisão**:
+
+- uma publicação (`publish_site`): o gateway guarda o envio como uma
+  versão com o status `pending`. Não faz o build e não a inicia; a versão
+  que estava no ar continua no ar;
+- uma lista de comandos agendados com um comando que o app ainda não roda
+  (`set_app_cron`). Remover uma tarefa ou mudar a agenda dela não espera.
+
+O agente recebe um recibo, não um erro: o número do pedido, o comando para
+você e a página. Aprove só o que você pediu ao seu agente.
+
+```sh
+rapadura approvals                 # o que espera, com o conteúdo de cada pedido
+rapadura approvals approve 12      # faz o build e inicia, como a sua publicação faz
+rapadura approvals deny 12         # nada dele roda; o código de uma versão é removido
+```
+
+Ou no navegador: a sua página **<https://agents.rapadura.net/me>** mostra
+uma seção *Code from your agents* com os botões Approve e Deny em cada
+pedido. Você decide pelos seus apps; o dono da plataforma também pode
+decidir. Nenhuma ferramenta decide, e uma chamada de ferramenta para
+decidir é recusada.
+
+- **Aprovar** faz o build da versão guardada e a coloca no ar, pela mesma
+  checagem e troca de uma publicação. Se você publicou uma versão mais
+  nova nesse meio tempo, a aprovada vai ao ar mesmo assim, como você
+  pediu; o resultado avisa e dá o comando de rollback para a mais nova.
+  Uma lista de tarefas guardada é aplicada como está.
+- **Negar** marca a versão como `denied` e remove o código dela. Uma lista
+  de tarefas guardada nunca roda.
+- **Ninguém decide em 7 dias:** o pedido é negado do mesmo jeito.
+- **Apagar ou expurgar o app:** os pedidos abertos dele são negados.
+
+**O que nunca espera.** As suas publicações (a CLI, a API) rodam na hora,
+também enquanto um pedido espera; elas não mexem na versão pendente.
+`rapadura rollback` e `rapadura sites restore` rodam código que já rodou
+no app e não esperam (um rollback para uma versão pendente é recusado:
+aprove-a). Variáveis, segredos e exclusões não esperam. Um app sem
+segredo nunca espera.
+
+**Desligar para um app.** Se você confia aos seus agentes os segredos de
+um app:
+
+```sh
+rapadura app agent-code agenda allow   # o código dos seus agentes roda na hora
+rapadura app agent-code agenda ask     # volta ao padrão
+```
+
+Só você pode mudar isso: pelo canal de um agente o gateway responde 403.
+O recibo do primeiro segredo de um app te lembra disso. `show_site` diz a
+um agente a opção (`app.agent_code`) e se o código dele vai esperar
+(`app.code_gate`).
 
 ## Comandos agendados
 
@@ -231,6 +291,11 @@ As ferramentas MCP espelham a CLI: `create_app`, `publish_site` (com
 ferramentas de hotsite `list_versions`, `rollback_site`, `site_logs`,
 `delete_site`, `restore_site` num app. `list_zones` diz se a pista está
 ligada (`apps.enabled`) e quais runtimes existem.
+
+Num app com segredo, `publish_site` e um `set_app_cron` com comando novo
+esperam a sua decisão ([Seus agentes e seus
+segredos](#seus-agentes-e-seus-segredos)); `list_approvals` mostra os
+pedidos.
 
 Nenhuma ferramenta recebe o valor de um segredo, e nenhuma remove um
 segredo. `request_app_secret` recebe o nome e responde com o link da

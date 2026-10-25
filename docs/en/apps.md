@@ -169,8 +169,8 @@ guesses of a weak password.
 that is what the environment is for. An agent that can publish code to
 the app can therefore reach its secrets through that code. Secrets keep
 values out of the tools, the API, listings, logs and builds; they do not
-make the code you deploy trustworthy. Read what your agent publishes to
-an app that holds secrets.
+make the code you deploy trustworthy. That is why your agents' code waits
+for you on an app with secrets: see the next section.
 
 **The rules.**
 
@@ -191,6 +191,64 @@ an app that holds secrets.
   `RAPADURA_MIGRATE` is yours.
 - Keys are `A-Z`, digits and `_`; a value is one line of at most 4 KiB
   (base64 a certificate). At most 100 keys.
+
+## Your agents and your secrets
+
+An agent can be steered by what it reads: a web page, an issue, a file
+in a repository. On an app with a secret, new code from an agent could
+read that secret and send it away. So, once an app has **at least one
+secret**, these requests from your agents (MCP: `rapadura mcp` or a
+connector such as claude.ai) **wait for your decision**:
+
+- a publish (`publish_site`): the gateway keeps the upload as a version
+  with the status `pending`. It does not build it and does not start it;
+  the version that was live stays live;
+- a list of scheduled commands with a command the app does not run yet
+  (`set_app_cron`). To remove a job or to move its schedule does not wait.
+
+The agent gets a receipt, not an error: the request number, the command
+for you and the page. Approve only what you asked your agent to do.
+
+```sh
+rapadura approvals                 # what waits, with what each request holds
+rapadura approvals approve 12      # build and start it, as your own publish does
+rapadura approvals deny 12         # nothing of it runs; a version's source is removed
+```
+
+Or in the browser: your page **<https://agents.rapadura.net/me>** shows a
+section *Code from your agents* with an Approve and a Deny button for each
+request. You decide for your apps; the owner of the platform can decide
+too. No tool decides, and a tool call to decide is refused.
+
+- **Approve** builds the kept version and makes it live, through the same
+  health check and switch as a publish. If you published a newer version
+  in the meantime, the approved one still goes live, as you asked; the
+  result says so and gives the rollback command for the newer one. A held
+  job list is applied as it is.
+- **Deny** marks the version `denied` and removes its source. A held job
+  list never runs.
+- **Nobody decides in 7 days:** the request is denied in the same way.
+- **Delete or purge the app:** its open requests are denied.
+
+**What never waits.** Your own publishes (the CLI, the API) run at once,
+also while a request waits; they do not touch the pending version.
+`rapadura rollback` and `rapadura sites restore` run code that ran in the
+app before, and do not wait (a rollback to a pending version is refused:
+approve it instead). Variables, secrets and deletes do not wait. An app
+without a secret never waits.
+
+**Turn it off for one app.** If you trust your agents with an app's
+secrets:
+
+```sh
+rapadura app agent-code agenda allow   # your agents' code runs at once
+rapadura app agent-code agenda ask     # back to the default
+```
+
+Only you can change it: from an agent's channel the gateway answers 403.
+The receipt of your first secret on an app reminds you of this.
+`show_site` tells an agent the option (`app.agent_code`) and whether its
+code will wait (`app.code_gate`).
 
 ## Scheduled commands
 
@@ -238,6 +296,11 @@ The MCP tools mirror the CLI: `create_app`, `publish_site` (with
 `set_app_cron`, and the hotsite tools `list_versions`, `rollback_site`,
 `site_logs`, `delete_site`, `restore_site` on an app. `list_zones` says
 whether the lane is on (`apps.enabled`) and which runtimes exist.
+
+On an app with a secret, `publish_site` and a `set_app_cron` with a new
+command wait for your decision ([Your agents and your
+secrets](#your-agents-and-your-secrets)); `list_approvals` shows the
+requests.
 
 No tool takes a secret's value, and no tool removes a secret.
 `request_app_secret` takes the name and answers with the secret page's

@@ -36,6 +36,6 @@
 - Login: rapadura login
 - Publish: rapadura publish ./site --site <slug> --create --json
 - Laravel: rapadura artisan apps; rapadura artisan suite -- about --json
-- Apps: rapadura app create agenda --runtime php8.4; rapadura publish ./agenda --site agenda --json; rapadura app env set agenda APP_URL=https://agenda.rapadura.net (a variable); rapadura app secret set agenda MAIL_PASSWORD (a secret: prompted, never shown back; agents call request_app_secret and give the person the link)
+- Apps: rapadura app create agenda --runtime php8.4; rapadura publish ./agenda --site agenda --json; rapadura app env set agenda APP_URL=https://agenda.rapadura.net (a variable); rapadura app env import agenda .env (the variables of a file in one change, given to the person to run; its secrets are listed, never sent); rapadura app secret set agenda MAIL_PASSWORD (a secret: prompted, never shown back; agents call request_app_secret and give the person the link)
 - MCP (local): claude mcp add rapadura -- rapadura mcp
 - MCP (hosted): https://agents.rapadura.net/mcp with Authorization: Bearer <token>

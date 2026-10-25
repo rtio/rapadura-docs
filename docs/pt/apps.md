@@ -123,7 +123,10 @@ Um agente não consegue usá-la (ele tem um token, não a sua sessão no
 navegador), e é essa a ideia: quando seu agente precisa de um segredo,
 ele chama `request_app_secret` e te dá esse link, com o nome preenchido,
 e o comando da CLI. Cole o valor lá, não na conversa. Sua página `/me`
-tem o link da página de segredos de cada app.
+tem o link da página de segredos de cada app. Cada mudança ali publica o
+app de novo, então um login faz no máximo 10 por minuto; passando disso,
+a página responde 429 "Too many changes", diz quantos segundos esperar,
+e nada muda.
 
 **Aplicado na hora.** Cada mudança é selada no armazenamento do gateway
 (os dois tipos; só o gateway tem a chave) e entregue ao servidor com o
@@ -328,4 +331,8 @@ segredo. `request_app_secret` recebe o nome e responde com o link da
 página de segredos e o comando para você rodar; depois disso,
 `list_app_env` mostra a chave como segredo, com quem definiu e quando.
 Isso vale também para um `rapadura mcp` mais antigo: o gateway trata
-tudo o que as ferramentas dele mandam como variável.
+tudo o que as ferramentas dele mandam como variável. E vale para o token
+que o seu cliente MCP recebeu quando você o conectou (o login OAuth do
+claude.ai, do Claude Desktop ou do Claude Code): esse token é de agente
+em qualquer rota, a API REST inclusive, então nem usado com curl ele
+define ou remove um segredo.

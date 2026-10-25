@@ -131,7 +131,10 @@ fingerprint. An agent cannot use it (it has a token, not your browser
 session), which is the point: when your agent needs a secret, it calls
 `request_app_secret` and gives you that link, with the name filled in,
 and the CLI command. Paste the value there, not into the conversation.
-Your `/me` page links every app to its secret page.
+Your `/me` page links every app to its secret page. Each change there
+redeploys the app, so one sign-in makes at most 10 a minute; past that
+the page answers 429 "Too many changes" and says how many seconds to
+wait, and nothing changes.
 
 **Applied at once.** Every change is sealed in the gateway's store (both
 kinds; only the gateway has the key) and handed to the server with the
@@ -332,4 +335,7 @@ No tool takes a secret's value, and no tool removes a secret.
 link and the command for you to run; once you have, `list_app_env` shows
 the key as a secret with who set it and when. This holds for an older
 `rapadura mcp` too: the gateway treats anything its tools send as a
-variable.
+variable. And it holds for the token your MCP client got when you
+connected it (the OAuth sign-in of claude.ai, Claude Desktop or Claude
+Code): that token is an agent's on every route, the REST API included,
+so used with curl it still cannot set or remove a secret.

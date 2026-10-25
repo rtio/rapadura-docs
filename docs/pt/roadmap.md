@@ -16,8 +16,7 @@ ela: `rapadura wp` (`create`, `blueprints`, `credentials`, `password` e
 `rapadura admin wp-plugins`, e as ferramentas MCP `list_blueprints`,
 `create_wp_site`, `wp_cli`, `wp_credentials` e `wp_reset_password`
 (ficaram 18 ferramentas; desde a 0.14.0 são 25). Um projeto que precisa de PHP ou banco não é um hotsite;
-fale com o administrador. O site da comunidade continua com a trilha dele,
-abaixo.
+desde a 0.13.0 ele pode ser um app (abaixo), e o site da comunidade continua com a trilha dele.
 
 ## Entregue: artisan no site da comunidade
 

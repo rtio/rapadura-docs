@@ -16,7 +16,7 @@ site there, so it was retired instead of carried along. Gone with it:
 `rapadura admin wp-plugins`, and the MCP tools `list_blueprints`,
 `create_wp_site`, `wp_cli`, `wp_credentials` and `wp_reset_password`
 (18 tools remained; there are 25 since 0.14.0). A project that needs PHP or a database is not a hotsite;
-ask the administrator. The community site keeps its own lane, below.
+since 0.13.0 it can be an app (below), and the community site keeps its own lane.
 
 ## Shipped: artisan on the community site
 

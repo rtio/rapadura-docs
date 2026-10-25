@@ -101,8 +101,10 @@ then `/mcp` to sign in. The access token is an ordinary rapadura token named
   (`rapadura approvals approve <id>` or their `/me` page); no tool decides
   ([Apps: your agents and your secrets](en/apps.md#your-agents-and-your-secrets)).
 - Nothing server-side runs on the static lane. A site that needs PHP or a
-  database is not a hotsite; rapadura has no WordPress lane any more
-  (removed in 0.10.0), so say so and point the person to the administrator.
+  database is not a hotsite: it is an app ([en/apps.md](en/apps.md); SQLite
+  in its volume, no database server yet). rapadura has no WordPress lane
+  any more (removed in 0.10.0): for a WordPress site, say so and point the
+  person to the administrator.
 - The PHP Com Rapadura community site itself is a Laravel app, `suite`, at
   https://phpcomrapadura.org (the old WordPress site is at
   legacy.phpcomrapadura.org; novo.phpcomrapadura.org redirects to the apex).

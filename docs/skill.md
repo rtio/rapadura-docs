@@ -57,9 +57,11 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
   Once approved, `rapadura domain list` / `list_domains` shows it;
   `rapadura domain remove` / `remove_domain` detaches it at once, so confirm
   with the person first.
-- A site that needs PHP or a database is not a hotsite: rapadura has no
-  WordPress lane any more (removed in 0.10.0). Say so and point the person
-  to the administrator instead of looking for a workaround.
+- A site that needs PHP or a database is not a hotsite: it is an app (see
+  Apps below; SQLite in its volume, no database server yet). rapadura has
+  no WordPress lane any more (removed in 0.10.0): for a WordPress site,
+  say so and point the person to the administrator instead of looking
+  for a workaround.
 - Report from receipts, not from intent. If a call fails, relay `error.code`,
   `error.message` and `error.hint` verbatim.
 - Tokens are secrets. Never print `RAPADURA_TOKEN`, the credentials file, or

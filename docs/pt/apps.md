@@ -132,6 +132,25 @@ novo num contêiner novo com o arquivo novo, pela mesma checagem e troca.
 A mudança de uma variável só chega aos arquivos do build (um bundle do
 Vite) no próximo `rapadura publish`; o recibo avisa.
 
+**Histórico e volta.** Cada mudança (um set, um unset, uma volta) é uma
+revisão do ambiente inteiro: o gateway guarda as últimas 50 de cada app,
+seladas como as chaves, cada uma com o que mudou (`set variable APP_URL`,
+`unset secret MAIL_PASSWORD`, nunca um valor), quem, quando e se foi
+aplicada. Voltar põe de novo cada chave de uma revisão com o tipo e o
+valor dela, reimplanta um app no ar e é uma revisão também, então você
+desfaz do mesmo jeito. Uma chave cujo valor não decifrava quando a revisão
+foi feita fica como está agora; o recibo diz o nome dela.
+
+```sh
+rapadura app env history agenda       # as revisões; * marca a aplicada agora
+rapadura app env rollback agenda 3    # a revisão 3 de volta, reimplantada
+```
+
+Só você volta o ambiente, nunca as ferramentas de um agente: uma volta
+pode remover um segredo ou fazer dele uma variável de novo.
+`list_app_env` com `history: true` mostra as revisões ao seu agente, e ele
+te dá o comando.
+
 **A impressão digital** são os 12 primeiros dígitos hex do SHA-256 do
 valor: `printf %s "$valor" | sha256sum` diz se é o valor que você
 queria, e uma impressão nova diz que ele mudou. A CLI e a página de

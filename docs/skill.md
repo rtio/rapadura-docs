@@ -118,6 +118,12 @@ Worked examples: https://agents.rapadura.net/docs/en/recipes-static.md
   person, or pass `not_secret` only when the value is truly public (a
   publishable key). `app_env_kind_conflict` means the key is a secret: no
   tool replaces or removes one. A change redeploys a live app at once.
+- Every change to an app's environment is a revision (the last 50 kept).
+  `list_app_env` with `history: true` shows the last 20: what changed, who,
+  when, whether it applied, never a value. You never roll the environment
+  back: a rollback can remove a secret or make it a variable. Give the
+  person `rapadura app env rollback <host> <N>` (`rapadura app env history
+  <host>` lists the numbers).
 - Scheduled commands: `rapadura app cron set <host> <name> "<schedule>" --
   <command...>` (or `set_app_cron` with the whole list); schedules `hourly`,
   `daily`, `weekly`, `every Nm` (N ≥ 5), `every Nh`, `daily at HH:MM`. A

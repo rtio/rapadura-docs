@@ -140,6 +140,24 @@ in a new container with the new file, through the same health check and
 switch. A variable's change reaches the built files (a Vite bundle) only
 at the next `rapadura publish`; the receipt says so.
 
+**History and rollback.** Every change (a set, an unset, a rollback) is a
+revision of the whole environment: the gateway keeps the last 50 per app,
+sealed like the keys, each with what changed (`set variable APP_URL`,
+`unset secret MAIL_PASSWORD`, never a value), who, when, and whether it
+applied. A rollback puts every key of a revision back with its kind and
+value, redeploys a live app, and is a revision itself, so you can undo it
+the same way. A key whose value did not decrypt when the revision was made
+is left as it is now; the receipt names it.
+
+```sh
+rapadura app env history agenda       # the revisions; * marks the one applied now
+rapadura app env rollback agenda 3    # revision 3 back, redeployed
+```
+
+Only you roll back, never an agent's tools: a rollback can remove a secret
+or turn it into a variable again. `list_app_env` with `history: true`
+shows your agent the revisions, and it gives you the command.
+
 **The fingerprint** is the first 12 hex digits of the value's SHA-256:
 `printf %s "$value" | sha256sum` tells you whether it is the value you
 meant, and a new fingerprint tells you it changed. The CLI and the secret

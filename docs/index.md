@@ -33,6 +33,12 @@
 <p><a href="pt/receitas-estaticos.html">Receitas: sites estáticos</a></p>
 </div>
 <div>
+<h3>Um app</h3>
+<p>Seu app Laravel, PHP ou Node num contêiner só dele, em <code>nome.rapadura.net</code>, publicado e revertido como um hotsite. Os segredos você define no navegador; o agente nunca vê.</p>
+<p class="ask">“Crie um app Node chamado agenda no rapadura e publique esta pasta.”</p>
+<p><a href="pt/apps.html">Apps</a></p>
+</div>
+<div>
 <h3>O site da comunidade</h3>
 <p>O phpcomrapadura.org roda em Laravel. Quem tem acesso inspeciona, limpa caches e liga o modo de manutenção pelo <code>artisan</code>, sem SSH.</p>
 <p class="ask">“O phpcomrapadura.org está saudável? Tem alguma migration pendente?”</p>
@@ -82,6 +88,12 @@ rapadura publish ./site --site meetup-sobral --create</code></pre>
 <p>Plain HTML or any generator's output, at <code>name.rapadura.net</code> or <code>name.phpcomrapadura.org</code>. Every publish is a version; rolling back is one command.</p>
 <p class="ask">“Build a hotsite for PHP Sobral 2026 and publish it on rapadura as php-sobral-2026.”</p>
 <p><a href="en/recipes-static.html">Recipes: static sites</a></p>
+</div>
+<div>
+<h3>An app</h3>
+<p>Your own Laravel, PHP or Node app in a container of its own, at <code>name.rapadura.net</code>, published and rolled back like a hotsite. You set its secrets in the browser; your agent never sees them.</p>
+<p class="ask">“Create a Node app called agenda on rapadura and publish this folder.”</p>
+<p><a href="en/apps.html">Apps</a></p>
 </div>
 <div>
 <h3>The community site</h3>

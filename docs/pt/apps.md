@@ -8,7 +8,8 @@ plataforma constrói no servidor, roda sob limites e guarda o fonte de
 cada versão para voltar.
 
 App é para a equipe; quem liga a pista é o dono. Enquanto ela está
-desligada, todo comando desta página responde `apps_unavailable`.
+desligada, todo comando desta página responde `apps_unavailable`. Em
+agents.rapadura.net ela está ligada desde 2026-10-21.
 
 ## O que você recebe
 

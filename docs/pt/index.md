@@ -48,6 +48,8 @@ Quer que o seu agente faça isso por você? Veja [Conectando seu agente](agentes
   próprio; voltar é um comando, e trazer de volta um site apagado também.
 - **O domínio do seu evento**, como `www.meuevento.com.br`, ligado a um
   hotsite depois da aprovação do owner.
+- **Seu próprio app** (Laravel, PHP ou Node) num contêiner só dele, com
+  segredos que o seu agente nunca vê.
 - **`artisan` no site da comunidade**, pelo seu agente, sem SSH.
 - **Sem servidor para cuidar.** Você não acessa máquina nenhuma, só a CLI.
 - **Seguro por padrão.** Login pelo GitHub, token por máquina (revogável), e o

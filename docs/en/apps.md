@@ -8,7 +8,8 @@ rollback`. The platform builds it on the server, runs it under caps, and
 keeps every version's source for rollback.
 
 An app is for staff; the owner turns the lane on. While it is off every
-command on this page answers `apps_unavailable`.
+command on this page answers `apps_unavailable`. At agents.rapadura.net it
+has been on since 2026-10-21.
 
 ## What you get
 

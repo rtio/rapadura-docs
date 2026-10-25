@@ -34,7 +34,11 @@ Tools: `whoami` (who is signed in, and their own overview: sites, tokens
 and connectors, recent actions and refusals, requests), `list_zones`, `list_sites`, `show_site`, `create_site`,
 `publish_site` (with `path` or inline `files`), `list_versions`,
 `rollback_site`, `delete_site`, `restore_site`, `site_logs`; Laravel lane:
-`list_apps`, `artisan`; custom domains:
+`list_apps`, `artisan`; apps (your own code in a container): `create_app`,
+`list_app_env`, `set_app_env`, `unset_app_env` (variables),
+`request_app_secret` (the secret page's link and the command for the
+person; no tool takes or removes a secret), `list_app_cron`,
+`set_app_cron`; custom domains:
 `request_domain` (asks the owner to map a custom domain to a static site),
 `list_domains`, `remove_domain` (detaches one at once, no approval needed);
 approvals: `list_approvals`; owner only: `usage_stats` (the admin page's

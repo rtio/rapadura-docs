@@ -49,6 +49,8 @@ Want your agent to do it for you? See [Connecting your agent](agents-setup.md).
   rolling back is one command, and so is bringing back a deleted site.
 - **Your event's domain**, like `www.myevent.com.br`, mapped to a hotsite
   once the owner approves.
+- **Your own app** (Laravel, PHP or Node) in a container of its own, with
+  secrets your agent never sees.
 - **`artisan` on the community site**, through your agent, without SSH.
 - **No server to look after.** You never touch a machine, only the CLI.
 - **Secure by default.** GitHub login, one revocable token per machine, and

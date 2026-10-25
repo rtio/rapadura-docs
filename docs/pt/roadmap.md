@@ -1,8 +1,8 @@
 # O que vem por aí
 
 Esta página existe para você não procurar o que ainda não está pronto. Hoje o
-rapadura tem **duas trilhas: hotsites estáticos e apps Laravel** (veja
-[Apps Laravel](laravel.md)). Tudo que está nas outras páginas funciona
+rapadura tem **três trilhas: hotsites estáticos, apps e artisan no site da
+comunidade** (veja [Apps](apps.md) e [Apps Laravel](laravel.md)). Tudo que está nas outras páginas funciona
 agora. O que está aqui **ainda não existe**; se o seu agente tentar, vai
 receber `not_found` ou `invalid_request`.
 
@@ -14,8 +14,8 @@ lá, então ela foi aposentada em vez de carregada adiante. Foram embora com
 ela: `rapadura wp` (`create`, `blueprints`, `credentials`, `password` e
 `rapadura wp <site> -- …`), `rapadura admin wp-account` e
 `rapadura admin wp-plugins`, e as ferramentas MCP `list_blueprints`,
-`create_wp_site`, `wp_cli`, `wp_credentials` e `wp_reset_password` (ficam
-18 ferramentas). Um projeto que precisa de PHP ou banco não é um hotsite;
+`create_wp_site`, `wp_cli`, `wp_credentials` e `wp_reset_password`
+(ficaram 18 ferramentas; desde a 0.14.0 são 25). Um projeto que precisa de PHP ou banco não é um hotsite;
 fale com o administrador. O site da comunidade continua com a trilha dele,
 abaixo.
 
@@ -24,7 +24,18 @@ abaixo.
 O site do PHP Com Rapadura roda em Laravel, e o `rapadura artisan` opera ele
 sem SSH: inspeção, caches e modo de manutenção, dentro de uma política e com
 acesso por app liberado pelo owner. Veja [Apps Laravel](laravel.md). O
-deploy continua passando pelo repositório do app.
+deploy continua passando pelo repositório do app. Desde a 0.13.1 o
+`db:show` é recusado: ele mostrava a URL de conexão do banco como está.
+
+## Entregue: apps em contêiner (0.13.0) e os segredos deles (0.14.0)
+
+Desde a 0.13.0 a equipe roda código próprio, um app Laravel, PHP puro ou
+Node, num contêiner só dele na VM de tenants, publicado e revertido como
+um hotsite (`rapadura app create`, depois `rapadura publish`). Desde a
+0.14.0 um app tem dois tipos de ambiente: variáveis (`rapadura app env`) e
+segredos (`rapadura app secret`). Você define um segredo no navegador ou
+num prompt da CLI; ele nunca é mostrado de volta, nunca vai para o build e
+nunca passa pelo seu agente. Veja [Apps](apps.md).
 
 ## Entregue: aprovações e domínio próprio para sites estáticos
 
@@ -54,5 +65,7 @@ Code conectam sem token para colar. Veja
 
 ## Também no plano
 
-A lista está vazia por enquanto. Mande ideias e pedidos para o
+Ainda não existe para apps, e pode vir depois: domínio próprio, um
+servidor de banco (um MariaDB ao lado, decisão do dono) e prévia por
+versão; veja [Apps](apps.md). Mande outras ideias e pedidos para o
 administrador; a ordem segue o que a equipe mais precisar.

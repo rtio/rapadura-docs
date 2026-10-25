@@ -1,8 +1,8 @@
 # What's next
 
 This page exists so you do not look for what is not ready yet. Today rapadura
-has **two lanes: static hotsites and Laravel apps** (see
-[Laravel apps](laravel.md)). Everything on the other pages works now.
+has **three lanes: static hotsites, apps, and artisan on the community
+site** (see [Apps](apps.md) and [Laravel apps](laravel.md)). Everything on the other pages works now.
 What is listed here **does not exist yet**; if your agent tries, it gets
 `not_found` or `invalid_request`.
 
@@ -15,7 +15,7 @@ site there, so it was retired instead of carried along. Gone with it:
 `rapadura wp <site> -- …`), `rapadura admin wp-account` and
 `rapadura admin wp-plugins`, and the MCP tools `list_blueprints`,
 `create_wp_site`, `wp_cli`, `wp_credentials` and `wp_reset_password`
-(18 tools remain). A project that needs PHP or a database is not a hotsite;
+(18 tools remained; there are 25 since 0.14.0). A project that needs PHP or a database is not a hotsite;
 ask the administrator. The community site keeps its own lane, below.
 
 ## Shipped: artisan on the community site
@@ -23,7 +23,19 @@ ask the administrator. The community site keeps its own lane, below.
 The PHP Com Rapadura site runs on Laravel, and `rapadura artisan` operates
 it without SSH: inspection, caches and maintenance mode, within a policy and
 with per-app access granted by the owner. See [Laravel apps](laravel.md).
-Deploys keep going through the app's repository.
+Deploys keep going through the app's repository. Since 0.13.1 `db:show` is
+refused: it printed the database connection URL as it is.
+
+## Shipped: apps in containers (0.13.0) and their secrets (0.14.0)
+
+Since 0.13.0 staff run code of their own, a Laravel or plain PHP app or a
+Node app, in a container of its own on the tenants VM, published and
+rolled back like a hotsite (`rapadura app create`, then `rapadura
+publish`). Since 0.14.0 an app has two kinds of environment: variables
+(`rapadura app env`) and secrets (`rapadura app secret`). You set a
+secret in the browser or at a CLI prompt; it is never shown back, never
+given to the build and never passes through your agent. See
+[Apps](apps.md).
 
 ## Shipped: approvals and custom domains for static sites
 
@@ -54,5 +66,7 @@ Desktop and Claude Code connect without a token to paste. See
 
 ## Also planned
 
-The list is empty for now. Send ideas and requests to the administrator;
-the order follows what the team needs most.
+Not there yet for apps, and possible later: custom domains, a database
+server (a MariaDB sidecar, the owner's call) and previews per version; see
+[Apps](apps.md). Send other ideas and requests to the administrator; the
+order follows what the team needs most.

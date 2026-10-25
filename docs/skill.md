@@ -126,6 +126,13 @@ Worked examples: https://agents.rapadura.net/docs/en/recipes-static.md
   person, or pass `not_secret` only when the value is truly public (a
   publishable key). `app_env_kind_conflict` means the key is a secret: no
   tool replaces or removes one. A change redeploys a live app at once.
+- Many variables at once (the person has a `.env` file): do not set them
+  one by one, and never ask for the file's content here (it holds
+  secrets). Give the person `rapadura app env import <host> .env --dry-run`
+  and then the same without `--dry-run`, for their own terminal: one
+  revision, one redeploy, all keys or none; the keys that look like
+  secrets never leave their machine and the command lists each with
+  `rapadura app secret set <host> KEY`. No tool imports a file.
 - Every change to an app's environment is a revision (the last 50 kept).
   `list_app_env` with `history: true` shows the last 20: what changed, who,
   when, whether it applied, never a value. You never roll the environment

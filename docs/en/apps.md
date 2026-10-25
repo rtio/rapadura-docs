@@ -140,14 +140,36 @@ in a new container with the new file, through the same health check and
 switch. A variable's change reaches the built files (a Vite bundle) only
 at the next `rapadura publish`; the receipt says so.
 
-**History and rollback.** Every change (a set, an unset, a rollback) is a
-revision of the whole environment: the gateway keeps the last 50 per app,
-sealed like the keys, each with what changed (`set variable APP_URL`,
-`unset secret MAIL_PASSWORD`, never a value), who, when, and whether it
-applied. A rollback puts every key of a revision back with its kind and
-value, redeploys a live app, and is a revision itself, so you can undo it
-the same way. A key whose value did not decrypt when the revision was made
-is left as it is now; the receipt names it.
+**Import a .env file.** `rapadura app env import agenda .env` sets the
+variables of a file in one change: the gateway checks every key first and
+writes all of them or none, makes one revision (`import 5 variables`) and
+redeploys a live app once. The file has `KEY=value` lines, `export
+KEY=value`, `#` comments and values in single or double quotes; nothing is
+expanded (`${APP_NAME}` stays those characters), a value on more than one
+line is refused (base64 it), and when a key is set twice the last line
+wins. Secrets are never imported: a key that looks like a secret (the
+rules below) or that is a secret of the app now does not leave your
+machine, and the command lists each one at the end with `rapadura app
+secret set agenda KEY`, which prompts for it. `--not-secret KEY,KEY`
+vouches for public names, as for `env set`. `--prune` also removes the
+app's variables that are not in the file (never a secret). `--dry-run`
+shows what the import would set, leave as it is, remove and refuse, and
+changes nothing. `-` reads the file from stdin. A refusal
+(`app_env_import_refused`) lists every refused key with its reason.
+
+```sh
+rapadura app env import agenda .env --dry-run   # the plan; nothing changes
+rapadura app env import agenda .env             # one revision, one redeploy
+```
+
+**History and rollback.** Every change (a set, an unset, an import, a
+rollback) is a revision of the whole environment: the gateway keeps the
+last 50 per app, sealed like the keys, each with what changed (`set
+variable APP_URL`, `unset secret MAIL_PASSWORD`, never a value), who,
+when, and whether it applied. A rollback puts every key of a revision back
+with its kind and value, redeploys a live app, and is a revision itself,
+so you can undo it the same way. A key whose value did not decrypt when
+the revision was made is left as it is now; the receipt names it.
 
 ```sh
 rapadura app env history agenda       # the revisions; * marks the one applied now

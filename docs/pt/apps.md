@@ -132,14 +132,37 @@ novo num contêiner novo com o arquivo novo, pela mesma checagem e troca.
 A mudança de uma variável só chega aos arquivos do build (um bundle do
 Vite) no próximo `rapadura publish`; o recibo avisa.
 
-**Histórico e volta.** Cada mudança (um set, um unset, uma volta) é uma
-revisão do ambiente inteiro: o gateway guarda as últimas 50 de cada app,
-seladas como as chaves, cada uma com o que mudou (`set variable APP_URL`,
-`unset secret MAIL_PASSWORD`, nunca um valor), quem, quando e se foi
-aplicada. Voltar põe de novo cada chave de uma revisão com o tipo e o
-valor dela, reimplanta um app no ar e é uma revisão também, então você
-desfaz do mesmo jeito. Uma chave cujo valor não decifrava quando a revisão
-foi feita fica como está agora; o recibo diz o nome dela.
+**Importar um arquivo .env.** `rapadura app env import agenda .env`
+define as variáveis de um arquivo numa mudança só: o gateway confere cada
+chave antes e grava todas ou nenhuma, faz uma revisão (`import 5
+variables`) e reimplanta um app no ar uma vez. O arquivo tem linhas
+`CHAVE=valor`, `export CHAVE=valor`, comentários com `#` e valores entre
+aspas simples ou duplas; nada é expandido (`${APP_NAME}` fica como está),
+um valor em mais de uma linha é recusado (passe-o para base64), e quando
+uma chave aparece duas vezes vale a última linha. Segredos nunca são
+importados: uma chave com cara de segredo (as regras abaixo) ou que já é
+um segredo do app não sai da sua máquina, e o comando lista cada uma no
+fim com `rapadura app secret set agenda CHAVE`, que pede o valor.
+`--not-secret CHAVE,CHAVE` garante nomes públicos, como no `env set`.
+`--prune` também remove as variáveis do app que não estão no arquivo
+(nunca um segredo). `--dry-run` mostra o que a importação definiria,
+deixaria como está, removeria e recusaria, e não muda nada. `-` lê o
+arquivo da entrada padrão. Uma recusa (`app_env_import_refused`) lista
+cada chave recusada com o motivo.
+
+```sh
+rapadura app env import agenda .env --dry-run   # o plano; nada muda
+rapadura app env import agenda .env             # uma revisão, uma reimplantação
+```
+
+**Histórico e volta.** Cada mudança (um set, um unset, uma importação, uma
+volta) é uma revisão do ambiente inteiro: o gateway guarda as últimas 50
+de cada app, seladas como as chaves, cada uma com o que mudou (`set
+variable APP_URL`, `unset secret MAIL_PASSWORD`, nunca um valor), quem,
+quando e se foi aplicada. Voltar põe de novo cada chave de uma revisão com
+o tipo e o valor dela, reimplanta um app no ar e é uma revisão também,
+então você desfaz do mesmo jeito. Uma chave cujo valor não decifrava
+quando a revisão foi feita fica como está agora; o recibo diz o nome dela.
 
 ```sh
 rapadura app env history agenda       # as revisões; * marca a aplicada agora

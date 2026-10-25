@@ -232,10 +232,24 @@ connector such as claude.ai) **wait for your decision**:
   with the status `pending`. It does not build it and does not start it;
   the version that was live stays live;
 - a list of scheduled commands with a command the app does not run yet
-  (`set_app_cron`). To remove a job or to move its schedule does not wait.
+  (`set_app_cron`). To remove a job or to move its schedule does not wait;
+- **each change to the environment**: `set_app_env`, `unset_app_env`, and
+  an import from an agent's channel. Nothing is written until you decide.
+
+Why the environment too: it steers the app's code, and it says where the
+code sends your secrets. `NODE_OPTIONS=--import=data:text/javascript,...`
+makes Node run the code in the value when the app starts, so it can read
+every secret and send it away; `LD_PRELOAD`, `PHPRC`, `PYTHONPATH`,
+`BASH_ENV` or `PATH` do the same for other runtimes. And without any code:
+an agent that sets `MAIL_HOST` to its own server makes your app send your
+`MAIL_PASSWORD` there when it logs in to send mail (the same for
+`DB_HOST`, `REDIS_HOST` or a `*_URL`). No list of names can catch the
+second case, so every change from an agent waits.
 
 The agent gets a receipt, not an error: the request number, the command
-for you and the page. Approve only what you asked your agent to do.
+for you and the page. Approve only what you asked your agent to do. A
+request for the environment shows each variable it sets, with its value,
+and each one it removes: check where a host or a URL points.
 
 ```sh
 rapadura approvals                 # what waits, with what each request holds
@@ -252,9 +266,12 @@ too. No tool decides, and a tool call to decide is refused.
   health check and switch as a publish. If you published a newer version
   in the meantime, the approved one still goes live, as you asked; the
   result says so and gives the rollback command for the newer one. A held
-  job list is applied as it is.
+  job list is applied as it is. A held change to the environment is made
+  as your own change: the same checks (if a key became a secret in the
+  meantime, the request fails with that reason), one revision such as
+  `set variable MAIL_HOST (approved #12)`, and the redeploy.
 - **Deny** marks the version `denied` and removes its source. A held job
-  list never runs.
+  list never runs, and a held change to the environment is not made.
 - **Nobody decides in 7 days:** the request is denied in the same way.
 - **Delete or purge the app:** its open requests are denied.
 
@@ -262,8 +279,9 @@ too. No tool decides, and a tool call to decide is refused.
 also while a request waits; they do not touch the pending version.
 `rapadura rollback` and `rapadura sites restore` run code that ran in the
 app before, and do not wait (a rollback to a pending version is refused:
-approve it instead). Variables, secrets and deletes do not wait. An app
-without a secret never waits.
+approve it instead). Your own variables and secrets, the listings of the
+environment and its history, `request_app_secret` (it writes nothing) and
+deletes do not wait. An app without a secret never waits.
 
 **Turn it off for one app.** If you trust your agents with an app's
 secrets:
@@ -325,10 +343,10 @@ The MCP tools mirror the CLI: `create_app`, `publish_site` (with
 `site_logs`, `delete_site`, `restore_site` on an app. `list_zones` says
 whether the lane is on (`apps.enabled`) and which runtimes exist.
 
-On an app with a secret, `publish_site` and a `set_app_cron` with a new
-command wait for your decision ([Your agents and your
-secrets](#your-agents-and-your-secrets)); `list_approvals` shows the
-requests.
+On an app with a secret, `publish_site`, a `set_app_cron` with a new
+command, `set_app_env` and `unset_app_env` wait for your decision ([Your
+agents and your secrets](#your-agents-and-your-secrets));
+`list_approvals` shows the requests.
 
 No tool takes a secret's value, and no tool removes a secret.
 `request_app_secret` takes the name and answers with the secret page's

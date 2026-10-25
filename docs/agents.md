@@ -94,10 +94,12 @@ then `/mcp` to sign in. The access token is an ordinary rapadura token named
   it shows in `rapadura domain list` / `list_domains`; `rapadura domain
   remove` / `remove_domain` detaches it at once, no approval needed, so ask
   the person first.
-- On an app with a secret (`show_site`: `app.code_gate` true), `publish_site`
-  and a `set_app_cron` with a new command wait for the person who owns the
-  app: the result is not an error, it carries `pending` (the request) and
-  says NOT live. Tell the person what waits and where they decide
+- On an app with a secret (`show_site`: `app.code_gate` true), `publish_site`,
+  a `set_app_cron` with a new command and every `set_app_env` or
+  `unset_app_env` wait for the person who owns the app (the environment
+  steers the code and where it sends the secrets): the result is not an
+  error, it carries `pending` (the request) and says NOT live or NOT
+  applied. Tell the person what waits and where they decide
   (`rapadura approvals approve <id>` or their `/me` page); no tool decides
   ([Apps: your agents and your secrets](en/apps.md#your-agents-and-your-secrets)).
 - Nothing server-side runs on the static lane. A site that needs PHP or a

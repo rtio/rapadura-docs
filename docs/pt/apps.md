@@ -227,10 +227,24 @@ decisão**:
   versão com o status `pending`. Não faz o build e não a inicia; a versão
   que estava no ar continua no ar;
 - uma lista de comandos agendados com um comando que o app ainda não roda
-  (`set_app_cron`). Remover uma tarefa ou mudar a agenda dela não espera.
+  (`set_app_cron`). Remover uma tarefa ou mudar a agenda dela não espera;
+- **cada mudança no ambiente**: `set_app_env`, `unset_app_env` e uma
+  importação pelo canal de um agente. Nada é gravado até você decidir.
+
+Por que o ambiente também: ele guia o código do app e diz para onde o
+código manda os seus segredos. `NODE_OPTIONS=--import=data:text/javascript,...`
+faz o Node rodar o código do valor quando o app inicia, e esse código pode
+ler cada segredo e mandá-lo para fora; `LD_PRELOAD`, `PHPRC`, `PYTHONPATH`,
+`BASH_ENV` ou `PATH` fazem o mesmo em outros runtimes. E sem código
+nenhum: um agente que aponta `MAIL_HOST` para o servidor dele faz o seu
+app mandar a sua `MAIL_PASSWORD` para lá ao entrar para enviar e-mail (o
+mesmo vale para `DB_HOST`, `REDIS_HOST` ou um `*_URL`). Nenhuma lista de
+nomes pega o segundo caso, por isso toda mudança de um agente espera.
 
 O agente recebe um recibo, não um erro: o número do pedido, o comando para
-você e a página. Aprove só o que você pediu ao seu agente.
+você e a página. Aprove só o que você pediu ao seu agente. Um pedido para
+o ambiente mostra cada variável que ele define, com o valor, e cada uma
+que ele remove: confira para onde aponta um host ou uma URL.
 
 ```sh
 rapadura approvals                 # o que espera, com o conteúdo de cada pedido
@@ -248,9 +262,14 @@ decidir é recusada.
   checagem e troca de uma publicação. Se você publicou uma versão mais
   nova nesse meio tempo, a aprovada vai ao ar mesmo assim, como você
   pediu; o resultado avisa e dá o comando de rollback para a mais nova.
-  Uma lista de tarefas guardada é aplicada como está.
+  Uma lista de tarefas guardada é aplicada como está. Uma mudança no
+  ambiente guardada é feita como uma mudança sua: as mesmas checagens (se
+  uma chave virou segredo nesse meio tempo, o pedido falha com esse
+  motivo), uma revisão como `set variable MAIL_HOST (approved #12)` e o
+  redeploy.
 - **Negar** marca a versão como `denied` e remove o código dela. Uma lista
-  de tarefas guardada nunca roda.
+  de tarefas guardada nunca roda, e uma mudança no ambiente guardada não é
+  feita.
 - **Ninguém decide em 7 dias:** o pedido é negado do mesmo jeito.
 - **Apagar ou expurgar o app:** os pedidos abertos dele são negados.
 
@@ -258,8 +277,9 @@ decidir é recusada.
 também enquanto um pedido espera; elas não mexem na versão pendente.
 `rapadura rollback` e `rapadura sites restore` rodam código que já rodou
 no app e não esperam (um rollback para uma versão pendente é recusado:
-aprove-a). Variáveis, segredos e exclusões não esperam. Um app sem
-segredo nunca espera.
+aprove-a). As suas variáveis e os seus segredos, as listagens do ambiente
+e do histórico, `request_app_secret` (ele não grava nada) e as exclusões
+não esperam. Um app sem segredo nunca espera.
 
 **Desligar para um app.** Se você confia aos seus agentes os segredos de
 um app:
@@ -321,10 +341,10 @@ ferramentas de hotsite `list_versions`, `rollback_site`, `site_logs`,
 `delete_site`, `restore_site` num app. `list_zones` diz se a pista está
 ligada (`apps.enabled`) e quais runtimes existem.
 
-Num app com segredo, `publish_site` e um `set_app_cron` com comando novo
-esperam a sua decisão ([Seus agentes e seus
-segredos](#seus-agentes-e-seus-segredos)); `list_approvals` mostra os
-pedidos.
+Num app com segredo, `publish_site`, um `set_app_cron` com comando novo,
+`set_app_env` e `unset_app_env` esperam a sua decisão ([Seus agentes e
+seus segredos](#seus-agentes-e-seus-segredos)); `list_approvals` mostra
+os pedidos.
 
 Nenhuma ferramenta recebe o valor de um segredo, e nenhuma remove um
 segredo. `request_app_secret` recebe o nome e responde com o link da

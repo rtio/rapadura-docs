@@ -348,6 +348,10 @@ rapadura sites delete agenda --yes  # stopped on the server, a 410 page at the a
 rapadura sites restore agenda       # the last live version runs again
 ```
 
+An app's logs are its owner's: the tenants server checks too that the app
+is yours there before it reads the journal, and answers `not_found`
+(404) otherwise, like any app that is not yours.
+
 A deleted app keeps its versions, its environment and its `/data` until
 the owner purges it (`rapadura admin purge-site`), which removes the
 images and the data for good. Deleted apps count against your 3.

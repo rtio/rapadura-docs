@@ -347,6 +347,10 @@ rapadura sites delete agenda --yes  # parado no servidor, uma página 410 no end
 rapadura sites restore agenda       # a última versão no ar volta a rodar
 ```
 
+Os logs de um app são de quem é dono dele: o servidor dos apps também
+confere que o app é seu ali antes de ler o journal, e responde
+`not_found` (404) se não for, como para qualquer app que não é seu.
+
 Um app apagado guarda versões, ambiente e `/data` até o dono expurgar
 (`rapadura admin purge-site`), o que remove as imagens e os dados de vez.
 Apps apagados contam nos seus 3.

@@ -146,6 +146,12 @@ fails (the new container does not answer, or web refuses its block), the
 new container is removed and the running one keeps serving as it was,
 its scheduled commands included; the command fails, the change stays
 stored, and the next change applies the whole environment again.
+A publish whose variables do not decrypt (a key the gateway no longer
+has, after the owner changed it) fails before anything is built:
+`app_env_unavailable` names the key, the version is `failed` in
+`rapadura versions`, its upload is removed, and the server is not
+touched; set the variable again (or ask the owner for the old key) and
+publish again.
 
 **Import a .env file.** `rapadura app env import agenda .env` sets the
 variables of a file in one change: the gateway checks every key first and

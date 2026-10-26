@@ -138,6 +138,12 @@ falha (o contêiner novo não responde, ou o web recusa o bloco dele), o
 contêiner novo é removido e o que está no ar continua servindo como
 estava, com os comandos agendados; o comando falha, a mudança fica
 guardada, e a próxima mudança aplica o ambiente inteiro de novo.
+Uma publicação cujas variáveis não abrem (uma chave que o gateway não tem
+mais, depois que o dono a trocou) falha antes de qualquer build:
+`app_env_unavailable` diz qual chave, a versão fica `failed` no
+`rapadura versions`, o upload é removido e o servidor não é tocado;
+defina a variável de novo (ou peça ao dono a chave antiga) e publique de
+novo.
 
 **Importar um arquivo .env.** `rapadura app env import agenda .env`
 define as variáveis de um arquivo numa mudança só: o gateway confere cada

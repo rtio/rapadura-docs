@@ -161,7 +161,10 @@ volta, roda o `config:cache` de novo, confere o site de novo e devolve as
 chaves antigas ao seu banco: nada mudou, e a resposta é
 `app_env_apply_failed` (502) com o texto do artisan, o valor de cada
 segredo trocado por `[secret CHAVE]`. O histórico mostra a tentativa como
-`failed, reverted`. Uma chave que a parte do administrador também define é
+`failed, reverted`. Só volta o que a mudança gravou: quando o bloco dela
+nunca chegou ao `.env`, o arquivo fica como está, e um `.env` mais antigo
+nunca volta. Depois que o gateway guardou uma mudança, ele termina o
+apply, ou a volta, mesmo que a sua conexão caia. Uma chave que a parte do administrador também define é
 recusada antes de qualquer mudança (`app_env_apply_failed`, 409): o root
 tira ela de lá primeiro.
 

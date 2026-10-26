@@ -133,7 +133,11 @@ e nada muda.
 ambiente inteiro; quando há uma versão no ar, a mesma versão roda de
 novo num contêiner novo com o arquivo novo, pela mesma checagem e troca.
 A mudança de uma variável só chega aos arquivos do build (um bundle do
-Vite) no próximo `rapadura publish`; o recibo avisa.
+Vite) no próximo `rapadura publish`; o recibo avisa. Quando esse redeploy
+falha (o contêiner novo não responde, ou o web recusa o bloco dele), o
+contêiner novo é removido e o que está no ar continua servindo como
+estava, com os comandos agendados; o comando falha, a mudança fica
+guardada, e a próxima mudança aplica o ambiente inteiro de novo.
 
 **Importar um arquivo .env.** `rapadura app env import agenda .env`
 define as variáveis de um arquivo numa mudança só: o gateway confere cada

@@ -141,7 +141,11 @@ kinds; only the gateway has the key) and handed to the server with the
 whole environment; when a version is live, the same version runs again
 in a new container with the new file, through the same health check and
 switch. A variable's change reaches the built files (a Vite bundle) only
-at the next `rapadura publish`; the receipt says so.
+at the next `rapadura publish`; the receipt says so. When that redeploy
+fails (the new container does not answer, or web refuses its block), the
+new container is removed and the running one keeps serving as it was,
+its scheduled commands included; the command fails, the change stays
+stored, and the next change applies the whole environment again.
 
 **Import a .env file.** `rapadura app env import agenda .env` sets the
 variables of a file in one change: the gateway checks every key first and

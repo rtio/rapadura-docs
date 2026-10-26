@@ -280,9 +280,17 @@ too. No tool decides, and a tool call to decide is refused.
   as your own change: the same checks (if a key became a secret in the
   meantime, the request fails with that reason), one revision such as
   `set variable MAIL_HOST (approved #12)`, and the redeploy.
+  **If the app is busy** when you approve a publish (another publish or
+  change of it is running, or the server's build slot stays taken), the
+  request stays approved and waits: the answer, your `/me` page and the audit say
+  why, and the gateway tries it again every minute and applies it as soon
+  as it can, as your approval. *Try now* on `/me` (or approving again)
+  tries at once; Deny drops it.
 - **Deny** marks the version `denied` and removes its source. A held job
   list never runs, and a held change to the environment is not made.
-- **Nobody decides in 7 days:** the request is denied in the same way.
+- **Nobody decides in 7 days:** the request is denied in the same way. An
+  approved request that still could not be applied by then is dropped in
+  the same way, and its result says why.
 - **Delete or purge the app:** its open requests are denied.
 
 **Before the first secret: review what your agents made.** While an app

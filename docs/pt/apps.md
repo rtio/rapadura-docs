@@ -277,10 +277,18 @@ decidir é recusada.
   uma chave virou segredo nesse meio tempo, o pedido falha com esse
   motivo), uma revisão como `set variable MAIL_HOST (approved #12)` e o
   redeploy.
+  **Se o app estiver ocupado** quando você aprova uma publicação (outra
+  publicação ou mudança dele em andamento, ou a vaga de build do servidor
+  tomada), o pedido continua aprovado e espera: a resposta, a sua página `/me` e a
+  auditoria dizem por quê, e o gateway tenta de novo a cada minuto e o
+  aplica assim que puder, como aprovação sua. *Try now* na `/me` (ou
+  aprovar de novo) tenta na hora; Negar descarta.
 - **Negar** marca a versão como `denied` e remove o código dela. Uma lista
   de tarefas guardada nunca roda, e uma mudança no ambiente guardada não é
   feita.
-- **Ninguém decide em 7 dias:** o pedido é negado do mesmo jeito.
+- **Ninguém decide em 7 dias:** o pedido é negado do mesmo jeito. Um pedido
+  aprovado que ainda não pôde ser aplicado até lá é descartado do mesmo
+  jeito, e o resultado diz por quê.
 - **Apagar ou expurgar o app:** os pedidos abertos dele são negados.
 
 **Antes do primeiro segredo: revise o que os seus agentes fizeram.**

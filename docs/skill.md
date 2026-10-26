@@ -128,6 +128,15 @@ Worked examples: https://agents.rapadura.net/docs/en/recipes-static.md
   page. Do not publish or set again to get around it, and never decide a
   request or ask for `rapadura app agent-code ... allow` yourself: that
   choice is the person's.
+- Code you made before the first secret is not reviewed. When you
+  published or scheduled on an app while it had no secret, the person's
+  secret is refused (`app_code_unreviewed`) until they read that code and
+  run `rapadura app review <host>`; `request_app_secret` says so
+  (`unreviewed`), and `list_versions` shows `by_agent` and `reviewed`.
+  Tell the person what you published and ask them to review it; never
+  run the review yourself (from your channel it is 403). On an app with a
+  secret your `rollback_site` to a version nobody reviewed is refused
+  too: give the person `rapadura rollback <host> <N>`.
   `app_env_looks_secret` means the name or value says secret: ask the
   person, or pass `not_secret` only when the value is truly public (a
   publishable key). `app_env_kind_conflict` means the key is a secret: no

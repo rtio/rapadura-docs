@@ -273,11 +273,36 @@ decidir é recusada.
 - **Ninguém decide em 7 dias:** o pedido é negado do mesmo jeito.
 - **Apagar ou expurgar o app:** os pedidos abertos dele são negados.
 
+**Antes do primeiro segredo: revise o que os seus agentes fizeram.**
+Enquanto um app não tem segredo, nada espera: o seu agente pode criar o
+app, publicá-lo e agendar as tarefas dele. Depois o agente te pede um
+segredo (`request_app_secret`). O segredo iria na hora para esse código,
+e ninguém o leu. Por isso o gateway sabe quem fez cada versão e cada
+tarefa, e quem as revisou: as suas publicações e tarefas são revisadas
+por você quando você as faz, e as de um agente que você aprova são
+revisadas por você ao aprovar. Um segredo espera até a versão no ar e
+cada tarefa estarem revisadas (`app_code_unreviewed`, também na página de
+segredos):
+
+```sh
+rapadura versions agenda           # AGENT e REVIEWED de cada versão
+rapadura app cron list agenda
+rapadura app review agenda         # você leu: a versão no ar e as tarefas ficam revisadas por você
+rapadura app secret set agenda MAIL_PASSWORD
+```
+
+`rapadura app review agenda --version 3` não marca nada se a versão 3
+não for mais a que está no ar. Só você revisa: pelo canal de um agente o
+gateway responde 403. Com `agent-code allow` (abaixo) um segredo não
+espera revisão.
+
 **O que nunca espera.** As suas publicações (a CLI, a API) rodam na hora,
 também enquanto um pedido espera; elas não mexem na versão pendente.
 `rapadura rollback` e `rapadura sites restore` rodam código que já rodou
 no app e não esperam (um rollback para uma versão pendente é recusado:
-aprove-a). As suas variáveis e os seus segredos, as listagens do ambiente
+aprove-a). Um `rollback_site` de um agente para uma versão que um agente
+publicou e ninguém revisou é recusado num app com segredo
+(`app_code_unreviewed`); você mesmo pode voltar para ela. As suas variáveis e os seus segredos, as listagens do ambiente
 e do histórico, `request_app_secret` (ele não grava nada) e as exclusões
 não esperam. Um app sem segredo nunca espera.
 
@@ -348,8 +373,11 @@ os pedidos.
 
 Nenhuma ferramenta recebe o valor de um segredo, e nenhuma remove um
 segredo. `request_app_secret` recebe o nome e responde com o link da
-página de segredos e o comando para você rodar; depois disso,
-`list_app_env` mostra a chave como segredo, com quem definiu e quando.
+página de segredos e o comando para você rodar (e, quando código feito
+por um agente não está revisado, que você o revise e rode `rapadura app
+review` antes); depois disso, `list_app_env` mostra a chave como segredo,
+com quem definiu e quando. `list_versions` mostra `by_agent` e `reviewed`
+de cada versão.
 Isso vale também para um `rapadura mcp` mais antigo: o gateway trata
 tudo o que as ferramentas dele mandam como variável. E vale para o token
 que o seu cliente MCP recebeu quando você o conectou (o login OAuth do

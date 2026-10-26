@@ -102,6 +102,9 @@ then `/mcp` to sign in. The access token is an ordinary rapadura token named
   applied. Tell the person what waits and where they decide
   (`rapadura approvals approve <id>` or their `/me` page); no tool decides
   ([Apps: your agents and your secrets](en/apps.md#your-agents-and-your-secrets)).
+  Code you published or scheduled before the app had a secret is not
+  reviewed: the person's secret is refused (`app_code_unreviewed`) until
+  they read it and run `rapadura app review <host>`.
 - Nothing server-side runs on the static lane. A site that needs PHP or a
   database is not a hotsite: it is an app ([en/apps.md](en/apps.md); SQLite
   in its volume, no database server yet). rapadura has no WordPress lane

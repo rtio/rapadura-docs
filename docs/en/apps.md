@@ -275,11 +275,35 @@ too. No tool decides, and a tool call to decide is refused.
 - **Nobody decides in 7 days:** the request is denied in the same way.
 - **Delete or purge the app:** its open requests are denied.
 
+**Before the first secret: review what your agents made.** While an app
+has no secret, nothing waits: your agent can make the app, publish it and
+schedule its jobs. Then the agent asks you for a secret
+(`request_app_secret`). The secret would go to that code at once, and
+nobody has read it. So the gateway knows who made each version and each
+job, and who reviewed it: your own publishes and jobs are reviewed by you
+when you make them, and an agent's that you approve are reviewed by you
+when you approve them. A secret waits until the live version and every
+job are reviewed (`app_code_unreviewed`, also on the secret page):
+
+```sh
+rapadura versions agenda           # AGENT and REVIEWED for each version
+rapadura app cron list agenda
+rapadura app review agenda         # you read it: the live version and the jobs are reviewed by you
+rapadura app secret set agenda MAIL_PASSWORD
+```
+
+`rapadura app review agenda --version 3` marks nothing unless version 3
+is still the live one. Only you review: from an agent's channel the
+gateway answers 403. With `agent-code allow` (below) a secret does not
+wait for a review.
+
 **What never waits.** Your own publishes (the CLI, the API) run at once,
 also while a request waits; they do not touch the pending version.
 `rapadura rollback` and `rapadura sites restore` run code that ran in the
 app before, and do not wait (a rollback to a pending version is refused:
-approve it instead). Your own variables and secrets, the listings of the
+approve it instead). An agent's `rollback_site` to a version that an
+agent published and nobody reviewed is refused on an app with a secret
+(`app_code_unreviewed`); you can roll back to it yourself. Your own variables and secrets, the listings of the
 environment and its history, `request_app_secret` (it writes nothing) and
 deletes do not wait. An app without a secret never waits.
 
@@ -350,8 +374,10 @@ agents and your secrets](#your-agents-and-your-secrets));
 
 No tool takes a secret's value, and no tool removes a secret.
 `request_app_secret` takes the name and answers with the secret page's
-link and the command for you to run; once you have, `list_app_env` shows
-the key as a secret with who set it and when. This holds for an older
+link and the command for you to run (and, when code an agent made is not
+reviewed, that you review it and run `rapadura app review` first); once
+you have, `list_app_env` shows the key as a secret with who set it and
+when. `list_versions` shows `by_agent` and `reviewed` for each version. This holds for an older
 `rapadura mcp` too: the gateway treats anything its tools send as a
 variable. And it holds for the token your MCP client got when you
 connected it (the OAuth sign-in of claude.ai, Claude Desktop or Claude

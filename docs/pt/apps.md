@@ -373,7 +373,11 @@ rapadura sites restore agenda       # a última versão no ar volta a rodar
 
 Os logs de um app são de quem é dono dele: o servidor dos apps também
 confere que o app é seu ali antes de ler o journal, e responde
-`not_found` (404) se não for, como para qualquer app que não é seu.
+`not_found` (404) se não for, como para qualquer app que não é seu. Eles
+começam quando o app foi posto naquele servidor (o primeiro build, a
+primeira mudança de ambiente ou o primeiro comando agendado): um app que
+pega o nome de outro que o dono expurgou nunca vê as linhas daquele, e
+não tem nenhuma até lá.
 
 Um app apagado guarda versões, ambiente e `/data` até o dono expurgar
 (`rapadura admin purge-site`), o que remove as imagens e os dados de vez.

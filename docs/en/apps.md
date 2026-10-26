@@ -373,7 +373,10 @@ rapadura sites restore agenda       # the last live version runs again
 
 An app's logs are its owner's: the tenants server checks too that the app
 is yours there before it reads the journal, and answers `not_found`
-(404) otherwise, like any app that is not yours.
+(404) otherwise, like any app that is not yours. They start when the app
+was placed on that server (its first build, environment change or
+scheduled command): an app that takes the name of one the owner purged
+never sees that app's lines, and has none until then.
 
 A deleted app keeps its versions, its environment and its `/data` until
 the owner purges it (`rapadura admin purge-site`), which removes the

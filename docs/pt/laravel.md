@@ -160,7 +160,8 @@ site não responde 200 depois da mudança, o gateway põe o `.env` antigo de
 volta, roda o `config:cache` de novo, confere o site de novo e devolve as
 chaves antigas ao seu banco: nada mudou, e a resposta é
 `app_env_apply_failed` (502) com o texto do artisan, o valor de cada
-segredo trocado por `[secret CHAVE]`. O histórico mostra a tentativa como
+segredo trocado por `[secret CHAVE]`, também as formas escapadas ou
+codificadas dele (entre aspas, em JSON, numa URL). O histórico mostra a tentativa como
 `failed, reverted`. Só volta o que a mudança gravou: quando o bloco dela
 nunca chegou ao `.env`, o arquivo fica como está, e um `.env` mais antigo
 nunca volta. Depois que o gateway guardou uma mudança, ele termina o

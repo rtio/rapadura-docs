@@ -159,7 +159,8 @@ the site does not answer 200 after the change, the gateway puts the old
 `.env` back, runs `config:cache` again, checks the site again and puts the
 old keys back in its store: nothing changed, and the answer is
 `app_env_apply_failed` (502) with artisan's text, each secret's value
-replaced by `[secret KEY]`. The history shows the attempt as `failed,
+replaced by `[secret KEY]`, escaped or encoded forms of it too (quoted,
+in JSON, in a URL). The history shows the attempt as `failed,
 reverted`. Only what the change wrote is put back: when its block never
 reached `.env`, the file stays as it is, and an older `.env` never comes
 back. Once the gateway has stored a change, it finishes the apply, or the

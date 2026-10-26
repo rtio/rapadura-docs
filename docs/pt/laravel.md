@@ -167,7 +167,9 @@ nunca chegou ao `.env`, o arquivo fica como está, e um `.env` mais antigo
 nunca volta. Depois que o gateway guardou uma mudança, ele termina o
 apply, ou a volta, mesmo que a sua conexão caia. Uma chave que a parte do administrador também define é
 recusada antes de qualquer mudança (`app_env_apply_failed`, 409): o root
-tira ela de lá primeiro.
+tira ela de lá primeiro. As outras recusas do aplicador (um deploy
+segurando o lock do `.env`, o dono ou o modo do arquivo, marcadores
+danificados) também são 409, e a dica diz o que fazer em cada uma.
 
 **Quem pode o quê.**
 

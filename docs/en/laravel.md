@@ -166,7 +166,9 @@ reached `.env`, the file stays as it is, and an older `.env` never comes
 back. Once the gateway has stored a change, it finishes the apply, or the
 revert, even when your connection drops. A key that the administrator's part also sets is refused
 before anything changes (`app_env_apply_failed`, 409): root removes it
-there first.
+there first. The applier's other refusals (a deploy holding the lock of
+`.env`, the file's owner or mode, damaged markers) are 409 too, and the
+hint says what to do about that one.
 
 **Who may do what.**
 

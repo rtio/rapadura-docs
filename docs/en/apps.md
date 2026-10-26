@@ -153,6 +153,17 @@ has, after the owner changed it) fails before anything is built:
 touched; set the variable again (or ask the owner for the old key) and
 publish again.
 
+**During a publish.** A change made while a publish or rollback of the
+app runs, before its new container starts (the upload, the build), is
+stored and handed to the server, and that container starts with it: the
+answer says so instead of "applied", and `rapadura app env history`
+shows the revision `pending` until the new version is live, then
+applied. If that version does not go live, the app keeps the
+environment it had, the listing says the revision did not apply and
+why, and the next publish or change applies it. A change made while the
+new container is starting waits for the switch (seconds) and then
+redeploys as usual. A change is never refused because a publish runs.
+
 **Import a .env file.** `rapadura app env import agenda .env` sets the
 variables of a file in one change: the gateway checks every key first and
 writes all of them or none, makes one revision (`import 5 variables`) and

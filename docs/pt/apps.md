@@ -145,6 +145,18 @@ mais, depois que o dono a trocou) falha antes de qualquer build:
 defina a variável de novo (ou peça ao dono a chave antiga) e publique de
 novo.
 
+**Durante uma publicação.** Uma mudança feita enquanto uma publicação ou
+um rollback do app roda, antes de o contêiner novo começar (o upload, o
+build), é guardada e entregue ao servidor, e esse contêiner começa com
+ela: a resposta diz isso em vez de "aplicada", e o `rapadura app env
+history` mostra a revisão `pending` até a versão nova estar no ar, e
+depois aplicada. Se essa versão não for ao ar, o app continua com o
+ambiente que tinha, a listagem diz que a revisão não foi aplicada e por
+quê, e a próxima publicação ou mudança a aplica. Uma mudança feita
+enquanto o contêiner novo está subindo espera a troca (segundos) e
+depois reimplanta como sempre. Uma mudança nunca é recusada porque uma
+publicação está rodando.
+
 **Importar um arquivo .env.** `rapadura app env import agenda .env`
 define as variáveis de um arquivo numa mudança só: o gateway confere cada
 chave antes e grava todas ou nenhuma, faz uma revisão (`import 5

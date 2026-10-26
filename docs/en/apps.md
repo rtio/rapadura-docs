@@ -193,6 +193,15 @@ Only you roll back, never an agent's tools: a rollback can remove a secret
 or turn it into a variable again. `list_app_env` with `history: true`
 shows your agent the revisions, and it gives you the command.
 
+`rapadura app env apply agenda` sends the environment as the gateway keeps
+it to the tenants VM again and redeploys a live app, as a revision
+`apply`: yours, never an agent's.
+
+**The community site.** The same commands take `suite`, the community
+site's Laravel app, as the name: its variables and secrets go into a block
+of its `.env`, a member's change waits for the owner, and some keys are the
+owner's alone. See [Laravel apps](laravel.md#variables-and-secrets-of-the-community-site).
+
 **The fingerprint** is the first 12 hex digits of the value's SHA-256:
 `printf %s "$value" | sha256sum` tells you whether it is the value you
 meant, and a new fingerprint tells you it changed. The CLI and the secret

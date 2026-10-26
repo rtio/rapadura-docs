@@ -187,6 +187,16 @@ pode remover um segredo ou fazer dele uma variável de novo.
 `list_app_env` com `history: true` mostra as revisões ao seu agente, e ele
 te dá o comando.
 
+`rapadura app env apply agenda` manda de novo o ambiente, como o gateway o
+guarda, para a VM tenants e reimplanta um app no ar, como uma revisão
+`apply`: comando seu, nunca de um agente.
+
+**O site da comunidade.** Os mesmos comandos aceitam `suite`, o app
+Laravel do site da comunidade, como nome: as variáveis e os segredos dele
+vão para um bloco do `.env`, a mudança de um membro espera o owner, e
+algumas chaves são só do owner. Veja
+[Apps Laravel](laravel.md#variaveis-e-segredos-do-site-da-comunidade).
+
 **A impressão digital** são os 12 primeiros dígitos hex do SHA-256 do
 valor: `printf %s "$valor" | sha256sum` diz se é o valor que você
 queria, e uma impressão nova diz que ele mudou. A CLI e a página de

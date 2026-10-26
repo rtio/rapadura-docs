@@ -93,6 +93,12 @@ Worked examples: https://agents.rapadura.net/docs/en/recipes-static.md
 - `down` takes the site offline for everyone: ask the person first, offer
   `--secret=<word>` so they can still see it, and remember `up`. After the
   administrator changes `.env`, `config:cache` applies it.
+- The env tools take `suite` as `host` (its `.env` block, applied with
+  `config:cache` and checked, reverted on a failure): a member's change
+  waits for the owner (NOT applied, a request); `APP_DEBUG`, `APP_URL`,
+  `DB_*`, `MAIL_*`, `AWS_*` and the like are the owner's
+  (`app_env_protected`), `APP_KEY`/`APP_ENV` root's; until the owner turns
+  it on, a change answers `app_env_unavailable`.
 - Details: https://agents.rapadura.net/docs/en/laravel.md
 
 ## Apps (code in a container)

@@ -29,9 +29,12 @@ rapadura artisan apps
 ```
 
 ```text
-APP    URL                         ALSO                    MEMBERS
-suite  https://phpcomrapadura.org  www.phpcomrapadura.org  -
+APP    URL                         ALSO                    MEMBERS  ENV
+suite  https://phpcomrapadura.org  www.phpcomrapadura.org  -        3 keys, revision 7
 ```
+
+`ENV` é quantas variáveis e segredos o gateway guarda para o `.env` do app
+e a revisão deles aplicada agora ([abaixo](#variaveis-e-segredos-do-site-da-comunidade)).
 
 Um app ao qual você não tem acesso responde `not_found`, igual a um que não
 existe.
@@ -111,14 +114,98 @@ Comando que não está em nenhuma das listas é recusado até o owner liberar
 (`artisan_refused`, com a lista na dica). A política vale para o owner
 também: o que passar dela é feito no servidor.
 
+## Variáveis e segredos do site da comunidade
+
+O gateway guarda uma parte do `.env` do site da comunidade: as variáveis
+(configuração que não é secreta, como uma feature flag) e os segredos
+(senhas e chaves, que ninguém lê de volta) que você define com os comandos
+dos [apps](apps.md#variaveis-e-segredos), com o nome `suite`.
+
+> **Ainda não está ligado.** O gateway já tem essa trilha, mas a VM dos
+> apps ainda não tem o aplicador dela: até o owner ligar, toda mudança
+> responde `app_env_unavailable` (503) e nada é gravado. Listar funciona.
+
+```sh
+rapadura app env list suite                       # variáveis com valor, segredos com impressão digital
+rapadura app env set suite FEATURE_X=on           # uma variável
+rapadura app secret set suite PUSHER_APP_SECRET   # um segredo: pedido no prompt, nunca na linha de comando
+rapadura app env unset suite FEATURE_X
+rapadura app env import suite .env.suite          # várias variáveis numa mudança só
+rapadura app env history suite                    # cada mudança: quem, quando, se aplicou
+rapadura app env rollback suite 6                 # só o owner
+rapadura app env apply suite                      # só o owner: grava o bloco de novo
+```
+
+A página de segredos é <https://agents.rapadura.net/apps/suite/secrets>, e
+o `request_app_secret` dá esse link com `?key=CHAVE` a um agente.
+
+**O que uma mudança faz.** O gateway escreve um bloco no fim do
+`shared/.env`, entre duas linhas de marcação, com todas as chaves que
+guarda:
+
+```text
+# >>> rapadura env (revision 7) >>>
+# Written by rapadura. An edit here is lost at the next apply.
+FEATURE_X='on'
+# <<< rapadura env <<<
+```
+
+O resto do arquivo, a parte do administrador, fica com os mesmos bytes.
+Depois roda o `config:cache`, e o site tem de responder 200 em `/up` e em
+`/` (em modo de manutenção, só `/up`). Cada mudança é uma revisão do
+ambiente, com quem fez e se aplicou.
+
+**Quando falha.** Se o bloco não é gravado, o `config:cache` falha ou o
+site não responde 200 depois da mudança, o gateway põe o `.env` antigo de
+volta, roda o `config:cache` de novo, confere o site de novo e devolve as
+chaves antigas ao seu banco: nada mudou, e a resposta é
+`app_env_apply_failed` (502) com o texto do artisan, o valor de cada
+segredo trocado por `[secret CHAVE]`. O histórico mostra a tentativa como
+`failed, reverted`. Uma chave que a parte do administrador também define é
+recusada antes de qualquer mudança (`app_env_apply_failed`, 409): o root
+tira ela de lá primeiro.
+
+**Quem pode o quê.**
+
+| | o owner | o agente do owner | um membro | o agente de um membro |
+|---|---|---|---|---|
+| listar as variáveis | sim | sim | sim | sim |
+| ver a impressão digital de um segredo | sim | não | sim | não |
+| definir ou remover uma variável | aplica | aplica | espera o owner | espera o owner |
+| definir ou remover um segredo | aplica | não | espera o owner | não |
+| uma chave protegida | aplica | não | não | não |
+| `APP_KEY`, `APP_ENV` | não | não | não | não |
+| importar | aplica | aplica | espera o owner | espera o owner |
+| voltar (rollback), aplicar (apply) | aplica | não | não | não |
+
+Um **membro** é alguém a quem o owner deu acesso ao app
+(`rapadura admin artisan-access suite --grant <login>`).
+
+- **Chaves protegidas**: `APP_DEBUG`, `APP_URL`, `DB_*`, `REDIS_*`,
+  `CACHE_*`, `SESSION_*`, `QUEUE_*`, `MAIL_*`, `AWS_*`, `FILESYSTEM_*`. Só
+  o owner, como pessoa (a CLI, a página), define; os demais recebem
+  `app_env_protected` (403). Elas decidem para onde vão os dados, os
+  e-mails (troca de senha) e os uploads, e `APP_DEBUG=true` mostra o
+  ambiente numa página de erro pública.
+- **`APP_KEY` e `APP_ENV`** ficam com o root, para todo mundo: não entram
+  no bloco.
+- **A mudança de um membro espera o owner.** Ela vira um pedido
+  (`laravel.env`, 202 com o pedido): nada muda até o owner aprovar em
+  <https://agents.rapadura.net/approvals>, na página `/me` dele ou com
+  `rapadura approvals approve <id>`. O owner vê as chaves, o valor de cada
+  variável e a impressão digital de cada segredo (os 12 primeiros dígitos
+  hex do SHA-256; `printf %s "$valor" | sha256sum`). O valor do segredo
+  espera selado no gateway; ele é apagado quando o owner nega o pedido ou
+  depois de 7 dias. Aprovada, a mudança aplica como acima, e a revisão dela
+  nomeia o membro e o pedido.
+- Uma chave só tem efeito se algum arquivo de config do suite ler ela com
+  `env()`.
+
 ## Bom saber
 
-- **Mudar o `.env`.** Segredo não passa pelo rapadura: o administrador
-  edita o `.env` no servidor. Depois, quem tem acesso aplica com
-  `rapadura artisan suite -- config:cache`. Em breve, e desligado neste
-  gateway: `rapadura app env` e `rapadura app secret` com o nome `suite`
-  vão definir as variáveis e os segredos do site da comunidade; hoje eles
-  listam, e uma mudança responde `app_env_unavailable`.
+- **Mudar o resto do `.env`.** A parte do administrador (o banco, o
+  `APP_KEY`, tudo fora do bloco) é editada pelo root no servidor; depois,
+  quem tem acesso aplica com `rapadura artisan suite -- config:cache`.
 - **Modo de manutenção.** O `down` tira o site do ar para todo mundo, com
   503. Com `--secret=<palavra>`, visitar `https://<endereço>/<palavra>` uma
   vez libera o seu navegador. Todo deploy termina com `up`, então um merge na
@@ -142,6 +229,10 @@ O administrador mudou o .env do site da comunidade. Aplique com o rapadura artis
 Coloque o suite em modo de manutenção com uma palavra secreta para passar, me dê o endereço de acesso e só tire do modo de manutenção quando eu pedir.
 ```
 
+```prompt
+Liste as variáveis do site da comunidade (suite) e defina FEATURE_X=on lá. Se ficar esperando o owner, me diga o número do pedido.
+```
+
 ## Erros
 
 | código | quando |
@@ -150,5 +241,8 @@ Coloque o suite em modo de manutenção com uma palavra secreta para passar, me 
 | `not_found` | o app não existe, ou você não tem acesso a ele; `rapadura artisan apps` |
 | `forbidden` | seu token é só de leitura |
 | `artisan_unavailable` | a trilha Laravel está desligada neste gateway, ou a lista de apps do servidor está quebrada; avise o administrador |
+| `app_env_unavailable` | o ambiente do site da comunidade ainda não está ligado neste gateway (ou o aplicador não respondeu); nada foi gravado |
+| `app_env_protected` | uma chave protegida, que só o owner define, ou `APP_KEY`/`APP_ENV`, que ficam com o root |
+| `app_env_apply_failed` | a mudança não aplicou: 502, o `.env`, o cache e as chaves antigas voltaram; 409, o bloco foi recusado e nada mudou |
 
 Todos os códigos: [códigos de erro](../errors.md).

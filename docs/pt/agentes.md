@@ -108,7 +108,10 @@ A aprovação cria um token chamado `oauth:Claude`, que aparece, e pode ser
 cortado, na sua página <https://agents.rapadura.net/me> (o owner também o vê
 em `rapadura admin tokens`); desconectar o conector no claude.ai também o
 revoga. Ele se renova sozinho
-por até 90 dias sem perguntar de novo. O conector não ganha nada que o seu
+por até 90 dias sem perguntar de novo. Cada renovação usa o refresh token
+uma vez só: quando o mesmo refresh token volta depois de usado, mesmo no
+mesmo instante (uma cópia dele em outras mãos), o gateway encerra essa
+conexão, e você conecta de novo. O conector não ganha nada que o seu
 próprio login da CLI não faça, e cada ação fica registrada no seu nome.
 
 **Claude Code**

@@ -109,7 +109,10 @@ The approval creates a token named `oauth:Claude` that you can see, and
 cut off, on your page <https://agents.rapadura.net/me> (the owner also sees
 it in `rapadura admin tokens`); disconnecting the connector in claude.ai
 revokes it too. It renews itself
-for up to 90 days without asking you again. Nothing is granted to the
+for up to 90 days without asking you again. Each renewal uses its refresh
+token once: when the same refresh token comes back after it was used,
+even at the same moment (a copy of it in other hands), the gateway ends
+that connection, and you connect it again. Nothing is granted to the
 connector that your own CLI login could not do, and every action is logged
 under your name.
 

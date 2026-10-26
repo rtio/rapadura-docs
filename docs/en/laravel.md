@@ -173,21 +173,34 @@ there first.
 | set or unset a variable | applies | applies | waits for the owner | waits for the owner |
 | set or unset a secret | applies | no | waits for the owner | no |
 | a protected key | applies | no | no | no |
-| `APP_KEY`, `APP_ENV` | no | no | no | no |
+| `APP_KEY`, `APP_ENV`, `APP_PREVIOUS_KEYS` | no | no | no | no |
 | import | applies | applies | waits for the owner | waits for the owner |
 | rollback, apply | applies | no | no | no |
 
 A **member** is someone the owner gave access to the app
 (`rapadura admin artisan-access suite --grant <login>`).
 
-- **Protected keys**: `APP_DEBUG`, `APP_URL`, `DB_*`, `REDIS_*`,
-  `CACHE_*`, `SESSION_*`, `QUEUE_*`, `MAIL_*`, `AWS_*`, `FILESYSTEM_*`.
-  Only the owner, as a person (the CLI, the page), sets them; everyone else
-  gets `app_env_protected` (403). They decide where the data, the mail
-  (password resets) and the uploads go, and `APP_DEBUG=true` shows the
-  environment on a public error page.
-- **`APP_KEY` and `APP_ENV`** stay with root, for everyone: they are not
-  in the block.
+**Protected keys.** Only the owner, as a person (the CLI, the page), sets
+them; everyone else, the owner's agent included, gets `app_env_protected`
+(403). A name that ends in `*` covers every key that starts with it.
+
+| keys | what they decide |
+|---|---|
+| `APP_*` | the app itself: `APP_DEBUG=true` shows the environment on a public error page, `APP_URL` makes every link |
+| `ADMIN_*`, `AUTH_*` | the admin account, the logins and the password resets |
+| `DB_*`, `REDIS_*`, `CACHE_*`, `SESSION_*`, `QUEUE_*`, `MEMCACHED_*`, `DYNAMODB_*`, `BEANSTALKD_*` | where the data, the sessions and the jobs go |
+| `MAIL_*` | where the mail goes, the password resets too |
+| `AWS_*`, `FILESYSTEM_*`, `CLOUDFLARE_*`, `R2_*` | where the uploads go, and the keys to them |
+| `LOG_*`, `SLACK_*`, `SENTRY_*` | where the logs and the errors go, with the data of the requests |
+| `VITE_*`, `ASSET_URL`, `MIX_ASSET_URL` | where a page loads its scripts from (a build-time address too) |
+| `TRUSTED_PROXIES`, `SANCTUM_STATEFUL_DOMAINS` | whom the site trusts for the visitor's address and for a login by cookie |
+| `TELESCOPE_ENABLED`, `DEBUGBAR_ENABLED` | debug tools that show the requests, the queries and the environment |
+| `BCRYPT_ROUNDS` | how hard the password hashes are to break |
+
+- **`APP_KEY`, `APP_ENV` and `APP_PREVIOUS_KEYS`** stay with root, for
+  everyone: they are not in the block. Laravel also decrypts cookies and
+  signed URLs with each key in `APP_PREVIOUS_KEYS`, so a key someone else
+  knows there is as bad as a known `APP_KEY`.
 - **A member's change waits for the owner.** It is filed as a request
   (`laravel.env`, 202 with the request): nothing changes until the owner
   approves on <https://agents.rapadura.net/approvals>, on their `/me` page
@@ -242,7 +255,7 @@ List the variables of the community site (suite) and set FEATURE_X=on there. If 
 | `forbidden` | your token is read-only |
 | `artisan_unavailable` | the Laravel lane is off on this gateway, or the server's list of apps is broken; tell the administrator |
 | `app_env_unavailable` | the community site's environment is not on yet on this gateway (or its applier did not answer); nothing was written |
-| `app_env_protected` | a protected key that only the owner sets, or `APP_KEY`/`APP_ENV`, which stay with root |
+| `app_env_protected` | a protected key that only the owner sets, or `APP_KEY`, `APP_ENV` or `APP_PREVIOUS_KEYS`, which stay with root |
 | `app_env_apply_failed` | the change did not apply: 502, the old `.env`, cache and keys are back; 409, the block was refused and nothing changed |
 
 All codes: [error codes](../errors.md).

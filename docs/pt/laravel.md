@@ -174,21 +174,34 @@ tira ela de lá primeiro.
 | definir ou remover uma variável | aplica | aplica | espera o owner | espera o owner |
 | definir ou remover um segredo | aplica | não | espera o owner | não |
 | uma chave protegida | aplica | não | não | não |
-| `APP_KEY`, `APP_ENV` | não | não | não | não |
+| `APP_KEY`, `APP_ENV`, `APP_PREVIOUS_KEYS` | não | não | não | não |
 | importar | aplica | aplica | espera o owner | espera o owner |
 | voltar (rollback), aplicar (apply) | aplica | não | não | não |
 
 Um **membro** é alguém a quem o owner deu acesso ao app
 (`rapadura admin artisan-access suite --grant <login>`).
 
-- **Chaves protegidas**: `APP_DEBUG`, `APP_URL`, `DB_*`, `REDIS_*`,
-  `CACHE_*`, `SESSION_*`, `QUEUE_*`, `MAIL_*`, `AWS_*`, `FILESYSTEM_*`. Só
-  o owner, como pessoa (a CLI, a página), define; os demais recebem
-  `app_env_protected` (403). Elas decidem para onde vão os dados, os
-  e-mails (troca de senha) e os uploads, e `APP_DEBUG=true` mostra o
-  ambiente numa página de erro pública.
-- **`APP_KEY` e `APP_ENV`** ficam com o root, para todo mundo: não entram
-  no bloco.
+**Chaves protegidas.** Só o owner, como pessoa (a CLI, a página), define;
+os demais, o agente do owner também, recebem `app_env_protected` (403). Um
+nome que termina em `*` vale para toda chave que começa com ele.
+
+| chaves | o que decidem |
+|---|---|
+| `APP_*` | o próprio app: `APP_DEBUG=true` mostra o ambiente numa página de erro pública, `APP_URL` monta todo link |
+| `ADMIN_*`, `AUTH_*` | a conta de admin, os logins e a troca de senha |
+| `DB_*`, `REDIS_*`, `CACHE_*`, `SESSION_*`, `QUEUE_*`, `MEMCACHED_*`, `DYNAMODB_*`, `BEANSTALKD_*` | para onde vão os dados, as sessões e os jobs |
+| `MAIL_*` | para onde vão os e-mails, a troca de senha também |
+| `AWS_*`, `FILESYSTEM_*`, `CLOUDFLARE_*`, `R2_*` | para onde vão os uploads, e as chaves deles |
+| `LOG_*`, `SLACK_*`, `SENTRY_*` | para onde vão os logs e os erros, com os dados das requisições |
+| `VITE_*`, `ASSET_URL`, `MIX_ASSET_URL` | de onde uma página carrega os scripts (um endereço do build também) |
+| `TRUSTED_PROXIES`, `SANCTUM_STATEFUL_DOMAINS` | em quem o site confia para o endereço do visitante e para o login por cookie |
+| `TELESCOPE_ENABLED`, `DEBUGBAR_ENABLED` | ferramentas de debug que mostram as requisições, as queries e o ambiente |
+| `BCRYPT_ROUNDS` | o quanto os hashes de senha são difíceis de quebrar |
+
+- **`APP_KEY`, `APP_ENV` e `APP_PREVIOUS_KEYS`** ficam com o root, para
+  todo mundo: não entram no bloco. O Laravel também decifra cookies e URLs
+  assinadas com cada chave de `APP_PREVIOUS_KEYS`, então uma chave que
+  outra pessoa conhece ali é tão ruim quanto um `APP_KEY` conhecido.
 - **A mudança de um membro espera o owner.** Ela vira um pedido
   (`laravel.env`, 202 com o pedido): nada muda até o owner aprovar em
   <https://agents.rapadura.net/approvals>, na página `/me` dele ou com
@@ -242,7 +255,7 @@ Liste as variáveis do site da comunidade (suite) e defina FEATURE_X=on lá. Se 
 | `forbidden` | seu token é só de leitura |
 | `artisan_unavailable` | a trilha Laravel está desligada neste gateway, ou a lista de apps do servidor está quebrada; avise o administrador |
 | `app_env_unavailable` | o ambiente do site da comunidade ainda não está ligado neste gateway (ou o aplicador não respondeu); nada foi gravado |
-| `app_env_protected` | uma chave protegida, que só o owner define, ou `APP_KEY`/`APP_ENV`, que ficam com o root |
+| `app_env_protected` | uma chave protegida, que só o owner define, ou `APP_KEY`, `APP_ENV` ou `APP_PREVIOUS_KEYS`, que ficam com o root |
 | `app_env_apply_failed` | a mudança não aplicou: 502, o `.env`, o cache e as chaves antigas voltaram; 409, o bloco foi recusado e nada mudou |
 
 Todos os códigos: [códigos de erro](../errors.md).

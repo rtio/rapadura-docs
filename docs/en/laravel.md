@@ -115,7 +115,10 @@ too: anything beyond it is done on the server.
 
 - **Changing `.env`.** Secrets never travel through rapadura: the
   administrator edits `.env` on the server. Then anyone with access applies
-  it with `rapadura artisan suite -- config:cache`.
+  it with `rapadura artisan suite -- config:cache`. Coming, and off on
+  this gateway: `rapadura app env` and `rapadura app secret` with `suite`
+  as the name will set the community site's variables and secrets; today
+  they list it, and a change answers `app_env_unavailable`.
 - **Maintenance mode.** `down` takes the site offline for everyone with a
   503. With `--secret=<word>`, visiting `https://<host>/<word>` once lets
   your browser through. Every deploy ends with `up`, so a merge to `main`

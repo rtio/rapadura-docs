@@ -115,7 +115,10 @@ também: o que passar dela é feito no servidor.
 
 - **Mudar o `.env`.** Segredo não passa pelo rapadura: o administrador
   edita o `.env` no servidor. Depois, quem tem acesso aplica com
-  `rapadura artisan suite -- config:cache`.
+  `rapadura artisan suite -- config:cache`. Em breve, e desligado neste
+  gateway: `rapadura app env` e `rapadura app secret` com o nome `suite`
+  vão definir as variáveis e os segredos do site da comunidade; hoje eles
+  listam, e uma mudança responde `app_env_unavailable`.
 - **Modo de manutenção.** O `down` tira o site do ar para todo mundo, com
   503. Com `--secret=<palavra>`, visitar `https://<endereço>/<palavra>` uma
   vez libera o seu navegador. Todo deploy termina com `up`, então um merge na

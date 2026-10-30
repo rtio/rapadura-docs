@@ -121,9 +121,10 @@ OAuth, so there is no token to paste. Guide the person:
   sign in with GitHub and press Approve. Enable the connector in a chat.
 - **Any other client that adds remote MCP servers**: add the URL above and
   sign in with GitHub when the client asks. A client that only accepts a
-  header can use `Authorization: Bearer <token>` with the token
-  `rapadura login` stored on the person's computer; the person pastes it
-  into the client themselves, never into the chat.
+  header can use `Authorization: Bearer <token>` with a token the person
+  mints for it (`rapadura agent create --name <client>`; the endpoint refuses
+  their login token with `agent_token_required`); the person pastes it into
+  the client themselves, never into the chat.
 
 On this path the server cannot read files from a disk: `publish_site` takes
 the files inline (`files: [{path, content}]`, base64 for binaries).

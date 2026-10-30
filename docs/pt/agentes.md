@@ -50,6 +50,13 @@ claude mcp add --scope user rapadura -- rapadura mcp
 `--scope user` deixa disponível em todos os projetos; sem ele, vale só no
 projeto atual.
 
+O `rapadura mcp` não usa o seu token de login: na primeira vez que inicia,
+pede ao gateway um token de agente só dele (chamado `mcp:<hostname>`, todos
+os seus apps, toda ação que um agente pode ter, 30 dias), guarda ao lado do
+seu login e renova um dia antes de acabar. `rapadura agent list` mostra,
+`rapadura agent revoke` ou `rapadura logout` encerra. Um `rapadura` mais
+antigo que 0.17 recebe `426 client_outdated` até você atualizar.
+
 **Cursor** (em `~/.cursor/mcp.json` ou no `.cursor/mcp.json` do projeto)
 
 ```json
@@ -123,7 +130,9 @@ claude mcp add --transport http rapadura https://agents.rapadura.net/mcp
 ```
 
 Depois, dentro do Claude Code, rode `/mcp`, escolha `rapadura` e siga o link
-de login. Ou pule o navegador e passe o seu token da CLI:
+de login. Ou pule o navegador e passe um token feito para o agente
+(`rapadura agent create --name claude-code`; o endpoint recusa o seu token
+de login com `agent_token_required`):
 
 ```sh
 claude mcp add --transport http rapadura https://agents.rapadura.net/mcp \
@@ -153,7 +162,6 @@ explica o motivo; o cabeçalho com token continua funcionando.
 | `restore_site` | traz de volta um site apagado |
 | `request_domain`, `list_approvals` | pede ao owner um domínio próprio para um site estático e acompanha o pedido |
 | `list_domains`, `remove_domain` | os domínios próprios ligados a um site estático, e desligar um na hora (sem aprovação; o agente deve confirmar com você antes) |
-| `usage_stats` | só para o owner: estatísticas de uso e insights, como na página de administração |
 | `site_logs` | últimas linhas do log de acesso |
 | `list_apps`, `artisan` | os apps Laravel que você pode operar (o site da comunidade é o `suite`) e um comando do `artisan` em um deles, dentro da política |
 

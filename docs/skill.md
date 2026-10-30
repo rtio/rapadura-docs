@@ -178,4 +178,9 @@ listed files; `publish_failed` → the previous version is still live, retry or
 report; `artisan_refused` → the command is outside the policy, relay the
 reason and hint, do not look for a workaround; `apps_unavailable` → the apps
 lane is off on this gateway, tell the person; `app_build_busy` → another
-build is running, try again in a few minutes.
+build is running, try again in a few minutes; `grant_denied` → your token's
+grant (apps, actions, expiry; `rapadura agent grant` shows it) does not cover
+this, or agent changes are off on this gateway: tell the person, who mints a
+token with the action and the app (`rapadura agent create`) or makes the
+change; `client_outdated` → this rapadura is too old, tell the person to
+upgrade it.

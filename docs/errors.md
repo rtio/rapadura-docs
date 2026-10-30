@@ -40,3 +40,6 @@ change meaning.
 | <a id="device_denied"></a>`device_denied` | 403 | login denied on GitHub | run login again |
 | <a id="device_expired"></a>`device_expired` | 410 | login code expired or already used | run login again |
 | <a id="internal"></a>`internal` | 500 | unexpected | report to the owner with the time |
+| <a id="grant_denied"></a>`grant_denied` | 403 | the agent's token has a grant that does not cover this action on this app, or the grant expired; nothing was changed | the person who delegated mints a token with the action and the app (`rapadura agent create`), or does it themselves |
+| <a id="agent_token_required"></a>`agent_token_required` | 403 | a person's login token on the hosted MCP endpoint (`/mcp`); an MCP client runs with an agent's token, never the person's | `rapadura agent create --name <client>` and give the client that token, or sign in with OAuth from the client |
+| <a id="client_outdated"></a>`client_outdated` | 426 | a person's token presented by a `rapadura mcp` older than agent tokens (0.17): an MCP server runs with an agent's token now, never the person's | upgrade rapadura and run `rapadura mcp` again; it mints its agent token on first use |

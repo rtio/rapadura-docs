@@ -339,7 +339,7 @@ A version or a job from before anyone recorded who made it has the review
 state `unknown`, not `reviewed`, and waits for a review the same way;
 `rapadura versions` and `list_versions` show `review_state`. The owner can
 cover an app's old code with a named, expiring exception
-(`rapadura admin exception add`; see [Migration exceptions](admin.md#migration-exceptions)):
+(`rapadura admin exception add`; see [Plans](plans.md#review-states-and-named-exceptions)):
 then the app says it runs under an exception, which is not a review.
 
 `rapadura app review agenda --version 3` marks nothing unless version 3
@@ -425,8 +425,8 @@ does not reverse what the newer code did:
   not to a version. Mail sent, payments taken and calls made to other
   services are not undone by any rollback.
 
-Every receipt carries the same statement: `recovery` has `code`, `data` and
-`external`.
+Every receipt and `rapadura plan` carry the same statement: `recovery` has
+`code`, `data` and `external`. See [Plans](plans.md).
 
 ## Caps
 

@@ -165,6 +165,7 @@ token header keeps working.
 | `request_domain`, `list_approvals` | ask the owner to map a custom domain to a static site, and follow the request |
 | `list_domains`, `remove_domain` | the custom domains attached to a static site, and detaching one at once (no approval; the agent should confirm with you first) |
 | `show_limits` | your limits, what you use of them (sites, storage, changes in flight, uploads, builds) and what is reserved; 0 is no limit |
+| `plan_change` | what a change would be before you make it: the plan and its digest, whether it waits for a person and why, what it holds under and what cannot be undone; nothing is stored ([Plans](plans.md)) |
 | `site_logs` | last lines of the access log |
 | `list_apps`, `artisan` | the Laravel apps you may operate (the community site is `suite`) and an `artisan` command on one, within the policy |
 

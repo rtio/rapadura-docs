@@ -121,6 +121,9 @@ gateway stops accepting new requests (a request that arrives meanwhile is
 refused at the connection, as for any restart), lets the requests and the
 changes in flight finish, and exits; the bound is `--drain-timeout` (120 s by
 default, `RAPADURA_DRAIN_TIMEOUT`), below the unit's `TimeoutStopSec` (150 s).
+A unit installed before this release has systemd's 90 s and cuts the drain
+with SIGKILL: install the unit and `daemon-reload` before the swap (README,
+"To update"; docs/en/admin.md, "Order of an upgrade").
 A change still running at the bound is cut and left to the recovery below, as
 a crash leaves it.
 

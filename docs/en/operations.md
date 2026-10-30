@@ -277,6 +277,12 @@ be accepted is the one refused. A delete of the site that finishes while a
 publish is still uploading ends that publish `404` ("was deleted") when it is
 accepted: it never puts a deleted site live.
 
+A client that goes away does not leave a change running: whatever the gateway
+accepted ends in a state it records, and the client finds it with the key it
+sent. A request filed by a client that goes away is filed whole (its plan, its
+operation) or not at all, and an owner's yes, once recorded, is carried out
+whether or not the tab, the CLI or the connection that said it stays.
+
 ### Limits
 
 A person has at most `RAPADURA_MAX_PENDING_PER_USER` changes queued or

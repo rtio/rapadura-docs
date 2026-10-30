@@ -1,0 +1,372 @@
+# Operations and request keys
+
+Every change you make to a site or an app (its code, its jobs, its caps, a
+delete or a restore) and every artisan run on the community site is an
+**operation**: a record the gateway writes before it does anything, with an
+id, a state and a result. This page is what a person, a script or an agent
+needs to know to send a change, send it again safely, and find out whether
+it finished. (The environment's changes are not operations yet: see "An
+operation" below.)
+
+## An operation
+
+A receipt (the answer to a publish, a rollback, a create, a delete, a restore,
+the caps, the jobs, an artisan run) carries the operation that made it, and the
+HTTP answer to any change has the id in the `Rapadura-Operation` header:
+
+```json
+{
+  "operation": {
+    "id": "op_01JB3Q8Z0M6W0V1K7T4N2R9XYA",
+    "action": "site.publish",
+    "state": "succeeded",
+    "reason": "ok",
+    "reason_text": "version 4 is live",
+    "next_actions": ["read the result; the change is live only if the result says so"],
+    "recovery": {"code": "...", "data": "...", "external": "..."}
+  }
+}
+```
+
+**A change is done only when its state is `succeeded`.** The gateway never
+reports an accepted change as done; a client that sees `running` must wait (`rapadura ops wait <id>`, or `get_operation` in MCP) before it
+tells anyone the site is live.
+
+| state | meaning |
+|---|---|
+| `running` | started; it holds its site, one change at a time |
+| `succeeded` | done; the result is the receipt |
+| `failed` | ended with an error; `reason` and `reason_text` say why and what was kept |
+| `cancelled` | stopped on request (or because the token that asked lost its right); the text says what stopped and what remains |
+| `needs_attention` | the gateway cannot tell how far it got (it stopped while the change ran and the inspection was not conclusive); the owner looks, then resolves it |
+
+`reason` is a stable code: `ok`, `refused`, `build_failed`,
+`activation_failed`, `health_failed`, `grant_revoked`, `cancelled`,
+`gateway_restarted`, `stale_attempt`, `uncertain_result`, `conflict`,
+`quota`, `timeout`, `held`.
+
+`held` is the reason of a publish (or a job list) that is **done and waits for a
+person**: the operation is `succeeded` and the version is kept, but it is
+**NOT live**; the result names the request and the next actions say to wait
+for the decision. Treat `succeeded` with reason `held` as "not live yet".
+
+The actions are `site.create`, `site.publish`, `site.rollback`,
+`site.delete`, `site.restore`, `site.purge`, `cron.set`, `caps.set`,
+`domain.remove` and `artisan.run`. Not operations in this release: the
+changes to an app's environment and to the community site's (set, unset,
+import, rollback, apply), and what a person's yes makes run for a request
+(agent code, a domain, an environment change); they are audited and
+limited as before, and leave no operation, no request key and no sequence.
+
+`progress` lists the safe points the change passed (`received`, `build`,
+`run`, `switch`, `block`, `stage`, `activate`, ...), each with a time and
+what it found. `recovery` states what undoing means (see "What a rollback
+does not undo" below).
+
+### Following a change
+
+```sh
+rapadura ops show op_01JB…        # state, reason, steps, what to do next
+rapadura ops list --host meetup.rapadura.net --state running
+rapadura ops wait op_01JB… --timeout 10m
+rapadura ops cancel op_01JB…
+rapadura admin ops resolve op_01JB… --outcome succeeded --note "the app is up on the VM"
+```
+
+`ops wait` polls until the operation is final and exits **0** when it
+succeeded, **1** when it failed or was cancelled, **2** when it needs
+attention and **3** when the timeout ran out first. The HTTP routes are
+`GET /v1/operations/{id}`, `GET /v1/operations?host=&state=`,
+`POST /v1/operations/{id}/cancel` and `POST /v1/operations/{id}/resolve`
+(`{"outcome": "succeeded|failed", "note": "..."}`, the owner's, a person's;
+see [Reference](#reference)). MCP has `get_operation`, `list_operations` and
+`cancel_operation`; resolving is never an agent's.
+
+You read your own operations and those of your sites; the owner reads all;
+an agent reads those of the apps its grant names (the `operation.read`
+action).
+
+### Cancelling
+
+A `running` operation is asked to stop and reads the request at its next
+**safe point**: before the build, before
+the container is started, before the switch, before the block of the site is
+rewritten. It stops there, ends `cancelled`, and says what stopped and what
+remains. **A cancel never undoes what already ran**: a build that finished
+leaves its image until the next switch prunes it, a container that started is
+removed only because it never served. A version that never went live is
+marked `failed`. The person whose change it is, or the owner, cancels; an
+agent cancels only its own.
+
+### When a token is revoked
+
+Revoking a token (`rapadura agent revoke`, logout, the OAuth revocation)
+asks its running operations to stop at their next safe point; they end
+`cancelled` with reason `grant_revoked`. What a running change already did is
+not undone.
+
+### When the gateway stops and restarts
+
+A stop (SIGTERM, which every restart and deploy sends) drains first: the
+gateway stops accepting new requests (a request that arrives meanwhile is
+refused at the connection, as for any restart), lets the requests and the
+changes in flight finish, and exits; the bound is `--drain-timeout` (120 s by
+default, `RAPADURA_DRAIN_TIMEOUT`), below the unit's `TimeoutStopSec` (150 s).
+A change still running at the bound is cut and left to the recovery below, as
+a crash leaves it.
+
+Before it serves, the gateway looks at every operation that was running,
+against the actual state (the store, the files on disk, what the tenants VM
+reports), and ends it: `succeeded` when the state is the change's, `failed`
+when nothing of it reached the state, `needs_attention` when the evidence
+disagrees or cannot be read. It never runs a change again to find out. For a rollback, a delete or a restore it
+reads the block on disk and the link (a static site) or the tenants VM (an
+app) and weighs them against the store: if the change was applied there but
+the store was behind, the store is corrected and the operation is `succeeded`
+(with the receipt a retry gets); if neither shows it, `failed`; if they
+disagree in a way it cannot settle, `needs_attention`, with both facts in the
+note. The
+reason is `gateway_restarted` and `progress` ends with a `recovery` step
+saying what it found. A version left `uploading` by the stop is resolved
+with its operation.
+
+An inspector says "failed" only when it read the tenants VM and saw the change
+did not happen; a VM that did not answer is `needs_attention`, because the VM
+is written before the store.
+A held version whose request was never filed (the stop came between the two)
+is ended `failed` with a note to publish again, never left "held" with
+nothing to decide it.
+
+### When the tenants VM does not answer
+
+If agentd does not answer the run or the switch of an app (a timeout, a
+connection reset), the change may or may not have happened, so the gateway
+asks the VM's status before it decides. The new container serving: the change
+goes on (the receipt warns that the answer was lost). The previous version
+serving: it failed, as when the VM refuses. The status unreadable too, or
+serving neither: the operation ends `needs_attention` with reason
+`uncertain_result`, nothing is stopped or reverted, the store is not changed,
+and the owner looks at the app and resolves it.
+
+Known limit: resolving such an operation as `succeeded` or `failed` records
+the owner's word and changes nothing else. If the VM turned out to serve the
+new version, the store keeps naming the old one (and the new version stays
+`uploading`) until the next publish or rollback of the app puts the two back
+in line.
+
+### The newer change wins
+
+Every change to a site that is an operation takes the next number of that
+site when it is accepted, and the number travels with each request to the
+tenants VM. If the
+VM has applied a higher one since (a retry that ran late, another gateway),
+it refuses the request, and the operation ends `failed` with reason
+`stale_attempt`: "a newer change was applied". Nothing is undone; the newer
+change is what serves.
+
+## Request keys
+
+A **request key** makes sending a change again safe. Send the same change
+with the same key and you get the first attempt's operation back, not a
+second change. This is what a client does when its connection dropped before
+the answer arrived, and what an agent does when it is unsure a tool call
+went through.
+
+- **Where to put it.** HTTP: the `Idempotency-Key` header. MCP: the
+  `request_key` argument of every write tool. CLI: every command sends a
+  fresh random key and reuses it when it retries; `--request-key KEY` lets
+  you pass your own (to retry a command from another shell). A JSON body
+  takes the field `request_key`, an upload the form field `request_key`
+  before the archive; with the header too they must be the same key (else
+  `400`).
+- **What it may be.** 1 to 128 printable ASCII characters, anything you can
+  repeat. A key belongs to the person: yours never meets anyone else's.
+- **What "the same change" means.** The gateway hashes (SHA-256) the action,
+  the target and the payload as canonical JSON (sorted keys, no spaces), and
+  for a publish the SHA-256 of the archive and the message. The same key with
+  the same hash returns the existing operation (`200`/`201` with the stored
+  receipt once it finished, `409 operation_not_final` with the operation in
+  the body while it still runs). The same key with another hash is `409
+  request_key_conflict`, naming the operation, and nothing is changed.
+- **A publish that creates its site first** is two changes: the create goes
+  under the key plus `#create`, the publish under the key.
+- **No key.** The gateway makes one (`auto:` and the operation id) and a
+  retry would be a second change; the receipt's warnings say "no request key:
+  a retry would make a second change". A gateway run with
+  `RAPADURA_REQUIRE_REQUEST_KEY=1` refuses a change that is an operation,
+  without a key, with `400 request_key_required`. That is the pilot's setting; send a key always and it
+  makes no difference to you.
+- **How long.** A key is remembered while its operation is active and for
+  **7 days after it finished** (`expires_at` on the operation). After that
+  the same key is a new change.
+- **Failures are remembered too.** A change that failed answers the same error
+  on a retry with its key; to try again after fixing the cause, use a new key.
+  An artisan run's stored result has any `--secret=` value masked, so a replay
+  shows `[redacted]` where the first answer showed the value.
+
+Two changes to one site cannot run at once: the second is `409
+operation_conflict` naming the one that runs. A change that is not an
+operation (an environment change, the run of an approved request) holds the
+site in this gateway process instead, and a change that meets it is `409
+publish_in_progress`. A publish is accepted once its archive has arrived (the
+key binds the archive), so two uploads may be on their way together; the
+second to be accepted is the one refused.
+
+### Limits
+
+A person has at most `RAPADURA_MAX_PENDING_PER_USER` changes in flight
+(default 2). An agent also has its own cap, `limits.max_pending` of its
+grant (`rapadura agent create --max-pending`), or the gateway's default when
+the grant names none; past it a change is `429 capacity_exhausted` with
+`Retry-After`. `rapadura limits` shows the places held, named by operation:
+the holder of a reservation is `op:<id>` (an environment change, which is not
+an operation, holds `env:<host>:<revision>`).
+
+## An agent's publish on an app with secrets
+
+An agent's publish on an app that has a secret is **kept and held**: the
+version waits for the person's decision and is not built until they say yes.
+The operation of that publish ends `succeeded` with reason `held`: it is not
+live, and the receipt's `pending` names the request. A version that is
+**denied** is closed and its kept source removed.
+
+## What a rollback does not undo
+
+Every receipt states it (`recovery`): a rollback puts the previous version of
+the **code** back. A database migration the code ran is not reversed, and
+messages sent or changes made outside the app are not. A rollback to a
+version whose image the VM pruned builds it again from the kept source and
+says so in the receipt's warnings.
+
+## Reference
+
+Every value an operation, a refusal or a retry can carry, with where the code
+sets it. Every error code has a row in [Error codes](../errors.md). Sources
+are files under `internal/`; "set in" names the function that writes the
+value.
+
+`timeout` and `health_failed` are defined in `api/types.go` and no code sets
+them in this version: nothing in the reference below produces them.
+`uncertain_result` is set by the switch path named in its row.
+
+### Operation states
+
+| state | meaning | what a client does next | set in |
+|---|---|---|---|
+| `running` | started; it holds its site (one change at a time) | poll until final; a cancel asks it to stop at its next safe point | `core_ops.go` (`accept`, default state); `store/operations.go` (`ClaimOperation`) |
+| `succeeded` | done; the result is the receipt. With reason `held` it is **not live** | read the result; the change is live only if the result says so | `core_ops_run.go` (`finishWith`, `successReason`) |
+| `failed` | ended with an error; `reason` and `reason_text` say why and what was kept | read the reason; send the change again with a **new** key once the cause is fixed. The same key only replays this failure | `core_ops_run.go` (`finishFailure`); `core_ops.go` (`ResolveOperation` with `failed`) |
+| `cancelled` | stopped on request, or because the token that asked lost its right; nothing that ran was undone | read what stopped and what remains; a **new** key if the change is still wanted | `store/operations.go` (`CancelOperation`); `core_ops.go` (`stopTokenOperations`); `core_ops_run.go` (`finishFailure`) |
+| `needs_attention` | the gateway cannot tell how far the change got; it will not change by itself | a person inspects the app and the operation's progress; the owner resolves it with `rapadura admin ops resolve <id>` (or `POST /v1/operations/{id}/resolve`): `succeeded` or `failed`, and then, for a change that is still wanted, a **new** key | `core_ops.go` (`RecoverOperations`, `finishErr` for `uncertain_result`); `core_ops_inspect.go` (`found`) |
+
+A state is final when it is `succeeded`, `failed` or `cancelled`
+(`api.OperationFinal`). `needs_attention` is not final. `queued` and
+`awaiting_approval` are states of the model and of the `/metrics` series; no
+change of this release is in either.
+
+### Reason codes
+
+`reason` is set on an operation when it ends, or when it changes state for a
+stated cause. "Next step" says whether a retry uses the **same** request key
+(the same change again), a **new** key (a new attempt), or a **person**.
+
+| reason | meaning | set in | next step |
+|---|---|---|---|
+| `ok` | the change did what was asked | `core_ops_run.go` (`successReason`) | none: read the result |
+| `refused` | a check said no before anything ran | `core_ops.go` (`reasonOfError`: the codes `forbidden`, `grant_denied`, `unauthorized`, `invalid_request`, `not_found`, the archive and slug codes; any other error below 500) | a person when the cause is a grant or a permission; otherwise fix the request and send it with a **new** key |
+| `build_failed` | the build step failed | `core_apps.go` (`buildApp`, `rollbackApp`) | fix the source or the build; **new** key |
+| `activation_failed` | nginx, the tenants VM's switch or web's block refused; the previous version still serves. Also set when the gateway itself failed while the change ran (its text says "a bug; the state is unknown") | `core_ops.go` (`reasonOfError`, status 500 and up); `core_ops_run.go` (`finishWith`) | after the cause is fixed, **new** key; for the "state is unknown" text, a person looks first |
+| `health_failed` | the new version did not answer its health check; the previous version serves | **not set by any code in this version** (`api/types.go` only; a failed check ends `activation_failed`) | not applicable in this version |
+| `grant_revoked` | the actor's token or grant no longer covers the change when it was about to start | `core_ops.go` (`stopTokenOperations`); `core_ops_run.go` (`finishFailure`) | a **person** mints a new token or grant (`rapadura agent create`); the same token cannot succeed |
+| `cancelled` | stopped at a safe point | `store/operations.go` (`CancelOperation`); `core_ops_run.go` (`finishFailure`) | **new** key if the change is still wanted |
+| `gateway_restarted` | the gateway stopped while the change ran; the actual state was inspected and the operation ended by what it found | `core_ops.go` (`RecoverOperations`, `ResolveOperation`); `core_ops_inspect.go` (`found`); `core_ops_run.go` (`recoveredFailure`) | `needs_attention`: the owner resolves it. `failed`: **new** key |
+| `stale_attempt` | the tenants VM applied a newer change to the site since this one was accepted; this one changed nothing | `core_ops.go` (`reasonOfError`); `core_ops_run.go` (`staleError`) | **no retry**: the newer change serves. A change that is still wanted needs a **new** key |
+| `uncertain_result` | the tenants VM did not answer a run or a switch, and the status could not settle it. Nothing was reverted; the store was not changed | `core_ops.go` (`finishErr`: an error with code `uncertain_result` ends `needs_attention`); `core_apps.go` (`uncertainSwitch`, from `appGoLiveNote`) | do not send it again yet: read the app, then a **person** (the owner) resolves the operation. A retry with the same key answers `operation_not_final` until then |
+| `conflict` | another change to the site was running | `core_ops.go` (`reasonOfError`: `publish_in_progress`, `operation_conflict`) | wait for the other change (`rapadura ops wait <id>`), then send again with a **new** key if this operation was kept as failed |
+| `quota` | a limit or a reservation refused it | `core_ops.go` (`reasonOfError`: `quota_exceeded`, `storage_quota_exceeded`, `disk_space_low`, `capacity_exhausted`) | wait `retry_after` (see Retrying), or a **person** raises the limit; then a **new** key, since the failure replays |
+| `timeout` | the work passed its deadline | **not set by any code in this version** (`api/types.go` only) | not applicable in this version |
+| `held` | the work is done and waits for a person: a version kept for approval is `succeeded`, but **NOT live** | `core_ops_run.go` (`successReason`); `core_ops.go` (`operationView` next actions) | none for the client: a **person** decides (the approvals page or `/me`); the same key returns the receipt |
+
+### Replay: what a retry with a key gets
+
+A key that was recorded answers the retry with what the first attempt got
+(`core_ops_run.go`, `replay`): a succeeded operation returns its stored
+receipt; a final one returns the error it ended with; an operation still going
+(or `needs_attention`) answers `409
+operation_not_final` and starts nothing. A final operation with no stored error
+(a recovery, a resolve by hand) answers the error its
+reason matches (`operationError`: the code of the reason, for example
+`operation_cancelled` or `gateway_restarted`, with the operation id; status
+409, or the status the reason implies). Such an operation never answers
+`internal`.
+
+**Which answers record the key.** A key is recorded only when the change was
+accepted: the operation row exists under the key and the answer names it (the
+`Rapadura-Operation` header, and `operation` in a body). A refusal before
+acceptance, and a refusal inside the acceptance transaction, record nothing:
+the transaction is rolled back (`store/operations.go`, `AcceptOperation`).
+
+| answer | where it is refused | key recorded? | the same key again | next try |
+|---|---|---|---|---|
+| `request_key_required` (400) | before acceptance (`core_ops.go`, `accept`) | no | refused until a key is sent | send a key |
+| `invalid_request` for a malformed key (400) | before acceptance (`accept`) | no | refused until the key is fixed | fix the key |
+| `grant_denied` (403) | `authorize`, before acceptance (`core.go`, `Publish` calls it first) | no | refused until the grant covers it | a **person** grants it, then send the change |
+| `archive_too_large` (413) and other refusals of the upload before the change exists | before `admit` and acceptance (`core.go`, `Publish`) | no | the upload is taken again | fix the archive or the request |
+| `disk_space_low` (503) before the upload, or when the received archive would not fit | `checkSpace`, before acceptance (`core.go`, `Publish`, both measurements before `begin`) | no | starts the change once there is room | the same key once the disk has room |
+| `capacity_exhausted` (429) from admission: the person's pending changes, uploads or worker slots | `admit`, before the upload and acceptance (`core.go`, `Publish`; `core_quota.go`) | no | starts the change once there is room | the same key after `retry_after` |
+| `capacity_exhausted` (429) from the agent's own cap | acceptance transaction (`store.ErrTooManyActive`, rolled back) | no | starts the change once there is room | the same key after `retry_after` |
+| `operation_conflict` (409) | acceptance transaction (`store.ErrOperationConflict`, rolled back). `operation_id` names the **other** change that holds the site; there is no `Rapadura-Operation` header | no | starts the change once the named operation has ended | the same key after the named operation ends |
+| `request_key_conflict` (409) | acceptance: the key already belongs to another change (`store.ErrRequestKeyConflict`). `operation_id` and the `Rapadura-Operation` header name **that** other change | the key stays on the other change; this request is not recorded | the same 409 for the same request | a **new** key for a new change |
+| `operation_not_final` (409) | replay of an operation still going, or `needs_attention` (`replay`) | yes (it is that operation) | the same 409 until it is final or resolved | do not send a new key; wait for it, or a person resolves it |
+| a failure after acceptance: `archive_forbidden_file`, `archive_invalid`, `disk_space_low` (the lane's own measurement while it stages), `storage_quota_exceeded`, `build_failed`, `activation_failed`, `stale_attempt`, `refused` | after `begin` (`core.go` Publish: the archive check, `diskSpaceLow`, the storage check; the lanes), ends the operation `failed` (`finishWith`) | yes | the stored error, again | a **new** key once the cause is fixed |
+| `operation_cancelled` (409), a cancel of a running operation | `cancel` (`store/operations.go`, `CancelOperation`; `RequestStop`) | yes (`cancelled`) | the cancel's answer, again | a **new** key if still wanted |
+| `uncertain_result` (502) | the change ends `needs_attention` (`finishErr`) | yes | `operation_not_final` until a person resolves it | not by a retry: a person looks first |
+| `rate_limited` (429) | the limiter in front of the handlers (`http.go`, `bearer` and `limited`) | no | starts the change once the wait has passed | the same key after `Retry-After` |
+| success (201, 200) | | yes | the stored receipt; no second change. One exception, for a publish: its admission runs before the archive is read, so a replay while the person is at their pending limit answers `429 capacity_exhausted` with `retry_after` until a place frees, then the receipt (never a second change) | none, or the same key after `retry_after` |
+
+The rule: a recorded key replays what the operation ended with, so a retry
+with that key cannot succeed after a failure. Where the table says "no", the
+same key is the right retry once the wait or the cause has passed.
+
+### Retrying
+
+The gateway never retries a change by itself: nothing in this version makes an
+automatic second attempt, so `max_retries` (from `GET /v1/me/limits`) is not
+used by any automatic path.
+
+**Same key, the same change again.**
+
+- After a dropped connection or an answer you did not read: the same key and
+  the same body. You get the first attempt's receipt (if it succeeded), its
+  error (if it failed), or `409 operation_not_final` while it is still going.
+- After a refusal the table marks "no": the same key starts the change once the
+  wait or the cause has passed.
+
+**New key, a new attempt.**
+
+- A change that ended `failed` or `cancelled` and that you still want, once its
+  cause is fixed. The same key replays the failure.
+- A change whose key answered `request_key_conflict`: a different change needs
+  its own key.
+
+**Not retried blindly.**
+
+- `stale_attempt`: a newer change serves; read it.
+- `uncertain_result` and `needs_attention`: read the operation and the app
+  first. The owner resolves the operation, and the change is sent again with
+  a new key after it is resolved as `failed`.
+- `grant_denied` (403) and reason `grant_revoked`: the same token cannot
+  succeed; a person mints a grant that covers the action and the app.
+- `request_key_required` (400): not a retry; send a key.
+- `app_env_protected`, `app_code_unreviewed` and `app_env_kind_conflict`: the
+  step is a person's. [Error codes](../errors.md) names it.
+
+**Retry-After and retry_after.** A 429 `capacity_exhausted` or `rate_limited`
+says when to come back in two places with the same number: the `Retry-After`
+header and the body's `retry_after`, in seconds (`writeErr` in `http.go`;
+`core_retry_after_test.go` asserts they agree). The number is set per refusal in
+`core_quota.go`: 15 s for pending changes and uploads, 30 s for builds, 5 s for
+the gateway's worker slots, 60 s for the app caps (the sum of CPU and memory),
+5 min for `disk_space_low`. `app_build_busy` (503) carries 30 s
+(`docs/errors.md`). `rate_limited` takes the wait from the limiter. A shortage
+of the caps sum does not clear by waiting (its hint says what to do).

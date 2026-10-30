@@ -234,6 +234,17 @@ them; everyone else, the owner's agent included, gets `app_env_protected`
 - **Audit.** Every command, refused or not, lands in the audit log as
   `artisan.run`, with the values of `--secret=` and similar flags hidden.
 
+## What a rollback does not undo
+
+The community site's code goes live through the deploy, which dumps the
+database and runs `migrate` before it switches. Putting an older release
+back puts the older code back; it does not reverse a migration the newer
+release ran (the dump taken before it is the way back, by restoring it),
+and nothing the site sent or changed outside itself: mail, payments, calls
+to other services. The same holds for the apps of the apps lane (see
+[Apps](apps.md#what-a-rollback-does-not-undo)), whose containers run
+`migrate` at every start and do not start when it fails.
+
 ## Prompts to try
 
 ```prompt

@@ -265,17 +265,25 @@ went through.
   shows `[redacted]` where the first answer showed the value.
 
 Two changes to one site cannot run at once: the second is `409
-operation_conflict` naming the one that runs. A change that is not an
-operation (a direct change to an environment) holds the site in this gateway
-process instead. In this release **only a publish or a rollback meets that
-hold** (it is refused `409 publish_in_progress`): a delete, a restore, a cron or
-caps change, a domain removal, an artisan run and the run of an approved
-request take the operation slot, not the hold, so none of them is let through
-beside another. A publish is accepted once its archive has arrived (the key
-binds the archive), so two uploads may be on their way together; the second to
-be accepted is the one refused. A delete of the site that finishes while a
-publish is still uploading ends that publish `404` ("was deleted") when it is
-accepted: it never puts a deleted site live.
+operation_conflict` naming the one that runs. A change that is not an operation
+(a direct change to an environment) holds the site in this gateway process
+instead. In this release **only a publish or a rollback meets that hold** (it
+is refused `409 publish_in_progress`): a delete, a restore, a cron or caps
+change, a domain removal, an artisan run and the run of an approved request
+(but an environment change, below) take the operation slot, not the hold, so
+none of them is let through beside another. **An environment change does not
+hold the operation slot in this release**, whether a person made it or a yes
+approved it (the slot leaves out `env.apply` and `laravel.env`): a publish or a
+rollback accepted while an approved environment change runs is not refused for
+it. The change's redeploy takes a number of its own from the site's sequence
+once it holds the site (the hold above), so the tenants VM does not refuse it
+as stale (`stale_attempt`) behind that publish, and the approval is not spent
+on a refusal; the app's environment lock keeps two environment changes apart. A
+publish is accepted once its archive has arrived (the key binds the archive),
+so two uploads may be on their way together; the second to be accepted is the
+one refused. A delete of the site that finishes while a publish is still
+uploading ends that publish `404` ("was deleted") when it is accepted: it never
+puts a deleted site live.
 
 A client that goes away does not leave a change running: whatever the gateway
 accepted ends in a state it records, and the client finds it with the key it

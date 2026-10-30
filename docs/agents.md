@@ -130,8 +130,10 @@ operation (the environment's changes, `set_app_env` and `unset_app_env`, are
 not yet), and a receipt that says `running` is not done: only
 `operation.state` = `succeeded` is. Follow a change with
 `get_operation` (`rapadura ops show|wait`); `list_operations` and
-`cancel_operation` (a stop at the next safe point, undoing nothing) are the
-other two tools. Every write tool that makes an operation takes an optional `request_key` (HTTP:
+`cancel_operation` (a stop at the next safe point, undoing nothing; an
+operation that needs attention is the owner's to resolve, so a cancel of it is
+refused) are the other two tools. Every write tool that makes an operation takes
+an optional `request_key` (HTTP:
 `Idempotency-Key`; CLI: `--request-key`, a fresh one per command by default):
 send the same key if you must send the same change again, and you get the
 first attempt's operation and receipt back instead of a second change. The same

@@ -229,12 +229,18 @@ went through.
 Two changes to one site cannot run at once: the second is `409
 operation_conflict` naming the one that runs. A change that is not an
 operation (an environment change, the run of an approved request) holds the
-site in this gateway process instead, and a change that meets it is `409
-publish_in_progress`. A publish is accepted once its archive has arrived (the
-key binds the archive), so two uploads may be on their way together; the
-second to be accepted is the one refused. A delete of the site that finishes
-while a publish is still uploading ends that publish `404` ("was deleted") when
-it is accepted: it never puts a deleted site live.
+site in this gateway process instead. In this release **only a publish or a
+rollback meets that hold** (it is refused `409 publish_in_progress`): a
+delete, a restore, a cron or caps change, a domain removal and an artisan run
+take the operation slot, not the hold, so a delete beside an approved run is
+not excluded: it is not refused, and the run goes on and can put the app live
+after it was deleted. The next release makes the run of an approved request
+an operation, and then it is excluded like the rest. A publish is accepted
+once its archive has arrived (the key binds the archive), so two uploads may
+be on their way together; the second to be accepted is the one refused. A
+delete of the site that finishes while a publish is still uploading ends that
+publish `404` ("was deleted") when it is accepted: it never puts a deleted
+site live.
 
 ### Limits
 

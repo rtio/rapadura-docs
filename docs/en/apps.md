@@ -266,7 +266,10 @@ state is **degraded**: the operation fails with reason `degraded` (error
 `env_degraded`), the history and the listing say so, and nothing says
 "restored". Until a person has looked and applied a revision that passes
 (`rapadura app env apply`, or `rollback`), every other change is refused
-with `env_degraded` (409).
+with `env_degraded` (409). A change an agent filed and a person approved in
+the meantime is closed the same way, with the words "nothing ran": the
+repair is a revision of its own, so the agent asks again afterwards and the
+new request is decided against the environment as it is.
 
 **History and rollback.** Every change (a set, an unset, an import, a
 batch, a rollback) is a revision of the whole environment: the gateway keeps the
@@ -277,8 +280,11 @@ with its kind and value, redeploys a live app, and is a revision itself,
 so you can undo it the same way. Before it writes anything the gateway
 opens every value of the revision with the keys it holds; a value that did
 not open when the revision was made (the sealing key changed) refuses the
-rollback with `env_rollback_unreadable`, which names the keys: set them
-again, then roll back. A rollback never puts back part of a revision.
+rollback with `env_rollback_unreadable`, which names the keys. Setting them
+again does not clear it, because the unreadable value stays in that revision
+for good: roll back to a revision made after the keys were set (the history
+lists them), or set the keys by hand and carry on from the environment you
+have. A rollback never puts back part of a revision.
 
 ```sh
 rapadura app env history agenda       # the revisions; * marks the one applied now

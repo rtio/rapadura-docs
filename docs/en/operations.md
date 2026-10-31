@@ -277,7 +277,17 @@ went through.
   shows `[redacted]` where the first answer showed the value.
 
 Two changes to one site cannot run at once: the second is `409
-operation_conflict` naming the one that runs. A publish is accepted once its
+operation_conflict` naming the one that runs. **An environment change is the
+exception: it holds no operation slot** (`env.apply`, `laravel.env`), whether
+a person made it or a yes approved it. What keeps it apart from the other
+changes is the app's environment lock, which every change of the environment
+takes, and the jobs, a delete, a restore and a purge take too: the second of
+two waits for the first and then runs; it is not refused. A publish or a
+rollback beside an environment change is not refused either: a change made
+while a publish runs rides on the version that goes live, and one that meets
+the switch waits for it (see "During a publish" in [Apps](apps.md)). An
+environment change that waited for a delete is refused `404` ("was deleted"),
+as a publish is. A publish is accepted once its
 archive has arrived (the key binds the archive), so two uploads may be on
 their way together; the second to be accepted is the one refused. A delete of
 the site that finishes while a publish is still uploading ends that publish

@@ -97,7 +97,7 @@ Typical effects:
   first moves the environment, so the others are stale. Ask for them again
   (asking again for the same change while the first still waits replaces
   it: the old request is closed as superseded and a new one holds a plan
-  against the environment as it is).
+  against the environment as it is), or send one batch.
 - A person's own change between the agent's request and the owner's yes
   makes the request stale. That is the point: the owner approved a state
   that is no longer the state.

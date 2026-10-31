@@ -21,7 +21,10 @@ has been on since 2026-10-21.
   `build` script (php8.4); `npm ci` (or `npm install`) and `npm run build`
   (node22). The build runs in a throwaway container with no access to the
   LAN, under its own memory, CPU and time caps (10 minutes).
-- **A container per version**, started beside the old one, health-checked,
+- **A container per version**, started beside the old one, health-checked
+  (it must answer on `/` with anything below 500, redirects inside the app
+  followed: a 401 or a 404 is an app that is up; a 500 or a 503 keeps the old
+  version serving and is reported),
   then switched; the old one is stopped only once the new one answers.
   The root filesystem is read-only; `/data` is yours (2 GB by default),
   `/tmp` is a tmpfs. **Caps**: 512 MB of memory, 1 vCPU, 256 processes.
@@ -144,8 +147,10 @@ switch. A variable's change reaches the built files (a Vite bundle) only
 at the next `rapadura publish`; the receipt says so. When that redeploy
 fails (the new container does not answer, or web refuses its block), the
 new container is removed and the running one keeps serving as it was,
-its scheduled commands included; the command fails, the change stays
-stored, and the next change applies the whole environment again.
+its scheduled commands included; the previous environment file is sent
+back and checked (see "When it does not come up" below); the command
+fails, the change stays stored as the desired environment, and the next
+change applies the whole environment again.
 A publish whose variables do not decrypt (a key the gateway no longer
 has, after the owner changed it) fails before anything is built:
 `app_env_unavailable` names the key, the version is `failed` in
@@ -186,14 +191,94 @@ rapadura app env import agenda .env --dry-run   # the plan; nothing changes
 rapadura app env import agenda .env             # one revision, one redeploy
 ```
 
+**A batch.** `PUT /v1/sites/{host}/env` (the MCP tool `apply_app_env`,
+`rapadura app env apply-batch`) changes many keys, variables and secrets,
+in one request. The body is `{"set": [{"key", "value", "kind"}], "unset":
+[{"key", "kind"}], "not_secret": ["KEY"], "dry_run": false, "request_key":
+"..."}`; a body with `variables` is the import of before and works as it
+did. The single-key tools (`env set`, `env unset`, `secret set`,
+`set_app_env`, `unset_app_env`) are a batch of one entry.
+
+- **All or nothing.** Every entry is checked before anything is written:
+  the key's form, the kind, who may set it (a secret is a person's; an
+  agent's secret is refused with `forbidden`), the platform's reserved
+  keys, the sizes, the limits of the whole environment after the batch
+  (100 keys, 64 KiB) and the guard below. One refused entry refuses the
+  batch (`app_env_import_refused` lists each one with its reason), and the
+  desired configuration does not change: no key, no revision, no
+  operation. `dry_run` answers the same plan and writes nothing.
+- **One revision, one operation.** A batch that passes is one revision
+  (`batch: set variable A, unset secret B`, names only) and one
+  `env.apply` operation: the answer has the operation (`rapadura ops
+  show`), and its plan names the variables with their values and the
+  secrets by name only. A secret's value is in no plan, no progress note,
+  no result, no audit row and no log line. A retry with the same
+  `request_key` (or `Idempotency-Key`) returns the operation it made.
+- **A no-op does nothing.** A batch whose result is the environment the
+  app has already makes no revision and no restart, and answers
+  `changed: false`. Setting a key to the value it has is such a change.
+- **The guard is not the classifier.** A variable whose name looks like a
+  secret's (`PASSWORD`, `TOKEN`, `KEY`...) or whose value is a URL with a
+  password is refused. The guard only catches a mistake: it never decides
+  what is confidential. The kind does: what you set as a secret is a
+  secret whatever its name, and a variable is shown to everyone who
+  manages the app whatever its value looks like. When a name only looks
+  like a secret's and the value is public, `not_secret` (the entry's key
+  in the list, `--not-secret KEY`) overrides the guard for that key; a
+  URL with a password is refused regardless.
+
+```sh
+rapadura app env apply-batch agenda --set APP_URL=https://agenda.rapadura.net --unset OLD_FLAG --dry-run
+rapadura app env apply-batch agenda --file .env.production --secret MAIL_PASSWORD --request-key deploy-42
+```
+
+**Three pointers.** The environment has three pointers, shown as `state` in
+every answer and by `rapadura app env list`: `desired`, the newest
+revision; `applied`, the revision the tenants VM confirmed; `healthy`, the
+last revision whose health check passed. They agree (`in_sync`) when the
+last change worked. When a change is stored but did not apply, `desired`
+is ahead (`pending`): the stored environment is not what the app runs, and
+`rapadura app env apply` tries again. A database from before the pointers
+answers all three as the newest revision that applied. The history
+(`env history`) keeps its text per revision.
+
+**Verified, not only written.** The apply of a live app succeeds only when
+the tenants VM, read back after the switch, reports that the container that
+serves started with the environment file that was applied (the file's
+SHA-256 is stamped on the container as a label) and the container answered
+below 500 at the switch. The scheduled commands run inside that same
+container, so a redeploy that switched covers them. The answer says
+`verified: {container_env, fingerprint, healthy}`; the two values are keyed
+tags of the file's SHA-256, equal when the container runs what was applied
+(the digest itself would let a reader of the operation test guesses of a
+weak secret). The VM must be at least protocol 2 (its agentd reports the
+fingerprints); an older one fails the apply rather than skip the check.
+
+**When it does not come up.** If the run, the switch or the verification
+fails after the VM took the new file, the gateway sends the environment
+applied before back and verifies it the same way. Then the app serves the
+previous revision, the operation fails with reason `health_failed` or
+`activation_failed`, and its result says that revision was sent back; the
+new revision stays stored as `desired`. The call answers with the error;
+the failed operation, with its progress, is in the operations list for the
+app. If sending back fails too, the
+state is **degraded**: the operation fails with reason `degraded` (error
+`env_degraded`), the history and the listing say so, and nothing says
+"restored". Until a person has looked and applied a revision that passes
+(`rapadura app env apply`, or `rollback`), every other change is refused
+with `env_degraded` (409).
+
 **History and rollback.** Every change (a set, an unset, an import, a
-rollback) is a revision of the whole environment: the gateway keeps the
+batch, a rollback) is a revision of the whole environment: the gateway keeps the
 last 50 per app, sealed like the keys, each with what changed (`set
 variable APP_URL`, `unset secret MAIL_PASSWORD`, never a value), who,
 when, and whether it applied. A rollback puts every key of a revision back
 with its kind and value, redeploys a live app, and is a revision itself,
-so you can undo it the same way. A key whose value did not decrypt when
-the revision was made is left as it is now; the receipt names it.
+so you can undo it the same way. Before it writes anything the gateway
+opens every value of the revision with the keys it holds; a value that did
+not open when the revision was made (the sealing key changed) refuses the
+rollback with `env_rollback_unreadable`, which names the keys: set them
+again, then roll back. A rollback never puts back part of a revision.
 
 ```sh
 rapadura app env history agenda       # the revisions; * marks the one applied now

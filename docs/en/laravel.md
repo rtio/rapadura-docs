@@ -131,6 +131,7 @@ rapadura app env set suite FEATURE_X=on           # a variable
 rapadura app secret set suite PUSHER_APP_SECRET   # a secret: prompted, never on the command line
 rapadura app env unset suite FEATURE_X
 rapadura app env import suite .env.suite          # many variables in one change
+rapadura app env apply-batch suite --set FEATURE_X=on --unset OLD   # variables and secrets in one change
 rapadura app env history suite                    # every change: who, when, whether it applied
 rapadura app env rollback suite 6                 # the owner only
 rapadura app env apply suite                      # the owner only: write the block again
@@ -169,6 +170,33 @@ before anything changes (`app_env_apply_failed`, 409): root removes it
 there first. The applier's other refusals (a deploy holding the lock of
 `.env`, the file's owner or mode, damaged markers) are 409 too, and the
 hint says what to do about that one.
+
+**One change, one operation.** A change to the community site's
+environment, the batch (`PUT /v1/sites/suite/env` with `set` and `unset`,
+`apply_app_env`, `apply-batch`) included, is validated whole before
+anything is written, then one revision and one `laravel.env` operation
+(`rapadura ops show`). A batch that leaves the environment as it is makes
+no revision and writes nothing (`changed: false`). The same guard as for
+apps refuses a variable whose name or value looks like a secret's unless
+the key is vouched for with `not_secret`; the kind you choose decides what
+is confidential, never the guess. A change that waits for the owner
+carries one secret, or variables only: send a secret alone.
+
+**Three pointers.** `state` in every answer and in `rapadura app env list`
+says the desired revision (the newest), the applied one (block written,
+`config:cache` ran) and the healthy one (`/up` and `/` answered). The
+site's health is those checks: a change is `healthy` only when they pass.
+The block's `config:cache` is how the running workers pick it up; the
+scheduler runs the same artisan.
+
+**Degraded.** When a change failed and the revert did not complete (the old
+`.env` did not come back, `config:cache` or the check after the revert
+failed, or the store was not put back), the answer is `env_degraded` (502),
+the history says `revert incomplete (DEGRADED, not restored)`, and `state`
+is `degraded` with the reason: never "restored". Until the owner has
+checked `.env` and `.env.rapadura-prev` on the apps VM and applied the
+block again (`rapadura app env apply suite`), every other change is refused
+with `env_degraded` (409).
 
 **Who may do what.**
 

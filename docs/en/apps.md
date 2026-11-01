@@ -405,6 +405,29 @@ A deleted app keeps its versions, its environment and its `/data` until
 the owner purges it (`rapadura admin purge-site`), which removes the
 images and the data for good. Deleted apps count against your 3.
 
+### What a rollback does not undo
+
+A rollback puts an earlier version's **code** back: the kept image runs
+again, or is built again from the source if the server no longer has it. It
+does not reverse what the newer code did:
+
+- **Migrations.** The php8.4 image runs `php artisan migrate --force` at
+  every start, so a rollback to older code runs it on the schema the newer
+  code left, and the next start migrates again. A migration the newer
+  version ran is not reversed. Plan for it: write migrations that older code
+  can live with, and take a copy of `/data` before a risky one.
+- **A migration that fails.** The container does not start (it exits and
+  the switch's health check fails), so the previous version keeps serving
+  and the receipt says the new one is not live. What the failed migration
+  already changed stays changed. `RAPADURA_MIGRATE=0` in the environment
+  skips the migrations; then they are yours to run.
+- **Data and the outside.** `/data` (SQLite, uploads) belongs to the app,
+  not to a version. Mail sent, payments taken and calls made to other
+  services are not undone by any rollback.
+
+Every receipt carries the same statement: `recovery` has `code`, `data` and
+`external`.
+
 ## Caps
 
 The owner can raise an app's caps within the server's ceiling (4 GB, 4

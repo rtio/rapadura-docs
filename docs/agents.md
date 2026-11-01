@@ -42,7 +42,8 @@ person; no tool takes or removes a secret), `list_app_cron`,
 `request_domain` (asks the owner to map a custom domain to a static site),
 `list_domains`, `remove_domain` (detaches one at once, no approval needed);
 approvals: `list_approvals` (the requests your person filed, on the apps the
-token's grant names); your limits and usage: `show_limits`. The usage
+token's grant names); operations: `get_operation`, `list_operations`,
+`cancel_operation`; your limits and usage: `show_limits`. The usage
 statistics and the other administrative views are the person's:
 `rapadura admin stats` and the admin page; an agent's token is refused them.
 
@@ -121,6 +122,26 @@ upgrade. The owner of a gateway can turn off every change from agents,
 leaving reads and people as they are, with `RAPADURA_AGENT_MUTATIONS=off`
 and a restart; a request an agent filed that you approved meanwhile waits
 (approved, nothing runs) until they are enabled again.
+
+## Operations and request keys
+
+A change to a site, an app's code, jobs or caps, or an artisan run is an
+operation (the environment's changes, `set_app_env` and `unset_app_env`, are
+not yet), and a receipt that says `running` is not done: only
+`operation.state` = `succeeded` is. Follow a change with
+`get_operation` (`rapadura ops show|wait`); `list_operations` and
+`cancel_operation` (a stop at the next safe point, undoing nothing; an
+operation that needs attention is the owner's to resolve, so a cancel of it is
+refused) are the other two tools. Every write tool that makes an operation takes
+an optional `request_key` (HTTP:
+`Idempotency-Key`; CLI: `--request-key`, a fresh one per command by default):
+send the same key if you must send the same change again, and you get the
+first attempt's operation and receipt back instead of a second change. The same
+key with another archive or payload is `409 request_key_conflict`; a key is
+kept while its operation is active and 7 days after. A change of the same site
+that is still running is `409 operation_conflict`, naming it; an agent with
+`limits.max_pending` changes in flight gets `429 capacity_exhausted`.
+See [Operations and request keys](en/operations.md).
 
 ## What an agent should know
 

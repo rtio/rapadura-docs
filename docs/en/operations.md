@@ -1,17 +1,15 @@
 # Operations and request keys
 
-Every change you make to a site or an app (its code, its jobs, its caps, a
-delete or a restore) and every artisan run on the community site is an
+Every change you make to a site, an app or the community site is an
 **operation**: a record the gateway writes before it does anything, with an
 id, a state and a result. This page is what a person, a script or an agent
 needs to know to send a change, send it again safely, and find out whether
-it finished. (The environment's changes are not operations yet: see "An
-operation" below.)
+it finished.
 
 ## An operation
 
-A receipt (the answer to a publish, a rollback, a create, a delete, a restore,
-the caps, the jobs, an artisan run) carries the operation that made it, and the
+A receipt (the answer to a publish, a rollback, a delete, a restore, the
+caps, the jobs, an artisan run) carries the operation that made it, and the
 HTTP answer to any change has the id in the `Rapadura-Operation` header:
 
 ```json
@@ -46,7 +44,7 @@ tells anyone the site is live.
 `reason` is a stable code: `ok`, `refused`, `build_failed`,
 `activation_failed`, `health_failed`, `grant_revoked`, `cancelled`,
 `gateway_restarted`, `stale_attempt`, `uncertain_result`, `conflict`,
-`quota`, `timeout`, `held`.
+`quota`, `timeout`, `degraded`, `held`.
 
 `held` is the reason of a publish (or a job list) that is **done and waits for a
 person**: the operation is `succeeded` and the version is built, but it is
@@ -55,11 +53,8 @@ for the decision. Treat `succeeded` with reason `held` as "not live yet".
 
 The actions are `site.create`, `site.publish`, `site.rollback`,
 `site.delete`, `site.restore`, `site.purge`, `cron.set`, `caps.set`,
-`domain.remove` and `artisan.run`, and for a request a person decides, the operation of that request
-(`site.publish` for an agent's held version, `cron.set`, `domain.add`, `env.apply` and `laravel.env`;
-described below). Not operations in this release: the direct changes to an app's
-environment and to the community site's (set, unset, import, rollback, apply); they are audited and
-limited as before, and leave no operation, no request key and no sequence.
+`domain.remove` and `artisan.run` (and, from the same kernel, `env.apply`,
+`domain.add` and `laravel.env`).
 
 `progress` lists the safe points the change passed (`received`, `build`,
 `run`, `switch`, `block`, `stage`, `activate`, ...), each with a time and
@@ -155,8 +150,19 @@ saying what it found. A version left `uploading` by the stop is resolved
 with its operation. `queued` operations stay queued; operations awaiting an
 approval are not touched.
 
-An approved request whose run never started (a stop between the yes and the run) is told so
-("the gateway stopped before running it; approve it again to run it"), so it expires at its
+An environment change (`env.apply`, `laravel.env`) is inspected the same way.
+For an app, the record decides when it can (the revision's text and the
+pointers); when the apply never finished, the tenants VM says: the serving
+container started with the revision's file means `succeeded` (and the store
+is brought in line as a verified apply would), the file and container of the
+revision applied before mean `failed` (nothing changed), anything else is
+`needs_attention` with both facts. For the community site the revision's text
+decides; an apply that never recorded how it ended may have written the block
+or not, so a person looks at `.env`. A failed result is kept: sending the
+request key again answers the operation (`gateway_restarted` and the other
+reasons, 409), not a gateway error. An approved request whose run never
+started (a stop between the yes and the run) is told so ("the gateway stopped
+before running it; approve it again to run it"), so it expires at its
 deadline with its operation instead of waiting for ever.
 
 An approved request keeps what its operation ends with: when recovery finds
@@ -197,6 +203,13 @@ serving neither: the operation ends `needs_attention` with reason
 `uncertain_result`, nothing is stopped or reverted, the store is not changed,
 and the owner looks at the app and resolves it.
 
+An environment change whose restart is uncertain this way ends the same: the
+file is stored and on the VM, nothing is sent back, `env_state` is degraded so
+that no other change follows blindly, and the answer is `uncertain_result`
+(502), not a failure. The community site's `.env` is the same when the
+applier does not confirm the write and putting the old block back does not
+complete.
+
 Known limit: resolving such an operation as `succeeded` or `failed` records
 the owner's word and changes nothing else. If the VM turned out to serve the
 new version, the store keeps naming the old one (and the new version stays
@@ -205,9 +218,8 @@ in line.
 
 ### The newer change wins
 
-Every change to a site that is an operation takes the next number of that
-site when it is accepted, and the number travels with each request to the
-tenants VM. If the
+Every change to a site takes the next number of that site when it is
+accepted, and the number travels with each request to the tenants VM. If the
 VM has applied a higher one since (a retry that ran late, another gateway),
 it refuses the request, and the operation ends `failed` with reason
 `stale_attempt`: "a newer change was applied". Nothing is undone; the newer
@@ -251,8 +263,8 @@ went through.
 - **No key.** The gateway makes one (`auto:` and the operation id) and a
   retry would be a second change; the receipt's warnings say "no request key:
   a retry would make a second change". A gateway run with
-  `RAPADURA_REQUIRE_REQUEST_KEY=1` refuses a change that is an operation,
-  without a key, with `400 request_key_required`. That is the pilot's setting; send a key always and it
+  `RAPADURA_REQUIRE_REQUEST_KEY=1` refuses a change without a key with `400
+  request_key_required`. That is the pilot's setting; send a key always and it
   makes no difference to you.
 - **How long.** A key is remembered while its operation is active and for
   **7 days after it finished** (`expires_at` on the operation). After that
@@ -265,25 +277,21 @@ went through.
   shows `[redacted]` where the first answer showed the value.
 
 Two changes to one site cannot run at once: the second is `409
-operation_conflict` naming the one that runs. A change that is not an operation
-(a direct change to an environment) holds the site in this gateway process
-instead. In this release **only a publish or a rollback meets that hold** (it
-is refused `409 publish_in_progress`): a delete, a restore, a cron or caps
-change, a domain removal, an artisan run and the run of an approved request
-(but an environment change, below) take the operation slot, not the hold, so
-none of them is let through beside another. **An environment change does not
-hold the operation slot in this release**, whether a person made it or a yes
-approved it (the slot leaves out `env.apply` and `laravel.env`): a publish or a
-rollback accepted while an approved environment change runs is not refused for
-it. The change's redeploy takes a number of its own from the site's sequence
-once it holds the site (the hold above), so the tenants VM does not refuse it
-as stale (`stale_attempt`) behind that publish, and the approval is not spent
-on a refusal; the app's environment lock keeps two environment changes apart. A
-publish is accepted once its archive has arrived (the key binds the archive),
-so two uploads may be on their way together; the second to be accepted is the
-one refused. A delete of the site that finishes while a publish is still
-uploading ends that publish `404` ("was deleted") when it is accepted: it never
-puts a deleted site live.
+operation_conflict` naming the one that runs. **An environment change is the
+exception: it holds no operation slot** (`env.apply`, `laravel.env`), whether
+a person made it or a yes approved it. What keeps it apart from the other
+changes is the app's environment lock, which every change of the environment
+takes, and the jobs, a delete, a restore and a purge take too: the second of
+two waits for the first and then runs; it is not refused. A publish or a
+rollback beside an environment change is not refused either: a change made
+while a publish runs rides on the version that goes live, and one that meets
+the switch waits for it (see "During a publish" in [Apps](apps.md)). An
+environment change that waited for a delete is refused `404` ("was deleted"),
+as a publish is. A publish is accepted once its
+archive has arrived (the key binds the archive), so two uploads may be on
+their way together; the second to be accepted is the one refused. A delete of
+the site that finishes while a publish is still uploading ends that publish
+`404` ("was deleted") when it is accepted: it never puts a deleted site live.
 
 A client that goes away does not leave a change running: whatever the gateway
 accepted ends in a state it records, and the client finds it with the key it
@@ -298,8 +306,7 @@ running (default 2). An agent also has its own cap, `limits.max_pending` of its
 grant (`rapadura agent create --max-pending`), or the gateway's default when
 the grant names none; past it a change is `429 capacity_exhausted` with
 `Retry-After`. `rapadura limits` shows the places held, named by operation:
-the holder of a reservation is `op:<id>` (an environment change, which is not
-an operation, holds `env:<host>:<revision>`).
+the holder of a reservation is `op:<id>`.
 
 ## An agent's publish on an app with secrets
 
@@ -330,9 +337,9 @@ sets it. Every error code has a row in [Error codes](../errors.md). Sources
 are files under `internal/`; "set in" names the function that writes the
 value.
 
-`timeout` and `health_failed` are defined in `api/types.go` and no code sets
-them in this version: nothing in the reference below produces them.
-`uncertain_result` is set by the switch path named in its row.
+`timeout` is defined in `api/types.go` and no code sets it in this version:
+nothing in the reference below produces it. `uncertain_result` is set, by the
+switch and the environment paths named in its row.
 
 ### Operation states
 
@@ -341,7 +348,7 @@ them in this version: nothing in the reference below produces them.
 | `awaiting_approval` | filed; waits for a person's decision; holds no site | wait for the decision (the approvals page, `rapadura approvals`); cancelling it is also possible | `api/types.go` (`OpAwaitingApproval`); filed by `gateway/core_release.go` |
 | `queued` | accepted and approved, not started; a cancel ends it at once | poll `GET /v1/operations/{id}` until it is final; do not tell anyone it is done. Only an approved request is queued; a direct change runs at once | `gateway/core_release.go` (approval), `core_approvals.go` (`runApproval`), `core_ops.go` (`ResolveOperation` with `retry`, approved requests only) |
 | `running` | started; it holds its site (one change at a time) | poll until final; a cancel asks it to stop at its next safe point | `core_ops.go` (`accept`, default state); `store/operations.go` (`ClaimOperation`) |
-| `succeeded` | done; the result is the receipt. With reason `held` it is **not live** | read the result; the change is live only if the result says so | `core_ops_run.go` (`finishWith`, `successReason`); `core_approvals.go` |
+| `succeeded` | done; the result is the receipt. With reason `held` it is **not live** | read the result; the change is live only if the result says so | `core_ops_run.go` (`finishWith`, `successReason`); `core_approvals.go`; `core_env_apply.go` |
 | `failed` | ended with an error; `reason` and `reason_text` say why and what was kept | read the reason; send the change again with a **new** key once the cause is fixed. The same key only replays this failure | `core_ops_run.go` (`finishFailure`); `core_ops.go` (`ResolveOperation` with `failed`) |
 | `cancelled` | stopped on request, or because the token that asked lost its right; nothing that ran was undone | read what stopped and what remains; a **new** key if the change is still wanted | `store/operations.go` (`CancelOperation`); `core_ops.go` (`stopTokenOperations`); `core_approvals.go` (`runApproval`); `core_ops_run.go` (`finishFailure`) |
 | `needs_attention` | the gateway cannot tell how far the change got; it will not change by itself | a person inspects the app and the operation's progress; the owner resolves it with `rapadura admin ops resolve <id>` (or `POST /v1/operations/{id}/resolve`): `succeeded`, `failed`, or `retry` for an approved request only. For a direct change, `failed` and then a **new** key. A cancel from anyone but the owner as a person is refused (`409`) | `core_ops.go` (`RecoverOperations`, `finishErr` for `uncertain_result`); `core_ops_inspect.go` (`found`) |
@@ -357,19 +364,20 @@ stated cause. "Next step" says whether a retry uses the **same** request key
 
 | reason | meaning | set in | next step |
 |---|---|---|---|
-| `ok` | the change did what was asked | `core_ops_run.go` (`successReason`); `core_approvals.go` | none: read the result |
+| `ok` | the change did what was asked | `core_ops_run.go` (`successReason`); `core_approvals.go`; `core_env_apply.go` | none: read the result |
 | `refused` | a check said no before anything ran | `core_ops.go` (`reasonOfError`: the codes `forbidden`, `grant_denied`, `unauthorized`, `invalid_request`, `not_found`, the archive and slug codes; any other error below 500) | a person when the cause is a grant or a permission; otherwise fix the request and send it with a **new** key |
 | `build_failed` | the build step failed | `core_apps.go` (`buildImage`, `rollbackApp`) | fix the source or the build; **new** key |
-| `activation_failed` | nginx, the tenants VM's switch or web's block refused; the previous version still serves. Also set when the gateway itself failed while the change ran (its text says "a bug; the state is unknown") | `core_ops.go` (`reasonOfError`, status 500 and up); `core_ops_run.go` (`finishWith`) | after the cause is fixed, **new** key; for the "state is unknown" text, a person looks first |
-| `health_failed` | the new version did not answer its health check; the previous version serves | **not set by any code in this version** (`api/types.go` only; a failed check ends `activation_failed`) | not applicable in this version |
+| `activation_failed` | nginx, the tenants VM's switch or web's block refused; the previous version still serves. Also set when the gateway itself failed while the change ran (its text says "a bug; the state is unknown") | `core_ops.go` (`reasonOfError`, status 500 and up); `core_ops_run.go` (`finishWith`); `core_env_apply.go` (`applyEnv`, `takeBack`); `core_laravel_env.go` | after the cause is fixed, **new** key; for the "state is unknown" text, a person looks first |
+| `health_failed` | the new version did not answer its health check; the previous version serves | `core_env_apply.go` (`applyEnv`); `core_laravel_env.go` (`laravelRevert`) | **new** key once the app answers; a person reads its logs first |
 | `grant_revoked` | the actor's token or grant no longer covers the change when it was about to start | `core_ops.go` (`stopTokenOperations`, the claim of an approved request); `core_approvals.go` (`runApproval`); `core_ops_run.go` (`finishFailure`) | a **person** mints a new token or grant (`rapadura agent create`); the same token cannot succeed |
-| `cancelled` | stopped at a safe point, or cancelled while queued | `store/operations.go` (`CancelOperation`); `core_ops_run.go` (`finishFailure`) | **new** key if the change is still wanted |
+| `cancelled` | stopped at a safe point, or cancelled while queued | `core_env_apply.go` (`cancelledEnv`); `store/operations.go` (`CancelOperation`); `core_ops_run.go` (`finishFailure`) | **new** key if the change is still wanted |
 | `gateway_restarted` | the gateway stopped while the change ran; the actual state was inspected and the operation ended by what it found | `core_ops.go` (`RecoverOperations`, `ResolveOperation`); `core_ops_inspect.go` (`found`); `core_ops_run.go` (`recoveredFailure`) | `needs_attention`: the owner resolves it. `failed`: **new** key |
-| `stale_attempt` | the tenants VM applied a newer change to the site since this one was accepted; this one changed nothing | `core_ops.go` (`reasonOfError`); `core_ops_run.go` (`staleError`) | **no retry**: the newer change serves. A change that is still wanted needs a new plan and a **new** key |
-| `uncertain_result` | the tenants VM did not answer a run or a switch, and the status could not settle it. Nothing was reverted; the store was not changed | `core_ops.go` (`finishErr`: an error with code `uncertain_result` ends `needs_attention`); `core_apps.go` (`uncertainSwitch`, from `appGoLiveNote`) | do not send it again yet: read the app, then a **person** (the owner) resolves the operation. A retry with the same key answers `operation_not_final` until then |
+| `stale_attempt` | the tenants VM applied a newer change to the site since this one was accepted; this one changed nothing | `core_ops.go` (`reasonOfError`); `core_ops_run.go` (`staleError`); `core_env_apply.go` (`applyEnv`) | **no retry**: the newer change serves. A change that is still wanted needs a new plan and a **new** key |
+| `uncertain_result` | the tenants VM did not answer a run or a switch, or an environment change's restart or `.env` write is unconfirmed, and the status could not settle it. Nothing was reverted; the store was not changed | `core_ops.go` (`finishErr`: an error with code `uncertain_result` ends `needs_attention`); `core_apps.go` (`uncertainSwitch`, from `appGoLiveNote`); `core_env_apply.go` (`uncertainEnv`); `core_laravel_env.go` (`uncertainLaravelWrite`) | do not send it again yet: read the app, then a **person** (the owner) resolves the operation. A retry with the same key answers `operation_not_final` until then |
 | `conflict` | another change to the site was running | `core_ops.go` (`reasonOfError`: `publish_in_progress`, `operation_conflict`); `core_approvals.go` (`reasonOfWait`) | wait for the other change (`rapadura ops wait <id>`), then send again with a **new** key if this operation was kept as failed |
 | `quota` | a limit or a reservation refused it | `core_ops.go` (`reasonOfError`: `quota_exceeded`, `storage_quota_exceeded`, `disk_space_low`, `capacity_exhausted`) | wait `retry_after` (see Retrying), or a **person** raises the limit; then a **new** key, since the failure replays |
 | `timeout` | the work passed its deadline | **not set by any code in this version** (`api/types.go` only) | not applicable in this version |
+| `degraded` | a compensating rollback did not complete; the state is explicit, not restored | `core_env_apply.go` (`takeBack`); `core_laravel_env.go` (`laravelRevert`); `core_ops.go` (`reasonOfError`: `env_degraded`) | a **person** must look; no further change to that environment is taken until a revision that passes is applied (`rapadura app env apply`) |
 | `held` | the work is done and waits for a person: a version built and held for approval is `succeeded`, but **NOT live** | `core_ops_run.go` (`successReason`); `core_ops.go` (`operationView` next actions) | none for the client: a **person** decides (the approvals page or `/me`); the same key returns the receipt |
 
 ### Replay: what a retry with a key gets
@@ -398,12 +406,12 @@ the transaction is rolled back (`store/operations.go`, `AcceptOperation`).
 | `grant_denied` (403) | `authorize`, before acceptance (`core.go`, `Publish` calls it first) | no | refused until the grant covers it | a **person** grants it, then send the change |
 | `archive_too_large` (413) and other refusals of the upload before the change exists | before `admit` and acceptance (`core.go`, `Publish`) | no | the upload is taken again | fix the archive or the request |
 | `disk_space_low` (503) before the upload, or when the received archive would not fit | `checkSpace`, before acceptance (`core.go`, `Publish`, both measurements before `begin`) | no | starts the change once there is room | the same key once the disk has room |
-| `capacity_exhausted` (429) from admission: the person's pending changes, uploads or worker slots | `admit`, before the upload and acceptance (`core.go`, `Publish`; `core_quota.go`) | no | starts the change once there is room | the same key after `retry_after` |
+| `capacity_exhausted` (429) from admission: the person's pending changes, uploads or worker slots | `admit`, before the upload and acceptance (`core.go`, `Publish`; `core_quota.go`; an environment change takes its places before it accepts the operation, `core_env_apply.go`, `commitEnv`) | no | starts the change once there is room | the same key after `retry_after` |
 | `capacity_exhausted` (429) from the agent's own cap | acceptance transaction (`store.ErrTooManyActive`, rolled back) | no | starts the change once there is room | the same key after `retry_after` |
 | `operation_conflict` (409) | acceptance transaction (`store.ErrOperationConflict`, rolled back). `operation_id` names the **other** change that holds the site; there is no `Rapadura-Operation` header | no | starts the change once the named operation has ended | the same key after the named operation ends |
 | `request_key_conflict` (409) | acceptance: the key already belongs to another change (`store.ErrRequestKeyConflict`). `operation_id` and the `Rapadura-Operation` header name **that** other change, to a caller who may read it (else the message alone) | the key stays on the other change; this request is not recorded | the same 409 for the same request | a **new** key for a new change |
 | `operation_not_final` (409) | replay of an operation still going, waiting, or `needs_attention` (`replay`) | yes (it is that operation) | the same 409 until it is final or resolved | do not send a new key; wait for it, or a person resolves it |
-| a failure after acceptance: `archive_forbidden_file`, `archive_invalid`, `disk_space_low` (the lane's own measurement while it stages), `storage_quota_exceeded`, `build_failed`, `activation_failed`, `stale_attempt`, `refused` | after `begin` (`core.go` Publish: the archive check, `diskSpaceLow`, the storage check; the lanes), ends the operation `failed` (`finishWith`) | yes | the stored error, again | a **new** key once the cause is fixed |
+| a failure after acceptance: `archive_forbidden_file`, `archive_invalid`, `disk_space_low` (the lane's own measurement while it stages), `storage_quota_exceeded`, `build_failed`, `activation_failed`, `health_failed`, `stale_attempt`, `refused` | after `begin` (`core.go` Publish: the archive check, `diskSpaceLow`, the storage check; the lanes), ends the operation `failed` (`finishWith`) | yes | the stored error, again | a **new** key once the cause is fixed |
 | `operation_cancelled` (409), a cancel of a running or queued operation | `cancel` (`store/operations.go`, `CancelOperation`; `RequestStop`) | yes (`cancelled`) | the cancel's answer, again | a **new** key if still wanted |
 | `uncertain_result` (502) | the change ends `needs_attention` (`finishErr`) | yes | `operation_not_final` until a person resolves it | not by a retry: a person looks first |
 | `rate_limited` (429) | the limiter in front of the handlers (`http.go`, `bearer` and `limited`) | no | starts the change once the wait has passed | the same key after `Retry-After` |
@@ -440,6 +448,7 @@ used by any automatic path.
 **Not retried blindly.**
 
 - `stale_attempt`: a newer change serves; read it.
+- `env_degraded` and reason `degraded`: a person looks first.
 - `uncertain_result` and `needs_attention`: read the operation and the app
   first. The owner resolves the operation. `retry` is accepted only for an
   approved request (its sweep or a new yes runs it again); for a direct change

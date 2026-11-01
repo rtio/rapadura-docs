@@ -6,6 +6,9 @@
 - [Setup: install the CLI, sign the person in, connect this agent (start here)](https://agents.rapadura.net/docs/setup.md)
 - [Agent reference: CLI, stdio MCP, hosted MCP, tool list](https://agents.rapadura.net/docs/agents.md)
 - [Error codes](https://agents.rapadura.net/docs/errors.md)
+- [Operations: completion, held results, request keys, cancellation and recovery](https://agents.rapadura.net/docs/en/operations.md)
+- [Plans: exact approvals, image promotion and review states](https://agents.rapadura.net/docs/en/plans.md)
+- [API and MCP examples](https://agents.rapadura.net/docs/en/api-examples.md)
 - [Agent skill](https://agents.rapadura.net/skill.md)
 - [CLI reference](https://agents.rapadura.net/docs/cli/rapadura.md)
 
@@ -39,4 +42,6 @@
 - The community site's .env: rapadura app env list|set|unset|import suite ..., rapadura app secret set suite KEY (a member's change waits for the owner; protected keys are the owner's; app_env_unavailable until the owner turns it on)
 - Apps: rapadura app create agenda --runtime php8.4; rapadura publish ./agenda --site agenda --json; rapadura app env set agenda APP_URL=https://agenda.rapadura.net (a variable); rapadura app env import agenda .env (the variables of a file in one change, given to the person to run; its secrets are listed, never sent); rapadura app secret set agenda MAIL_PASSWORD (a secret: prompted, never shown back; agents call request_app_secret and give the person the link)
 - MCP (local): claude mcp add rapadura -- rapadura mcp
-- MCP (hosted): https://agents.rapadura.net/mcp with Authorization: Bearer <token>
+- MCP (hosted): https://agents.rapadura.net/mcp with OAuth or an agent token from rapadura agent create; never the person's login token
+- Completion: follow the operation; queued/running is not finished, and succeeded with reason held is not live
+- Retry: reuse the same request_key for the same change after uncertain delivery; inspect needs_attention instead of blindly resubmitting

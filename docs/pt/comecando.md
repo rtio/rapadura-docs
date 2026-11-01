@@ -65,6 +65,23 @@ Confira quem você é para o sistema:
 rapadura whoami
 ```
 
+### Seus apps e o acesso do agente
+
+Cada site/app registra como dono o usuário que o criou. `rapadura sites list`
+lista o que você pode gerenciar; `rapadura sites show <host>` mostra o dono.
+Um app criado pelo agente pertence à pessoa do token dele. A concessão limita
+o acesso que essa pessoa já tem. Usuários comuns não podem conceder apps
+alheios; o acesso mais amplo do dono da plataforma também vale para seu
+agente quando a concessão permitir. Com o token
+do agente em uso, `rapadura agent grant` mostra seus apps e ações. Se faltar
+acesso, procure o dono do app ou da plataforma. O app Laravel da comunidade
+é compartilhado por membros autorizados, não um ambiente pessoal. Veja a
+[matriz de permissões](agentes.md#dono-e-permissoes).
+
+```prompt
+Liste os apps que este agente pode gerenciar, seus donos e as ações permitidas. Diferencie apps pessoais dos compartilhados. Não altere nada nem revele valores de segredos. Se faltar uma concessão, diga quem precisa concedê-la.
+```
+
 ### A sua página
 
 Tudo sobre a sua conta está em **<https://agents.rapadura.net/me>**: entre

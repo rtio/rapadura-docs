@@ -49,6 +49,10 @@ apps per person (the owner raises it), previews per version.
 
 ## Create and publish
 
+```prompt
+Publish my ./agenda source as an app named agenda with the php8.4 runtime. Check this agent's access and limits first. Use a request key and follow the operation. If approval is required, report the built version and request instead of claiming it is live. Otherwise report the verified live URL and version. Do not request secrets or change another app.
+```
+
 ```sh
 rapadura app create agenda --runtime php8.4
 rapadura publish ./agenda --site agenda
@@ -232,6 +236,10 @@ rapadura app env apply-batch agenda --set APP_URL=https://agenda.rapadura.net --
 rapadura app env apply-batch agenda --file .env.production --secret MAIL_PASSWORD --request-key deploy-42
 ```
 
+```prompt
+Prepare a batch to set APP_URL to https://agenda.example.com and remove OLD_FLAG on my agenda app. Check the grant and show the plan without applying it. Explain any approval needed. Do not request or change secrets.
+```
+
 **Three pointers.** The environment has three pointers, shown as `state` in
 every answer and by `rapadura app env list`: `desired`, the newest
 revision; `applied`, the revision the tenants VM confirmed; `healthy`, the
@@ -270,6 +278,10 @@ with `env_degraded` (409). A change an agent filed and a person approved in
 the meantime is closed the same way, with the words "nothing ran": the
 repair is a revision of its own, so the agent asks again afterwards and the
 new request is decided against the environment as it is.
+
+```prompt
+Inspect the environment state and most recent operation for my agenda app. Report the desired, applied and healthy revisions. Do not change anything or retry the write. If the result is uncertain or degraded, explain the evidence and what the platform owner needs to inspect.
+```
 
 **History and rollback.** Every change (a set, an unset, an import, a
 batch, a rollback) is a revision of the whole environment: the gateway keeps the
@@ -355,8 +367,9 @@ secret**, these requests from your agents (MCP: `rapadura mcp` or a
 connector such as claude.ai) **wait for your decision**:
 
 - a publish (`publish_site`): the gateway keeps the upload as a version
-  with the status `pending`. It does not build it and does not start it;
-  the version that was live stays live;
+  with the status `pending`. It builds an image first, in isolation with
+  variables only and no runtime secrets, then waits for approval before
+  starting or promoting that image. The live version stays live;
 - a list of scheduled commands with a command the app does not run yet
   (`set_app_cron`). To remove a job or to move its schedule does not wait;
 - **each change to the environment**: `set_app_env`, `unset_app_env`, and
@@ -379,8 +392,8 @@ and each one it removes: check where a host or a URL points.
 
 ```sh
 rapadura approvals                 # what waits, with what each request holds
-rapadura approvals approve 12      # build and start it, as your own publish does
-rapadura approvals deny 12         # nothing of it runs; a version's source is removed
+rapadura approvals approve 12      # promote the recorded image if its plan still holds
+rapadura approvals deny 12         # do not promote; remove the held source
 ```
 
 Or in the browser: your page **<https://agents.rapadura.net/me>** shows a
@@ -388,11 +401,14 @@ section *Code from your agents* with an Approve and a Deny button for each
 request. You decide for your apps; the owner of the platform can decide
 too. No tool decides, and a tool call to decide is refused.
 
-- **Approve** builds the kept version and makes it live, through the same
-  health check and switch as a publish. If you published a newer version
-  in the meantime, the approved one still goes live, as you asked; the
-  result says so and gives the rollback command for the newer one. A held
-  job list is applied as it is. A held change to the environment is made
+- **Approve** promotes the image recorded at upload, through the health
+  check and switch; it does not rebuild it. The exact plan is checked again:
+  a changed live version, environment, secrets or jobs makes the approval
+  stale (`stale_approval`), so nothing is promoted. Request a new plan and
+  approval. A missing recorded image is stale too; publish a new version
+  rather than silently rebuild the approved one. Only legacy held versions
+  from before images were recorded are built on approval, with a log note.
+  See [Plans](plans.md#an-approval-is-bound-to-its-plan). A held change to the environment is made
   as your own change: the same checks (if a key became a secret in the
   meantime, the request fails with that reason), one revision such as
   `set variable MAIL_HOST (approved #12)`, and the redeploy.
@@ -404,6 +420,7 @@ too. No tool decides, and a tool call to decide is refused.
   tries at once; Deny drops it.
 - **Deny** marks the version `denied` and removes its source. A held job
   list never runs, and a held change to the environment is not made.
+  An isolated build may already have run; denial prevents promotion.
 - **Nobody decides in 7 days:** the request is denied in the same way. An
   approved request that still could not be applied by then is dropped in
   the same way, and its result says why.
@@ -432,6 +449,10 @@ state `unknown`, not `reviewed`, and waits for a review the same way;
 cover an app's old code with a named, expiring exception
 (`rapadura admin exception add`; see [Plans](plans.md#review-states-and-named-exceptions)):
 then the app says it runs under an exception, which is not a review.
+
+```prompt
+Show the live version, scheduled jobs, review states and pending requests for my agenda app. Explain what I need to review before adding a secret. Do not mark code reviewed or decide requests. Never ask for the secret value; provide the protected entry link when appropriate.
+```
 
 `rapadura app review agenda --version 3` marks nothing unless version 3
 is still the live one. Only you review: from an agent's channel the
@@ -463,6 +484,10 @@ code will wait (`app.code_gate`).
 
 ## Scheduled commands
 
+```prompt
+Inspect my agenda app's current jobs and plan a job named schedule that runs php artisan schedule:run every five minutes. Preserve other jobs. Show me the proposed list and any approval requirement before applying it; do not decide an approval yourself.
+```
+
 ```sh
 rapadura app cron set agenda schedule "every 5m" -- php artisan schedule:run
 rapadura app cron set agenda report "daily at 03:30" -- php artisan report:send
@@ -476,6 +501,22 @@ container as the app user, with a ten-minute limit; at most 10 jobs. A
 Laravel app's scheduler is the one job above.
 
 ## Logs, versions, rollback, delete
+
+```prompt
+Show the last 50 log lines and retained versions of my agenda app using this agent's permitted reads. Identify the live version and each review state. Do not change the app or reveal secrets.
+```
+
+```prompt
+Plan a rollback of my agenda app to version 3. Explain its review/approval requirements and what the rollback cannot undo. Do not apply it until I confirm. If I confirm, use a request key, follow the operation and report the actual outcome.
+```
+
+```prompt
+I want to take my agenda app offline. Explain what deletion retains and ask me to confirm before deleting it. Check this agent's permissions, follow the operation and report how I can restore it. Do not purge anything.
+```
+
+```prompt
+Restore my deleted agenda app if its retained files still exist and this agent has permission. Follow the operation and report the actual live version and URL, or the refusal and next authorized step. Do not recreate a missing app or publish new code.
+```
 
 ```sh
 rapadura app logs agenda -n 200     # what the container printed, newest last

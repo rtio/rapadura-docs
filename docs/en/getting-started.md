@@ -64,6 +64,23 @@ Check who you are to the system:
 rapadura whoami
 ```
 
+### Your apps and your agent's access
+
+Each site/app records the user who created it as its owner. `rapadura sites
+list` lists what you can manage; `rapadura sites show <host>` shows its owner.
+An agent-created app belongs to the person behind the agent's token.
+An agent's grant restricts its person's existing access. Ordinary users
+cannot grant other people's apps; the platform owner's broader access also
+extends to their agent when its grant permits. With the agent's token in
+use, `rapadura agent grant` shows its
+apps and actions. Ask the app/platform owner when access is missing.
+The community Laravel app is shared by explicitly granted members, not a
+personal environment. See the [permissions matrix](agents-setup.md#ownership-and-permissions).
+
+```prompt
+List the apps this agent can manage, their owners and the allowed actions. Distinguish personal apps from shared ones. Do not change anything or reveal secret values. If a grant is missing, tell me who needs to grant it.
+```
+
 ### Your page
 
 Everything about your account is on **<https://agents.rapadura.net/me>**:

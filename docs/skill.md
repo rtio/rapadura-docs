@@ -7,7 +7,9 @@ description: Publish and manage static hotsites on rapadura.net / phpcomrapadura
 
 rapadura hosts static hotsites at `https://<slug>.rapadura.net` or
 `https://<slug>.phpcomrapadura.org`. Every publish is a version; rollback is
-one call. Nothing server-side runs: HTML, CSS, JS, images, fonts, JSON only.
+one call. Static hotsites serve HTML, CSS, JS, images, fonts and JSON;
+they never execute server-side code. Apps run PHP, Laravel or Node code
+in isolated containers, as described below.
 
 ## Choose the lane
 
@@ -27,8 +29,9 @@ one call. Nothing server-side runs: HTML, CSS, JS, images, fonts, JSON only.
 1. Build or write the site into one directory with `index.html` at its root.
 2. Run `rapadura publish ./dir --site <slug> --create --title "<title>" --json`
    or call `publish_site` with `create=true`.
-3. Read the receipt: `live_url`, `version.num`, `version_url`, `warnings`,
-   `next_steps`. Report the live URL and version to the person. Mention that
+3. Read the operation and receipt, not just the returned URL. Follow the
+   operation as described below. Report the live URL/version only when the
+   result confirms promotion; a held version is NOT live. Mention that
    the first HTTPS visit may take a few seconds. `version_url`
    (`https://<slug>--v<n>.<zone>`) keeps serving that exact version while it
    is retained: use it to compare versions or to show one that is no longer
@@ -68,6 +71,62 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
   a bootstrap token into chat or logs.
 
 Worked examples: https://agents.rapadura.net/docs/en/recipes-static.md
+
+## Identity, operations and safe retries
+
+- Use an agent token with the required apps and actions; never request a
+  person's login credential. Local `rapadura mcp` creates its agent token
+  from the person's local login; hosted MCP accepts an agent token or OAuth
+  and rejects a personal login token. An agent using the terminal should
+  use its dedicated token too. Check `whoami` and the grant, and use
+  `show_limits` before work that might exhaust capacity.
+- Use `plan_change` to inspect a proposed change without applying it. It
+  reports approval requirements and conditions. Approval binds the exact
+  artifact and configuration: `stale_approval` requires a new plan and
+  approval, never a workaround.
+- Give each new write a `request_key` and keep it with the operation ID.
+  HTTP uses `Idempotency-Key`; CLI uses `--request-key` (a fresh random key
+  per invocation by default). If delivery is uncertain, repeat the **same
+  change with the same key**, or inspect its operation. `request_key_conflict`
+  means that key belongs to a different change; do not replace the key just
+  to force it through. Keys remain while active and seven days after;
+  after that, inspect actual state before deciding whether to submit anew.
+- `queued`, `running`, `awaiting_approval` and `operation_not_final` are not
+  completion. Follow `get_operation` or `list_operations` (`rapadura ops
+  show|list|wait`). Even `succeeded` with reason `held` is NOT live: the
+  isolated build finished, but promotion awaits a human decision. Report the
+  operation ID, state, reason, pending request and next authorized action.
+- A recorded failure/cancellation is not a reason for automatic resubmission.
+  Inspect what changed and what remains; use a new key only for an intended
+  new attempt. `needs_attention`, `uncertain_result` or `env_degraded` means
+  stop changing the app and involve the platform owner. Do not claim rollback
+  succeeded unless its verification confirms it.
+- `cancel_operation` cancels queued work or requests a stop at the next safe
+  point for running work. It undoes no completed effects. An agent cancels
+  only its own operations; `needs_attention` requires the owner's resolution.
+- `apply_app_env` validates a variables-only batch before writing and applies
+  it as one revision/operation. No tool takes or removes a secret. Report
+  desired/applied/healthy state, not just that configuration was saved.
+
+```prompt
+Plan a rollback of my agenda app to version 3. Check access and describe approval requirements and what rollback cannot undo. Do not apply it or request secrets.
+```
+
+```prompt
+Inspect operation op_EXAMPLE for my agenda app and report its state, reason and next authorized step. If it is still running, follow it without submitting the change again. A held upload is not live. If it needs attention, explain what the platform owner must inspect; do not retry or resolve it.
+```
+
+```prompt
+Ask operation op_EXAMPLE to stop, only if this agent owns it and it is cancellable. Report what stopped and which effects remain. Do not roll back or resolve an operation that needs attention.
+```
+
+```prompt
+Prepare one variables-only batch for my agenda app: set APP_URL to https://agenda.example.com and remove OLD_FLAG. Show the plan without applying it or changing secrets. If I ask you to apply it later, keep a request key, follow the operation and report its verified configuration state.
+```
+
+Full contracts: [operations](https://agents.rapadura.net/docs/en/operations.md),
+[plans](https://agents.rapadura.net/docs/en/plans.md) and
+[API examples](https://agents.rapadura.net/docs/en/api-examples.md).
 
 ## The community site (Laravel)
 

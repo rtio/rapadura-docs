@@ -51,9 +51,35 @@ tarde. O administrador vê isso no log do gateway; avise se persistir.
 
 ## `publish_in_progress`
 
-Outra publicação ou volta do mesmo site ainda está rodando, provavelmente de
-outro terminal ou agente. Espere terminar (`rapadura versions <site>` mostra
-o que foi ao ar) e tente de novo. Os outros sites não são afetados.
+Uma mudança no ambiente segura a trava local deste site. Espere e confira o
+resultado antes de enviar outra mudança. A concorrência geral usa
+`operation_conflict` abaixo. Os outros sites não são afetados.
+
+## Acesso, operações e configuração
+
+Use o prompt abaixo para qualquer linha, sem credenciais nem valores de
+segredos. O agente só inspeciona o que sua concessão permite.
+
+| Código | Significado | Próximo passo seguro |
+|---|---|---|
+| `agent_token_required` | Um token pessoal foi usado no MCP hospedado | A pessoa conecta por OAuth ou cria um token próprio de agente. Não cole o token de login; veja a [configuração](agentes.md#3-mcp-hospedado-sem-instalar-nada). |
+| `client_outdated` | Um cliente MCP local antigo usa um token pessoal | A pessoa atualiza a CLI; o MCP local obtém um token de agente. |
+| `grant_denied` | Falta acesso ao app/ação, o token expirou ou mudanças de agentes estão desligadas | Inspecione a concessão. A pessoa pode criar um substituto com o acesso necessário; o administrador controla se mudanças estão habilitadas. Não contorne a recusa. |
+| `operation_conflict` | Outra operação ocupa este site | Acompanhe a operação indicada com `rapadura ops show` ou `wait` e confira o resultado. As leituras do agente continuam limitadas à concessão. |
+| `capacity_exhausted` | Um limite de pedidos, builds, uploads, workers ou recursos foi atingido | Consulte `rapadura limits` / `show_limits`; espere o `retry_after` quando houver. A soma de CPU/memória pode exigir reduzir alocações ou uma decisão do dono; só esperar pode não resolver. |
+| `stale_approval` | O artefato/ambiente mudou ou a imagem registrada sumiu | Peça outro plano e aprovação humana. Imagem ausente exige nova publicação; não reconstrua nem force a aprovação antiga. |
+| `env_degraded` | A nova configuração falhou e a restauração da anterior não foi confirmada | Inspecione histórico e operação; uma pessoa corrige e aplica uma revisão válida. Não anuncie restauração nem continue alterando o app. |
+| `uncertain_result` | A resposta do worker e as checagens não confirmaram o efeito | Leia a operação e pare as escritas. O dono da plataforma inspeciona a execução e resolve `needs_attention`; cancelar ou repetir às cegas não confirma o resultado. |
+
+```prompt
+Inspecione o erro e, se disponível, a operação op_EXAMPLE do meu app agenda, usando só as leituras permitidas a este agente. Explique o que está confirmado, o que continua incerto e o próximo passo autorizado. Não envie nem repita mudanças, decida aprovações, resolva a operação ou peça segredos. Se faltar acesso, explique a permissão e quem pode concedê-la.
+```
+
+Após perder uma resposta, a mesma mudança com a mesma chave recupera a
+operação registrada; uma nova invocação com chave automática é outra
+tentativa. Uma operação encerrada com `held` ainda espera uma pessoa e não
+está no ar. Veja [Operações (EN)](../en/operations.md),
+[Planos (EN)](../en/plans.md) e os [códigos completos (EN)](../errors.md).
 
 ## `publish_failed`
 

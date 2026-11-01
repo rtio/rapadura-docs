@@ -17,6 +17,20 @@ seu agente no rapadura.
 </video>
 </figure>
 
+**Quero…**
+
+- [Conectar um agente](agentes.md) com uma credencial própria.
+- [Entender donos e permissões](agentes.md#dono-e-permissoes).
+- [Publicar um site](comecando.md#4-publique) e [acompanhar a operação (EN)](../en/operations.md#following-a-change).
+- [Revisar uma mudança do agente](apps.md#seus-agentes-e-seus-segredos) antes de decidir como pessoa.
+- [Gerenciar a configuração do app](apps.md#variaveis-e-segredos).
+- [Resolver uma recusa ou um resultado incerto](problemas.md).
+- [Ver o plano exato de uma mudança (EN)](../en/plans.md) ou usar os [exemplos de API (EN)](../en/api-examples.md).
+
+Os guias de tarefas incluem exemplos com o botão **Copiar prompt**. Você
+pode copiar sem abrir o texto. Em tarefas exclusivas de pessoas, o agente
+inspeciona e explica; a decisão ou a entrada de um segredo continua com você.
+
 ## Em três passos
 
 1. **Instale a CLI**

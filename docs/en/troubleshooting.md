@@ -50,9 +50,35 @@ sees it in the gateway log; tell them if it persists.
 
 ## `publish_in_progress`
 
-Another publish or rollback of the same site is still running, probably
-from another terminal or agent. Wait for it to finish (`rapadura versions
-<site>` shows what went live) and try again. Other sites are not affected.
+An environment change holds this site's local lock. Wait and inspect its
+outcome before submitting another change. General concurrent changes use
+`operation_conflict` below. Other sites are not affected.
+
+## Access, operations and configuration
+
+Use the diagnostic prompt below for any row, without credentials or secret
+values. The agent can inspect only what its grant permits.
+
+| Code | Meaning | Safe next step |
+|---|---|---|
+| `agent_token_required` | A personal token was used on hosted MCP | The person connects through OAuth or mints a dedicated agent token. Never paste the login token; see [setup](agents-setup.md#3-hosted-mcp-nothing-to-install). |
+| `client_outdated` | An old local MCP client uses a personal token | The person updates the CLI; local MCP obtains an agent token. |
+| `grant_denied` | App/action access is missing, the token expired, or agent changes are disabled | Inspect the grant. Its person can mint a suitable replacement; the administrator controls whether agent changes are enabled. Do not bypass the refusal. |
+| `operation_conflict` | Another operation holds this site | Follow the named operation (`rapadura ops show` or `wait`) and inspect its outcome. An agent's reads remain grant-filtered. |
+| `capacity_exhausted` | A pending/build/upload/worker or resource limit was reached | Inspect `rapadura limits` / `show_limits`; wait the supplied `retry_after` when applicable. Aggregate CPU/memory caps may require lower allocations or an owner decision; waiting alone may not help. |
+| `stale_approval` | The artifact/configuration changed, or the recorded image is gone | Request a new plan and human approval. A missing image needs a new publish; never silently rebuild or force the old approval. |
+| `env_degraded` | The new configuration failed and restoring the previous one was not confirmed | Inspect history and the operation; a person repairs/applies a valid revision. Do not claim restoration or keep changing the app. |
+| `uncertain_result` | The worker's answer and checks could not establish what happened | Read the operation and stop writes. The platform owner inspects the runtime and resolves `needs_attention`; cancelling or blindly retrying does not establish the result. |
+
+```prompt
+Inspect the error and, if available, operation op_EXAMPLE for my agenda app using only this agent's permitted reads. Explain what is confirmed, what remains unknown and the next authorized step. Do not submit or repeat changes, decide approvals, resolve the operation or request secrets. If access is denied, explain the missing permission and who can grant it.
+```
+
+After a dropped response, the same change with the same request key retrieves
+its recorded operation; a fresh invocation's default key is a new attempt.
+An operation finished with `held` still waits for a person and is not live.
+See [Operations](operations.md), [Plans](plans.md) and the full
+[error reference](../errors.md).
 
 ## `publish_failed`
 

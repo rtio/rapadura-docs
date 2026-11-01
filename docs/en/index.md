@@ -18,6 +18,20 @@ agent to do on rapadura.
 </video>
 </figure>
 
+**I want to…**
+
+- [Connect an agent](agents-setup.md) with its own credential.
+- [Understand ownership and access](agents-setup.md#ownership-and-permissions).
+- [Publish a site](getting-started.md#4-publish) and [follow its operation](operations.md#following-a-change).
+- [Review an agent's proposed change](apps.md#your-agents-and-your-secrets) before deciding as a person.
+- [Manage app configuration](apps.md#variables-and-secrets).
+- [Recover from a refused or uncertain change](troubleshooting.md).
+- [Preview a change's exact plan](plans.md) or use [API examples](api-examples.md).
+
+The task guides include **Copy prompt** examples for your agent. You can
+copy one without expanding its text. Human-only tasks give the agent a
+supporting role: inspect and explain, then let you decide or enter secrets.
+
 ## Three steps
 
 1. **Install the CLI**

@@ -248,6 +248,11 @@ segredos, o código dos seus agentes espera por você: veja a próxima seção.
 
 ## Seus agentes e seus segredos
 
+Se um pedido é "do seu agente" depende do token que ele leva
+(`rapadura agent list` mostra os tokens dos seus agentes), não do nome que
+o cliente se dá: um script com o seu token de login é você, e um agente
+com token próprio fica sob as regras abaixo.
+
 Um agente pode ser guiado pelo que lê: uma página da web, uma issue, um
 arquivo num repositório. Num app com segredo, código novo de um agente
 poderia ler esse segredo e mandá-lo para fora. Por isso, quando um app
@@ -426,9 +431,13 @@ por um agente não está revisado, que você o revise e rode `rapadura app
 review` antes); depois disso, `list_app_env` mostra a chave como segredo,
 com quem definiu e quando. `list_versions` mostra `by_agent` e `reviewed`
 de cada versão.
-Isso vale também para um `rapadura mcp` mais antigo: o gateway trata
-tudo o que as ferramentas dele mandam como variável. E vale para o token
-que o seu cliente MCP recebeu quando você o conectou (o login OAuth do
-claude.ai, do Claude Desktop ou do Claude Code): esse token é de agente
-em qualquer rota, a API REST inclusive, então nem usado com curl ele
-define ou remove um segredo.
+Quem é agente é o token, não a ferramenta: o `rapadura mcp` roda com um
+token de agente só dele (pede um na primeira vez que inicia), o token que
+o seu cliente MCP recebeu quando você o conectou (o login OAuth do
+claude.ai, do Claude Desktop ou do Claude Code) também é um, e um token
+de agente, em qualquer rota, a API REST inclusive, não define nem remove
+um segredo, não vê uma impressão digital, não decide um pedido e faz só
+o que a concessão dele cobre (`rapadura agent grant`, [Conectando seu
+agente](agentes.md)). O seu token de login é você com qualquer nome de
+cliente ou rota, então um programa que você roda com ele é você; dê a um
+programa um token próprio com `rapadura agent create`.

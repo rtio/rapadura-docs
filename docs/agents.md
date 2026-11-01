@@ -41,14 +41,20 @@ person; no tool takes or removes a secret), `list_app_cron`,
 `set_app_cron`; custom domains:
 `request_domain` (asks the owner to map a custom domain to a static site),
 `list_domains`, `remove_domain` (detaches one at once, no approval needed);
-approvals: `list_approvals`; owner only: `usage_stats` (the admin page's
-usage statistics and insights).
+approvals: `list_approvals` (the requests your person filed, on the apps the
+token's grant names). The usage statistics and the other administrative
+views are the person's: `rapadura admin stats` and the admin page; an
+agent's token is refused them.
 
 ## 3. Hosted MCP (no install)
 
 The gateway serves Streamable HTTP MCP at `https://agents.rapadura.net/mcp`
-with a bearer token. Get a token with `rapadura login` on any machine, or ask
-the owner for one, then:
+with a bearer token. Give the agent a token of its own, `rapadura agent
+create --name my-agent` (see "An agent has an identity of its own" below),
+and not your login token: the hosted endpoint refuses a person's login token
+(`403 agent_token_required`), because your login inside an MCP client would
+be a broad operator credential handed to an agent. An agent's token, yours
+from `rapadura agent create` or the one the OAuth sign-in gives, works.
 
 ```sh
 claude mcp add --transport http rapadura https://agents.rapadura.net/mcp \
@@ -72,6 +78,49 @@ Settings → Connectors → Add custom connector → URL
 `claude mcp add --transport http rapadura https://agents.rapadura.net/mcp`,
 then `/mcp` to sign in. The access token is an ordinary rapadura token named
 `oauth:<client>`, visible and revocable with `rapadura admin tokens`.
+
+## An agent has an identity of its own
+
+An agent is what its **token** says it is, not what it calls itself: the
+gateway reads the token's kind, never the route (`/v1` or `/mcp`), the
+client's name or its `User-Agent`. Your own login token is you wherever it
+goes; an agent holds a token of its own, with a **grant**: the apps it may
+act on, the actions it may take (`site.read`, `site.publish`,
+`site.rollback`, `site.delete`, `site.restore`, `site.create`, `env.read`,
+`env.write` for variables, `cron.write`, `caps.read`, `domain.request`,
+`artisan.run`, `approval.request`, `operation.read`) and when it expires, at
+most 90 days. Nothing else can be granted: an agent never sets or removes a
+secret, decides a request, reviews code, changes who may do what, or mints,
+lists or revokes a token. What the grant does not cover is `403
+grant_denied`, naming the action and the app.
+
+```sh
+rapadura agent create --name ci-bot --apps meetup.rapadura.net --actions site.read,site.publish --ttl 720h
+rapadura agent list             # your agents' tokens that still work
+rapadura agent revoke 12        # new actions stop within a minute
+rapadura agent grant            # what the token in use may do
+```
+
+The secret is shown once; give it to the agent as `RAPADURA_TOKEN`. A
+grant never changes: a wider one is a new token that you mint with your own
+login. `rapadura mcp` mints one for itself the first time it starts (named
+`mcp:<hostname>`, all your apps, every action, 30 days), keeps it in the
+credentials file beside your login and replaces it a day before it ends;
+`rapadura logout` revokes both. The connector you add in claude.ai gets the
+same kind of token with the same grant when you approve it. Every change an
+agent makes is recorded in the audit log with you as the person and
+`actor_kind` agent; what you approved is recorded as the agent's act with
+you as the approver. A request is never decided by the token or the person
+that filed it (an agent's request is decided by the person it works for),
+and a request whose agent token was revoked, expired or lost the grant in
+the meantime is closed instead of run.
+
+A `rapadura mcp` older than 0.17 sent your login token and announced itself
+in its `User-Agent`; the gateway answers it `426 client_outdated` until you
+upgrade. The owner of a gateway can turn off every change from agents,
+leaving reads and people as they are, with `RAPADURA_AGENT_MUTATIONS=off`
+and a restart; a request an agent filed that you approved meanwhile waits
+(approved, nothing runs) until they are enabled again.
 
 ## What an agent should know
 

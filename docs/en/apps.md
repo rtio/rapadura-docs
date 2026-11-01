@@ -252,6 +252,11 @@ for you on an app with secrets: see the next section.
 
 ## Your agents and your secrets
 
+Whether a request is "from your agent" depends on the token it carries
+(`rapadura agent list` shows your agents' tokens), not on what the client
+calls itself, so a script with your own login token is you and an agent
+with its own token is held under the rules below.
+
 An agent can be steered by what it reads: a web page, an issue, a file
 in a repository. On an app with a secret, new code from an agent could
 read that secret and send it away. So, once an app has **at least one
@@ -422,9 +427,13 @@ No tool takes a secret's value, and no tool removes a secret.
 link and the command for you to run (and, when code an agent made is not
 reviewed, that you review it and run `rapadura app review` first); once
 you have, `list_app_env` shows the key as a secret with who set it and
-when. `list_versions` shows `by_agent` and `reviewed` for each version. This holds for an older
-`rapadura mcp` too: the gateway treats anything its tools send as a
-variable. And it holds for the token your MCP client got when you
-connected it (the OAuth sign-in of claude.ai, Claude Desktop or Claude
-Code): that token is an agent's on every route, the REST API included,
-so used with curl it still cannot set or remove a secret.
+when. `list_versions` shows `by_agent` and `reviewed` for each version.
+Who is an agent is the token's, not the tool's: `rapadura mcp` runs on an
+agent token of its own (it asks for one the first time it starts), the
+token your MCP client got when you connected it (the OAuth sign-in of
+claude.ai, Claude Desktop or Claude Code) is one too, and an agent token
+on any route, the REST API included, cannot set or remove a secret, see
+a fingerprint or decide a request, and does only what its grant covers
+(`rapadura agent grant`, [Connecting your agent](agents-setup.md)). Your own
+login token is you with any client name or route, so a program you run
+with it is you; give a program its own token with `rapadura agent create`.

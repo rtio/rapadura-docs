@@ -335,6 +335,13 @@ rapadura app review agenda         # you read it: the live version and the jobs 
 rapadura app secret set agenda MAIL_PASSWORD
 ```
 
+A version or a job from before anyone recorded who made it has the review
+state `unknown`, not `reviewed`, and waits for a review the same way;
+`rapadura versions` and `list_versions` show `review_state`. The owner can
+cover an app's old code with a named, expiring exception
+(`rapadura admin exception add`; see [Migration exceptions](admin.md#migration-exceptions)):
+then the app says it runs under an exception, which is not a review.
+
 `rapadura app review agenda --version 3` marks nothing unless version 3
 is still the live one. Only you review: from an agent's channel the
 gateway answers 403. With `agent-code allow` (below) a secret does not

@@ -42,9 +42,9 @@ person; no tool takes or removes a secret), `list_app_cron`,
 `request_domain` (asks the owner to map a custom domain to a static site),
 `list_domains`, `remove_domain` (detaches one at once, no approval needed);
 approvals: `list_approvals` (the requests your person filed, on the apps the
-token's grant names). The usage statistics and the other administrative
-views are the person's: `rapadura admin stats` and the admin page; an
-agent's token is refused them.
+token's grant names); your limits and usage: `show_limits`. The usage
+statistics and the other administrative views are the person's:
+`rapadura admin stats` and the admin page; an agent's token is refused them.
 
 ## 3. Hosted MCP (no install)
 

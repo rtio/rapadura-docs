@@ -333,9 +333,9 @@ says so in the receipt's warnings.
 ## Reference
 
 Every value an operation, a refusal or a retry can carry, with where the code
-sets it. Every error code has a row in [Error codes](../errors.md). Sources
-are files under `internal/`; "set in" names the function that writes the
-value.
+sets it. The request and answer bodies are in [API examples](api-examples.md);
+every error code has a row in [Error codes](../errors.md). Sources are files
+under `internal/`; "set in" names the function that writes the value.
 
 `timeout` is defined in `api/types.go` and no code sets it in this version:
 nothing in the reference below produces it. `uncertain_result` is set, by the

@@ -141,6 +141,7 @@ kept while its operation is active and 7 days after. A change of the same site
 that is still running is `409 operation_conflict`, naming it; an agent with
 `limits.max_pending` changes queued or running gets `429 capacity_exhausted`.
 See [Operations and request keys](en/operations.md).
+Request and response examples for each call, and the same calls as MCP tools: [API examples](en/api-examples.md).
 
 ## What an agent should know
 

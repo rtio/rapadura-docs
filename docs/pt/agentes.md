@@ -1,10 +1,39 @@
 # Conectando seu agente
 
-Tudo que a CLI faz, o seu agente também faz, e funciona com qualquer agente:
-o que roda comandos no terminal usa a CLI, o que fala MCP se conecta ao
-servidor MCP do rapadura, no seu computador ou pela web. Em todos os casos o
-agente age **com o seu usuário**: ele enxerga só os seus sites e cada ação
-fica registrada no seu nome.
+Seu agente pode publicar e operar os apps que você permitir. Ele tem uma
+identidade e uma concessão próprias: quais apps pode acessar e quais ações
+pode executar. Segredos, aprovações, revisões de código e administração de
+contas continuam com uma pessoa. A auditoria registra o agente e a pessoa
+para quem ele trabalha.
+
+## Dono e permissões
+
+Ao criar um site ou app, o Rapadura grava o ID do seu usuário como dono.
+Um agente cria o app para a pessoa dele. Conhecer o endereço de outro app
+não dá acesso de gerenciamento. Uma concessão limita o acesso que a pessoa
+já tem. Usuários comuns não podem conceder apps de outras pessoas aos seus
+agentes. O dono da plataforma é uma exceção: seu agente pode gerenciar apps
+de outros usuários e apps compartilhados quando a concessão permitir. Uma
+concessão ampla desse agente não se limita aos apps criados pelo dono.
+Ações exclusivas de pessoas continuam recusadas.
+
+| Tarefa | Pessoa dona do app | Agente dela | Membro do app da comunidade | Dono da plataforma |
+|---|---|---|---|---|
+| Inspecionar, publicar ou voltar um app pessoal | Próprios apps | Apps e ações da concessão; revisão e aprovação continuam valendo | Ser membro não dá acesso a apps pessoais | Pode administrar todos os apps |
+| Operar o app compartilhado da comunidade | Precisa ser membro, exceto o dono da plataforma | A pessoa precisa ser membro ou dona da plataforma; a concessão precisa cobrir app e ação | Artisan dentro da política; não é uma cópia pessoal | Pode operar dentro da política do artisan |
+| Alterar variáveis | Próprios apps | Com `env.write`; pode esperar aprovação | Ambiente compartilhado só quando habilitado; alterações de membros esperam aprovação | Dentro da política do destino |
+| Definir ou remover segredos | Próprios apps; entrada protegida | Não pode; pode pedir o link de entrada protegida | Valem as regras e aprovações do ambiente compartilhado | Dentro da política; chaves exclusivas de root continuam protegidas |
+| Aprovar pedidos ou marcar código revisado | Pedidos/código dos próprios apps | Não pode | Ser membro não concede aprovações da plataforma | Pode decidir/revisar dentro da política |
+| Gerenciar tokens, concessões ou a plataforma | Apenas as próprias credenciais de agentes | Não pode | Apenas as próprias credenciais de agentes | Administração da plataforma |
+
+A API de gerenciamento nunca devolve valores de segredos, nem ao dono da
+plataforma. O código de um app em execução pode ler seus próprios segredos;
+por isso código de agente em um app com segredos pode esperar sua revisão.
+Veja [Apps](apps.md#seus-agentes-e-seus-segredos) e [Planos (EN)](../en/plans.md).
+
+```prompt
+Mostre os sites e apps que este agente pode acessar, os donos quando disponíveis e as ações permitidas pela concessão. Diferencie apps pessoais do app compartilhado da comunidade. Não altere nada nem revele credenciais ou segredos. Explique qual permissão falta e qual pessoa pode ajustá-la.
+```
 
 ## O jeito mais rápido
 
@@ -22,9 +51,11 @@ a terceira não precisa instalar nada.
 
 ## 1. Deixe o agente usar a CLI
 
-Se o seu agente roda comandos no seu computador (Claude Code, Codex CLI,
-Cursor em modo agente), basta a CLI estar instalada e logada. Peça em
-português mesmo:
+Um agente de terminal pode usar a CLI instalada com um token de agente
+próprio, ou usar o MCP local abaixo, que cria esse token sozinho. Seu login
+salvo é uma credencial humana: rodar um comando por um agente não reduz suas
+permissões. Não entregue o token de login a ele. Veja
+[credenciais de agentes (EN)](../agents.md#an-agent-has-an-identity-of-its-own).
 
 ```prompt
 Publique a pasta ./dist como o hotsite meetup-sobral no rapadura, crie se não existir, e me diga o endereço.
@@ -96,7 +127,9 @@ Se o agente reclamar que não achou o comando, use o caminho completo
 
 Para agentes que rodam fora do seu computador, o gateway oferece MCP por HTTP
 em `https://agents.rapadura.net/mcp`. Você entra pelo navegador (OAuth, do
-jeito que o claude.ai funciona) ou com o token que o `rapadura login` grava.
+jeito que o claude.ai funciona) ou com um token próprio criado por
+`rapadura agent create`. O token pessoal de `rapadura login` é recusado
+nesse endpoint com `agent_token_required`.
 
 **claude.ai e Claude Desktop (conector personalizado)**
 

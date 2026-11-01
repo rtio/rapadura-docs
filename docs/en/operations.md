@@ -317,8 +317,9 @@ version (`image_digest`), and only then does the version wait for the
 person's decision, so what the person approves is the built image. The
 operation of that publish ends `succeeded` with reason `held` and the text "NOT live:
 ... built and held": it is not live, and the receipt's `pending` names the request. The kept source
-stays, for a rebuild when the image is gone. When the version is approved,
-the image is started without a rebuild. A version that is **denied** keeps no
+stays, but a missing recorded image makes its approval stale: request a new
+plan/publish rather than rebuild under the old approval. When the version is
+approved, the recorded image is started without a rebuild. A version that is **denied** keeps no
 source, but its image stays on the tenants VM until the next switch prunes it
 (the keep list excludes it): it never runs.
 

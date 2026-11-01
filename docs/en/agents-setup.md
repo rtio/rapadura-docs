@@ -1,10 +1,37 @@
 # Connecting your agent
 
-Everything the CLI does, your agent can do, and it works with any agent: one
-that runs commands in a terminal uses the CLI, one that speaks MCP connects
-to rapadura's MCP server, on your computer or over the web. In every case
-the agent acts **as you**: it sees only your sites and every action is
-recorded under your name.
+Your agent can publish and operate the apps you allow it to use. It has its
+own identity and grant: which apps it may access and which actions it may
+take. Secret entry, approvals, code reviews and account administration stay
+with a person. Actions record both the agent and the person it works for.
+
+## Ownership and permissions
+
+When you create a site or app, Rapadura records your user ID as its owner.
+An agent creates it for its person. Knowing another app's address grants
+no management access. A grant restricts the person's existing access.
+Ordinary users cannot grant their agents another person's app. The platform
+owner is an exception: their agent can manage other users' apps and shared
+apps when its grant permits. A broad owner-agent grant is not limited to
+apps personally created by that owner. Human-only actions remain refused.
+
+| Task | Person who owns the app | Their agent | Shared community-app member | Platform owner |
+|---|---|---|---|---|
+| Inspect, publish or roll back a personal app | Own apps | Named apps and granted actions; review/approval rules still apply | Membership alone grants no personal-app access | Can administer all apps |
+| Operate the shared community app | Requires membership unless platform owner | Person needs membership or platform-owner access; grant must cover the app/action | Policy-filtered artisan; not a personal copy | Can operate it within the artisan policy |
+| Change variables | Own apps | With `env.write`; may await approval | Shared environment only when enabled; member changes await approval | Within the target's policy |
+| Set or remove secrets | Own apps; protected entry only | Cannot; can request a protected entry link | Shared environment rules and approvals apply | Within the target's policy; root-only keys remain protected |
+| Approve requests or mark code reviewed | Own app's requests/code | Cannot | Membership does not grant platform approvals | Can decide/review within policy |
+| Manage tokens, grants or platform settings | Own agent credentials only | Cannot | Own agent credentials only | Platform administration |
+
+Secret values are never returned by the management API, including to the
+platform owner. An app's running code can read its own runtime secrets;
+that is why agent code on an app with secrets may wait for your review.
+See [Apps](apps.md#your-agents-and-your-secrets) and [Plans](plans.md).
+
+```prompt
+Show the sites and apps this agent can access, their owners where available, and the actions this agent is allowed to take. Distinguish personal apps from the shared community app. Do not change anything or reveal credentials or secrets. Explain any missing grant and which person can change it.
+```
 
 ## The quickest way
 
@@ -22,9 +49,11 @@ need the CLI installed and `rapadura login` done once
 
 ## 1. Let the agent use the CLI
 
-If your agent runs commands on your computer (Claude Code, Codex CLI, Cursor
-in agent mode), the installed and logged-in CLI is enough. Ask in plain
-language:
+An installed CLI can be used by a terminal-based agent. Give that agent a
+dedicated agent token, or use local MCP below, which creates one for itself.
+Your saved human login is a human credential: running a command through an
+agent does not reduce its permissions. Do not hand it your login token.
+See [agent credentials](../agents.md#an-agent-has-an-identity-of-its-own).
 
 ```prompt
 Publish the ./dist folder as the meetup-sobral hotsite on rapadura, create it if needed, and tell me the address.
@@ -97,8 +126,9 @@ If the agent cannot find the command, use the full path
 
 For agents that run away from your computer, the gateway speaks MCP over
 HTTP at `https://agents.rapadura.net/mcp`. You sign in either through the
-browser (OAuth, the way claude.ai works) or with the token `rapadura login`
-stores.
+browser (OAuth, the way claude.ai works) or with a dedicated agent token
+created by `rapadura agent create`. Your personal `rapadura login` token
+is refused on this endpoint with `agent_token_required`.
 
 **claude.ai and Claude Desktop (custom connector)**
 
@@ -170,8 +200,10 @@ token header keeps working.
 | `list_apps`, `artisan` | the Laravel apps you may operate (the community site is `suite`) and an `artisan` command on one, within the policy |
 
 Every write returns a **receipt** read back from the server: address,
-version, what changed, warnings. Ask the agent for the address and the
-version, not just "done".
+version, what changed, warnings and the operation. Accepted or running is
+not finished, and a held publish is not live. Ask for the operation ID,
+state and next step; the agent follows it with `get_operation`. See
+[Operations](operations.md).
 
 ## Prompts to try
 

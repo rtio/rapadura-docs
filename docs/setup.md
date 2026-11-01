@@ -3,7 +3,8 @@
 You are setting up rapadura for the person you are working with. rapadura
 hosts PHP Com Rapadura's hotsites (`<name>.rapadura.net`,
 `<name>.phpcomrapadura.org`) and operates the community's Laravel site, and
-every operation is available to agents.
+agents operate only within their own token's app/action grant. Secret
+entry, approvals, code review and credential administration stay with people.
 Reply to the person in their language. When setup is done, use
 <https://agents.rapadura.net/skill.md> for how to work with rapadura.
 
@@ -64,7 +65,9 @@ this machine. Do not open the browser for them unless they ask.
 ## Connect this agent
 
 The CLI is also a local MCP server: command `rapadura`, arguments `["mcp"]`.
-It reuses the login above. Register it with the client you are running in.
+It uses the login above to mint a separate agent token, then operates under
+that token's grant. It does not send the human login token to MCP. Register
+it with the client you are running in.
 If the configuration file already exists, add the `rapadura` entry to it and
 keep every other server; show the person the change before you write it.
 
@@ -106,8 +109,11 @@ arguments `mcp`. If the client cannot find the command, use the full path
 (`~/.local/bin/rapadura`).
 
 Some clients load new servers only in a new session. If the tools do not
-appear, keep using the CLI with `--json` and tell the person to restart the
-client later.
+appear, tell the person to restart the client. A CLI fallback is allowed only
+with a dedicated agent token already configured securely as `RAPADURA_TOKEN`.
+Do not fall back to the saved human login: ask the person to configure an
+agent token in their own environment, or have them make the change. Never
+print a token or ask them to paste it into chat.
 
 ## Hosted MCP
 

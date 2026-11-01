@@ -6,10 +6,12 @@ registration for each client), follow [setup.md](setup.md).
 
 ## 1. CLI (any agent that can run commands)
 
-Install, log in once, then every command works with `--json`:
+Install the CLI and have the person securely configure a dedicated agent
+token as `RAPADURA_TOKEN`. Do not use their saved human login as an agent
+fallback. The following commands run within that token's grant and support
+`--json`:
 
 ```sh
-rapadura login
 rapadura publish ./dist --site meetup-sobral --create --json
 rapadura sites list --json
 rapadura rollback meetup-sobral 3 --json
@@ -23,7 +25,8 @@ optionally `RAPADURA_GATEWAY`) in the environment instead of a credentials file.
 
 ## 2. Local MCP over stdio (Claude Code, Cursor, Codex, …)
 
-The CLI is also an MCP server. It uses the saved login and can upload local
+The CLI is also an MCP server. It uses the saved human login to obtain a
+separate agent token, then acts under that token's grant. It can upload local
 directories:
 
 ```sh
@@ -35,7 +38,8 @@ and connectors, recent actions and refusals, requests), `list_zones`, `list_site
 `publish_site` (with `path` or inline `files`), `list_versions`,
 `rollback_site`, `delete_site`, `restore_site`, `site_logs`; Laravel lane:
 `list_apps`, `artisan`; apps (your own code in a container): `create_app`,
-`list_app_env`, `set_app_env`, `unset_app_env` (variables),
+`list_app_env`, `set_app_env`, `unset_app_env` (variables), `apply_app_env`
+(a validated variables-only batch, one revision and one operation),
 `request_app_secret` (the secret page's link and the command for the
 person; no tool takes or removes a secret), `list_app_cron`,
 `set_app_cron`; custom domains:
@@ -128,7 +132,9 @@ and a restart; a request an agent filed that you approved meanwhile waits
 ## Operations and request keys
 
 Every change is an operation, and a receipt that says `queued` or `running`
-is not done: only `operation.state` = `succeeded` is. Follow a change with
+is not done. `succeeded` means the operation completed, but reason `held`
+means the built image waits for human approval and is **not live**. Check the
+result before reporting promotion. Follow a change with
 `get_operation` (`rapadura ops show|wait`); `list_operations` and
 `cancel_operation` (a stop at the next safe point, undoing nothing; an
 operation that needs attention is the owner's to resolve, so a cancel of it is

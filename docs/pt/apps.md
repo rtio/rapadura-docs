@@ -47,6 +47,10 @@ Ainda não: domínios próprios em apps, um servidor de banco (o SQLite em
 
 ## Criar e publicar
 
+```prompt
+Publique meu código ./agenda como um app chamado agenda com runtime php8.4. Confira primeiro o acesso e os limites deste agente. Use uma chave de pedido e acompanhe a operação. Se precisar de aprovação, informe a versão compilada e o pedido, sem dizer que está no ar. Caso contrário, informe a URL e a versão confirmadas. Não peça segredos nem altere outro app.
+```
+
 ```sh
 rapadura app create agenda --runtime php8.4
 rapadura publish ./agenda --site agenda
@@ -180,6 +184,45 @@ rapadura app env import agenda .env --dry-run   # o plano; nada muda
 rapadura app env import agenda .env             # uma revisão, uma reimplantação
 ```
 
+### Alterar várias variáveis e conferir o resultado
+
+`rapadura app env apply-batch` (ferramenta `apply_app_env`) altera várias
+chaves em um pedido: uma revisão e uma aplicação, em vez de reiniciar o
+app a cada variável. Todas as entradas são validadas antes de gravar;
+uma recusa impede o lote inteiro. Agentes só alteram variáveis, nunca
+valores de segredos. Para segredos, a pessoa usa a entrada protegida.
+
+```sh
+rapadura app env apply-batch agenda --set APP_URL=https://agenda.example.com --unset OLD_FLAG --dry-run
+```
+
+O exemplo só prepara o plano. Retirar `--dry-run` aplica o lote. Repetir
+o mesmo pedido com o mesmo `--request-key` recupera a operação anterior;
+um lote que já corresponde ao ambiente não cria revisão nem reinicia o app.
+
+```prompt
+Prepare um lote para definir APP_URL como https://agenda.example.com e remover OLD_FLAG no meu app agenda. Confira a concessão e mostre o plano sem aplicar. Se depender de aprovação, explique o pedido necessário. Não peça nem altere segredos.
+```
+
+`rapadura app env list agenda` distingue três revisões: **desired** é a
+configuração desejada e salva; **applied**, a que a VM confirmou; **healthy**,
+a última que passou na checagem de saúde. Quando coincidem, o estado é
+`in_sync`. Salvar uma configuração não prova que ela está rodando: `pending`
+significa que ainda não foi aplicada.
+
+Uma aplicação verifica a configuração do contêiner em execução. Se a
+nova não passa, o sistema tenta restaurar e conferir a anterior. Se isso
+também falha, o estado fica `degraded`: nada diz que o ambiente foi
+restaurado, e outras mudanças recebem `env_degraded` até uma pessoa
+inspecionar e aplicar uma revisão válida. `uncertain_result` significa que
+não foi possível confirmar o efeito; não repita a mudança às cegas.
+Inspecione a operação e procure o dono da plataforma. Veja
+[Operações (EN)](../en/operations.md#when-the-tenants-vm-does-not-answer).
+
+```prompt
+Inspecione o estado do ambiente e a operação mais recente do app agenda. Diga quais revisões estão desejada, aplicada e saudável. Não altere nada nem repita a mudança. Se o resultado for incerto ou degradado, explique os fatos disponíveis e o que o dono da plataforma precisa verificar.
+```
+
 **Histórico e volta.** Cada mudança (um set, um unset, uma importação, uma
 volta) é uma revisão do ambiente inteiro: o gateway guarda as últimas 50
 de cada app, seladas como as chaves, cada uma com o que mudou (`set
@@ -261,8 +304,9 @@ tem **pelo menos um segredo**, estes pedidos dos seus agentes (MCP:
 decisão**:
 
 - uma publicação (`publish_site`): o gateway guarda o envio como uma
-  versão com o status `pending`. Não faz o build e não a inicia; a versão
-  que estava no ar continua no ar;
+  versão com o status `pending`. Primeiro faz o build isolado de uma imagem,
+  só com variáveis e sem segredos de execução. Depois espera aprovação para
+  iniciar ou promover essa imagem; a versão no ar continua no ar;
 - uma lista de comandos agendados com um comando que o app ainda não roda
   (`set_app_cron`). Remover uma tarefa ou mudar a agenda dela não espera;
 - **cada mudança no ambiente**: `set_app_env`, `unset_app_env` e uma
@@ -285,8 +329,8 @@ que ele remove: confira para onde aponta um host ou uma URL.
 
 ```sh
 rapadura approvals                 # o que espera, com o conteúdo de cada pedido
-rapadura approvals approve 12      # faz o build e inicia, como a sua publicação faz
-rapadura approvals deny 12         # nada dele roda; o código de uma versão é removido
+rapadura approvals approve 12      # promove a imagem registrada se o plano ainda vale
+rapadura approvals deny 12         # não promove; remove o código guardado
 ```
 
 Ou no navegador: a sua página **<https://agents.rapadura.net/me>** mostra
@@ -295,11 +339,15 @@ pedido. Você decide pelos seus apps; o dono da plataforma também pode
 decidir. Nenhuma ferramenta decide, e uma chamada de ferramenta para
 decidir é recusada.
 
-- **Aprovar** faz o build da versão guardada e a coloca no ar, pela mesma
-  checagem e troca de uma publicação. Se você publicou uma versão mais
-  nova nesse meio tempo, a aprovada vai ao ar mesmo assim, como você
-  pediu; o resultado avisa e dá o comando de rollback para a mais nova.
-  Uma lista de tarefas guardada é aplicada como está. Uma mudança no
+- **Aprovar** promove a imagem registrada no envio, com checagem de saúde
+  e troca; não refaz o build. O plano exato é conferido de novo: se a versão
+  no ar, o ambiente, os segredos ou as tarefas mudaram, a aprovação ficou
+  antiga (`stale_approval`) e nada é promovido. Peça um novo plano e uma
+  nova aprovação. Uma imagem registrada que sumiu também invalida a
+  aprovação: publique uma nova versão, sem reconstruir silenciosamente a
+  aprovada. Só versões guardadas antes do registro de imagens são
+  compiladas na aprovação, com aviso no log. Veja
+  [Planos (EN)](../en/plans.md#an-approval-is-bound-to-its-plan). Uma mudança no
   ambiente guardada é feita como uma mudança sua: as mesmas checagens (se
   uma chave virou segredo nesse meio tempo, o pedido falha com esse
   motivo), uma revisão como `set variable MAIL_HOST (approved #12)` e o
@@ -313,6 +361,7 @@ decidir é recusada.
 - **Negar** marca a versão como `denied` e remove o código dela. Uma lista
   de tarefas guardada nunca roda, e uma mudança no ambiente guardada não é
   feita.
+  O build isolado já pode ter rodado; negar impede a promoção.
 - **Ninguém decide em 7 dias:** o pedido é negado do mesmo jeito. Um pedido
   aprovado que ainda não pôde ser aplicado até lá é descartado do mesmo
   jeito, e o resultado diz por quê.
@@ -334,6 +383,16 @@ rapadura versions agenda           # AGENT e REVIEWED de cada versão
 rapadura app cron list agenda
 rapadura app review agenda         # você leu: a versão no ar e as tarefas ficam revisadas por você
 rapadura app secret set agenda MAIL_PASSWORD
+```
+
+Versões e tarefas antigas cuja autoria não foi registrada têm revisão
+`unknown`, não `reviewed`, e também precisam de revisão antes de receber
+segredos. Uma exceção nomeada e com prazo, criada pelo dono da plataforma,
+pode cobrir código antigo; ela aparece como exceção, não como revisão.
+Veja [estados de revisão (EN)](../en/plans.md#review-states-and-named-exceptions).
+
+```prompt
+Mostre a versão publicada e as tarefas do meu app agenda, seus estados de revisão e os pedidos pendentes. Explique o que eu preciso revisar antes de adicionar um segredo. Não marque código como revisado, não decida pedidos e não solicite o valor do segredo; forneça o link protegido quando for apropriado.
 ```
 
 `rapadura app review agenda --version 3` não marca nada se a versão 3
@@ -366,6 +425,10 @@ um agente a opção (`app.agent_code`) e se o código dele vai esperar
 
 ## Comandos agendados
 
+```prompt
+Inspecione as tarefas atuais do meu app agenda e planeje uma tarefa chamada schedule para rodar php artisan schedule:run a cada cinco minutos. Preserve as outras tarefas. Mostre a lista proposta e qualquer aprovação necessária antes de aplicar; não decida uma aprovação por mim.
+```
+
 ```sh
 rapadura app cron set agenda schedule "every 5m" -- php artisan schedule:run
 rapadura app cron set agenda report "daily at 03:30" -- php artisan report:send
@@ -379,6 +442,22 @@ está no ar, como o usuário do app, com limite de dez minutos; no máximo
 10 tarefas. O agendador de um app Laravel é a primeira tarefa acima.
 
 ## Logs, versões, voltar, apagar
+
+```prompt
+Mostre as últimas 50 linhas de log e as versões guardadas do meu app agenda usando só as leituras permitidas a este agente. Identifique a versão no ar e o estado de revisão de cada uma. Não altere o app nem revele segredos.
+```
+
+```prompt
+Planeje voltar meu app agenda para a versão 3. Explique as exigências de revisão/aprovação e o que a volta não desfaz. Não aplique antes da minha confirmação. Se eu confirmar, use uma chave de pedido, acompanhe a operação e informe o resultado real.
+```
+
+```prompt
+Quero tirar meu app agenda do ar. Explique o que a exclusão mantém e peça minha confirmação antes de apagar. Confira as permissões deste agente, acompanhe a operação e diga como restaurar. Não expurgue nada.
+```
+
+```prompt
+Restaure meu app agenda apagado se os arquivos guardados ainda existirem e este agente tiver permissão. Acompanhe a operação e informe a versão e a URL realmente no ar, ou a recusa e o próximo passo autorizado. Não recrie um app ausente nem publique código novo.
+```
 
 ```sh
 rapadura app logs agenda -n 200     # o que o contêiner imprimiu, o mais novo por último

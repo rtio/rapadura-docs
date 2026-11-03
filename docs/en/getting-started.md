@@ -29,6 +29,25 @@ release's `SHA256SUMS` before replacing an existing installation. To confirm:
 rapadura --version
 ```
 
+### Keeping it current
+
+```sh
+rapadura update --check   # what is recommended; changes nothing
+rapadura update           # download, verify and install it
+```
+
+`rapadura update` replaces only the CLI binary: your login and configuration
+stay as they are, and the previous binary is kept as `rapadura.previous`. It
+downloads from the release host your build was released for, over HTTPS, and
+installs nothing that does not match the release's `SHA256SUMS`. A binary
+managed by Homebrew, a package manager or a service is left alone and the
+command says what to run instead. If it cannot update (no write permission,
+no network), run the installer above again; it does the same checks. After an
+update, restart any agent that runs `rapadura mcp`.
+
+Interactive commands print a one-line notice on stderr when an update exists.
+Turn it off with `rapadura update --notices=off` or `RAPADURA_NO_UPDATE_CHECK=1`.
+
 **Manual download (including Windows).** Download the binary for your system
 and `SHA256SUMS` from <https://agents.rapadura.net/dl/>. Before running it,
 compare its SHA-256 digest to the exact filename entry in the manifest:

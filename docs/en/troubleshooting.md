@@ -62,7 +62,7 @@ values. The agent can inspect only what its grant permits.
 | Code | Meaning | Safe next step |
 |---|---|---|
 | `agent_token_required` | A personal token was used on hosted MCP | The person connects through OAuth or mints a dedicated agent token. Never paste the login token; see [setup](agents-setup.md#3-hosted-mcp-nothing-to-install). |
-| `client_outdated` | An old local MCP client uses a personal token | The person updates the CLI; local MCP obtains an agent token. |
+| `client_outdated` | An old local MCP client uses a personal token | The person runs `rapadura update` (or the installer) and restarts the agent; local MCP obtains an agent token. This is not a lost login or a missing permission. |
 | `grant_denied` | App/action access is missing, the token expired, or agent changes are disabled | Inspect the grant. Its person can mint a suitable replacement; the administrator controls whether agent changes are enabled. Do not bypass the refusal. |
 | `operation_conflict` | Another operation holds this site | Follow the named operation (`rapadura ops show` or `wait`) and inspect its outcome. An agent's reads remain grant-filtered. |
 | `capacity_exhausted` | A pending/build/upload/worker or resource limit was reached | Inspect `rapadura limits` / `show_limits`; wait the supplied `retry_after` when applicable. Aggregate CPU/memory caps may require lower allocations or an owner decision; waiting alone may not help. |

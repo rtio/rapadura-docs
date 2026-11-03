@@ -29,6 +29,15 @@ confere o binário exato com o arquivo `SHA256SUMS` da versão. Para confirmar:
 rapadura --version
 ```
 
+**Manter atualizado.** `rapadura update --check` mostra a versão recomendada
+sem mudar nada; `rapadura update` baixa, verifica o `SHA256SUMS` e troca só o
+binário do CLI (login e configuração ficam como estão; o binário anterior fica
+em `rapadura.previous`). Binários de Homebrew, gerenciador de pacotes ou
+serviço não são sobrescritos. Se não der para atualizar, rode o instalador
+de novo. Depois de atualizar, reinicie agentes que usam `rapadura mcp`. O aviso
+de atualização em comandos interativos sai com `rapadura update --notices=off`
+ou `RAPADURA_NO_UPDATE_CHECK=1`.
+
 **Download manual (incluindo Windows).** Baixe o binário para seu sistema e
 `SHA256SUMS` em <https://agents.rapadura.net/dl/>. Antes de executar, compare o
 SHA-256 com a entrada do nome exato do arquivo no manifesto:

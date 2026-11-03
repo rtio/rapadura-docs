@@ -23,6 +23,37 @@ apps personally created by that owner. Human-only actions remain refused.
 | Set or remove secrets | Own apps; protected entry only | Cannot; can request a protected entry link | Shared environment rules and approvals apply | Within the target's policy; root-only keys remain protected |
 | Approve requests or mark code reviewed | Own app's requests/code | Cannot | Membership does not grant platform approvals | Can decide/review within policy |
 | Manage tokens, grants or platform settings | Own agent credentials only | Cannot | Own agent credentials only | Platform administration |
+| Read or delete a recipe form's stored messages; manage a trivia room | Own sites | Only with an explicit recipe action on the exact host | Membership grants nothing | Cannot: the data is its owner's alone |
+
+### Recipe permissions are opt-in
+
+The recipes that collect data or run a live room use three separate
+actions: `recipe.form.manage` (create and configure a form, read its
+redacted status), `recipe.form.read` (read, export and delete the messages
+it stored) and `recipe.room.manage` (create, read, command and delete a
+room). They are never part of the default. A token holds one only when you
+list it yourself and name the exact site:
+
+```sh
+rapadura agent create --name bio-reader --apps bio.rapadura.net --actions recipe.form.read
+```
+
+- Leaving `--actions` out gives the default set, with no recipe action. So
+  do tokens from before grants and the connector sign-in
+  (`rapadura mcp`, claude.ai): none of them can read a form's messages or
+  run a room, and none will until you mint a token that says so.
+- `*` never counts. A recipe action with `--apps '*'`, or with `*` beside a
+  host, is refused when you mint; a stored grant of that shape still opens
+  nothing.
+- `rapadura agent grant` and `rapadura agent list` show a recipe action
+  only on a token that holds it.
+- `recipe.form.read` also deletes a message, because deleting is a change:
+  that needs a token with publish scope and agent changes on. Form
+  configuration alone (`recipe.form.manage`) can never read or delete
+  messages.
+- The platform owner role does not open another person's recipe data. Only
+  the site's current owner (or that owner's agent with the action above)
+  does; anyone else gets `403 forbidden` and no data.
 
 Secret values are never returned by the management API, including to the
 platform owner. An app's running code can read its own runtime secrets;

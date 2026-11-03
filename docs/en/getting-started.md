@@ -110,6 +110,12 @@ policy refused, and the requests you filed with what to do next. Nothing on
 it is about anyone else. The same view from the CLI is
 `rapadura whoami --full`; your agent gets it from the `whoami` tool.
 
+The first time you sign in, the top of the page says **You're in**: your
+role (an ordinary member manages only their own sites and apps), the limits
+that bind you (sites, storage, the size of one upload, how many versions the
+gateway keeps) and what to do first. `rapadura login` prints the same
+summary when it finishes, and the limits stay on the page afterwards.
+
 ## 4. Publish
 
 Have a directory with the site's public files and an `index.html` at its

@@ -25,6 +25,42 @@ Ações exclusivas de pessoas continuam recusadas.
 | Definir ou remover segredos | Próprios apps; entrada protegida | Não pode; pode pedir o link de entrada protegida | Valem as regras e aprovações do ambiente compartilhado | Dentro da política; chaves exclusivas de root continuam protegidas |
 | Aprovar pedidos ou marcar código revisado | Pedidos/código dos próprios apps | Não pode | Ser membro não concede aprovações da plataforma | Pode decidir/revisar dentro da política |
 | Gerenciar tokens, concessões ou a plataforma | Apenas as próprias credenciais de agentes | Não pode | Apenas as próprias credenciais de agentes | Administração da plataforma |
+| Ler ou apagar as mensagens guardadas por um formulário de receita; gerenciar uma sala de trivia | Próprios sites | Só com uma ação de receita explícita no host exato | Ser membro não dá nada | Não pode: os dados são só do dono do site |
+
+### Permissões de receitas são opcionais
+
+As receitas que coletam dados ou rodam uma sala ao vivo usam três ações
+separadas: `recipe.form.manage` (criar e configurar um formulário, ver o
+status sem conteúdo), `recipe.form.read` (ler, exportar e apagar as
+mensagens guardadas) e `recipe.room.manage` (criar, ler, comandar e apagar
+uma sala). Nunca fazem parte do padrão. Um token só tem uma delas quando
+você a lista e nomeia o site exato:
+
+```sh
+rapadura agent create --name bio-reader --apps bio.rapadura.net --actions recipe.form.read
+```
+
+- Sem `--actions`, vale o conjunto padrão, sem ação de receita. O mesmo vale
+  para tokens de antes das concessões e para o login de conectores
+  (`rapadura mcp`, claude.ai): nenhum deles lê mensagens de formulário nem
+  roda uma sala, e nenhum vai ler até você criar um token que diga isso.
+- `*` nunca vale. Uma ação de receita com `--apps '*'`, ou com `*` ao lado de
+  um host, é recusada ao criar o token; uma concessão guardada assim também
+  não abre nada.
+- `rapadura agent grant` e `rapadura agent list` mostram uma ação de receita
+  só no token que a tem.
+- `recipe.form.read` também apaga uma mensagem, porque apagar é uma mudança:
+  exige token com escopo de publicação e mudanças de agentes ligadas. Só
+  configurar o formulário (`recipe.form.manage`) nunca lê nem apaga mensagens.
+- O papel de dono da plataforma não abre os dados de receitas de outra
+  pessoa. Só o dono atual do site (ou o agente dele com a ação acima) abre;
+  qualquer outra pessoa recebe `403 forbidden` e nenhum dado.
+
+Tokens de agente sempre têm escopo de publicação hoje; um agente autorizado
+com `recipe.form.read` pode apagar mensagens enquanto as mudanças de agentes
+estiverem ligadas. Não há opção para criar um token de agente apenas de
+leitura. Para consultar operações, conceda também `operation.read`
+explicitamente.
 
 A API de gerenciamento nunca devolve valores de segredos, nem ao dono da
 plataforma. O código de um app em execução pode ler seus próprios segredos;

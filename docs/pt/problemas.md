@@ -16,10 +16,33 @@ para o administrador, e a mensagem diz se ele ainda espera ou foi
 recusado. Entre de novo quando for aprovado; se foi recusado, fale com o
 administrador.
 
+Num gateway que admite os membros de uma organização do GitHub, podem
+aparecer mais duas mensagens. *"Accept your GitHub organization invitation,
+then try again."* quer dizer que o organizador te convidou, mas o convite
+ainda está pendente: aceite no GitHub e entre de novo. *"Community hosting
+needs organizer approval."* quer dizer que você não é membro ativo da
+organização; peça um convite a um organizador ou espere o pedido que a
+entrada abriu.
+
 ## `login_unavailable`
 
 O login pelo GitHub está desligado no gateway no momento. Peça um token ao
 administrador e use `RAPADURA_TOKEN`, ou aguarde.
+
+O mesmo código, com *"We could not check your membership. Please try
+again."*, quer dizer que o GitHub não respondeu à verificação de
+associação à organização (demorou, limitou o ritmo ou recusou o pedido).
+Nada foi criado e nada foi decidido sobre você; entre de novo daqui a pouco.
+Na CLI isso significa rodar `rapadura login` outra vez, porque o código
+único do GitHub da primeira tentativa já foi usado.
+
+## "Your access is paused"
+
+Um organizador suspendeu a sua conta (`forbidden`). As sessões do navegador,
+os seus tokens e os de seus agentes não funcionam e você não consegue entrar
+até que ela seja retomada, seja qual for a sua associação no GitHub. Seus
+sites e apps não foram tocados. Fale com um organizador; ele retoma com
+`rapadura admin resume <seu-login>`.
 
 ## `slug_taken`, `slug_reserved`, `invalid_slug`
 

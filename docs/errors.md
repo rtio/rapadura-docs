@@ -7,8 +7,8 @@ change meaning.
 |---|---|---|---|
 | <a id="unauthorized"></a>`unauthorized` | 401 | missing, expired or revoked token | `rapadura login` |
 | <a id="forbidden"></a>`forbidden` | 403 | token lacks the scope, owner role required, or an agent's tool call for what only a person does (a secret, deciding a request, `app agent-code`, `app review`) | use a publish token / ask the owner / ask the person |
-| <a id="login_unavailable"></a>`login_unavailable` | 503 | GitHub login not enabled on the gateway yet | ask the owner for a token (`RAPADURA_TOKEN`) |
-| <a id="not_invited"></a>`not_invited` | 403 | GitHub user has no invite; the sign-in filed a request to join with the owner | sign in again once the owner approves it (`rapadura admin approve-access <login>`) |
+| <a id="login_unavailable"></a>`login_unavailable` | 503 | GitHub login not enabled on the gateway yet, or GitHub could not confirm your organization membership ("We could not check your membership. Please try again.", with `retry_after`) | ask the owner for a token (`RAPADURA_TOKEN`); for the membership check, run `rapadura login` again in a moment |
+| <a id="not_invited"></a>`not_invited` | 403 | GitHub user has no invite; the sign-in filed a request to join with the owner. On a gateway that admits an organization, also: your invitation to the organization is still pending ("Accept your GitHub organization invitation, then try again.") | sign in again once the owner approves it (`rapadura admin approve-access <login>`), or once you accept the organization invitation |
 | <a id="not_found"></a>`not_found` | 404 | no such site, version, token or Laravel app you can see | check `rapadura sites list` / `rapadura artisan apps` |
 | <a id="invalid_request"></a>`invalid_request` | 400 | malformed input | read the message |
 | <a id="invalid_slug"></a>`invalid_slug` | 400 | slug has bad characters, length or `--` | lowercase, digits, single hyphens |

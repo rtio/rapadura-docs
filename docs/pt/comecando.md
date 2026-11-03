@@ -101,6 +101,12 @@ a política recusou, e os pedidos que você fez com o próximo passo de cada
 um. Nada ali é sobre outra pessoa. A mesma visão pela CLI é
 `rapadura whoami --full`; o seu agente tem a ferramenta `whoami`.
 
+Na primeira vez que você entra, o topo da página diz **You're in**: o seu
+papel (um membro comum gerencia só os próprios sites e apps), os limites que
+valem para você (sites, armazenamento, o tamanho de um envio, quantas
+versões o gateway guarda) e o que fazer primeiro. O `rapadura login` mostra
+o mesmo resumo ao terminar, e os limites continuam na página depois.
+
 ## 4. Publique
 
 Tenha uma pasta com os arquivos públicos do site e um `index.html` na raiz.

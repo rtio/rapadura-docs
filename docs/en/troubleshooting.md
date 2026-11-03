@@ -58,12 +58,27 @@ the build output directory, or remove the files. There is no override.
 
 ## `archive_too_large` / `quota_exceeded` / `storage_quota_exceeded`
 
-Over the size limit, the number of sites, or your storage budget (every
-version kept on disk across all your sites, deleted ones included).
-`rapadura zones` shows the limits and `rapadura whoami --full` how much of
-your storage is in use. Shrink the build, delete an old site and ask the
-administrator to purge it, or ask for more. A deleted site keeps counting
-until it is purged.
+Three different limits, three different fixes:
+
+- `archive_too_large`: the build is over the size limit. Shrink it.
+  `rapadura zones` shows the limits.
+- `quota_exceeded`: you keep as many projects as your allowance says, and
+  nothing was created. The message names the maximum: "your project limit
+  is 20 (sites and apps together)" or "your app limit is 3", with how many
+  you keep and how many of those are deleted. A deleted project keeps its
+  slot until the owner purges it, and so does a stopped app. Delete what
+  you no longer need and ask the owner to purge it, which is what frees the
+  slot; for more slots, ask an organizer of your community to take the
+  request to the owner. `rapadura limits` shows your numbers and whether
+  you are over after a reduction ([roles and allowances](admin.md#roles-and-allowances)).
+- `storage_quota_exceeded`: the versions you keep on disk, across all your
+  sites and deleted ones included, would pass your storage budget.
+  `rapadura whoami --full` shows how much is in use. Publish a smaller
+  build, or delete sites and ask the owner to purge them.
+
+`capacity_exhausted` is a fourth thing: the shared hosts, or the CPU and
+memory caps of your apps, are short for now. It does not mean your count is
+used up, and freeing a slot does not fix it (see below).
 
 ## `disk_space_low`
 

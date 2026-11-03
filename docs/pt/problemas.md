@@ -36,12 +36,29 @@ forçar.
 
 ## `archive_too_large` / `quota_exceeded` / `storage_quota_exceeded`
 
-Passou do tamanho, do número de sites ou do seu armazenamento (toda versão
-guardada em disco, somando todos os seus sites, apagados inclusive).
-`rapadura zones` mostra os limites e `rapadura whoami --full` quanto do seu
-armazenamento está em uso. Reduza o build, apague um site antigo e peça ao
-administrador para removê-lo de vez, ou peça mais. Um site apagado continua
-contando até ser removido de vez.
+São três limites diferentes, e cada um tem o seu conserto:
+
+- `archive_too_large`: o build passou do tamanho. Reduza-o. `rapadura zones`
+  mostra os limites.
+- `quota_exceeded`: você já guarda todos os projetos que o seu limite
+  permite, e nada foi criado. A mensagem diz qual é o máximo: "your project
+  limit is 20 (sites and apps together)" (sites e apps juntos) ou "your app
+  limit is 3" (só os apps), com quantos você guarda e quantos deles estão
+  apagados. Um projeto apagado continua ocupando a vaga até o dono
+  removê-lo de vez, e um app parado também. Apague o que não usa mais e
+  peça ao dono para remover de vez, que é o que libera a vaga; para ter
+  mais vagas, fale com um organizador da sua comunidade, que leva o pedido
+  ao dono. `rapadura limits` mostra os seus números e se você ficou acima
+  depois de uma redução ([papéis e limites (EN)](../en/admin.md#roles-and-allowances)).
+- `storage_quota_exceeded`: as versões que você guarda em disco, somando
+  todos os seus sites e os apagados, passariam do seu orçamento de
+  armazenamento. `rapadura whoami --full` mostra quanto está em uso.
+  Publique um build menor, ou apague sites e peça ao dono para removê-los
+  de vez.
+
+`capacity_exhausted` é uma quarta coisa: os servidores compartilhados, ou os
+tetos de CPU e memória dos seus apps, estão curtos por agora. Não quer dizer
+que a sua contagem acabou, e liberar uma vaga não resolve (veja abaixo).
 
 ## `disk_space_low`
 

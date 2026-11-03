@@ -60,7 +60,7 @@ hyphens and dots.
 
 | what | default |
 |---|---|
-| retained sites per person (including deleted sites) | 20 |
+| retained projects per person, sites and apps together (including deleted ones) | 20 for a member; the owner can give an account its own count |
 | size per site | 500 MB |
 | size per file | 100 MB |
 | files per site | 20,000 |

@@ -61,7 +61,7 @@ hifens e pontos.
 
 | o quê | padrão |
 |---|---|
-| sites guardados por pessoa (incluindo os apagados) | 20 |
+| projetos guardados por pessoa, sites e apps juntos (incluindo os apagados) | 20 para um membro; o dono pode dar a uma conta um número próprio |
 | tamanho por site | 500 MB |
 | tamanho por arquivo | 100 MB |
 | arquivos por site | 20.000 |

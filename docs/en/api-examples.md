@@ -36,8 +36,10 @@ curl -sS -X POST https://agents.example.test/v1/agents/tokens \
   }'
 ```
 
-`apps` is a list of hosts or `["*"]`; `actions` a subset of the grantable
-actions (`api.AgentActions`), omitted means all of them; `ttl` is `720h` or
+`apps` is a list of hosts or `["*"]`; `actions` is a subset of the grantable
+actions (`api.AgentActions` plus `api.RecipeActions`). Omitting it grants only
+the default `api.AgentActions`. Recipe permissions require explicit actions
+and exact hosts; `*` is refused when any recipe action is requested. `ttl` is `720h` or
 `30d`, at most 90 days, default 30 days; `max_pending` is 0 for the gateway's
 default. Response, `201 Created` (**abridged**):
 

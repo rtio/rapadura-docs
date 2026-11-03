@@ -111,10 +111,12 @@ rapadura agent grant            # what the token in use may do
 The secret is shown once; give it to the agent as `RAPADURA_TOKEN`. A
 grant never changes: a wider one is a new token that you mint with your own
 login. `rapadura mcp` mints one for itself the first time it starts (named
-`mcp:<hostname>`, all your apps, every action, 30 days), keeps it in the
+`mcp:<hostname>`, all your apps, the default actions, 30 days), keeps it in the
 credentials file beside your login and replaces it a day before it ends;
 `rapadura logout` revokes both. The connector you add in claude.ai gets the
-same kind of token with the same grant when you approve it. Every change an
+same kind of token with the same grant when you approve it. Recipe permissions
+are excluded from these defaults; a person must mint them explicitly for exact
+hosts. Every change an
 agent makes is recorded in the audit log with you as the person and
 `actor_kind` agent; what you approved is recorded as the agent's act with
 you as the approver. A request is never decided by the token or the person

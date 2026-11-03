@@ -311,7 +311,9 @@ curl -sS https://agents.example.test/v1/me/limits \
     "worker_slots": 4,
     "max_retries": 3
   },
-  "usage": {"sites": 3, "apps": 1, "bytes": 1048576, "pending": 1, "uploads": 0, "builds": 0, "cpus": 1, "memory_mb": 512, "worker_slots_busy": 2},
+  "role": "member",
+  "allowance_source": "default",
+  "usage": {"sites": 3, "apps": 1, "deleted_sites": 1, "deleted_apps": 0, "bytes": 1048576, "pending": 1, "uploads": 0, "builds": 0, "cpus": 1, "memory_mb": 512, "worker_slots_busy": 2},
   "reservations": [
     {"kind": "publish", "amount": 1, "holder": "op:op_01JB3Q8Z0M6W0V1K7T4N2R9XYA", "expires_at": "2026-10-29T12:31:02Z"}
   ],

@@ -72,6 +72,26 @@ hyphens and dots.
 `/me` page show how much of your storage is in use. Need more? Ask the
 administrator.
 
+### Earning extra project slots
+
+The retained-site limit counts sites and apps together, and two things add to
+it for you:
+
+- **Publish your first project.** One extra slot, once. Publishing again,
+  rolling back or restoring earns nothing more.
+- **Invite someone who then joins.** `rapadura invite <github-login>` records
+  the invitation; when that person joins Rapadura you earn one slot, up to a
+  ceiling (5 by default). Sending the invitation earns nothing by itself, and
+  it gives the person no access: they join through the organization like
+  everyone else. A login that already has an account, your own, or one
+  someone else invited first is refused, and each newcomer counts once.
+  `rapadura invite --list` shows invitations still waiting and
+  `rapadura invite --withdraw <login>` takes one back.
+
+These slots widen the total only. The separate limit on apps, your role, your
+agents' grants and the CPU, memory and storage limits are what they were.
+`rapadura limits` shows the base, what you earned and what is waiting.
+
 Taking a site offline keeps its files and its quota slot, and its bytes keep
 counting against your storage. The administrator must permanently purge it
 before that slot and those bytes become available again.

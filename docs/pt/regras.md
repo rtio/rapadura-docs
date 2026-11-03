@@ -73,6 +73,27 @@ hifens e pontos.
 página `/me` mostram quanto do seu armazenamento está em uso. Precisa de
 mais? Fale com o administrador.
 
+### Ganhando vagas extras de projeto
+
+O limite de sites guardados conta sites e apps juntos, e duas coisas somam a
+ele para você:
+
+- **Publicar o seu primeiro projeto.** Uma vaga extra, uma vez. Publicar de
+  novo, voltar versão ou restaurar não rende mais nada.
+- **Convidar alguém que depois entra.** `rapadura invite <login-do-github>`
+  registra o convite; quando essa pessoa entra no Rapadura você ganha uma
+  vaga, até um teto (5 por padrão). Enviar o convite não rende nada sozinho, e
+  não dá acesso à pessoa: ela entra pela organização como qualquer um. Um
+  login que já tem conta, o seu próprio, ou um que outra pessoa convidou
+  antes é recusado, e cada pessoa nova conta uma vez.
+  `rapadura invite --list` mostra os convites que ainda esperam e
+  `rapadura invite --withdraw <login>` retira um.
+
+Essas vagas ampliam só o total. O limite separado de apps, o seu papel, as
+permissões dos seus agentes e os limites de CPU, memória e armazenamento
+continuam os mesmos. `rapadura limits` mostra a base, o que você ganhou e o
+que está esperando.
+
 Tirar um site do ar mantém os arquivos e a vaga na cota, e os bytes dele
 continuam contando no seu armazenamento. O administrador precisa removê-lo
 definitivamente antes de essa vaga e esses bytes ficarem disponíveis de novo.

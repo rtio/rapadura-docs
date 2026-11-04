@@ -8,7 +8,7 @@ pelo celular). Ambas são **Experimentais**. Vêm desligadas, nada aqui é uma p
 limite abaixo é uma proposta até que quem opera tenha medido na máquina em que roda.
 
 Esta página é para quem opera o gateway e para quem é dono do site. Agentes recebem a mesma informação das duas rotas de prontidão, `GET /v1/recipe-readiness` e
-`GET /v1/recipe-sites/{host}/readiness` (um comando `rapadura recipe readiness` chega com o pacote do cliente).
+`GET /v1/recipe-sites/{host}/readiness` (`rapadura recipe readiness` as lê; veja Comandos abaixo).
 
 ## Ligar (quem opera)
 
@@ -39,7 +39,7 @@ desligado.
 
 Um agente pode criar e configurar um formulário, mas só uma pessoa diz para onde as mensagens vão.
 
-1. O agente cria o formulário com `POST /v1/recipe-sites/{host}/forms` (o comando de CLI, `rapadura recipe form create`, chega com o pacote do cliente; até lá use a API). A
+1. O agente cria o formulário com `POST /v1/recipe-sites/{host}/forms` (`rapadura recipe form create HOST --origin ORIGEM`; a rota é `POST /v1/recipe-sites/{host}/forms`). A
    resposta traz `destination.status: "unverified"` e `accepting: false`.
 2. A pessoa abre `/apps/{host}/forms/{form_id}` no navegador, entrando com o GitHub. A página mostra o estado e uma
    caixa: o endereço que deve receber as mensagens.
@@ -82,6 +82,46 @@ quem apresenta numa sala em andamento têm identidade própria (sessão, id do p
 
 Um pedido que demora demais responde `503` e **pode ter sido concluído**: pergunte de novo com a mesma chave antes
 de fazer qualquer outra coisa.
+
+## Comandos
+
+`rapadura recipe` tem três grupos. Os hosts são hosts completos, usados como digitados (um nome curto não é
+completado com uma zona). `--json` imprime a forma de máquina; `--request-key CHAVE` é a chave de todas as
+tentativas de uma mesma mudança.
+
+| Comando | O que faz |
+|---|---|
+| `recipe readiness ID [--site HOST]` | Maturidade e estado deste pedido, separados, com a observação do gateway para cada capacidade. Exige `site.read`. |
+| `recipe readiness ID --check-local-pdf [--pdf-helper CAMINHO]` | Também mede `export:local-pdf` nesta máquina, só quando você pede (veja abaixo). |
+| `recipe form create HOST --origin ORIGEM [--enabled]` | Cria um formulário. Mostra o destinatário não verificado, o endereço público e o link de configuração. Não existe opção de destinatário. |
+| `recipe form configure HOST FORM [--origin O] [--enabled=true\|false]` | Muda a origem ou liga/desliga o formulário; o que você omite não muda. |
+| `recipe form status HOST FORM` | Metadados, contagens de entrega e diagnósticos por referência. Sem texto de mensagem e sem estado "aceitando" que o gateway não tenha informado. |
+| `recipe form setup HOST FORM` | Mostra `/apps/HOST/forms/FORM`. Uma pessoa abre com a sessão aberta; ali se define o destinatário e, depois, se aperta "Recebi". Um token não faz nenhuma das duas coisas. |
+| `recipe form submissions HOST FORM [--cursor C] [--limit N]` | Uma página de mensagens guardadas; a lista para pessoas mostra referências e estado de entrega e imprime o próximo cursor (também em `--json`). |
+| `recipe form view HOST FORM REFERÊNCIA` | Lê uma mensagem, conteúdo incluído: um ato explícito. |
+| `recipe form export HOST FORM --output CAMINHO [--force]` | Grava a exportação privada (JSON) num arquivo 0600. É escrita ao lado de CAMINHO e só colocada no lugar quando o documento chegou inteiro; conexão interrompida ou erro de disco deixam o que havia em CAMINHO. Arquivo existente exige `--force`; link simbólico é recusado. |
+| `recipe form delete HOST FORM --yes`, `delete-submission HOST FORM REFERÊNCIA --yes` | Apaga; exige `--yes`. |
+| `recipe form retry HOST FORM REFERÊNCIA`, `cancel HOST FORM REFERÊNCIA` | Enfileira outra tentativa de entrega; cancela uma pendente (a mensagem fica). |
+| `recipe room create HOST --file CAMINHO\|-` | Cria uma sala a partir de um JSON de perguntas, arquivo ou entrada padrão (até 256 KiB; campos desconhecidos são recusados). |
+| `recipe room status HOST SALA [--display]`, `results HOST SALA` | A visão privada de quem apresenta e as pontuações, dizendo se a sala terminou. Nada é compartilhado em público. |
+| `recipe room command HOST SALA COMANDO --session ID --version N` | Um comando de quem apresenta (`start`, `pause`, `resume`, `advance`, `annul --question`, `remove --participant`, `end`, `restart --confirmed`). A chave do pedido é o id do pedido. Um comando recusado por versão antiga não é atualizado e reenviado; leia a sala e decida. |
+| `recipe room delete HOST SALA --yes` | Apaga a sala e seus resultados. |
+
+Uma mudança imprime um **recibo**: o id da operação do cabeçalho `Rapadura-Operation`, estado `accepted`. Isso não é
+conclusão, e o comando não lê a operação: `rapadura ops show ID` exige `operation.read`, que nenhuma ação de receita
+implica. Depois de um tempo esgotado a mudança pode ter sido feita; o erro mostra a chave, e rodar o mesmo comando
+com `--request-key CHAVE` devolve a primeira operação em vez de fazer uma segunda mudança. `retry` diz que a
+entrega foi *enfileirada*; `provider accepted` em `status` significa que o provedor de e-mail pegou a mensagem, e
+só o "Recebi" da pessoa no navegador registra que ela chegou à caixa de entrada.
+
+**Verificação local de PDF.** O gateway não sabe se esta máquina imprime PDF, então uma receita que exige
+`export:local-pdf` a mostra como `unknown` (`client_check_required`). `--check-local-pdf` executa o auxiliar que
+você indicar (padrão `testing/recipes/export/pdf.mjs` a partir do diretório atual; nunca é baixado) com Node, o
+Playwright fixado, um Chromium que realmente abre e as ferramentas do Poppler. Só substitui essa observação, e só
+quando o gateway a deixou `unknown`: `ready` se uma página de teste foi impressa, senão `setup` com
+`local_export_tool_missing` (o objeto `local_pdf` do JSON diz qual etapa falhou e as versões medidas). O estado é
+recalculado pelo mesmo avaliador; uma recusa do gateway, qualquer outra observação e a maturidade Experimental
+da receita não mudam. Sem a opção, nada roda.
 
 ## Chaves, backups e restaurações
 

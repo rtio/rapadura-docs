@@ -9,7 +9,7 @@ measured it on the machine that runs it.
 
 This page is for the person who runs the gateway and the person who owns the site. Agents get the same
 information from the two readiness routes, `GET /v1/recipe-readiness` and `GET /v1/recipe-sites/{host}/readiness`
-(a `rapadura recipe readiness` command arrives with the client packet).
+(`rapadura recipe readiness` reads them; see Commands below).
 
 ## Turn them on (operators)
 
@@ -40,7 +40,7 @@ with the switch off.
 
 An agent can create and configure a form, but only a person can say where its messages go.
 
-1. The agent creates the form with `POST /v1/recipe-sites/{host}/forms` (the CLI command, `rapadura recipe form create`, arrives with the client packet; until then use the API).
+1. The agent creates the form with `rapadura recipe form create HOST --origin ORIGIN` (the route is `POST /v1/recipe-sites/{host}/forms`).
    The answer says `destination.status: "unverified"` and `accepting: false`.
 2. The person opens `/apps/{host}/forms/{form_id}` in a browser, signed in with GitHub. The page shows the
    state and one box: the address that should receive the messages.
@@ -84,6 +84,45 @@ are not operations.
 
 A request that waits too long answers `503` and **may have completed**: ask again with the same key before
 doing anything else.
+
+## Commands
+
+`rapadura recipe` has three groups. Hosts are full hosts, used as typed (a short name is not completed into a
+zone). `--json` prints the machine form; `--request-key KEY` is the key of every attempt of one change.
+
+| Command | What it does |
+|---|---|
+| `recipe readiness ID [--site HOST]` | Maturity and this request's state, separately, with the gateway's observation of each capability. Needs `site.read`. |
+| `recipe readiness ID --check-local-pdf [--pdf-helper PATH]` | Also measures `export:local-pdf` on this machine, only when you ask (see below). |
+| `recipe form create HOST --origin ORIGIN [--enabled]` | Creates a form. Prints the unverified recipient, the public endpoint and the setup link. There is no recipient flag. |
+| `recipe form configure HOST FORM [--origin O] [--enabled=true\|false]` | Changes the origin or switches the form on or off; what you leave out is not changed. |
+| `recipe form status HOST FORM` | Metadata, delivery counts and diagnostics by reference. No message text, and no accepting state the gateway did not report. |
+| `recipe form setup HOST FORM` | Prints `/apps/HOST/forms/FORM`. A person opens it signed in; there the recipient is set and, later, "I received this" is pressed. A token does neither. |
+| `recipe form submissions HOST FORM [--cursor C] [--limit N]` | A page of stored messages; the human list shows references and delivery state, and prints the next cursor (also in `--json`). |
+| `recipe form view HOST FORM REFERENCE` | Reads one message, content included: an explicit act. |
+| `recipe form export HOST FORM --output PATH [--force]` | Writes the private export (JSON) to a 0600 file. It is written beside PATH and put in place only when the whole document arrived; a dropped connection or a disk error leaves what was at PATH. An existing file needs `--force`; a symbolic link is refused. |
+| `recipe form delete HOST FORM --yes`, `delete-submission HOST FORM REFERENCE --yes` | Deletes; needs `--yes`. |
+| `recipe form retry HOST FORM REFERENCE`, `cancel HOST FORM REFERENCE` | Queues another delivery attempt; cancels a pending one (the message stays). |
+| `recipe room create HOST --file PATH\|-` | Creates a room from a question-set JSON file or standard input (at most 256 KiB; unknown fields are refused). |
+| `recipe room status HOST ROOM [--display]`, `results HOST ROOM` | The host's private view and the scores, with whether the room has ended. Nothing is shared publicly. |
+| `recipe room command HOST ROOM COMMAND --session ID --version N` | One host command (`start`, `pause`, `resume`, `advance`, `annul --question`, `remove --participant`, `end`, `restart --confirmed`). The request key is its request id. A command refused for a stale version is not refreshed and sent again; read the room and decide. |
+| `recipe room delete HOST ROOM --yes` | Deletes the room and its results. |
+
+A change prints a **receipt**: the operation id from the `Rapadura-Operation` header, state `accepted`. That is not
+completion, and the command does not read the operation: `rapadura ops show ID` needs `operation.read`, which no
+recipe action implies. After a timeout the change may have been made; the error prints the key, and running
+the same command with `--request-key KEY` returns the first operation instead of making a second change.
+`retry` says the delivery is *queued*; `provider accepted` in `status` means the mail provider took the message,
+and only the person's "I received this" in the browser records that it reached the inbox.
+
+**Local PDF check.** The gateway cannot know whether this machine can print a PDF, so a recipe that requires
+`export:local-pdf` shows it as `unknown` (`client_check_required`). `--check-local-pdf` runs the helper you name
+(default `testing/recipes/export/pdf.mjs` under the current directory; it is never downloaded) with Node, its pinned
+Playwright, a Chromium that really launches and Poppler's tools. It replaces only that one observation, and only
+when the gateway left it `unknown`: ready when a test page printed, otherwise `setup` with
+`local_export_tool_missing` (the JSON `local_pdf` object says which step failed and what versions were measured).
+The state is recomputed by the same evaluator; a refusal from the gateway, any other observation and the
+recipe's Experimental maturity are not changed. Without the flag nothing runs.
 
 ## Keys, backups and restores
 

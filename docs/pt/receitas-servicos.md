@@ -143,7 +143,7 @@ da receita não mudam. Sem a opção, nada roda.
 
 128 pedidos simultâneos das receitas e prazo de 10 segundos por pedido, por processo do gateway; dois envios de
 e-mail por vez, 15 segundos cada; dez mensagens aceitas por cliente a cada dez minutos e 200 por site por dia; 50
-jogadores por sala, cinco salas ativas. São propostas. Uma exportação privada tem um prazo de 10 segundos sem progresso,
-renovado a cada escrita bem-sucedida, e ocupa uma vaga até terminar. Com progresso contínuo, ela pode levar
+jogadores por sala, cinco salas ativas. São propostas. Uma exportação privada permite 10 segundos entre escritas bem-sucedidas e até 60 segundos para cada escrita ou flush bloqueado na conexão.
+Escritas e flushes vazios não renovam o prazo. Ela ocupa uma vaga até terminar. Com progresso contínuo, ela pode levar
 mais de 10 segundos. Uma conexão parada falha de modo visível (um download interrompido, nunca um documento
 menor que pareça completo).

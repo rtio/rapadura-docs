@@ -144,5 +144,6 @@ recipe's Experimental maturity are not changed. Without the flag nothing runs.
 
 128 concurrent recipe requests and a 10-second deadline per request, per gateway process; two mail sends at a
 time, 15 seconds each; ten accepted messages per client per ten minutes and 200 per site per day; 50 players
-per room, five active rooms. They are proposals. A private export is streamed under the same deadline and fails
-visibly (a broken download, never a shorter document that parses) if it cannot finish.
+per room, five active rooms. They are proposals. A private export has a 10-second idle deadline, renewed by each successful body write,
+and holds one request slot until it finishes. A progressing export can take longer than 10 seconds. A stalled
+connection fails visibly (a broken download, never a shorter document that parses).

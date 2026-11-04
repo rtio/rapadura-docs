@@ -81,7 +81,10 @@ the index, not the gallery pages (`/docs/en/recipes.html`,
 same revision is qualified; never promise a recipe works from its gallery
 entry. Before building from one, check the person's actual account access,
 the capabilities it names, their limits and the guide's setup, export and
-privacy notes.
+privacy notes. Run `rapadura recipe readiness ID --site HOST` for an existing
+site, or omit `--site` for a new project. Readiness is a current observation,
+separate from maturity. Forms and rooms are off unless the operator enables
+them; see https://agents.rapadura.net/docs/en/recipe-services.md for setup.
 
 ## Identity, operations and safe retries
 

@@ -255,3 +255,12 @@ O que os meus agentes fizeram no rapadura nos últimos 30 dias, algo foi recusad
 ```prompt
 Crie um hotsite para o meetup PHP Sobral de novembro (data, local, tema e um link de inscrição), publique no rapadura como meetup-sobral-nov e me diga o endereço.
 ```
+
+
+### Prontidão das receitas
+
+Antes de montar uma receita, execute `rapadura recipe readiness ID --site HOST`
+para um site existente, ou omita `--site` para um projeto novo. A prontidão
+observada é separada da maturidade da receita. Formulários e salas ficam
+desligados até o operador ativá-los. Consulte a configuração em
+[Serviços de receitas](receitas-servicos.md).

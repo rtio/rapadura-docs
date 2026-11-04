@@ -76,6 +76,7 @@ Quer que o seu agente faça isso por você? Veja [Conectando seu agente](agentes
 - [Começando](comecando.md): instalar, entrar, publicar, atualizar, voltar versão.
 - [Conectando seu agente](agentes.md): Claude Code, Cursor, Codex e MCP hospedado.
 - [Receitas: sites estáticos](receitas-estaticos.md): HTML puro, Astro e outros geradores, redirecionamentos, GitHub Actions.
+- Galeria de receitas: um build da documentação feito com `rapadura docs build --recipes recipes` acrescenta ao menu um catálogo pesquisável de receitas (`receitas.html`, com o índice bruto em `recipes/index.json`). Uma receita é um ponto de partida, não uma promessa: a maturidade e os limites estão no cartão dela.
 - [Apps Laravel](laravel.md): artisan no site da comunidade (phpcomrapadura.org) sem SSH.
 - [Apps](apps.md): seu próprio app PHP, Laravel ou Node num contêiner só dele, publicado como um hotsite.
 - [Regras e limites](regras.md): o que pode ir no site, nomes, tamanhos, segurança.

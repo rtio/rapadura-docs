@@ -11,6 +11,7 @@
 - [API and MCP examples](https://agents.rapadura.net/docs/en/api-examples.md)
 - [Agent skill](https://agents.rapadura.net/skill.md)
 - [CLI reference](https://agents.rapadura.net/docs/cli/rapadura.md)
+- Recipe catalog: a docs build made with `rapadura docs build --recipes recipes` also publishes `/docs/recipes/index.json` (every recipe with its id, revision, maturity, localized guides, limits and source files; read this, not the HTML) and a searchable gallery at `/docs/en/recipes.html` and `/docs/pt/receitas.html`. Planned and Experimental recipes are not qualified; only the index's own `maturity` and `qualification` fields say what is Supported. Check the person's real account, grants, limits and setup before relying on any recipe.
 
 ## For people (English)
 - [Overview](https://agents.rapadura.net/docs/en/index.md)

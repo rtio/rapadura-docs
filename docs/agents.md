@@ -201,3 +201,12 @@ Request and response examples for each call, and the same calls as MCP tools: [A
   deploy themselves. Ask before `down`: it takes the site offline for everyone.
   Details: [en/laravel.md](en/laravel.md).
 - Worked examples with real output: [en/recipes-static.md](en/recipes-static.md).
+- Recipe catalog (docs built with `rapadura docs build --recipes recipes`):
+  `/docs/recipes/index.json` is the machine entry point (id, revision,
+  maturity, qualification summary, localized guides, limits, source files);
+  `/docs/en/recipes.html` and `/docs/pt/receitas.html` are the gallery for
+  people. Maturity is not a promise: only a `supported` record with a
+  `qualified` summary for the same revision is qualified, `planned` is an
+  idea, and "Request readiness: Not checked" means the page checked nothing
+  about the person's account. Verify access, capabilities, limits and setup
+  yourself before relying on a recipe.

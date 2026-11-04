@@ -72,6 +72,17 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
 
 Worked examples: https://agents.rapadura.net/docs/en/recipes-static.md
 
+Recipe catalog: when the docs were built with `--recipes`, `/docs/recipes/index.json`
+lists each recipe's id, revision, maturity (`planned`, `experimental`,
+`supported`, `retired`), guides, limits and source files, and
+`/docs/recipes/<id>/<revision>/recipe.json` is its versioned metadata. Read
+the index, not the gallery pages (`/docs/en/recipes.html`,
+`/docs/pt/receitas.html`). Only `supported` with a `qualified` summary for the
+same revision is qualified; never promise a recipe works from its gallery
+entry. Before building from one, check the person's actual account access,
+the capabilities it names, their limits and the guide's setup, export and
+privacy notes.
+
 ## Identity, operations and safe retries
 
 - Use an agent token with the required apps and actions; never request a

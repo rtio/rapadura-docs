@@ -22,6 +22,7 @@
 - [Recipes: static sites (plain HTML, generators, redirects, GitHub Actions)](https://agents.rapadura.net/docs/en/recipes-static.md)
 - [Laravel apps: artisan on the community site, access, artisan policy](https://agents.rapadura.net/docs/en/laravel.md)
 - [Apps: your own PHP, Laravel or Node app in a container (create, publish, env, cron, logs, rollback)](https://agents.rapadura.net/docs/en/apps.md)
+- [Recipe services: contact forms and trivia rooms (switches, permissions, operations, keys, backups)](https://agents.rapadura.net/docs/en/recipe-services.md)
 - [What's next](https://agents.rapadura.net/docs/en/roadmap.md)
 
 ## For people (Portuguese)
@@ -33,6 +34,7 @@
 - [Receitas: sites estáticos](https://agents.rapadura.net/docs/pt/receitas-estaticos.md)
 - [Apps Laravel](https://agents.rapadura.net/docs/pt/laravel.md)
 - [Apps](https://agents.rapadura.net/docs/pt/apps.md)
+- [Serviços das receitas](https://agents.rapadura.net/docs/pt/receitas-servicos.md)
 - [O que vem por aí](https://agents.rapadura.net/docs/pt/roadmap.md)
 
 ## Quick start

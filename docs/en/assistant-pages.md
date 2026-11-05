@@ -1,0 +1,50 @@
+# Static pages from an AI assistant
+
+Rapadura's restricted Pages integration lets an approved member publish and find their own static pages from a supported assistant. The connector's tools and OAuth scope are limited to Pages. It does not grant access to other members' sites, the general MCP endpoint, REST, CLI, account administration, or hosting controls.
+
+Use the platform-specific [Claude guide](claude.md) or [ChatGPT guide](chatgpt.md). This page covers shared behavior; each provider's release, authentication flow, and supported surfaces must be verified independently.
+
+## Before publishing
+
+Pages are public at their URLs. Do not publish secrets, personal data, or content you do not intend to make public. You need an approved Rapadura account admitted to the configured GitHub organization. A pending invitation is not admission.
+
+The membership checker polls every 60 seconds and accepts only a complete successful result. Evidence expires after 120 seconds; stale evidence causes access to be refused. The 120-second bound is Rapadura's use of membership evidence, not a guarantee about upstream GitHub propagation. When removal is observed, Rapadura revokes the person's Pages access while leaving published pages online. Rejoining permits a new authorization; it does not revive revoked tokens.
+
+Each provider connection is independent. Disconnecting or revoking one client stops that connection but does not automatically revoke another client's separate connection. Cross-client page visibility is shared for the same account: an eligible page published in one client can be listed in the other, subject to its own authorization and membership checks.
+
+Check `publishing_options` for the available zones, reserved slugs, effective limits, and your capacity. Reserve a hostname with `reserve_page` before publishing; reservation consumes a slot but is not a live page. Use the full canonical lowercase hostname for `get_page` and `publish_page`, not a bare slug. `list_pages` defaults to 20 results and accepts up to 50; continue with its `next_cursor` as `after`. Operation history also defaults to 20 and caps at 50; continue with `next_cursor` as `before`.
+
+## File and request limits
+
+The current contract accepts up to 20 literal UTF-8 text files, 32,768 bytes per file, and 65,536 bytes total. Allowed extensions are `.html`, `.css`, `.js`, `.svg`, `.json`, and `.txt`; include root `index.html`. Paths must be relative POSIX paths of at most 240 UTF-8 bytes. Absolute paths, backslashes, dot segments, duplicate or case-fold-colliding names, invalid UTF-8, NUL, directory entries, and encoding fields are refused. Send literal text in `content`; the service does not decode Base64 or accept binary uploads. The MCP request body is limited to 512 KiB after JSON encoding. `publishing_options` reports effective limits. These are server limits, not proof of every client's maximum transfer size.
+
+## A publish replaces the full file set
+
+For each update, send every file that should exist in the new version. Omitted files are removed; this is not a partial patch. Include the current `expected_version` returned by page inspection. Use zero only when publishing to your own empty reservation. A stale version fails with a conflict rather than replacing a newer version.
+
+Use a request key of 1–128 printable ASCII characters. Use different keys for different write attempts. Reuse a key only with identical arguments to recover the same attempt; changing content with an old key is refused.
+
+## Read receipts accurately
+
+- `empty`: a reserved hostname with no published version. It is not a live page.
+- `live`: a page with a live published version.
+- `deleted`: a deleted page; it is not included in the published-page list.
+- `queued`, `running`, or other pending states: work is not yet proven complete.
+- `succeeded`: the operation completed. Check its message and publication fields: a held result is not live. A successful publication record describes that attempt; use `get_page` to check the version serving now.
+- `failed`: that attempt did not publish its new version. An older live version may still serve.
+- `held` or `needs_attention`: requires human attention; it is not publication success.
+- `unknown`: the outcome could not be confirmed. `not_found`: no operation is available to this connection for that selector, including an expired record. Neither proves that an uncertain request never reached the service.
+
+The inspected page and an operation answer different questions: a page may still report an older live version while the latest update failed or remains pending. A held, unknown, or failed receipt must never be described as a newly live version.
+
+## Recovery and conflicts
+
+Check operation status by operation ID or request key, or list your own recent operations. Final operation history is retained for seven days. Resolve uncertain outcomes through status and page inspection; do not retry automatically after the record expires. For a version conflict, inspect the latest page version, rebuild the complete file set, and submit a new attempt with that version and a fresh request key. Ask a Rapadura administrator for help with held operations.
+
+## Disconnect and public content
+
+Disconnecting a client removes that connection from the client; do not assume it invalidates a server-side OAuth credential. Use the currently supported Rapadura revocation control, with administrator help if needed, to invalidate a credential. Revocation of one client is separate from other client connections. Membership removal revokes Pages access when confirmed by the checker, but published pages remain online. Page deletion and account deletion controls must be verified with the administrator; do not assume disconnect makes published content private or deletes it.
+
+## Limits of this guide
+
+These are the planned integration contract and user-facing semantics. They do not assert that a provider has approved the listing, that any client surface has passed live testing, or that any production environment currently enables the integration. Ask the administrator for the current availability and approved privacy/support information.

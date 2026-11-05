@@ -90,9 +90,14 @@ the UI. All local source use already fails closed in this state.
 
 All routes return `Cache-Control: no-store`, `Referrer-Policy: no-referrer`, and
 `X-Content-Type-Options: nosniff`, including authentication failures. Errors are
-closed application messages: `source_access_denied` (403), `source_unavailable`
-(503, including disabled/rate-limited/timed-out provider), or the existing
-authentication/grant/invalid-request refusal. Raw provider errors are not returned.
+closed application messages: `source_access_denied` (403),
+`source_reauthorization_required` (403 for expired or uncertain credentials),
+`source_rate_limited` (429), `source_provider_unavailable` (503, including
+disabled, timed-out or invalid provider responses), or the existing
+authentication/grant/invalid-request refusal. Rate-limit delays are rounded up
+to whole seconds and bounded to one day; a positive delay appears identically
+in `retry_after` and `Retry-After`. An absent delay supplies neither. Raw provider
+errors are not returned.
 
 | Method and path | Body or result |
 | --- | --- |

@@ -1,27 +1,60 @@
 # Publish pages from ChatGPT
 
-Rapadura lets approved members publish static pages from ChatGPT. The connection does not approve membership. If you need access, follow Rapadura's membership access-request process and wait for approval before connecting. A request or pending invitation does not grant access.
+Connect ChatGPT to Rapadura and it can publish and find your static pages. The connection reaches Pages only. It can't touch other members' sites, apps or the general Rapadura tools.
+
+Rapadura isn't listed in ChatGPT's Plugins directory yet, so you add it yourself as a custom MCP server. Desktop and mobile apps haven't been through Rapadura's release checks.
+
+## Who can connect
+
+You need a Rapadura account and active membership of the [PHPcomRapadura GitHub organization](https://github.com/PHPcomRapadura). A pending invitation doesn't count: accept it first.
+
+To ask for access, email [r@rapadura.net](mailto:r@rapadura.net) with your GitHub username.
 
 ## Connect
 
-Install or open Rapadura from the ChatGPT directory and approve the requested `pages` permission. ChatGPT uses Rapadura's OAuth sign-in and may ask you to reconnect if your access expires or is revoked. A pending invitation is not active access.
+These steps are for ChatGPT on the web. Your plan or workspace policy decides whether you can add a custom MCP server.
+
+1. Go to **Plugins**, select the plus button, then **Add custom MCP server**. Menu names change from time to time.
+2. Enter a name, such as `Rapadura Pages`, and this URL: `https://agents.rapadura.net/mcp/pages`
+3. Choose **OAuth**. Leave the client ID and secret empty.
+4. Review the risk warning, continue, and select **Create as a plugin**. You should see seven tools.
+5. Install the plugin and connect it. Sign in with GitHub and approve the `pages` permission. **Check that the GitHub account on the screen is the one you want.** If your browser is signed in to another account, ChatGPT connects to that account's pages.
+
+Don't use Plugin Creator or Sites. Those build a new server, and Rapadura already has one.
+
+## Use it
+
+Start a new conversation, type **@**, pick the plugin, and ask for what you want. Without **@**, ChatGPT may think you mean its own Pages feature.
+
+Check the plugin's approval setting. With **Always allow**, ChatGPT publishes without asking you first. Choose the option that asks, so you confirm each change.
 
 ## Publish a page
 
-Ask ChatGPT to publish your page on Rapadura. A page is a static site with a root `index.html`. The initial service contract allows HTML, CSS, JavaScript, SVG, JSON, and text files. Send literal UTF-8 file content. Binary uploads and encoding fields are unsupported. The service rejects unsafe paths, duplicate paths, and unsupported files. It does not decode text that resembles Base64.
+A new page takes two steps: reserve an address, then publish to it. A reservation uses one of your site slots but isn't public until you publish.
 
-The proposed service limits are 20 files, 32,768 UTF-8 bytes per file, and 65,536 bytes total. These are not yet verified against ChatGPT's actual transfer limits. Check the integration's `publishing_options` tool before preparing content; its values are the effective service limits. Public publication means anyone with the page URL can view the published page.
+Pages are public. Anyone with the address can open them, so don't publish secrets or personal data.
 
-Updating a page replaces the complete file set for that version. ChatGPT must read the current version before replacing it. Do not retry a request with a changed payload using the same request key. If the response is lost, repeat the exact request with the same key or ask ChatGPT to check the publish status. Operation history is retained for seven days; after that, an unknown or expired result is not permission to repeat an uncertain publish automatically.
+- Text files only, sent as literal UTF-8: `.html`, `.css`, `.js`, `.svg`, `.json` and `.txt`. Binary files and Base64 aren't accepted.
+- The set must include `index.html` at the root.
+- Paths are relative, with no `.` or `..` segments and no duplicates.
+- Up to 20 files, 32,768 bytes per file and 65,536 bytes in total. Ask ChatGPT to read your publishing options for the limits that apply to you, plus your zones, reserved slugs and free slots. These are Rapadura's limits. ChatGPT may have its own.
 
-## Find pages and disconnect
+## Update a page
 
-Ask ChatGPT to show your published pages or check your last publish. The list includes only eligible pages for the connected member. Disconnecting Rapadura revokes that integration connection; it does not delete pages already published.
+Publishing replaces the whole page: **any file you leave out is removed.** ChatGPT has to send the page's current version. If someone published in between, you get a `version_conflict` and nothing changes.
 
-For shared requirements and troubleshooting, see [assistant page publishing](assistant-pages.md).
+A new attempt needs a new request key. The same key with different content is refused.
 
-## Availability
+If a response gets lost, ask ChatGPT to check the publish status. Records are kept for seven days. A `not_found` result proves nothing about whether the write happened, so check the page before you try again.
 
-This page documents planned integration behavior. It does not mean the ChatGPT listing has been reviewed, approved, verified, or published. Limits and desktop/mobile behavior still require real-client release evidence.
+A refused request says why, for example `invalid_request: a file exceeds the 32768 byte limit.` Fix that and send a new attempt.
 
-The direct public access-request URL has not been supplied or verified. Add the approved link before publishing this help page.
+The [shared page guide](assistant-pages.md) has more on publishing states and recovery.
+
+## Disconnect
+
+Go to **Plugins**, open the plugin and disconnect it. That ends this ChatGPT connection. Your published pages stay online, and any connection you made from another client keeps working.
+
+## Help
+
+Email [r@rapadura.net](mailto:r@rapadura.net) for access, membership or publishing problems. Include your GitHub username and the operation ID if you have one. Never send a token.

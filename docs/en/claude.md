@@ -1,45 +1,71 @@
 # Using Rapadura with Claude
 
-This guide describes the planned Claude connection for Rapadura's restricted Pages integration. It does not mean the connector is listed, accepted, or available in Claude's directory. Use this only when the Rapadura administrator has enabled the service and supplied its production connection details.
+Connect Claude to Rapadura and it can publish and find your static pages. The connection reaches Pages only. It can't touch other members' sites, apps or the general Rapadura tools.
+
+Rapadura isn't listed in Claude's connector directory yet, so you add it yourself as a custom connector. Desktop and mobile apps haven't been through Rapadura's release checks.
 
 ## Who can connect
 
-You need a Rapadura account admitted to the configured GitHub organization. A pending invitation is not membership. Rapadura checks membership before protected requests. It polls every 60 seconds and refuses to rely on evidence more than 120 seconds old. This bounds Rapadura's use of stale evidence; it does not bound GitHub's own membership propagation time. When membership is removed, access stops after the checker observes that removal. Other independent client connections are not automatically revoked when you disconnect Claude.
+You need a Rapadura account and active membership of the [PHPcomRapadura GitHub organization](https://github.com/PHPcomRapadura). A pending invitation doesn't count: accept it first.
+
+To ask for access, email [r@rapadura.net](mailto:r@rapadura.net) with your GitHub username.
+
+Rapadura checks membership about once a minute and refuses to rely on a result older than two minutes. If you leave the organization, your connection is revoked once that check sees it. Rejoining doesn't bring the old connection back: connect again.
 
 ## Connect
 
-1. In Claude, add the Rapadura MCP connector using the production HTTPS endpoint ending in `/mcp/pages` supplied by your administrator.
-2. Complete Rapadura OAuth consent in the browser. The connector requests the restricted `pages` scope, not the legacy general MCP or REST access.
-3. Return to Claude and confirm the connection. If sign-in fails, reconnect through OAuth; do not copy a bearer token or password into a prompt or configuration file.
+1. In Claude, open the connector settings and add a custom connector. Menu names change from time to time.
+2. Use this URL: `https://agents.rapadura.net/mcp/pages`
+3. Sign in with GitHub and approve the `pages` permission. **Check that the GitHub account on the screen is the one you want.** If your browser is signed in to another account, Claude connects to that account's pages.
+4. Back in Claude, ask it to show your published pages.
 
-The directory listing and production URL are release gates. If they are not available, ask the Rapadura administrator for the supported connection instructions instead of using a draft or test endpoint.
+Never paste a token or password into a prompt. If sign-in stops working, reconnect.
 
-## Publish and find pages
+## What Claude can do
 
-Claude exposes these tools: `list_pages`, `get_page`, `publishing_options`, `reserve_page`, `publish_page`, `get_publish_status`, and `list_publish_operations`. The connection is limited to pages you own and the supported static-page actions.
+Claude has these tools: `list_pages`, `get_page`, `publishing_options`, `reserve_page`, `publish_page`, `get_publish_status` and `list_publish_operations`. They only see pages you own.
 
-Pages are public at their URL. Publishing sends a complete replacement file set, not a patch. Include every file you want to keep. You must provide the current expected version when updating a live page; zero is for an owned empty reservation. Use a new 1–128 printable-ASCII request key for each distinct write attempt. Reuse that key only with identical arguments to recover the same attempt.
+A new page takes two steps: reserve an address, then publish to it. A reservation uses one of your site slots but isn't public until you publish.
 
-Only literal UTF-8 text files are supported: `.html`, `.css`, `.js`, `.svg`, `.json`, and `.txt`. The set must include root `index.html`. Paths are relative POSIX paths; absolute paths, backslashes, `.`/`..` segments, duplicates, case-fold collisions, NUL, invalid UTF-8, directory entries, and encoding fields are refused. Send literal text in `content`; the service does not decode Base64 or accept binary uploads. Current contract limits are 20 files, 32,768 UTF-8 bytes per file, and 65,536 bytes total. Check `publishing_options` for effective limits and quota before publishing. These are server contract limits, not a verified Claude client transfer maximum.
+Pages are public. Anyone with the address can open them, so don't publish secrets or personal data.
 
-For a lost response, query `get_publish_status` by the original operation ID or request key. Final operation records are retained for seven days. Do not automatically repeat an uncertain write after its operation record expires.
+## Files and limits
 
-## Understand results
+- Text files only, sent as literal UTF-8: `.html`, `.css`, `.js`, `.svg`, `.json` and `.txt`. Binary files and Base64 aren't accepted.
+- The set must include `index.html` at the root.
+- Paths are relative, with no `.` or `..` segments, no backslashes and no duplicates.
+- Up to 20 files, 32,768 bytes per file and 65,536 bytes in total. `publishing_options` shows the limits that apply to you, plus your zones, reserved slugs and free slots. These are Rapadura's limits. Claude may have its own.
 
-- An `empty` page is a reservation and is not published.
-- A `live` page has a published version. The URL can remain public even if you later disconnect Claude.
-- A `deleted` page is not a live page and does not appear in `list_pages`.
-- A successful publish operation is evidence that its version became live. A pending/running/queued operation is not success.
-- A failed update may leave an earlier version live. The operation's failure and the page's current live version describe different facts.
-- A held/needs-attention operation needs human attention and does not prove publication. An unknown/not-found result does not prove that a write never happened. Check the page and operation history; do not claim success or retry blindly.
-- A version conflict means the page changed since the version you supplied. Read the current page and prepare a new complete file set with its current version and a new request key.
+## Update a page
 
-See the [shared page guide](assistant-pages.md) for common publishing states, conflict handling, and recovery details.
+Publishing replaces the whole page: **any file you leave out is removed.** Claude has to send the page's current version as `expected_version`, or zero for an empty reservation. If someone published in between, you get a `version_conflict` and nothing changes. Read the page again and send a new attempt.
+
+Each write has a request key of 1–128 printable ASCII characters. A new attempt needs a new key. The same key with different content is refused.
+
+## Read the result
+
+| What you see | What it means |
+|---|---|
+| `empty` | Reserved, nothing published. |
+| `live` | Published. `get_page` shows the version serving now. |
+| `succeeded` | The operation finished. Read its message: a held version isn't live. |
+| `queued`, `running` | Not finished yet. |
+| `failed` | That attempt published nothing new. An earlier version may still be live. |
+| `held`, `needs_attention` | A person has to look at it. It isn't published. |
+| `not_found`, unknown | Proves nothing about whether the write happened. Check the page and its history before you try again. |
+
+If a response gets lost, ask Claude to check the status by operation ID or request key. Records are kept for seven days. After that, don't repeat an uncertain write automatically.
+
+A refused request says why, for example `invalid_request: a file exceeds the 32768 byte limit.` Fix that and send a new attempt.
+
+The [shared page guide](assistant-pages.md) has more on publishing states and recovery.
 
 ## Disconnect
 
-Disconnect Rapadura from Claude's connector settings. That removes the connection from Claude; do not assume it invalidates a server-side OAuth credential. If you need that credential invalidated, ask a Rapadura administrator to use the currently supported revocation control. Revoking this connection must not revoke a separate client connection unless you request both. Disconnecting does not delete published pages or make their public URLs private. Confirm account and content deletion controls with the administrator before relying on them.
+Remove Rapadura in Claude's connector settings. Your published pages stay online, and any connection you made from another client keeps working.
+
+Don't assume that removing the connector cancels its credential on Rapadura's side. If you need that, email [r@rapadura.net](mailto:r@rapadura.net).
 
 ## Help
 
-Ask your Rapadura administrator for access, membership, or publishing help. Public support contact details are a submission prerequisite and will be added only after the owner supplies an approved contact.
+Email [r@rapadura.net](mailto:r@rapadura.net) for access, membership or publishing problems. Include your GitHub username and the operation ID if you have one. Never send a token.

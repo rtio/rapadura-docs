@@ -2,7 +2,7 @@
 
 Rapadura's restricted Pages integration lets an approved member publish and find their own static pages from a supported assistant. The connector's tools and OAuth scope are limited to Pages. It does not grant access to other members' sites, the general MCP endpoint, REST, CLI, account administration, or hosting controls.
 
-Use the platform-specific [Claude guide](claude.md) or [ChatGPT guide](chatgpt.md). This page covers shared behavior; each provider's release, authentication flow, and supported surfaces must be verified independently.
+Use the platform-specific [Claude guide](claude.md) or [ChatGPT guide](chatgpt.md). This page covers what they share.
 
 ## Before publishing
 
@@ -45,6 +45,8 @@ Check operation status by operation ID or request key, or list your own recent o
 
 Disconnecting a client removes that connection from the client; do not assume it invalidates a server-side OAuth credential. Use the currently supported Rapadura revocation control, with administrator help if needed, to invalidate a credential. Revocation of one client is separate from other client connections. Membership removal revokes Pages access when confirmed by the checker, but published pages remain online. Page deletion and account deletion controls must be verified with the administrator; do not assume disconnect makes published content private or deletes it.
 
-## Limits of this guide
+## Availability and help
 
-These are the planned integration contract and user-facing semantics. They do not assert that a provider has approved the listing, that any client surface has passed live testing, or that any production environment currently enables the integration. Ask the administrator for the current availability and approved privacy/support information.
+Rapadura isn't listed in the Claude or ChatGPT directories yet. Members connect it themselves, as the platform guides describe. Desktop and mobile apps haven't been through Rapadura's release checks.
+
+Email [r@rapadura.net](mailto:r@rapadura.net) for access, membership or publishing problems.

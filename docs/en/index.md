@@ -77,7 +77,7 @@ Want your agent to do it for you? See [Connecting your agent](agents-setup.md).
 - [Getting started](getting-started.md): install, sign in, publish, update, roll back.
 - [Connecting your agent](agents-setup.md): Claude Code, Cursor, Codex and hosted MCP.
 - [Recipes: static sites](recipes-static.md): plain HTML, Astro and other generators, redirects, GitHub Actions.
-- Recipe gallery: a docs build made with `rapadura docs build --recipes recipes` adds a searchable catalog of recipes (`recipes.html`, with the raw index at `recipes/index.json`) to the menu. A recipe is a starting point, not a promise: its maturity and limits are on its card.
+- Recipe gallery: a docs build made with `make docs` adds a searchable catalog of recipes (`recipes.html`, with the raw index at `recipes/index.json`) to the menu. A recipe is a starting point, not a promise: its maturity and limits are on its card.
 - [Laravel apps](laravel.md): artisan on the community site (phpcomrapadura.org) without SSH.
 - [Apps](apps.md): your own PHP, Laravel or Node app in a container of its own, published like a hotsite.
 - [Rules and limits](rules.md): what can go in a site, names, sizes, security.

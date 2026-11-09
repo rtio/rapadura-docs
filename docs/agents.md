@@ -202,7 +202,7 @@ Request and response examples for each call, and the same calls as MCP tools: [A
   deploy themselves. Ask before `down`: it takes the site offline for everyone.
   Details: [en/laravel.md](en/laravel.md).
 - Worked examples with real output: [en/recipes-static.md](en/recipes-static.md).
-- Recipe catalog (docs built with `rapadura docs build --recipes recipes`):
+- Recipe catalog (docs built with `make docs`):
   `/docs/recipes/index.json` is the machine entry point (id, revision,
   maturity, qualification summary, localized guides, limits, source files);
   `/docs/en/recipes.html` and `/docs/pt/receitas.html` are the gallery for

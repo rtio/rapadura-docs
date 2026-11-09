@@ -34,7 +34,8 @@ matches the product. Review examples against the relevant implementation
 and tests, including refusal and uncertain-result paths.
 
 Build the docs from a disposable source copy and output directory:
-`docs build` deletes the source's generated `cli/` directory and its output.
+`make docs` runs the frontend renderer before promoting the selected output
+or recipe history. The CLI regenerates the source's generated `cli/` directory.
 Never hand-edit the generated CLI reference. Inspect rendered English and
 Portuguese pages, language fallbacks and prompt controls. Verify copying
 collapsed multiline text, keyboard use and clipboard failure. Run the

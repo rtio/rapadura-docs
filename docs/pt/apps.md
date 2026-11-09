@@ -225,7 +225,8 @@ Inspecione o estado do ambiente e a operação mais recente do app agenda. Diga 
 
 **Histórico e volta.** Cada mudança (um set, um unset, uma importação, uma
 volta) é uma revisão do ambiente inteiro: o gateway guarda as últimas 50
-de cada app, seladas como as chaves, cada uma com o que mudou (`set
+de cada app, além das revisões antigas necessárias ao ambiente no ar ou à recuperação,
+seladas como as chaves, cada uma com o que mudou (`set
 variable APP_URL`, `unset secret MAIL_PASSWORD`, nunca um valor), quem,
 quando e se foi aplicada. Voltar põe de novo cada chave de uma revisão com
 o tipo e o valor dela, reimplanta um app no ar e é uma revisão também,

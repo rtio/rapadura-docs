@@ -285,7 +285,8 @@ Inspect the environment state and most recent operation for my agenda app. Repor
 
 **History and rollback.** Every change (a set, an unset, an import, a
 batch, a rollback) is a revision of the whole environment: the gateway keeps the
-last 50 per app, sealed like the keys, each with what changed (`set
+last 50 per app, plus older revisions needed by the running environment or recovery,
+sealed like the keys, each with what changed (`set
 variable APP_URL`, `unset secret MAIL_PASSWORD`, never a value), who,
 when, and whether it applied. A rollback puts every key of a revision back
 with its kind and value, redeploys a live app, and is a revision itself,

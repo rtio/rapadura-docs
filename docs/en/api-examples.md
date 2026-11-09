@@ -424,7 +424,7 @@ Source: `internal/mcpserver/tools.go` and `tools_plan.go`. There are 30 tools.
 | `list_sites` | none | `GET /v1/sites` |
 | `show_site` | `host` | `GET /v1/sites/{host}` |
 | `list_zones` | none | `GET /v1/zones` |
-| `create_site` | `slug`, `zone?`, `title?`, `request_key?` | `POST /v1/sites` (kind `static`) |
+| `create_site` | `slug?` (leave it out for a generated name in the hosting zone), `zone?`, `title?`, `request_key?` | `POST /v1/sites` (kind `static`) |
 | `publish_site` | `host`, `files?` (`[{path, content, encoding?}]`), `path?` (local lane only), `message?`, `create?`, `zone?`, `title?`, `runtime?`, `request_key?` | `POST /v1/sites/{host}/versions` (multipart) |
 | `list_versions` | `host` | `GET /v1/sites/{host}/versions` |
 | `rollback_site` | `host`, `version`, `request_key?` | `POST /v1/sites/{host}/rollback` |
@@ -437,7 +437,7 @@ Source: `internal/mcpserver/tools.go` and `tools_plan.go`. There are 30 tools.
 | `list_approvals` | none | `GET /v1/approvals` |
 | `list_apps` | none | `GET /v1/apps` |
 | `artisan` | `app`, `args` (array, no leading `artisan`), `request_key?` | `POST /v1/apps/{app}/artisan` |
-| `create_app` | `slug`, `runtime` (`php8.4` or `node22`), `zone?`, `title?`, `request_key?` | `POST /v1/sites` (kind `app`) |
+| `create_app` | `slug?` (generated like create_site), `runtime` (`php8.4` or `node22`), `zone?`, `title?`, `request_key?` | `POST /v1/sites` (kind `app`) |
 | `list_app_env` | `host`, `history?` | `GET /v1/sites/{host}/env` (`history`: `GET /v1/sites/{host}/env/revisions`) |
 | `set_app_env` | `host`, `key`, `value`, `not_secret?` | `PUT /v1/sites/{host}/env/{key}` |
 | `apply_app_env` | `host`, `set` (`[{key, value, not_secret?}]`), `unset` (array of key names), `dry_run?`, `request_key?` | `PUT /v1/sites/{host}/env` (`set` and `unset` as objects; `not_secret` as a list of names) |

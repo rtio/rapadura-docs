@@ -34,7 +34,7 @@ PHP Sobral 2026 is live at https://php-sobral-2026.rapadura.net (version 1).
   live: https://php-sobral-2026.rapadura.net
   version: 1 (7 files, 0.0 MB)
   version url: https://php-sobral-2026--v1.rapadura.net
-  next: Open https://php-sobral-2026.rapadura.net to confirm the result; the first HTTPS visit may take a few seconds while the certificate is issued.
+  next: Open https://php-sobral-2026.rapadura.net to confirm the result.
   next: Publish again to the same site to update it. Roll back any time with: rapadura rollback php-sobral-2026.rapadura.net 1
   next: Version 1 keeps its own address for as long as it is retained: https://php-sobral-2026--v1.rapadura.net
 ```

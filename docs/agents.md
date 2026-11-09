@@ -159,8 +159,9 @@ Request and response examples for each call, and the same calls as MCP tools: [A
 - Every write returns a receipt built from reading the system back. Report
   `live_url` and the version number to the person; do not claim success from
   the request alone.
-- The first HTTPS visit to a new hostname can take a few seconds while the
-  certificate is issued.
+- A site under a platform zone is served at once: the zone has one wildcard
+  certificate. A custom domain's first HTTPS visit can take a few seconds while
+  its own certificate is issued.
 - Deletion is soft and reversible with `restore_site`, but ask the person
   before calling `delete_site`. Deleted sites still occupy quota while
   retained; only an owner purge frees the slot.

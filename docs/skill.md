@@ -227,7 +227,7 @@ Full contracts: [operations](https://agents.rapadura.net/docs/en/operations.md),
   revision, one redeploy, all keys or none; the keys that look like
   secrets never leave their machine and the command lists each with
   `rapadura app secret set <host> KEY`. No tool imports a file.
-- Every change to an app's environment is a revision (the last 50 kept).
+- Every change to an app's environment is a revision (the last 50, plus older revisions needed by the running environment or recovery).
   `list_app_env` with `history: true` shows the last 20: what changed, who,
   when, whether it applied, never a value. You never roll the environment
   back: a rollback can remove a secret or make it a variable. Give the

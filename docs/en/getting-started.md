@@ -1,17 +1,16 @@
 # Getting started
 
-This page takes you from nothing to a published hotsite in about five
-minutes. If you would rather have your agent do everything, skip to
-[Connecting your agent](agents-setup.md), but install the CLI anyway: it is
-what the agent uses.
+This guide helps you publish a hotsite in about five minutes. To ask your
+agent to publish it, see [Connecting your agent](agents-setup.md). Install the
+CLI first: your agent uses it too.
 
 ## 1. Ask for an invite
 
-Access is by invitation, but you do not have to ask for one by hand: the
-first time you sign in (step 3) the administrator gets a request to approve,
-and `rapadura login` answers `not_invited` until they do. Then sign in
-again. The administrator can also invite you ahead of time with
-`rapadura admin invite <your-username>` (see [Administration](admin.md)).
+Access is by invitation. The first time you sign in (step 3), the
+administrator receives an approval request. Until they approve it,
+`rapadura login` returns `not_invited`. Sign in again after approval.
+The administrator can also invite you in advance with
+`rapadura admin invite <your-username>`. See [Administration](admin.md).
 
 ## 2. Install the CLI
 
@@ -71,11 +70,11 @@ rapadura login
 ```
 
 The CLI shows a code and the address `https://github.com/login/device`. Open
-it, enter the code, authorize the **rapadura** app. The CLI notices by itself
-and stores a token in `~/.config/rapadura/credentials.json` on macOS and
-Linux, or `%AppData%\rapadura\credentials.json` on Windows (readable only by
-your user). Every machine gets its own token; it lasts 90 days and can be
-revoked at any time with `rapadura logout`.
+the address, enter the code, and authorize the **rapadura** app. The CLI then
+stores a token that only your user can read. On macOS and Linux, the token is
+in `~/.config/rapadura/credentials.json`. On Windows, it is in
+`%AppData%\rapadura\credentials.json`. Each machine has its own token. The
+token lasts 90 days; you can revoke it at any time with `rapadura logout`.
 
 Check who you are to the system:
 
@@ -118,9 +117,9 @@ summary when it finishes, and the limits stay on the page afterwards.
 
 ## 4. Publish
 
-Have a directory with the site's public files and an `index.html` at its
-root. Hand-written HTML or the output of any generator (Astro, Hugo, Vite,
-Jekyll, Stattic) both work. Publish **the output directory**, never the
+Put the site's public files in a directory with an `index.html` at its root.
+You can use hand-written HTML or output from a generator such as Astro, Hugo,
+Vite, Jekyll, or Stattic. Publish **the output directory**, never the
 repository root.
 
 ```sh
@@ -133,8 +132,7 @@ rapadura publish ./dist --site meetup-sobral --create --title "Meetup Sobral 202
 - `--create` creates the site if it does not exist yet.
 - `--title` is only a friendly label shown in receipts.
 
-The answer is a **receipt**: the address, the version number, how many files
-went up, and next steps.
+The **receipt** shows the address, version number, file count, and next steps.
 
 ```text
 Packed 12 files (0.4 MB), uploading...
@@ -171,10 +169,10 @@ To take a site offline:
 rapadura sites delete meetup-sobral --yes
 ```
 
-The files are kept for a while; as long as they exist,
-`rapadura sites restore meetup-sobral` brings the site back. Deleted sites
-still count toward your quota while retained; ask the owner to purge a site
-to free the slot.
+Rapadura keeps the files for a while. While the files exist, run
+`rapadura sites restore meetup-sobral` to bring the site back. Deleted sites
+count toward your quota while retained. Ask the owner to purge a site to free
+the slot.
 
 ## 6. On another machine, or in CI
 

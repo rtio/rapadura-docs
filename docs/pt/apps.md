@@ -67,10 +67,10 @@ Agenda is live at https://agenda.rapadura.net (version 1).
   build: 41.3s on the tenants VM, healthy after 1830 ms, switched in 620 ms
 ```
 
-O que viaja: sua árvore sem `.git`, `node_modules`, `vendor`, `.env*`,
-chaves e arquivos de credenciais (esses são recusados de cara: veja
-[Regras e limites](regras.md)). `vendor/` e `node_modules/` voltam do
-build.
+A CLI exclui `.git`, `node_modules` e `vendor` ao empacotar o envio. O
+servidor também recusa `.git` em um arquivo criado por outro meio. O envio
+recusa `.env*`, chaves e arquivos de credenciais. Veja [Regras e limites](regras.md).
+O build recria `vendor/` e `node_modules/`.
 
 ### php8.4 e Laravel
 

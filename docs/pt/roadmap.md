@@ -1,10 +1,10 @@
 # O que vem por aí
 
-Esta página existe para você não procurar o que ainda não está pronto. Hoje o
-rapadura tem **três trilhas: hotsites estáticos, apps e artisan no site da
-comunidade** (veja [Apps](apps.md) e [Apps Laravel](laravel.md)). Tudo que está nas outras páginas funciona
-agora. O que está aqui **ainda não existe**; se o seu agente tentar, vai
-receber `not_found` ou `invalid_request`.
+O rapadura tem três trilhas: hotsites estáticos, apps e artisan no site da
+comunidade. Veja [Apps](apps.md) e [Apps Laravel](laravel.md). Os outros
+guias descrevem o que funciona hoje. Esta página registra mudanças entregues
+e recursos ainda planejados. Se um agente tentar usar um recurso indisponível,
+receberá `not_found` ou `invalid_request`.
 
 ## Removida na 0.10.0: a trilha WordPress
 

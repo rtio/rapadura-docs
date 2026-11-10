@@ -1,7 +1,7 @@
 # Error codes
 
-Every error is `{"error":{"code","message","hint?","docs_url?"}}`. Codes never
-change meaning.
+Every error has the form `{"error":{"code","message","hint?","docs_url?"}}`.
+Codes never change meaning.
 
 | code | HTTP | meaning | what to do |
 |---|---|---|---|

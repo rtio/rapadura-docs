@@ -58,7 +58,7 @@ rapadura publish ./site --site meetup-sobral --create</code></pre>
 <section class="l l-en" lang="en">
 <div class="hero">
 <h1>Ask your agent. The site goes live.</h1>
-<p class="lede">rapadura hosts the hotsites and the community site of PHP Com Rapadura. You ask the AI agent you already use; it publishes, keeps every version and hands you the HTTPS address.</p>
+<p class="lede">rapadura hosts the hotsites and the community site of PHP Com Rapadura. Ask your AI agent to publish a site. Rapadura keeps each version and gives you the HTTPS address.</p>
 <figure class="prompt hero-prompt">
 <figcaption>Paste this into your agent to start</figcaption>
 <pre><code class="prompt-text">Set up rapadura for me by following https://agents.rapadura.net/docs/setup.md. Install the CLI if this environment allows it, help me sign in with GitHub and connect rapadura to this agent. When you are done, tell me who I am on rapadura and which sites I have.</code></pre>
@@ -76,7 +76,7 @@ rapadura publish ./site --site meetup-sobral --create</code></pre>
 </figure>
 
 <h2>Works with any agent</h2>
-<p>If the agent runs commands in a terminal, it uses the rapadura CLI. If it speaks MCP, it connects directly, on your computer or over the web with a GitHub sign-in. That covers the agents in common use and any other that follows the protocol.</p>
+<p>An agent that runs terminal commands can use the rapadura CLI. An MCP client can connect on your computer or over the web with a GitHub sign-in.</p>
 <ul class="agents">
 <li>Claude Code</li><li>claude.ai</li><li>Claude Desktop</li><li>Cursor</li><li>Codex</li><li>VS Code</li><li>Gemini CLI</li><li>Windsurf</li><li>Zed</li><li>any MCP client</li>
 </ul>

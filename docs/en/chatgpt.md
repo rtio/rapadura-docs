@@ -1,6 +1,6 @@
 # Publish pages from ChatGPT
 
-Connect ChatGPT to Rapadura and it can publish and find your static pages. The connection reaches Pages only. It can't touch other members' sites, apps or the general Rapadura tools.
+Connect ChatGPT to Rapadura to publish and find your static pages. The connection is limited to Pages. It cannot access other members' sites, apps, or the general Rapadura tools.
 
 Rapadura isn't listed in ChatGPT's Plugins directory yet, so you add it yourself as a custom MCP server. Desktop and mobile apps haven't been through Rapadura's release checks.
 
@@ -30,7 +30,7 @@ Check the plugin's approval setting. With **Always allow**, ChatGPT publishes wi
 
 ## Publish a page
 
-A new page takes two steps: reserve an address, then publish to it. A reservation uses one of your site slots but isn't public until you publish.
+To create a page, reserve an address and then publish to it. A reservation uses one of your site slots. It is not public until you publish.
 
 Pages are public. Anyone with the address can open them, so don't publish secrets or personal data.
 
@@ -41,7 +41,7 @@ Pages are public. Anyone with the address can open them, so don't publish secret
 
 ## Update a page
 
-Publishing replaces the whole page: **any file you leave out is removed.** ChatGPT has to send the page's current version. If someone published in between, you get a `version_conflict` and nothing changes.
+Publishing replaces the whole page. **Any file you leave out is removed.** ChatGPT must send the page's current version. If someone published in between, you get a `version_conflict` and nothing changes.
 
 A new attempt needs a new request key. The same key with different content is refused.
 

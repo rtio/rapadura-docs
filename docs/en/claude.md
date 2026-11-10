@@ -1,6 +1,6 @@
 # Using Rapadura with Claude
 
-Connect Claude to Rapadura and it can publish and find your static pages. The connection reaches Pages only. It can't touch other members' sites, apps or the general Rapadura tools.
+Connect Claude to Rapadura to publish and find your static pages. The connection is limited to Pages. It cannot access other members' sites, apps, or the general Rapadura tools.
 
 Rapadura isn't listed in Claude's connector directory yet, so you add it yourself as a custom connector. Desktop and mobile apps haven't been through Rapadura's release checks.
 
@@ -25,7 +25,7 @@ Never paste a token or password into a prompt. If sign-in stops working, reconne
 
 Claude has these tools: `list_pages`, `get_page`, `publishing_options`, `reserve_page`, `publish_page`, `get_publish_status` and `list_publish_operations`. They only see pages you own.
 
-A new page takes two steps: reserve an address, then publish to it. A reservation uses one of your site slots but isn't public until you publish.
+To create a page, reserve an address and then publish to it. A reservation uses one of your site slots. It is not public until you publish.
 
 Pages are public. Anyone with the address can open them, so don't publish secrets or personal data.
 
@@ -38,7 +38,7 @@ Pages are public. Anyone with the address can open them, so don't publish secret
 
 ## Update a page
 
-Publishing replaces the whole page: **any file you leave out is removed.** Claude has to send the page's current version as `expected_version`, or zero for an empty reservation. If someone published in between, you get a `version_conflict` and nothing changes. Read the page again and send a new attempt.
+Publishing replaces the whole page. **Any file you leave out is removed.** Claude must send the page's current version as `expected_version`, or zero for an empty reservation. If someone published in between, you get a `version_conflict` and nothing changes. Read the page again and send a new attempt.
 
 Each write has a request key of 1–128 printable ASCII characters. A new attempt needs a new key. The same key with different content is refused.
 

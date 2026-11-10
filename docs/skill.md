@@ -6,9 +6,9 @@ description: Publish and manage static hotsites on rapadura.net / phpcomrapadura
 # rapadura
 
 rapadura hosts static hotsites at `https://<slug>.rapadura.net` or
-`https://<slug>.phpcomrapadura.org`. Every publish is a version; rollback is
-one call. Static hotsites serve HTML, CSS, JS, images, fonts and JSON;
-they never execute server-side code. Apps run PHP, Laravel or Node code
+`https://<slug>.phpcomrapadura.org`. Every publish creates a version. You can
+roll back with one call. Static hotsites serve HTML, CSS, JS, images, fonts and
+JSON. They never execute server-side code. Apps run PHP, Laravel or Node code
 in isolated containers, as described below.
 
 ## Choose the lane

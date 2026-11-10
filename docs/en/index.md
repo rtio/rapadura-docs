@@ -1,11 +1,10 @@
 # rapadura: hotsites for the community
 
-**rapadura** publishes static hotsites to addresses like
-`https://meetup-sobral.rapadura.net` or `https://php-sobral-2026.phpcomrapadura.org`
-and looks after them afterwards: versions, rollback, logs. It also operates
-the community's Laravel site, phpcomrapadura.org. It is built to be used from the terminal
-**or by your AI agent** (Claude Code, Cursor, Codex, Claude Desktop,
-claude.ai).
+**rapadura** publishes static hotsites to addresses such as
+`https://meetup-sobral.rapadura.net` and `https://php-sobral-2026.phpcomrapadura.org`.
+It manages versions, rollbacks, and logs. It also operates the community's
+Laravel site, phpcomrapadura.org. Use it from the terminal or with your AI
+agent, such as Claude Code, Cursor, Codex, Claude Desktop, or claude.ai.
 
 Prefer to watch first? This three-minute film shows what you can ask your
 agent to do on rapadura.
@@ -29,8 +28,8 @@ agent to do on rapadura.
 - [Preview a change's exact plan](plans.md) or use [API examples](api-examples.md).
 
 The task guides include **Copy prompt** examples for your agent. You can
-copy one without expanding its text. Human-only tasks give the agent a
-supporting role: inspect and explain, then let you decide or enter secrets.
+copy a prompt without expanding it. For human-only tasks, the agent can
+inspect and explain. You make the decision or enter the secrets.
 
 ## Three steps
 

@@ -1,8 +1,8 @@
 # Connecting an agent
 
-rapadura exposes the same operations three ways. Pick the one that matches
-where the agent runs. To set up from scratch (install, sign-in, MCP
-registration for each client), follow [setup.md](setup.md).
+Rapadura exposes the same operations in three ways. Choose the one that
+matches where the agent runs. For installation, sign-in, and MCP registration,
+follow [setup.md](setup.md).
 
 ## 1. CLI (any agent that can run commands)
 
@@ -108,8 +108,8 @@ rapadura agent revoke 12        # new actions stop within a minute
 rapadura agent grant            # what the token in use may do
 ```
 
-The secret is shown once; give it to the agent as `RAPADURA_TOKEN`. A
-grant never changes: a wider one is a new token that you mint with your own
+The secret is shown once. Give it to the agent as `RAPADURA_TOKEN`. A grant
+never changes. To give an agent a wider grant, mint a new token with your own
 login. `rapadura mcp` mints one for itself the first time it starts (named
 `mcp:<hostname>`, all your apps, the default actions, 30 days), keeps it in the
 credentials file beside your login and replaces it a day before it ends;

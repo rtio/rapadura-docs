@@ -2,9 +2,9 @@
 
 ## What can go in a hotsite
 
-Static files: HTML, CSS, JavaScript, images, fonts, PDF, JSON. The site is
-served as-is, with a one-week cache for media and code files. A `404.html`
-at the root becomes the error page.
+You can publish static files such as HTML, CSS, JavaScript, images, fonts,
+PDF, and JSON. The server serves the files as-is. Media and code files are
+cached for one week. A `404.html` file at the root becomes the error page.
 
 **Redirects.** A `_redirects` file at the root, one rule per line,
 `source target [301|302]`. Exact paths only, no wildcards:
@@ -14,8 +14,8 @@ at the root becomes the error page.
 /        https://www.sympla.com.br/event     302
 ```
 
-The file itself is never served. Invalid lines refuse the publish with the
-list of what is wrong.
+The server never serves the file itself. If a line is invalid, the publish
+fails and lists the errors.
 
 **Nothing runs on the server.** `.php`, `.cgi`, `.py`, `.sh` and similar
 files are refused at upload time, and even if one slipped through the server
@@ -29,8 +29,8 @@ server yet).
 the list of what was found. The fix is to publish only the build output
 directory, never the repository root.
 
-Noise directories (`.git`, `node_modules`, `.cache`, `vendor`) are skipped
-silently.
+Rapadura skips `.git`, `node_modules`, `.cache`, and `vendor` directories
+without a notice.
 
 ## Names
 
@@ -68,9 +68,8 @@ hyphens and dots.
 | storage per person | 5 GB: every version kept on disk, across all your sites, deleted ones included |
 | free disk the server keeps | 10 GB: a publish that would eat into it is refused, nothing changes |
 
-`rapadura zones` shows the values in force; `rapadura whoami --full` and the
-`/me` page show how much of your storage is in use. Need more? Ask the
-administrator.
+`rapadura zones` shows the current values. `rapadura whoami --full` and the
+`/me` page show your storage use. Ask the administrator if you need more.
 
 ### Earning extra project slots
 
@@ -111,7 +110,7 @@ time server-wide; the rest wait their turn rather than fail.
 - Tokens expire after 90 days and can be revoked at any time
   (`rapadura logout` revokes the current machine's).
 - You see and change only your own sites. The administrator sees all.
-- Every action lands in the audit log: who, what, which site, when.
+- The audit log records who performed each action, what they did, the site, and the time.
 - **Never** paste your token into chat, a commit, an issue or a log. If it
   leaked, revoke it.
 

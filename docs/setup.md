@@ -8,9 +8,9 @@ entry, approvals, code review and credential administration stay with people.
 Reply to the person in their language. When setup is done, use
 <https://agents.rapadura.net/skill.md> for how to work with rapadura.
 
-Access is by invitation. If the person has none yet, their first sign-in
-files a request with the administrator and answers `not_invited`; once it
-is approved, they sign in again.
+Access is by invitation. If the person has no invitation, their first sign-in
+sends a request to the administrator and returns `not_invited`. Ask the person
+to sign in again after approval.
 
 ## Choose the path
 
@@ -51,9 +51,9 @@ Check first: `rapadura whoami`. If it names the person, skip this section.
 
 Otherwise run `rapadura login`. It prints a code and
 `https://github.com/login/device`, then waits. Show the person the code and
-the address, ask them to open it, enter the code and authorize the
-**rapadura** app. The command finishes on its own and stores a token for
-this machine. Do not open the browser for them unless they ask.
+the address. Ask them to open the address, enter the code, and authorize the
+**rapadura** app. The command finishes and stores a token for this machine.
+Do not open the browser for them unless they ask.
 
 - `not_invited`: the request to join is with the administrator (see above);
   the message says whether it still waits or was declined. Sign in again

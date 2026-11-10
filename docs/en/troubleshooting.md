@@ -1,8 +1,7 @@
 # Troubleshooting
 
-Every error carries a **stable code**, a message and, almost always, a hint.
-The full list is in [error codes](../errors.md). These are the ones that
-come up most.
+Every error carries a **stable code** and a message. Most also include a hint.
+This page covers common errors. See [error codes](../errors.md) for the full list.
 
 ## `not logged in` / `unauthorized`
 
@@ -11,10 +10,9 @@ Run `rapadura login`.
 
 ## `not_invited`
 
-Your GitHub user has not been invited yet. The sign-in left a request with
-the administrator, and the message says whether it is still waiting or was
-declined. Sign in again once it is approved; if it was declined, talk to
-the administrator.
+Your GitHub user has not been invited yet. Sign-in sent a request to the
+administrator. The message says whether it is waiting or was declined. Sign in
+again after approval. If the request was declined, talk to the administrator.
 
 On a gateway that admits the members of a GitHub organization, two more
 messages can appear. *"Accept your GitHub organization invitation, then try
@@ -82,9 +80,9 @@ used up, and freeing a slot does not fix it (see below).
 
 ## `disk_space_low`
 
-The server's disk is at the free space it keeps for everyone; your publish
-was refused before anything changed. Try again later. The administrator
-sees it in the gateway log; tell them if it persists.
+The server has reached its reserved free disk space. Your publish was refused
+before anything changed. Try again later. The administrator can see this in the
+gateway log. Tell them if it persists.
 
 ## `publish_in_progress`
 
@@ -146,8 +144,8 @@ same). `rapadura artisan apps` lists yours; access is granted by the owner.
 
 ## The site does not open over HTTPS right after publishing
 
-The first visit to a new address issues the certificate and can take 5 to 15
-seconds. Reload. If it still fails after a minute, check
+The first visit to a new address issues the certificate. This can take 5 to 15
+seconds. Reload the page. If it still fails after a minute, check
 `rapadura sites show <name>` and tell the administrator.
 
 ## "command not found: rapadura"

@@ -6,10 +6,10 @@ first one is **`suite`**, the PHP Com Rapadura community site at
 `legacy.phpcomrapadura.org`, and `novo.phpcomrapadura.org` redirects to the
 apex).
 
-`rapadura artisan` gives you and your agent the app's `artisan`: no SSH, no
-server password, a policy that lets
-you inspect and operate the app without changing its code, its database or
-its secrets, and every command in the audit log.
+`rapadura artisan` lets you and your agent run the app's `artisan` without
+SSH or a server password. Its policy permits inspection and operation
+without changes to the app's code, database, or secrets. The audit log
+records every command.
 
 It does not deploy. Code changes go through the app's repository
 ([PHPcomRapadura/suite](https://github.com/PHPcomRapadura/suite)): a merge
@@ -91,8 +91,8 @@ and `artisan` (`{"app": "suite", "args": ["route:list", "--json"]}`).
 | maintenance mode | `down` (with `--retry=`, `--refresh=`, `--secret=`, `--with-secret` and `--redirect=/a-path-on-the-site`), `up` |
 | housekeeping | `auth:clear-resets`, `sanctum:prune-expired` |
 
-Command names must be written in full: artisan accepts abbreviations
-(`tink` runs `tinker`), rapadura does not.
+Write command names in full. Artisan accepts abbreviations (`tink` runs
+`tinker`), but rapadura refuses them.
 
 Always refused, with the reason in the error:
 
@@ -150,10 +150,10 @@ FEATURE_X='on'
 # <<< rapadura env <<<
 ```
 
-The rest of the file, the administrator's part, keeps its bytes. Then
-`config:cache` runs, and the site must answer 200 on `/up` and on `/` (in
-maintenance mode, `/up` only). Each change is one revision of the
-environment, with who made it and whether it applied.
+The rest of the file, the administrator's part, stays unchanged. The gateway
+then runs `config:cache`. The site must return 200 on `/up` and `/`. In
+maintenance mode, only `/up` is checked. Each change creates an environment
+revision that records who made it and whether it applied.
 
 **When it fails.** If the block is not written, `config:cache` fails or
 the site does not answer 200 after the change, the gateway puts the old
@@ -182,12 +182,12 @@ the key is vouched for with `not_secret`; the kind you choose decides what
 is confidential, never the guess. A change that waits for the owner
 carries one secret, or variables only: send a secret alone.
 
-**Three pointers.** `state` in every answer and in `rapadura app env list`
-says the desired revision (the newest), the applied one (block written,
-`config:cache` ran) and the healthy one (`/up` and `/` answered). The
-site's health is those checks: a change is `healthy` only when they pass.
-The block's `config:cache` is how the running workers pick it up; the
-scheduler runs the same artisan.
+**Three pointers.** `state` appears in every response and in `rapadura app env list`.
+It shows the desired revision (the newest), the applied revision (the block
+was written and `config:cache` ran), and the healthy revision (`/up` and `/`
+answered). A change is `healthy` only when those checks pass. The running
+workers pick up the block through `config:cache`; the scheduler runs the same
+artisan.
 
 **Degraded.** When a change failed and the revert did not complete (the old
 `.env` did not come back, `config:cache` or the check after the revert
@@ -264,14 +264,13 @@ them; everyone else, the owner's agent included, gets `app_env_protected`
 
 ## What a rollback does not undo
 
-The community site's code goes live through the deploy, which dumps the
-database and runs `migrate` before it switches. Putting an older release
-back puts the older code back; it does not reverse a migration the newer
-release ran (the dump taken before it is the way back, by restoring it),
-and nothing the site sent or changed outside itself: mail, payments, calls
-to other services. The same holds for the apps of the apps lane (see
-[Apps](apps.md#what-a-rollback-does-not-undo)), whose containers run
-`migrate` at every start and do not start when it fails.
+The community site deploy dumps the database and runs `migrate` before the
+switch. Restoring an older release restores its code, but does not reverse
+a migration from the newer release. Restore the earlier database dump to
+reverse it. The rollback also does not undo external actions such as mail,
+payments, or calls to other services. The same applies to apps in the apps
+lane. Their containers run `migrate` at every start and do not start if it
+fails. See [Apps](apps.md#what-a-rollback-does-not-undo).
 
 ## Prompts to try
 

@@ -1,9 +1,9 @@
 # Connecting your agent
 
 Your agent can publish and operate the apps you allow it to use. It has its
-own identity and grant: which apps it may access and which actions it may
-take. Secret entry, approvals, code reviews and account administration stay
-with a person. Actions record both the agent and the person it works for.
+own identity and grant. The grant lists the apps it may access and the actions
+it may take. A person must enter secrets, approve requests, review code, and
+administer accounts. Each action records the agent and the person it works for.
 
 ## Ownership and permissions
 
@@ -79,16 +79,16 @@ itself:
 Set up rapadura for me by following https://agents.rapadura.net/docs/setup.md. Install the CLI if this environment allows it, help me sign in with GitHub and connect rapadura to this agent. When you are done, tell me who I am on rapadura and which sites I have.
 ```
 
-It follows the steps below; you can also do them yourself. Ways 1 and 2
-need the CLI installed and `rapadura login` done once
-([Getting started](getting-started.md)); the third needs nothing installed.
+The prompt follows the steps below. You can also do them yourself. Options 1
+and 2 need the CLI and a completed `rapadura login`
+([Getting started](getting-started.md)). Option 3 needs no installation.
 
 ## 1. Let the agent use the CLI
 
-An installed CLI can be used by a terminal-based agent. Give that agent a
-dedicated agent token, or use local MCP below, which creates one for itself.
-Your saved human login is a human credential: running a command through an
-agent does not reduce its permissions. Do not hand it your login token.
+A terminal-based agent can use the installed CLI. Give it a dedicated agent
+token, or use local MCP below to create one. Your saved login is a human
+credential. Running a command through an agent does not reduce that credential's
+permissions. Do not give your login token to the agent.
 See [agent credentials](../agents.md#an-agent-has-an-identity-of-its-own).
 
 ```prompt
@@ -103,9 +103,9 @@ as `.claude/skills/rapadura/SKILL.md` in the project.
 
 ## 2. Local MCP tools (recommended)
 
-The CLI is itself an MCP server. Register it once and the agent gets the
-`publish_site`, `list_sites`, `rollback_site` tools and friends, with direct
-upload of folders from your disk.
+The CLI is also an MCP server. Register it once to give the agent tools such
+as `publish_site`, `list_sites`, and `rollback_site`. The agent can upload
+folders directly from your disk.
 
 **Claude Code**
 
@@ -235,10 +235,10 @@ token header keeps working.
 | `site_logs` | last lines of the access log |
 | `list_apps`, `artisan` | the Laravel apps you may operate (the community site is `suite`) and an `artisan` command on one, within the policy |
 
-Every write returns a **receipt** read back from the server: address,
-version, what changed, warnings and the operation. Accepted or running is
-not finished, and a held publish is not live. Ask for the operation ID,
-state and next step; the agent follows it with `get_operation`. See
+Every write returns a **receipt** read back from the server. It includes the
+address, version, changes, warnings, and operation. An accepted or running
+operation is not finished. A held publish is not live. Ask for the operation
+ID, state, and next step. The agent follows it with `get_operation`. See
 [Operations](operations.md).
 
 ## Prompts to try

@@ -1,19 +1,20 @@
 # GitHub source connections (server contract)
 
 The server connection feature is disabled by default. It provides private
-repository selectors and a current-person authorization boundary. It does **not**
-import archives, publish repositories, execute builds, add a frontend, or enable
-automatic deployment. Those consumers must pass their own acceptance and review
-gates before operators enable them.
+repository selectors and checks the current person's authorization. It does
+**not** import archives, publish repositories, run builds, add a frontend, or
+enable automatic deployment. Those consumers must pass their own acceptance and
+review gates before operators enable them.
 
 ## Separate App and keys
 
-Use a separate GitHub App, not the OAuth application used for Rapadura sign-in.
-Configure selected repositories only, repository Contents **read**, and Metadata
-**read**. Enable expiring user access tokens. An all-repositories installation,
-suspended installation, pending organization approval, or missing current user
-access cannot authorize a source connection. The user's immutable GitHub account
-ID must match their admitted Rapadura account; matching a login is insufficient.
+Use a GitHub App separate from the OAuth application used for Rapadura sign-in.
+Configure access to selected repositories only. Grant repository Contents **read**
+and Metadata **read**. Enable expiring user access tokens. An installation cannot
+authorize a source connection if it covers all repositories, is suspended, or
+awaits organization approval. The current user must also have access. The user's
+immutable GitHub account ID must match their admitted Rapadura account. A matching
+login alone is insufficient.
 
 The settings in `deploy/gateway.env.example` remain off/empty:
 
@@ -79,12 +80,12 @@ and advances a durable installation epoch; other installations retain their
 shared renewable authorization. The whole-installation removal policy is
 deliberately conservative.
 
-A crash during remote disconnect leaves `disconnecting`, which refuses reconnect:
-the server cannot prove an outstanding remote revoke has ended. There is no
-automatic timeout unlock or public reconciliation API in this packet. Operators
-must reconcile the provider-side revocation and stopped gateway process before
-a reviewed recovery action; do not clear the row or advance it merely to unblock
-the UI. All local source use already fails closed in this state.
+A crash during remote disconnect leaves `disconnecting`. In this state, reconnect
+is refused because the server cannot prove that a remote revoke has ended. There
+is no automatic timeout unlock or public reconciliation API in this packet.
+Operators must reconcile the provider-side revocation and stopped gateway process
+before a reviewed recovery action. Do not clear or advance the row merely to
+unblock the UI. All local source use fails closed in this state.
 
 ## Private wire API
 

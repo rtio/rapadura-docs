@@ -1,6 +1,6 @@
 # Static pages from an AI assistant
 
-Rapadura's restricted Pages integration lets an approved member publish and find their own static pages from a supported assistant. The connector's tools and OAuth scope are limited to Pages. It does not grant access to other members' sites, the general MCP endpoint, REST, CLI, account administration, or hosting controls.
+An approved member can use Rapadura's Pages integration to publish and find their own static pages from a supported assistant. The connector's tools and OAuth scope are limited to Pages. It does not grant access to other members' sites, the general MCP endpoint, REST, CLI, account administration, or hosting controls.
 
 Use the platform-specific [Claude guide](claude.md) or [ChatGPT guide](chatgpt.md). This page covers what they share.
 
@@ -10,7 +10,7 @@ Pages are public at their URLs. Do not publish secrets, personal data, or conten
 
 The membership checker polls every 60 seconds and accepts only a complete successful result. Evidence expires after 120 seconds; stale evidence causes access to be refused. The 120-second bound is Rapadura's use of membership evidence, not a guarantee about upstream GitHub propagation. When removal is observed, Rapadura revokes the person's Pages access while leaving published pages online. Rejoining permits a new authorization; it does not revive revoked tokens.
 
-Each provider connection is independent. Disconnecting or revoking one client stops that connection but does not automatically revoke another client's separate connection. Cross-client page visibility is shared for the same account: an eligible page published in one client can be listed in the other, subject to its own authorization and membership checks.
+Each provider connection is independent. Disconnecting or revoking one client stops that connection. It does not automatically revoke another client's connection. For the same account, an eligible page published in one client can appear in the other. Each client must pass its own authorization and membership checks.
 
 Check `publishing_options` for the available zones, reserved slugs, effective limits, and your capacity. Reserve a hostname with `reserve_page` before publishing; reservation consumes a slot but is not a live page. Use the full canonical lowercase hostname for `get_page` and `publish_page`, not a bare slug. `list_pages` defaults to 20 results and accepts up to 50; continue with its `next_cursor` as `after`. Operation history also defaults to 20 and caps at 50; continue with `next_cursor` as `before`.
 
@@ -35,7 +35,7 @@ Use a request key of 1–128 printable ASCII characters. Use different keys for 
 - `held` or `needs_attention`: requires human attention; it is not publication success.
 - `unknown`: the outcome could not be confirmed. `not_found`: no operation is available to this connection for that selector, including an expired record. Neither proves that an uncertain request never reached the service.
 
-The inspected page and an operation answer different questions: a page may still report an older live version while the latest update failed or remains pending. A held, unknown, or failed receipt must never be described as a newly live version.
+A page may still report an older live version when the latest update failed or remains pending. Do not describe a held, unknown, or failed receipt as a newly live version.
 
 ## Recovery and conflicts
 

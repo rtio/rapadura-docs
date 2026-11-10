@@ -1,17 +1,17 @@
 # Recipes: static sites
 
-Ready-to-copy examples, from a brand-new site to automatic deploys. Each
-recipe has the command, what it prints, and a prompt to ask your agent for
-the same thing. The output below is real, taken from rapadura in production.
+These examples cover a new site and automatic deploys. Each recipe includes
+a command, its output, and a prompt for your agent. The output below came from
+rapadura in production.
 
-Before you start: the CLI is installed and `rapadura login` is done
-([Getting started](getting-started.md)). The examples use a site called
-`php-sobral-2026`; use your own name.
+Before you start, install the CLI and run `rapadura login`. See
+[Getting started](getting-started.md). The examples use the site name
+`php-sobral-2026`. Use your own name.
 
 ## A new site in plain HTML
 
-A folder with `index.html` at its root is already a site. Nothing to
-install, nothing to configure.
+A folder with `index.html` at its root is a site. You need not install or
+configure anything else.
 
 ```
 site/
@@ -102,8 +102,8 @@ The site is served at the root of its hostname. If the generator asks for
 the final address (`site` in Astro, `baseURL` in Hugo, `url` in Jekyll), use
 `https://php-sobral-2026.rapadura.net/` and leave `base` empty.
 
-**The usual stumble.** Publishing the repository root drags along `.env`,
-keys or `.php` files, and rapadura refuses all of it at once, with the list:
+Publishing the repository root can include `.env`, keys, or `.php` files.
+Rapadura refuses the publish and lists the files:
 
 ```text
 error (archive_forbidden_file): 2 file(s) cannot be published:
@@ -135,11 +135,11 @@ v1       archived  7      0.0MB  rtio  2026-10-13 11:54  https://php-sobral-2026
 ```
 
 Every version keeps its own address (`php-sobral-2026--v1.rapadura.net`)
-while it is retained: compare two versions side by side, or show someone a
-version that is no longer live (after a rollback, say).
+while it is retained. You can compare versions or show a version that is no
+longer live.
 
-Something broke? Go back to the previous version. Nothing is rebuilt: the
-switch is instant and atomic.
+If a publish breaks the site, roll back to the previous version. The switch
+is instant and atomic; it does not rebuild the site.
 
 ```sh
 rapadura rollback php-sobral-2026 1
@@ -195,8 +195,8 @@ rapadura sites delete php-sobral-2026 --yes
 php-sobral-2026.rapadura.net is offline. Files are kept for a while; bring it back with: rapadura sites restore php-sobral-2026.rapadura.net
 ```
 
-Visitors get `410 Gone` and the name stays reserved for you. Changed your
-mind?
+Visitors get `410 Gone`, and the name stays reserved for you. To restore the
+site:
 
 ```sh
 rapadura sites restore php-sobral-2026

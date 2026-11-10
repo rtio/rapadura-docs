@@ -2,10 +2,10 @@
 
 Last updated: 2026-11-04
 
-Two recipes need more than static pages: the **contact form** (a visitor's message reaches the site owner's
-inbox) and **trivia** (a hosted room that players join from their phones). Both are **Experimental**. They are
-off by default, nothing here is a Supported claim, and every limit below is a proposal until an operator has
-measured it on the machine that runs it.
+Two recipes need more than static pages. The **contact form** sends a visitor's message to the site owner's
+inbox. **Trivia** provides a hosted room that players join from their phones. Both are **Experimental** and
+off by default. This page does not claim they are Supported. Each limit below is a proposal until an operator
+measures it on the machine that runs the service.
 
 This page is for the person who runs the gateway and the person who owns the site. Agents get the same
 information from the two readiness routes, `GET /v1/recipe-readiness` and `GET /v1/recipe-sites/{host}/readiness`
@@ -13,8 +13,8 @@ information from the two readiness routes, `GET /v1/recipe-readiness` and `GET /
 
 ## Turn them on (operators)
 
-Both switches live in `/etc/rapadura/gateway.env` and are read at start. A word other than `on`/`off` (or
-`1`/`0`) stops the gateway with a message naming the setting.
+Both switches are in `/etc/rapadura/gateway.env`. The gateway reads them at start. If a value is not
+`on`/`off` or `1`/`0`, the gateway stops and names the setting.
 
 | Setting | Meaning |
 |---|---|
@@ -29,12 +29,11 @@ No recipe setting is a command-line secret: the SMTP password is read from the e
 notifications, is never printed, logged or put in an error, and the only new flags are the two switches and the
 TLS mode.
 
-With a switch **off** the services pause only what is new: no new form, room, join, submission, verification
-mail or delivery. Everything already accepted stays readable by its owner, deletable, and subject to its
-retention (30 days for messages, 7 days after a room ends). The database tables exist whatever the switches
-say, and the start-up recovery and cleanup run every time the gateway starts, so a restored copy is purged
-before anything is served. A gateway that holds sealed form data and has no sealing key refuses to start, even
-with the switch off.
+When the forms switch is **off**, the service stops new forms, submissions, verification mail, and
+deliveries. When the trivia switch is **off**, it stops new rooms and joins. The owner can still read or delete accepted data. Retention still applies: 30 days for messages
+and seven days after a room ends. The database tables exist regardless of the switches. Recovery and cleanup
+run whenever the gateway starts, so a restored copy is purged before the gateway serves requests. A gateway
+that holds sealed form data refuses to start without the sealing key, even when the switch is off.
 
 ## What a site owner does
 
@@ -68,10 +67,10 @@ browser owns their own site and needs none. The platform owner role opens none o
 owner's alone. To let an agent do it, the person mints a token with the action and the host:
 `rapadura agent create --apps bio.example.org --actions recipe.form.manage`.
 
-A change an agent asks for can also wait for a decision: it files the request with `POST /v1/approvals`
-(`action: "recipe.form.configure"`, and so on) and the owner approves it. When it runs it runs as the agent
-that asked, and everything is checked again at that moment: the token, the person, the grant, the site and its
-current owner. A request whose world changed does nothing.
+An agent can also request a change through `POST /v1/approvals` (for example, with
+`action: "recipe.form.configure"`). The change can wait for the owner's approval. When it runs, it runs as the agent that
+requested it. At that time, the gateway checks the token, person, grant, site, and current owner again. If
+those conditions no longer permit the request, it does nothing.
 
 ## Operations
 
@@ -82,8 +81,8 @@ Every change is an operation: `recipe.form.configure`, `recipe.form.delete`, `re
 never imply it. A host's commands in a running room carry their own identity (session, request id, version) and
 are not operations.
 
-A request that waits too long answers `503` and **may have completed**: ask again with the same key before
-doing anything else.
+A request that waits too long returns `503` and **may have completed**. Retry with the same key before
+you do anything else.
 
 ## Commands
 
@@ -142,8 +141,14 @@ recipe's Experimental maturity are not changed. Without the flag nothing runs.
 
 ## Limits, in one place
 
-128 concurrent recipe requests and a 10-second deadline per request, per gateway process; two mail sends at a
-time, 15 seconds each; ten accepted messages per client per ten minutes and 200 per site per day; 50 players
-per room, five active rooms. They are proposals. A private export allows 10 seconds between successful body writes and up to 60 seconds for each blocked socket write or flush.
-Empty writes or flushes do not renew the idle window. It holds one request slot until it finishes. A progressing export can take longer than 10 seconds. A stalled
-connection fails visibly (a broken download, never a shorter document that parses).
+The following limits are proposals:
+
+- Each gateway process permits 128 concurrent recipe requests, with a 10-second deadline per request.
+- Two mail sends can run at a time, with 15 seconds for each send.
+- A client can send ten accepted messages per ten minutes; a site can receive 200 per day.
+- A room permits 50 players, and the gateway permits five active rooms.
+
+A private export allows 10 seconds between successful body writes and up to 60 seconds for each blocked socket
+write or flush. Empty writes or flushes do not renew the idle window. The export holds one request slot until
+it finishes. An export that makes progress can take longer than 10 seconds. A stalled connection fails visibly
+as a broken download; it does not produce a shorter document that parses.

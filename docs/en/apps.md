@@ -1,15 +1,14 @@
 # Apps
 
-Besides hotsites, rapadura runs **apps**: code of your own (a Laravel or
-plain PHP app, a Node app) in a container of its own on the tenants VM,
-reached at `https://<slug>.rapadura.net` like a hotsite, published with
-the same `rapadura publish` and rolled back with the same `rapadura
-rollback`. The platform builds it on the server, runs it under caps, and
-keeps every version's source for rollback.
+Rapadura also runs your **apps**, such as Laravel, PHP, and Node apps.
+Each app runs in its own container on the tenants VM. Like a hotsite, it
+uses `https://<slug>.rapadura.net`. Publish it with `rapadura publish` and
+roll it back with `rapadura rollback`. The platform builds the app on the
+server, runs it under caps, and keeps each version's source for rollback.
 
-An app is for staff; the owner turns the lane on. While it is off every
-command on this page answers `apps_unavailable`. At agents.rapadura.net it
-has been on since 2026-10-21.
+Apps are for staff. The owner turns the apps lane on. While it is off, every
+command on this page returns `apps_unavailable`. At agents.rapadura.net, the
+lane has been on since 2026-10-21.
 
 ## What you get
 
@@ -58,9 +57,9 @@ rapadura app create agenda --runtime php8.4
 rapadura publish ./agenda --site agenda
 ```
 
-Or in one go: `rapadura publish ./agenda --site agenda --create --runtime
-php8.4`. The receipt says how long the build took, when the container got
-healthy and how long the switch was:
+You can also run `rapadura publish ./agenda --site agenda --create --runtime
+php8.4`. The receipt shows the build time, the time until the container was
+healthy, and the switch time:
 
 ```text
 Agenda is live at https://agenda.rapadura.net (version 1).
@@ -69,10 +68,10 @@ Agenda is live at https://agenda.rapadura.net (version 1).
   build: 41.3s on the tenants VM, healthy after 1830 ms, switched in 620 ms
 ```
 
-What travels: your tree without `.git`, `node_modules`, `vendor`,
-`.env*`, keys and credential files (those are refused outright: see
-[Rules and limits](rules.md)). `vendor/` and `node_modules/` come back
-from the build.
+The CLI excludes `.git`, `node_modules`, and `vendor` when it packs the upload.
+The server also refuses `.git` in an archive made elsewhere. The upload refuses
+`.env*`, keys, and credential files. See [Rules and limits](rules.md). The build
+recreates `vendor/` and `node_modules/`.
 
 ### php8.4 and Laravel
 
@@ -131,17 +130,15 @@ VITE_PUSHER_APP_KEY  variable  4f2a1c                       maria  2026-10-23 14
 Applied: version 4 was redeployed with this environment.
 ```
 
-**The secret page.** `https://agents.rapadura.net/apps/<host>/secrets`
-does in the browser what `app secret` does in a terminal: sign in with
-GitHub, give the name and the value, and the page answers with the
-fingerprint. An agent cannot use it (it has a token, not your browser
-session), which is the point: when your agent needs a secret, it calls
-`request_app_secret` and gives you that link, with the name filled in,
-and the CLI command. Paste the value there, not into the conversation.
-Your `/me` page links every app to its secret page. Each change there
-redeploys the app, so one sign-in makes at most 10 a minute; past that
-the page answers 429 "Too many changes" and says how many seconds to
-wait, and nothing changes.
+**The secret page.** Use `https://agents.rapadura.net/apps/<host>/secrets`
+to manage secrets in your browser. Sign in with GitHub and enter the name
+and value. The page returns the fingerprint. An agent cannot use the page
+with its token. When it needs a secret, it calls `request_app_secret` and
+gives you the link with the name filled in, plus the CLI command. Paste the
+value on the page, not into the conversation. Your `/me` page links each app
+to its secret page. Each change redeploys the app. One sign-in can make at
+most 10 changes per minute. After that, the page returns 429 "Too many
+changes", tells you how long to wait, and changes nothing.
 
 **Applied at once.** Every change is sealed in the gateway's store (both
 kinds; only the gateway has the key) and handed to the server with the
@@ -240,14 +237,17 @@ rapadura app env apply-batch agenda --file .env.production --secret MAIL_PASSWOR
 Prepare a batch to set APP_URL to https://agenda.example.com and remove OLD_FLAG on my agenda app. Check the grant and show the plan without applying it. Explain any approval needed. Do not request or change secrets.
 ```
 
-**Three pointers.** The environment has three pointers, shown as `state` in
-every answer and by `rapadura app env list`: `desired`, the newest
-revision; `applied`, the revision the tenants VM confirmed; `healthy`, the
-last revision whose health check passed. They agree (`in_sync`) when the
-last change worked. When a change is stored but did not apply, `desired`
-is ahead (`pending`): the stored environment is not what the app runs, and
-`rapadura app env apply` tries again. A database from before the pointers
-answers all three as the newest revision that applied. The history
+**Three pointers.** The environment has three pointers. Every response and
+`rapadura app env list` show them under `state`:
+
+- `desired`: the newest revision.
+- `applied`: the revision the tenants VM confirmed.
+- `healthy`: the last revision that passed its health check.
+
+They agree (`in_sync`) when the last change worked. When a stored change did
+not apply, `desired` is ahead (`pending`). The app does not run the stored
+environment; `rapadura app env apply` tries again. A database from before the
+pointers returns the newest applied revision for all three. The history
 (`env history`) keeps its text per revision.
 
 **Verified, not only written.** The apply of a live app succeeds only when
@@ -324,12 +324,11 @@ page show it to you; an agent's tools do not (they say who set the secret
 and when), since twelve digits of an unsalted hash let someone test
 guesses of a weak password.
 
-**What this does not cover.** Your app's own code reads its environment:
-that is what the environment is for. An agent that can publish code to
-the app can therefore reach its secrets through that code. Secrets keep
-values out of the tools, the API, listings, logs and builds; they do not
-make the code you deploy trustworthy. That is why your agents' code waits
-for you on an app with secrets: see the next section.
+**What this does not cover.** Your app's code reads its environment. An agent
+that can publish code to the app can therefore reach its secrets through that
+code. Secret values stay out of the tools, API, listings, logs, and builds.
+Those protections cannot make deployed code trustworthy. An agent's code
+waits for you on an app with secrets; see the next section.
 
 **The rules.**
 
@@ -356,10 +355,9 @@ for you on an app with secrets: see the next section.
 
 ## Your agents and your secrets
 
-Whether a request is "from your agent" depends on the token it carries
-(`rapadura agent list` shows your agents' tokens), not on what the client
-calls itself, so a script with your own login token is you and an agent
-with its own token is held under the rules below.
+The token determines whether a request is from your agent. Run `rapadura
+agent list` to see your agents' tokens. A script with your own login token
+acts as you. An agent with its own token follows the rules below.
 
 An agent can be steered by what it reads: a web page, an issue, a file
 in a repository. On an app with a secret, new code from an agent could
@@ -386,10 +384,10 @@ an agent that sets `MAIL_HOST` to its own server makes your app send your
 `DB_HOST`, `REDIS_HOST` or a `*_URL`). No list of names can catch the
 second case, so every change from an agent waits.
 
-The agent gets a receipt, not an error: the request number, the command
-for you and the page. Approve only what you asked your agent to do. A
-request for the environment shows each variable it sets, with its value,
-and each one it removes: check where a host or a URL points.
+The agent receives a receipt with the request number, a command for you,
+and the page. Approve only what you asked your agent to do. An environment
+request shows each variable it sets and its value, plus each variable it
+removes. Check where each host or URL points.
 
 ```sh
 rapadura approvals                 # what waits, with what each request holds
@@ -478,9 +476,9 @@ rapadura app agent-code agenda allow   # your agents' code runs at once
 rapadura app agent-code agenda ask     # back to the default
 ```
 
-Only you can change it: from an agent's channel the gateway answers 403.
-The receipt of your first secret on an app reminds you of this.
-`show_site` tells an agent the option (`app.agent_code`) and whether its
+Only you can change this setting. The gateway returns 403 to an agent that
+tries. The receipt for your first secret on an app reminds you of this.
+`show_site` tells an agent the setting (`app.agent_code`) and whether its
 code will wait (`app.code_gate`).
 
 ## Scheduled commands

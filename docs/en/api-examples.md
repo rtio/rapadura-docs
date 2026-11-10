@@ -1,22 +1,22 @@
 # API examples
 
-Request and answer bodies for the calls an agent makes most, as `curl`. Every
-token is a placeholder: `$RAPADURA_TOKEN` is a token you hold (a person's
-login token to mint an agent's token, the agent's token for everything else),
-and `rpd_...` stands for a token's secret as the gateway shows it once. Use
-`https://agents.example.test` in place of your gateway's address.
+These `curl` examples show request and response bodies for common agent calls.
+Every token is a placeholder. `$RAPADURA_TOKEN` is a token you hold: use a
+person's login token to mint an agent token, and an agent token for the other
+calls. `rpd_...` represents a token secret, which the gateway shows once. Replace
+`https://agents.example.test` with your gateway's address.
 
 The shapes come from the wire types in `internal/api` (the JSON names are their
 `json` tags) and from the end-to-end tests. An answer marked **abridged** leaves
 fields out; its values are illustrative. The meaning of every state, reason and
 retry is in [Operations and request keys](operations.md#reference).
 
-Conventions for every change: send one `Idempotency-Key` header per change and
-repeat it on a retry (see [request keys](operations.md#request-keys)). A change
-that ended `failed` replays its failure for the same key: send a new key to try
-it again once its cause is fixed. A change
-answers with its operation in the `Rapadura-Operation` header and, in the body,
-an `operation` that is final only when its `state` is `succeeded`.
+Send one `Idempotency-Key` header per change. Repeat it on a retry (see
+[request keys](operations.md#request-keys)). A change that ended `failed`
+replays its failure for the same key. After you fix the cause, send a new key
+to try again. The response includes the operation in the `Rapadura-Operation`
+header. The body includes an `operation` that is final only when its `state`
+is `succeeded`.
 
 ## Minting an agent token
 
@@ -135,11 +135,11 @@ op_01JB3Q8Z0M6W0V1K7T4N2R9XYA` carries the same id as `operation.id`:
 }
 ```
 
-The receipt is read back from the system, but the operation in it can still be
-`queued` or `running` (an app's build, a change waiting its turn). Then the
-change is not done: poll the operation below until `succeeded`. A publish held
-for a person's approval (an agent's publish on an app with secrets) is
-`succeeded` with reason `held` and `pending` set: it is **not live**.
+The receipt is read back from the system. The operation can still be `queued`
+or `running`, for example while an app builds or a change waits its turn. Poll
+the operation below until it is `succeeded`. A publish held for a person's
+approval is `succeeded` with reason `held` and `pending` set. For example, an
+agent's publish on an app with secrets may be held. A held publish is **not live**.
 
 ## Reading, listing and cancelling an operation
 

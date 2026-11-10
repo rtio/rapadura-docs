@@ -1,10 +1,10 @@
 # Plans
 
-A **plan** is the exact change a request or an operation makes, and the
-state it was made against. Ask for one before you change something
-(`rapadura plan`, or the `plan_change` tool): it says what would happen,
-whether the change waits for a person, why, what it holds under, and what
-cannot be undone. Nothing is stored, started or changed by asking.
+A **plan** describes the exact change a request or operation makes and the
+state it was made against. Before a change, ask for a plan with `rapadura
+plan` or the `plan_change` tool. The plan describes what would happen,
+whether the change needs a person's approval and why, its conditions, and
+what cannot be undone. Asking for a plan stores, starts, and changes nothing.
 
 This page is written for the person who decides a request, the person who
 owns an app, and an agent that plans before it acts. The operations page
@@ -43,11 +43,11 @@ The answer:
 | `conditions` | what the plan holds under: the live version, the environment revision, the names of the secrets, the jobs, `agent_code` |
 | `recovery` | what cannot be undone (below) |
 
-A plan runs the checks the change itself runs: the grant of an agent, the
-kill switch, the validation of the input, the rollback policy. A change
-that would be refused is refused with the same error. A secret's value is
-never read, stored or echoed by a plan: only its name counts, and an agent
-cannot plan a secret at all (it is the person's).
+A plan runs the same checks as the change: the agent's grant, the kill
+switch, input validation, and rollback policy. If the change would be
+refused, the plan returns the same error. A plan never reads, stores, or
+echoes a secret's value. Only its name counts. An agent cannot plan a
+secret; that is a person's action.
 
 ## What a plan holds
 
@@ -78,13 +78,13 @@ version, the digest of the upload, the digest of the image), the
 environment revision, the names of the secrets, the jobs, the caps, what the
 plan holds under, and the digest. Never a secret's value.
 
-When the person says yes, the operation is queued; when the request runs,
-the operation is claimed (it holds the app, one change at a time), the
-requester's token and grant are looked at again, and **the plan is built
-again from the state at that moment**. If its digest is not the one
-approved, nothing runs: the request ends `executed`, failed for good, with
-the error `stale_approval` (409) and the operation `failed`. A new plan and
-a new approval are needed.
+When the person approves, the operation is queued. When the request runs,
+the operation claims the app so only one change runs at a time. The gateway
+checks the requester's token and grant again. It also **builds the plan
+again from the current state**. If the digest differs from the approved one,
+nothing runs. The request ends `executed`, with the error `stale_approval`
+(409), and the operation ends `failed`. The failure is final: request a new
+plan and approval.
 
 So an approval goes stale when, after the request was filed, the live
 version changed, a variable or a secret was set or removed (the
@@ -111,8 +111,8 @@ other change lands in between. (A version held before images were recorded
 is built when approved, and its build reads the variables then; it has
 only the check before the build.)
 
-A request filed before plans were bound has no digest and runs on its
-executor's own checks, as it always did; the log says so.
+A request filed before plans were bound has no digest. It runs with the
+executor's own checks, as before. The log records this.
 
 The request's operation follows the decision: a no, or the 7 days, cancels
 it (`cancelled`); a yes queues it; if the app is busy, or the executor
@@ -160,12 +160,12 @@ data      a database migration the code ran is not reversed by a rollback
 external  messages sent and changes made outside the app are not reversed
 ```
 
-A code rollback puts the previous version's code back. It does not reverse
-a migration the newer code ran (the next start migrates again) and nothing
-the code sent or changed outside the app: mail, payments, calls to other
-services. A container whose migration fails does not start (see
-[Apps](apps.md#what-a-rollback-does-not-undo)), so the version before keeps
-serving; what that migration already did stays done.
+A code rollback restores the previous version's code. It does not reverse a
+migration run by the newer code; the next start runs migrations again. It
+also does not reverse external actions such as mail, payments, or calls to
+other services. A container whose migration fails does not start; the
+previous version keeps serving. The migration's completed changes remain.
+See [Apps](apps.md#what-a-rollback-does-not-undo).
 
 ## Review states and named exceptions
 

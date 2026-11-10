@@ -28,8 +28,9 @@ Nenhuma configuração das receitas é segredo de linha de comando: a senha SMTP
 notificações, nunca é impressa, registrada nem posta em erro, e as únicas flags novas são os dois interruptores e
 o modo de TLS.
 
-Com um interruptor **desligado**, o serviço pausa só o que é novo: nenhum formulário, sala, entrada, envio,
-e-mail de verificação ou entrega novos. Tudo que já foi aceito continua legível pelo dono, apagável e sujeito à
+Com o interruptor de formulários **desligado**, o serviço interrompe novos formulários, envios, e-mails de
+verificação e entregas. Com o interruptor de trivia **desligado**, interrompe novas salas e entradas. Tudo que
+já foi aceito continua legível pelo dono, apagável e sujeito à
 retenção (30 dias para mensagens, 7 dias depois do fim de uma sala). As tabelas existem de qualquer jeito, e a
 recuperação e a limpeza rodam em toda partida, então uma cópia restaurada é limpa antes de qualquer resposta. Um
 gateway que guarda dados selados de formulário e não tem a chave se recusa a subir, mesmo com o interruptor

@@ -1,8 +1,8 @@
 # Keeping the documentation current
 
 The change author updates the affected guides in the same change as the
-behavior. The reviewer checks those instructions against policy and tests;
-the release operator verifies what was actually published.
+behavior. The reviewer checks the instructions against policy and tests.
+The release operator verifies what was published.
 
 ## When behavior changes
 
@@ -27,10 +27,9 @@ the release operator verifies what was actually published.
 
 ## Before review
 
-Run the existing documentation link checks and renderer tests. For renderer
-behavior changes, add a regression that fails without the change. Link
-checks catch missing files and anchors; they do not establish that prose
-matches the product. Review examples against the relevant implementation
+Run the documentation link checks and renderer tests. For renderer behavior
+changes, add a regression that fails without the change. Link checks catch
+missing files and anchors. They do not establish that prose matches the product. Review examples against the relevant implementation
 and tests, including refusal and uncertain-result paths.
 
 Build the docs from a disposable source copy and output directory:

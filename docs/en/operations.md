@@ -1,16 +1,16 @@
 # Operations and request keys
 
-Every change you make to a site, an app or the community site is an
-**operation**: a record the gateway writes before it does anything, with an
-id, a state and a result. This page is what a person, a script or an agent
-needs to know to send a change, send it again safely, and find out whether
-it finished.
+Every change to a site, an app, or the community site is an **operation**.
+The gateway creates a record before it starts the change. The record has an
+ID, a state, and a result.
+This page explains how a person, script, or agent can send a change, retry
+it safely, and check whether it finished.
 
 ## An operation
 
-A receipt (the answer to a publish, a rollback, a delete, a restore, the
-caps, the jobs, an artisan run) carries the operation that made it, and the
-HTTP answer to any change has the id in the `Rapadura-Operation` header:
+A receipt includes the operation that made it. Receipts cover publishes,
+rollbacks, deletes, restores, cap and job changes, and artisan runs. The HTTP
+response to any change includes the ID in the `Rapadura-Operation` header:
 
 ```json
 {
@@ -80,9 +80,9 @@ attention and **3** when the timeout ran out first. The HTTP routes are
 person's; `retry` only for an approved request, see [Reference](#reference)). MCP has `get_operation`, `list_operations` and
 `cancel_operation`; resolving is never an agent's.
 
-You read your own operations and those of your sites; the owner reads all;
-an agent reads those of the apps its grant names (the `operation.read`
-action).
+You can read your own operations and those of your sites. The owner can read
+all operations. An agent can read operations for apps named in its grant
+(the `operation.read` action).
 
 A request that waits for a decision is an operation too, and every client
 shows it next to the request: `rapadura approvals` prints `operation: <id>
@@ -115,11 +115,11 @@ saying that the owner resolves it, and the operation stays as it was.
 
 ### When a token is revoked
 
-Revoking a token (`rapadura agent revoke`, logout, the OAuth revocation, and
-a refresh token used again after its rotation, which revokes the whole
-connection) cancels its queued operations at once and asks its running ones
-to stop at their next safe point; both end `cancelled` with reason `grant_revoked`. What a
-running change already did is not undone.
+Revoking a token cancels its queued operations at once. It asks running
+operations to stop at their next safe point. Both end `cancelled` with reason
+`grant_revoked`. Revocation does not undo work that already ran. Revocation
+includes `rapadura agent revoke`, logout, OAuth revocation, and reuse of a
+rotated refresh token. Refresh-token reuse revokes the whole connection.
 
 ### When the gateway stops and restarts
 
@@ -218,12 +218,12 @@ in line.
 
 ### The newer change wins
 
-Every change to a site takes the next number of that site when it is
-accepted, and the number travels with each request to the tenants VM. If the
-VM has applied a higher one since (a retry that ran late, another gateway),
-it refuses the request, and the operation ends `failed` with reason
-`stale_attempt`: "a newer change was applied". Nothing is undone; the newer
-change is what serves.
+When the gateway accepts a change, it assigns the next number for that site.
+Each request to the tenants VM carries that number. If the VM has since
+applied a higher number, it refuses the request. This can happen after a late
+retry or a request from another gateway. The operation ends `failed` with
+reason `stale_attempt`: "a newer change was applied". Nothing is undone;
+the newer change continues to serve.
 
 ## Request keys
 
@@ -310,18 +310,18 @@ the holder of a reservation is `op:<id>`.
 
 ## An agent's publish on an app with secrets
 
-An agent's publish on an app that has a secret is **built first and held
-after**: the source is built in the isolated build step with the app's
-variables only (never a secret), the image's digest is recorded on the
-version (`image_digest`), and only then does the version wait for the
-person's decision, so what the person approves is the built image. The
-operation of that publish ends `succeeded` with reason `held` and the text "NOT live:
-... built and held": it is not live, and the receipt's `pending` names the request. The kept source
-stays, but a missing recorded image makes its approval stale: request a new
-plan/publish rather than rebuild under the old approval. When the version is
-approved, the recorded image is started without a rebuild. A version that is **denied** keeps no
-source, but its image stays on the tenants VM until the next switch prunes it
-(the keep list excludes it): it never runs.
+For an app with a secret, an agent's publish is built before it waits for
+approval. The isolated build receives the app's variables and no secrets.
+The version records the image digest (`image_digest`), so the person approves
+the built image. The publish operation ends `succeeded` with reason `held`
+and the text "NOT live: ... built and held". The version is not live; the
+receipt's `pending` names the request.
+
+The source is kept. If the recorded image is missing, the approval becomes
+stale. Request a new plan/publish instead of rebuilding under the old approval.
+When approved, the recorded image starts without a rebuild. A denied version keeps no source. Its image stays
+on the tenants VM until the next switch prunes it; the keep list excludes
+it and the image never runs.
 
 ## What a rollback does not undo
 

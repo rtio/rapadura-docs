@@ -1,10 +1,10 @@
 # What's next
 
-This page exists so you do not look for what is not ready yet. Today rapadura
-has **three lanes: static hotsites, apps, and artisan on the community
-site** (see [Apps](apps.md) and [Laravel apps](laravel.md)). Everything on the other pages works now.
-What is listed here **does not exist yet**; if your agent tries, it gets
-`not_found` or `invalid_request`.
+Rapadura has three lanes: static hotsites, apps, and artisan on the community
+site. See [Apps](apps.md) and [Laravel apps](laravel.md). The other guides
+describe what works now. This page records shipped changes and features that
+are still planned. An agent that tries an unavailable feature gets `not_found`
+or `invalid_request`.
 
 ## Removed in 0.10.0: the WordPress lane
 
@@ -66,7 +66,7 @@ Desktop and Claude Code connect without a token to paste. See
 
 ## Also planned
 
-Not there yet for apps, and possible later: custom domains, a database
-server (a MariaDB sidecar, the owner's call) and previews per version; see
-[Apps](apps.md). Send other ideas and requests to the administrator; the
-order follows what the team needs most.
+Possible future app features include custom domains, a database server
+(a MariaDB sidecar, subject to the owner's decision), and previews per
+version. See [Apps](apps.md). Send other ideas and requests to the
+administrator. The team sets the order according to its needs.

@@ -10,7 +10,7 @@ Prefer to watch first? This three-minute film shows what you can ask your
 agent to do on rapadura.
 
 <figure class="film" id="film" style="margin:1.5rem 0">
-<video controls preload="metadata" playsinline width="1920" height="1080" poster="../media/rapadura-en-2.jpg" aria-label="rapadura: Just ask." style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--radius);background:#000">
+<video controls preload="metadata" playsinline width="1920" height="1080" poster="../media/rapadura-en-2.jpg" aria-label="rapadura: Just ask." style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--rp-radius-card);background:#000">
 <source src="../media/rapadura-en-2.mp4" type="video/mp4">
 <track kind="captions" src="../media/rapadura-en-2.vtt" srclang="en" label="English">
 <a href="../media/rapadura-en-2.mp4">Download the film (MP4, 28 MB, 3 min)</a>

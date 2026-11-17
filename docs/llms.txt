@@ -7,6 +7,7 @@
 - [Agent reference: CLI, stdio MCP, hosted MCP, tool list](https://agents.rapadura.net/docs/agents.md)
 - [Error codes](https://agents.rapadura.net/docs/errors.md)
 - [Operations: completion, held results, request keys, cancellation and recovery](https://agents.rapadura.net/docs/en/operations.md)
+- [Operator configuration: optional site-bound Kubernetes static serving and recovery](https://agents.rapadura.net/docs/en/admin.md#optional-kubernetes-static-serving)
 - [Plans: exact approvals, image promotion and review states](https://agents.rapadura.net/docs/en/plans.md)
 - [API and MCP examples](https://agents.rapadura.net/docs/en/api-examples.md)
 - [Agent skill](https://agents.rapadura.net/skill.md)

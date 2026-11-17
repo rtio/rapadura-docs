@@ -4,6 +4,13 @@ Rapadura exposes the same operations in three ways. Choose the one that
 matches where the agent runs. For installation, sign-in, and MCP registration,
 follow [setup.md](setup.md).
 
+The optional Kubernetes static backend uses the same publish, version and
+rollback operations and the same token grants. Its local infrastructure
+commands (`static-source-init`, `static-cache` and the `static-source`/`static-probe`
+daemon roles) are operator entry points requiring scoped files and certificates;
+they are not MCP tools or additional agent grants. See the
+[operator configuration and recovery boundary](en/admin.md#optional-kubernetes-static-serving).
+
 ## 1. CLI (any agent that can run commands)
 
 Install the CLI and have the person securely configure a dedicated agent

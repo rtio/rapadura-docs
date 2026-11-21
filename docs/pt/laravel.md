@@ -1,4 +1,10 @@
-# Apps Laravel
+# Site Laravel da comunidade
+
+> **Para organizadores.** Operar o site Laravel da comunidade é para a
+> equipe e os organizadores da organização que receberam acesso, não um
+> recurso de toda conta de membro. Como membro convidado, você publica
+> [hotsites estáticos](comecando.md) em `rapadura.space` e mostra o que faz
+> no seu [perfil público e no Explore](perfil.md).
 
 Além dos hotsites, o servidor roda **apps Laravel**.
 O primeiro é o **`suite`**, o site da comunidade PHP Com Rapadura, em

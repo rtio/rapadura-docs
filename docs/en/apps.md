@@ -1,8 +1,14 @@
 # Apps
 
-Rapadura also runs your **apps**, such as Laravel, PHP, and Node apps.
-Each app runs in its own container on the tenants VM. Like a hotsite, it
-uses `https://<slug>.rapadura.net`. Publish it with `rapadura publish` and
+> **For organizers.** Apps are for the organization's staff and organizers,
+> not a feature of every member account. As an invited member you publish
+> [static hotsites](getting-started.md) on `rapadura.space`, start from the
+> [recipe gallery](/docs/en/recipes.html) and show your work on your
+> [public profile and in Explore](profiles.md).
+
+Rapadura also runs **apps**, such as Laravel, PHP, and Node apps.
+Each app runs in its own container. Like a hotsite, it has its own
+`https://` address. Publish it with `rapadura publish` and
 roll it back with `rapadura rollback`. The platform builds the app on the
 server, runs it under caps, and keeps each version's source for rollback.
 

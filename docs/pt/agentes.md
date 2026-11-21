@@ -37,7 +37,7 @@ uma sala). Nunca fazem parte do padrão. Um token só tem uma delas quando
 você a lista e nomeia o site exato:
 
 ```sh
-rapadura agent create --name bio-reader --apps bio.rapadura.net --actions recipe.form.read
+rapadura agent create --name bio-reader --apps bio.rapadura.space --actions recipe.form.read
 ```
 
 - Sem `--actions`, vale o conjunto padrão, sem ação de receita. O mesmo vale

@@ -34,7 +34,9 @@ silêncio.
 
 ## Nomes
 
-- Um hotsite é `nome.zona`. Zonas: `rapadura.net` e `phpcomrapadura.org`.
+- Um hotsite é `nome.zona`. Sites novos são criados em `rapadura.space`;
+  sites criados antes em `rapadura.net` ou `phpcomrapadura.org` mantêm o
+  endereço. `rapadura zones` mostra as zonas.
 - O nome tem de 1 a 63 caracteres: letras minúsculas, dígitos e hifens
   simples. Nada de `--`, acento ou ponto.
 - Nomes reservados (`www`, `mail`, `panel`, `agents`, `api`, `blog`, `admin`,
@@ -52,8 +54,8 @@ pedido fica pendente até o owner aprovar, e a resposta diz qual registro
 criar no DNS (um `A` apontando para o edge). Depois da aprovação, o
 certificado sai sozinho na primeira visita. `rapadura domain list` e
 `rapadura domain remove` não precisam de aprovação. Vale só para sites
-estáticos por enquanto. São recusados nomes dentro de `rapadura.net` ou
-`phpcomrapadura.org` (isso é um site, não um domínio), nomes já usados por
+estáticos por enquanto. São recusados nomes dentro de `rapadura.space`,
+`rapadura.net` ou `phpcomrapadura.org` (isso é um site, não um domínio), nomes já usados por
 outro site no servidor e qualquer coisa além de letras minúsculas, dígitos,
 hifens e pontos.
 

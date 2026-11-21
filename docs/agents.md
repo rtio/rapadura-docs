@@ -109,7 +109,7 @@ lists or revokes a token. What the grant does not cover is `403
 grant_denied`, naming the action and the app.
 
 ```sh
-rapadura agent create --name ci-bot --apps meetup.rapadura.net --actions site.read,site.publish --ttl 720h
+rapadura agent create --name ci-bot --apps meetup.rapadura.space --actions site.read,site.publish --ttl 720h
 rapadura agent list             # your agents' tokens that still work
 rapadura agent revoke 12        # new actions stop within a minute
 rapadura agent grant            # what the token in use may do
@@ -161,7 +161,18 @@ Request and response examples for each call, and the same calls as MCP tools: [A
 ## What an agent should know
 
 - A site is `slug.zone`. Slugs are lowercase letters, digits and single
-  hyphens. A bare slug means the first zone, `rapadura.net`.
+  hyphens. A new site is created under `rapadura.space`
+  (`<slug>.rapadura.space`, each retained version at
+  `<slug>--v<n>.rapadura.space`); sites created earlier under `rapadura.net`
+  or `phpcomrapadura.org` keep their address. `rapadura zones` lists the
+  zones and the person's limits.
+- Public profile (`https://<handle>.rapadura.net`) and Explore
+  (`https://rapadura.net/explore`) are the member's own opt-in choices:
+  `rapadura profile` and `rapadura listing`, no MCP tools yet, revision
+  required on every write, the handle permanent. Ask before claiming a
+  handle or switching to `all` mode. Guide: [en/profiles.md](en/profiles.md).
+- Apps and the community Laravel site are for the organization's staff and
+  organizers; an ordinary member has neither.
 - `publish_site` with `create=true` is the one-step path for a new site.
 - Every write returns a receipt built from reading the system back. Report
   `live_url` and the version number to the person; do not claim success from

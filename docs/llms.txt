@@ -1,6 +1,6 @@
 # rapadura
 
-> Hotsite and app hosting for PHP Com Rapadura, operated through a CLI and MCP tools. Publishes directories to https://<slug>.rapadura.net or https://<slug>.phpcomrapadura.org as immutable versions with one-call rollback. Invite-only GitHub login; per-machine revocable tokens; audit log. The static lane never executes server-side code. A Laravel lane runs policy-filtered artisan on the Laravel apps on the server, first of all `suite`, the phpcomrapadura.org community site (`rapadura artisan suite -- ...`, MCP tools `list_apps` and `artisan`). An apps lane runs a person's own PHP, Laravel or Node app in a container of its own on the tenants VM, published like a hotsite (`rapadura app create <slug> --runtime php8.4|node22`, `rapadura publish`, `rapadura app env|secret|cron|logs`; MCP tools `create_app`, `set_app_env`, `list_app_env`, `unset_app_env`, `request_app_secret`, `set_app_cron`, `list_app_cron`; a secret's value never passes through an agent), on at agents.rapadura.net since 2026-10-21.
+> A community hosting network for the tech community, operated through a CLI and MCP tools. Every invited member publishes directories as static hotsites at https://<slug>.rapadura.space (sites created earlier under rapadura.net or phpcomrapadura.org keep their address) as immutable versions with one-call rollback, each retained version at https://<slug>--v<n>.rapadura.space; starts from the starter recipes; and can opt into a public profile at https://<handle>.rapadura.net and into Explore at https://rapadura.net/explore (`rapadura profile show|claim|set|site set`, `rapadura listing show|set`). Invite-only GitHub login; per-machine revocable tokens; audit log. The static lane never executes server-side code. For the organization's staff and organizers only: a Laravel lane runs policy-filtered artisan on the Laravel apps on the server, first of all `suite`, the phpcomrapadura.org community site (`rapadura artisan suite -- ...`, MCP tools `list_apps` and `artisan`). An apps lane runs a person's own PHP, Laravel or Node app in a container of its own, published like a hotsite (`rapadura app create <slug> --runtime php8.4|node22`, `rapadura publish`, `rapadura app env|secret|cron|logs`; MCP tools `create_app`, `set_app_env`, `list_app_env`, `unset_app_env`, `request_app_secret`, `set_app_cron`, `list_app_cron`; a secret's value never passes through an agent), on at agents.rapadura.net since 2026-10-21.
 
 ## For agents (English)
 - [Setup: install the CLI, sign the person in, connect this agent (start here)](https://agents.rapadura.net/docs/setup.md)
@@ -17,31 +17,34 @@
 ## For people (English)
 - [Overview](https://agents.rapadura.net/docs/en/index.md)
 - [Getting started](https://agents.rapadura.net/docs/en/getting-started.md)
+- [Public profile and Explore: rapadura profile, rapadura listing, what is public](https://agents.rapadura.net/docs/en/profiles.md)
 - [Connecting your agent](https://agents.rapadura.net/docs/en/agents-setup.md)
 - [Rules and limits](https://agents.rapadura.net/docs/en/rules.md)
 - [Troubleshooting](https://agents.rapadura.net/docs/en/troubleshooting.md)
 - [Recipes: static sites (plain HTML, generators, redirects, GitHub Actions)](https://agents.rapadura.net/docs/en/recipes-static.md)
-- [Laravel apps: artisan on the community site, access, artisan policy](https://agents.rapadura.net/docs/en/laravel.md)
-- [Apps: your own PHP, Laravel or Node app in a container (create, publish, env, cron, logs, rollback)](https://agents.rapadura.net/docs/en/apps.md)
+- [Community Laravel site, for organizers: artisan on the community site, access, artisan policy](https://agents.rapadura.net/docs/en/laravel.md)
+- [Apps, for organizers: a PHP, Laravel or Node app in a container (create, publish, env, cron, logs, rollback)](https://agents.rapadura.net/docs/en/apps.md)
 - [Recipe services: contact forms and trivia rooms (switches, permissions, operations, keys, backups)](https://agents.rapadura.net/docs/en/recipe-services.md)
 - [What's next](https://agents.rapadura.net/docs/en/roadmap.md)
 
 ## For people (Portuguese)
 - [Início](https://agents.rapadura.net/docs/pt/index.md)
 - [Começando](https://agents.rapadura.net/docs/pt/comecando.md)
+- [Perfil público e Explore](https://agents.rapadura.net/docs/pt/perfil.md)
 - [Conectando seu agente](https://agents.rapadura.net/docs/pt/agentes.md)
 - [Regras e limites](https://agents.rapadura.net/docs/pt/regras.md)
 - [Problemas comuns](https://agents.rapadura.net/docs/pt/problemas.md)
 - [Receitas: sites estáticos](https://agents.rapadura.net/docs/pt/receitas-estaticos.md)
-- [Apps Laravel](https://agents.rapadura.net/docs/pt/laravel.md)
-- [Apps](https://agents.rapadura.net/docs/pt/apps.md)
+- [Site Laravel da comunidade, para organizadores](https://agents.rapadura.net/docs/pt/laravel.md)
+- [Apps, para organizadores](https://agents.rapadura.net/docs/pt/apps.md)
 - [Serviços das receitas](https://agents.rapadura.net/docs/pt/receitas-servicos.md)
 - [O que vem por aí](https://agents.rapadura.net/docs/pt/roadmap.md)
 
 ## Quick start
 - Install: curl -fsSL https://agents.rapadura.net/install.sh | sh
 - Login: rapadura login
-- Publish: rapadura publish ./site --site <slug> --create --json
+- Publish: rapadura publish ./site --site <slug> --create --json (a new site is <slug>.rapadura.space)
+- Profile and Explore (opt-in): rapadura profile show --json; rapadura profile claim <handle> --revision N --display-name ... --bio ... --listing-mode selected; rapadura listing set <host> --revision N --discoverable=true --title ... --description ...
 - Laravel: rapadura artisan apps; rapadura artisan suite -- about --json
 - The community site's .env: rapadura app env list|set|unset|import suite ..., rapadura app secret set suite KEY (a member's change waits for the owner; protected keys are the owner's; app_env_unavailable until the owner turns it on)
 - Apps: rapadura app create agenda --runtime php8.4; rapadura publish ./agenda --site agenda --json; rapadura app env set agenda APP_URL=https://agenda.rapadura.net (a variable); rapadura app env import agenda .env (the variables of a file in one change, given to the person to run; its secrets are listed, never sent); rapadura app secret set agenda MAIL_PASSWORD (a secret: prompted, never shown back; agents call request_app_secret and give the person the link)

@@ -1,0 +1,154 @@
+# Perfil público e Explore
+
+Todo membro convidado pode mostrar o que faz em dois lugares públicos, e os
+dois ficam desligados até você ligar:
+
+- **Seu perfil público** em `https://<handle>.rapadura.net`: seu nome de
+  exibição, uma bio curta e os projetos publicados que você escolher.
+- **Explore** em <https://rapadura.net/explore>: a vitrine da comunidade com
+  os projetos que os donos inscreveram, com busca por título e descrição.
+
+Nenhum dos dois muda quem pode abrir um site. Um site publicado é público no
+próprio endereço, esteja ou não no seu perfil ou no Explore; deixá-lo de fora
+só o tira dessas listas. Desligar o perfil ou tirar um projeto do Explore
+nunca apaga nem despublica nada.
+
+Você cuida dos dois na página **Public profile** da sua conta,
+<https://agents.rapadura.net/me/profile>, ou com `rapadura profile` e
+`rapadura listing` no terminal. O seu agente pode rodar os mesmos comandos
+por você; toda mudança pede a revisão atual, então o agente lê antes de
+escrever.
+
+Esses comandos funcionam com o seu próprio login (`rapadura login`). Um
+agente com token próprio (`rapadura agent create`) precisa das ações na
+concessão dele: `profile.read` e `profile.write` para o perfil, e
+`listing.read` e `listing.write` presas aos hosts exatos que você nomear,
+nunca `*`. Por exemplo:
+
+```sh
+rapadura agent create --name profile-helper --actions profile.read,profile.write
+rapadura agent create --name explore-helper --apps meetup-sobral.rapadura.space \
+  --actions listing.read,listing.write
+```
+
+```prompt
+Mostre o meu perfil público no rapadura e todos os projetos que eu poderia listar nele, com rapadura profile show. Diga quais projetos aparecem no perfil agora e quais estão excluídos. Não mude nada.
+```
+
+## Ligue o seu perfil
+
+Escolha um **handle**: ele vira o seu endereço, `https://<handle>.rapadura.net`.
+Um handle tem de 1 a 63 letras minúsculas, dígitos e hífens simples (sem
+`--`). **O handle escolhido é permanente**: não dá para trocar depois, então
+escolha com calma. Um handle que já é de outra pessoa é recusado.
+
+No navegador: abra **Public profile**, marque **Enable public profile**,
+preencha **Profile handle**, **Display name** e **Bio**, escolha o modo em
+**Project listing** e salve.
+
+No terminal, leia a revisão atual primeiro e depois reivindique o handle:
+
+```sh
+rapadura profile show
+rapadura profile claim maria-dev --revision 0 --display-name "Maria" \
+  --bio "PHP e eventos em Sobral" --listing-mode selected
+```
+
+- `--revision` é a revisão que o `profile show` mostrou. Ela nunca é
+  adivinhada: se o perfil mudou nesse meio-tempo, a gravação é recusada com
+  `profile_revision_conflict` e a revisão atual; leia de novo e repita.
+- `--display-name` (até 80 caracteres) é obrigatório para ligar o perfil.
+- `--bio` é texto simples, até 280 caracteres, e pode ficar vazia (`--bio ""`).
+- `--listing-mode` é `selected` ou `all` (veja abaixo).
+
+O `rapadura profile show` mostra o endereço do perfil, se está ligado, a
+revisão, o nome, a bio, o modo de listagem e uma linha por projeto seu:
+host, seleção, título e descrição públicos.
+
+```prompt
+Ligue o meu perfil público no rapadura com o handle maria-dev, nome de exibição "Maria" e bio "PHP e eventos em Sobral", listando só os projetos que eu selecionar. Leia rapadura profile show primeiro e use a revisão dele. Antes de reivindicar o handle, lembre que ele é permanente e espere o meu sim. No fim, me dê o endereço do perfil.
+```
+
+## Escolha os projetos que aparecem
+
+Só aparecem projetos publicados, não apagados e não suspensos. Dois modos
+decidem o resto:
+
+- **`selected`** (recomendado): um projeto só aparece depois que você o
+  seleciona. Projetos novos ficam fora do perfil até você escolher.
+- **`all`**: aparece todo projeto elegível, os de hoje e todos os futuros,
+  menos os que você excluiu. Como inclui projetos futuros, toda gravação no
+  modo `all` exige a confirmação explícita `--all-projects-confirmed` (no
+  navegador, a caixa **I agree to list all eligible current and future
+  projects**).
+
+Selecione ou exclua um projeto pelo host completo, com o título em texto
+simples (até 120 caracteres) e a descrição (até 280) que o perfil mostra:
+
+```sh
+rapadura profile site set meetup-sobral.rapadura.space --revision 3 \
+  --listed=true --title "Meetup Sobral 2026" --description "Nosso primeiro meetup, em março"
+rapadura profile site set teste-antigo.rapadura.space --revision 4 \
+  --listed=false --title "" --description ""
+```
+
+`--listed=false` é uma exclusão que vale nos dois modos. As seleções ficam
+guardadas quando você troca de modo. Um título vazio mostra o host no lugar.
+
+Para mudar nome, bio ou modo depois, ou para desligar o perfil sem perder o
+handle, use `profile set`. Ele substitui todas as configurações, então passe
+todas:
+
+```sh
+rapadura profile set --revision 5 --handle maria-dev --enabled=true \
+  --display-name "Maria" --bio "PHP e eventos em Sobral" --listing-mode selected
+rapadura profile set --revision 6 --handle maria-dev --enabled=false \
+  --display-name "Maria" --bio "" --listing-mode selected
+```
+
+`--enabled=false` esconde o perfil e mantém o handle e as seleções.
+`--handle` tem de ser o handle que você já reivindicou (vazio só antes de
+reivindicar; outro é recusado com `profile_handle_immutable`).
+
+## Inscreva um projeto no Explore
+
+O Explore lista um projeto só quando tudo isto vale:
+
+1. o seu perfil público está ligado;
+2. o projeto aparece nesse perfil (selecionado, ou incluído no modo `all`);
+3. você mesmo inscreveu o projeto no Explore.
+
+Publicar um site ou selecioná-lo no perfil **não** o coloca no Explore. No
+navegador, abra **Public profile**, expanda **Explore listing for** do
+projeto, marque **Discover … in Explore**, escreva o título (até 120
+caracteres) e a descrição (até 280) do Explore e salve. No terminal:
+
+```sh
+rapadura listing show meetup-sobral.rapadura.space
+rapadura listing set meetup-sobral.rapadura.space --revision 0 \
+  --discoverable=true --title "Meetup Sobral 2026" \
+  --description "Palestras, oficinas e café para quem faz PHP em Sobral"
+```
+
+O `listing show` mostra o host, a revisão, se o projeto está no Explore, se o
+administrador o escondeu, e o título e a descrição salvos. O `listing set`
+exige as quatro opções; `--discoverable=false` tira o projeto do Explore e
+mantém o texto salvo. O administrador pode esconder uma listagem que
+desrespeite as [regras](regras.md); um projeto escondido continua no ar no
+próprio endereço.
+
+```prompt
+Coloque o meu site meetup-sobral.rapadura.space no Explore do rapadura com o título "Meetup Sobral 2026" e uma descrição de uma linha que você proponha a partir do conteúdo do site. Primeiro confira com rapadura profile show se o meu perfil está ligado e se o site aparece nele; se não, me diga o que falta em vez de mudar o meu perfil. Mostre o título e a descrição e espere o meu sim antes do rapadura listing set. Depois confirme com rapadura listing show.
+```
+
+## O que fica público
+
+No perfil e no Explore as pessoas veem só o que você escreveu: o handle, o
+nome de exibição, a bio e, para cada projeto listado, o endereço, o título, a
+descrição e se é um site ou um app. O seu login do GitHub, o e-mail, os
+outros projetos e rascunhos não salvos nunca aparecem. Tudo é texto simples:
+marcação numa bio ou descrição aparece como foi digitada, sem ser
+interpretada.
+
+Se o serviço responder `profile_disabled`, os perfis públicos estão
+desligados neste servidor por enquanto; fale com o administrador.

@@ -35,7 +35,7 @@ room). They are never part of the default. A token holds one only when you
 list it yourself and name the exact site:
 
 ```sh
-rapadura agent create --name bio-reader --apps bio.rapadura.net --actions recipe.form.read
+rapadura agent create --name bio-reader --apps bio.rapadura.space --actions recipe.form.read
 ```
 
 - Leaving `--actions` out gives the default set, with no recipe action. So

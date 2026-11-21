@@ -126,9 +126,10 @@ repository root.
 rapadura publish ./dist --site meetup-sobral --create --title "Meetup Sobral 2026"
 ```
 
-- `--site` names the hotsite. A bare name (`meetup-sobral`) becomes
-  `meetup-sobral.rapadura.net`. For the other zone use the full name
-  (`meetup-sobral.phpcomrapadura.org`) or `--zone phpcomrapadura.org`.
+- `--site` names the hotsite. A new site is created under `rapadura.space`:
+  a bare name (`meetup-sobral`) becomes `meetup-sobral.rapadura.space`.
+  `rapadura zones` lists the zones and limits that apply to you. A site
+  created earlier under another zone keeps its address; name it in full.
 - `--create` creates the site if it does not exist yet.
 - `--title` is only a friendly label shown in receipts.
 
@@ -136,14 +137,14 @@ The **receipt** shows the address, version number, file count, and next steps.
 
 ```text
 Packed 12 files (0.4 MB), uploading...
-Created meetup-sobral.rapadura.net
-Meetup Sobral 2026 is live at https://meetup-sobral.rapadura.net (version 1).
-  live: https://meetup-sobral.rapadura.net
+Created meetup-sobral.rapadura.space
+Meetup Sobral 2026 is live at https://meetup-sobral.rapadura.space (version 1).
+  live: https://meetup-sobral.rapadura.space
   version: 1 (12 files, 0.4 MB)
-  version url: https://meetup-sobral--v1.rapadura.net
-  next: Open https://meetup-sobral.rapadura.net to confirm the result.
-  next: Publish again to the same site to update it. Roll back any time with: rapadura rollback meetup-sobral.rapadura.net 1
-  next: Version 1 keeps its own address for as long as it is retained: https://meetup-sobral--v1.rapadura.net
+  version url: https://meetup-sobral--v1.rapadura.space
+  next: Open https://meetup-sobral.rapadura.space to confirm the result.
+  next: Publish again to the same site to update it. Roll back any time with: rapadura rollback meetup-sobral.rapadura.space 1
+  next: Version 1 keeps its own address for as long as it is retained: https://meetup-sobral--v1.rapadura.space
 ```
 
 A site under a platform zone is served at once. A custom domain's first
@@ -161,7 +162,7 @@ rapadura logs meetup-sobral -n 50                              # recent requests
 ```
 
 Every version also has its own permanent address
-(`meetup-sobral--v3.rapadura.net`), shown in the receipt and in `rapadura versions`.
+(`meetup-sobral--v3.rapadura.space`), shown in the receipt and in `rapadura versions`.
 
 To take a site offline:
 
@@ -188,3 +189,5 @@ revoke one you no longer use.
 
 - [Recipes: static sites](recipes-static.md): plain HTML, generators, redirects, CI.
 - [Connecting your agent](agents-setup.md): to ask for all of this in plain language.
+- [Recipe gallery](/docs/en/recipes.html): starter recipes with a prompt to copy.
+- [Public profile and Explore](profiles.md): show your sites at `<handle>.rapadura.net` and in [Explore](https://rapadura.net/explore).

@@ -1,9 +1,13 @@
 # rapadura agent setup
 
 You are setting up rapadura for the person you are working with. rapadura
-hosts PHP Com Rapadura's hotsites (`<name>.rapadura.net`,
-`<name>.phpcomrapadura.org`) and operates the community's Laravel site, and
-agents operate only within their own token's app/action grant. Secret
+is a community hosting network for the tech community: every invited member
+publishes static hotsites (new ones at `<name>.rapadura.space`), can start
+from the recipe gallery, and can opt into a public profile
+(`<handle>.rapadura.net`) and Explore (`https://rapadura.net/explore`). Apps
+and the community's Laravel site are for the organization's staff and
+organizers only; do not offer them to a member who has no such access. Agents
+operate only within their own token's app/action grant. Secret
 entry, approvals, code review and credential administration stay with people.
 Reply to the person in their language. When setup is done, use
 <https://agents.rapadura.net/skill.md> for how to work with rapadura.
@@ -143,8 +147,10 @@ Run `rapadura whoami` and `rapadura sites list` (or the `whoami` and
 - who they are signed in as, and their role;
 - which sites they have, with addresses, or that they have none yet;
 - what they can ask next, for example "publish this folder as a hotsite
-  called meetup-sobral", "show me the versions of my site", "is the
-  community site healthy?".
+  called meetup-sobral", "build my résumé site from a rapadura recipe",
+  "show me the versions of my site", "turn on my public profile and put my
+  site in Explore" (<https://agents.rapadura.net/docs/en/profiles.md>). Only
+  for organizers with access: "is the community site healthy?".
 
 Worked examples, with the commands and their real output:
 <https://agents.rapadura.net/docs/en/recipes-static.md>.

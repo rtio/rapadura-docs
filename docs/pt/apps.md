@@ -1,8 +1,14 @@
 # Apps
 
+> **Para organizadores.** Apps são para a equipe e os organizadores da
+> organização, não um recurso de toda conta de membro. Como membro
+> convidado, você publica [hotsites estáticos](comecando.md) em
+> `rapadura.space`, começa pela [galeria de receitas](/docs/pt/receitas.html)
+> e mostra o que faz no seu [perfil público e no Explore](perfil.md).
+
 Além dos hotsites, o rapadura roda **apps**: código seu (um app Laravel
-ou PHP puro, um app Node) num contêiner só dele na VM de tenants,
-alcançado em `https://<slug>.rapadura.net` como um hotsite, publicado com
+ou PHP puro, um app Node) num contêiner só dele,
+alcançado num endereço `https://` próprio como um hotsite, publicado com
 o mesmo `rapadura publish` e revertido com o mesmo `rapadura rollback`. A
 plataforma constrói no servidor, roda sob limites e guarda o fonte de
 cada versão para voltar.

@@ -1,4 +1,10 @@
-# Laravel apps
+# Community Laravel site
+
+> **For organizers.** Operating the community's Laravel site is for the
+> organization's staff and organizers who were granted access, not a
+> feature of every member account. As an invited member you publish
+> [static hotsites](getting-started.md) on `rapadura.space` and show your
+> work on your [public profile and in Explore](profiles.md).
 
 Besides hotsites, the server runs **Laravel apps**. The
 first one is **`suite`**, the PHP Com Rapadura community site at

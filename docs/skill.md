@@ -1,15 +1,18 @@
 ---
 name: rapadura
-description: Publish and manage static hotsites on rapadura.net / phpcomrapadura.org, and operate the Laravel community site (phpcomrapadura.org) with artisan, through the rapadura CLI or MCP tools. Use when asked to publish, host, update, roll back or inspect a hotsite, landing page or event page for PHP Com Rapadura, or to inspect, clear caches of or put into maintenance the community site.
+description: Publish and manage static hotsites on rapadura.space, manage the member's opt-in public profile (<handle>.rapadura.net) and Explore listings (rapadura.net/explore), and, for organizers with access, operate the community's Laravel site with artisan, through the rapadura CLI or MCP tools. Use when asked to publish, host, update, roll back or inspect a hotsite, landing page or event page on rapadura, to build one from a rapadura recipe, to show projects on a rapadura profile or in Explore, or to inspect, clear caches of or put into maintenance the community site.
 ---
 
 # rapadura
 
-rapadura hosts static hotsites at `https://<slug>.rapadura.net` or
-`https://<slug>.phpcomrapadura.org`. Every publish creates a version. You can
-roll back with one call. Static hotsites serve HTML, CSS, JS, images, fonts and
-JSON. They never execute server-side code. Apps run PHP, Laravel or Node code
-in isolated containers, as described below.
+rapadura hosts static hotsites at `https://<slug>.rapadura.space` (new sites
+are created there; sites created earlier under `rapadura.net` or
+`phpcomrapadura.org` keep their address). Every publish creates a version. You
+can roll back with one call. Static hotsites serve HTML, CSS, JS, images,
+fonts and JSON. They never execute server-side code. Apps (PHP, Laravel or
+Node code in isolated containers) and the community's Laravel site are for
+the organization's staff and organizers, as described below; an ordinary
+member has neither.
 
 ## Choose the lane
 
@@ -71,6 +74,33 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
   a bootstrap token into chat or logs.
 
 Worked examples: https://agents.rapadura.net/docs/en/recipes-static.md
+
+## Public profile and Explore
+
+Both are opt-in and off by default; neither changes who can open a site.
+Read first, then write with the revision you read (a stale one is
+`profile_revision_conflict` with the current state):
+
+- `rapadura profile show --json`: the profile (`profile_url`, `enabled`,
+  `revision`, `listing_mode`) and every owned project with its selection.
+- `rapadura profile claim <handle> --revision N --display-name ... --bio ...
+  --listing-mode selected|all`: enables the profile at
+  `https://<handle>.rapadura.net`. The handle is permanent: confirm it with
+  the person first.
+- `rapadura profile set --revision N --handle <claimed> --enabled=true|false
+  --display-name ... --bio ... --listing-mode selected|all`: replaces every
+  setting. `all` lists current and future projects and needs
+  `--all-projects-confirmed`, which only the person's explicit yes allows.
+- `rapadura profile site set <host> --revision N --listed=true|false --title
+  ... --description ...`: select or exclude one project.
+- `rapadura listing show <host>` / `rapadura listing set <host> --revision N
+  --discoverable=true|false --title ... --description ...`: the project's
+  Explore opt-in at https://rapadura.net/explore. Explore lists it only when
+  the profile is enabled and shows the project.
+
+There are no MCP tools for these yet. An agent token needs `profile.read` /
+`profile.write`, and `listing.read` / `listing.write` on named hosts. Guide:
+https://agents.rapadura.net/docs/en/profiles.md
 
 Recipe catalog: when the docs were built with `--recipes`, `/docs/recipes/index.json`
 lists each recipe's id, revision, maturity (`planned`, `experimental`,

@@ -29,14 +29,14 @@ rapadura publish ./site --site php-sobral-2026 --create --title "PHP Sobral 2026
 
 ```text
 Packed 7 files (0.0 MB), uploading...
-Created php-sobral-2026.rapadura.net
-PHP Sobral 2026 is live at https://php-sobral-2026.rapadura.net (version 1).
-  live: https://php-sobral-2026.rapadura.net
+Created php-sobral-2026.rapadura.space
+PHP Sobral 2026 is live at https://php-sobral-2026.rapadura.space (version 1).
+  live: https://php-sobral-2026.rapadura.space
   version: 1 (7 files, 0.0 MB)
-  version url: https://php-sobral-2026--v1.rapadura.net
-  next: Open https://php-sobral-2026.rapadura.net to confirm the result.
-  next: Publish again to the same site to update it. Roll back any time with: rapadura rollback php-sobral-2026.rapadura.net 1
-  next: Version 1 keeps its own address for as long as it is retained: https://php-sobral-2026--v1.rapadura.net
+  version url: https://php-sobral-2026--v1.rapadura.space
+  next: Open https://php-sobral-2026.rapadura.space to confirm the result.
+  next: Publish again to the same site to update it. Roll back any time with: rapadura rollback php-sobral-2026.rapadura.space 1
+  next: Version 1 keeps its own address for as long as it is retained: https://php-sobral-2026--v1.rapadura.space
 ```
 
 O que o servidor faz com essa pasta:
@@ -101,7 +101,7 @@ npm run build && rapadura publish ./dist --site php-sobral-2026 --create
 
 O site é servido na raiz do domínio. Se o gerador pede o endereço final
 (`site` no Astro, `baseURL` no Hugo, `url` no Jekyll), use
-`https://php-sobral-2026.rapadura.net/` e deixe o `base` vazio.
+`https://php-sobral-2026.rapadura.space/` e deixe o `base` vazio.
 
 **O tropeço comum.** Publicar a raiz do repositório leva junto `.env`,
 chaves ou arquivos `.php`, e o rapadura recusa tudo de uma vez, com a lista:
@@ -131,11 +131,11 @@ rapadura versions php-sobral-2026
 
 ```text
 VERSION  STATUS    FILES  SIZE   BY    WHEN              URL                                       MESSAGE
-v2       live      7      0.0MB  rtio  2026-10-13 11:54  https://php-sobral-2026--v2.rapadura.net  inscrições abertas
-v1       archived  7      0.0MB  rtio  2026-10-13 11:54  https://php-sobral-2026--v1.rapadura.net
+v2       live      7      0.0MB  rtio  2026-10-13 11:54  https://php-sobral-2026--v2.rapadura.space  inscrições abertas
+v1       archived  7      0.0MB  rtio  2026-10-13 11:54  https://php-sobral-2026--v1.rapadura.space
 ```
 
-Cada versão guarda o próprio endereço (`php-sobral-2026--v1.rapadura.net`)
+Cada versão guarda o próprio endereço (`php-sobral-2026--v1.rapadura.space`)
 enquanto for mantida: compare duas versões lado a lado, ou mostre a alguém
 uma versão que já não está no ar (depois de uma volta de versão, por
 exemplo).
@@ -149,11 +149,11 @@ rapadura sites show php-sobral-2026
 ```
 
 ```text
-php-sobral-2026.rapadura.net
+php-sobral-2026.rapadura.space
   status: live
   version: v1
   owner: rtio
-  live: https://php-sobral-2026.rapadura.net
+  live: https://php-sobral-2026.rapadura.space
   created: 2026-10-13 11:54
   title: PHP Sobral 2026
 ```
@@ -176,7 +176,7 @@ Um arquivo `_redirects` na raiz do site, uma regra por linha:
 ```
 
 ```sh
-curl -sI https://php-sobral-2026.rapadura.net/inscricoes | grep -iE '^(HTTP|location)'
+curl -sI https://php-sobral-2026.rapadura.space/inscricoes | grep -iE '^(HTTP|location)'
 ```
 
 ```text
@@ -195,7 +195,7 @@ rapadura sites delete php-sobral-2026 --yes
 ```
 
 ```text
-php-sobral-2026.rapadura.net is offline. Files are kept for a while; bring it back with: rapadura sites restore php-sobral-2026.rapadura.net
+php-sobral-2026.rapadura.space is offline. Files are kept for a while; bring it back with: rapadura sites restore php-sobral-2026.rapadura.space
 ```
 
 Os visitantes recebem `410 Gone` e o nome continua reservado para você.
@@ -206,7 +206,7 @@ rapadura sites restore php-sobral-2026
 ```
 
 ```text
-php-sobral-2026.rapadura.net is back online at https://php-sobral-2026.rapadura.net (status live, version v1).
+php-sobral-2026.rapadura.space is back online at https://php-sobral-2026.rapadura.space (status live, version v1).
 ```
 
 O site volta com a versão que estava no ar e todo o histórico.
@@ -222,9 +222,9 @@ rapadura domain add php-sobral-2026 www.phpsobral.com.br --reason "domínio do e
 ```
 
 ```text
-Request #2 (domain.add www.phpsobral.com.br → php-sobral-2026.rapadura.net) is waiting for the owner's approval.
+Request #2 (domain.add www.phpsobral.com.br → php-sobral-2026.rapadura.space) is waiting for the owner's approval.
   next: Point www.phpsobral.com.br at 168.196.105.251 (A record) — the certificate is issued automatically on first visit after approval.
-  next: Nothing changes until the owner approves; the site keeps answering at https://php-sobral-2026.rapadura.net.
+  next: Nothing changes until the owner approves; the site keeps answering at https://php-sobral-2026.rapadura.space.
   next: The owner decides at https://agents.rapadura.net/approvals or with: rapadura approvals approve 2
   next: Undecided, the request expires on 2026-10-20. Follow it with: rapadura approvals
 ```
@@ -238,17 +238,13 @@ Acompanhe com `rapadura approvals`; depois de aprovado,
 Peça ao rapadura para ligar www.phpsobral.com.br ao hotsite php-sobral-2026, me diga exatamente qual registro de DNS eu preciso criar e como acompanho o pedido.
 ```
 
-## No domínio phpcomrapadura.org
+## Outras zonas
 
-O mesmo site pode morar em `phpcomrapadura.org`. Use o nome completo:
-
-```sh
-rapadura publish ./site --site php-sobral-2026.phpcomrapadura.org --create
-```
-
-ou `--site php-sobral-2026 --zone phpcomrapadura.org`. São dois sites
-independentes, cada um com suas versões. `rapadura zones` lista os domínios
-disponíveis e os limites.
+Sites novos são criados em `rapadura.space`. Um site criado antes em
+`rapadura.net` ou `phpcomrapadura.org` mantém o endereço: use o nome
+completo (`--site php-sobral-2025.phpcomrapadura.org`) para publicar, voltar
+versão ou inspecionar. Um nome novo em outra zona é recusado. `rapadura
+zones` mostra as zonas e os seus limites.
 
 ## Acompanhar os acessos
 
@@ -313,6 +309,3 @@ Liste meus hotsites no rapadura com a versão de cada um e me diga quais não re
 Atualize só a programação do php-sobral-2026 a partir do arquivo programacao.csv (colunas: horário, título, palestrante). Mantenha o resto do site igual, publique com a mensagem "programação atualizada" e me mande o endereço.
 ```
 
-```prompt
-Copie o php-sobral-2026 para php-sobral-2026.phpcomrapadura.org: publique a mesma pasta lá e confira que as duas URLs abrem.
-```

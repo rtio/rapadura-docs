@@ -1,0 +1,155 @@
+# Public profile and Explore
+
+Every invited member can show their work in two public places, and both are
+off until you turn them on:
+
+- **Your public profile** at `https://<handle>.rapadura.net`: your display
+  name, a short bio and the published projects you choose.
+- **Explore** at <https://rapadura.net/explore>: the community's gallery of
+  projects whose owners opted them in, searchable by title and description.
+
+Neither one changes who can open a site. A site you publish is public at its
+own address whether or not it is on your profile or in Explore; leaving it
+off them only keeps it out of those lists. Turning a profile off or taking a
+project out of Explore never deletes or unpublishes anything.
+
+You manage both on the **Public profile** page of your account,
+<https://agents.rapadura.net/me/profile>, or with `rapadura profile` and
+`rapadura listing` in the terminal. Your agent can run the same commands for
+you; every change needs the current revision, so an agent reads before it
+writes.
+
+These commands work with your own sign-in (`rapadura login`). An agent with
+a token of its own (`rapadura agent create`) needs the actions for them in
+its grant: `profile.read` and `profile.write` for the profile, and
+`listing.read` and `listing.write` held on the exact hosts you name, never
+`*`. For example:
+
+```sh
+rapadura agent create --name profile-helper --actions profile.read,profile.write
+rapadura agent create --name explore-helper --apps meetup-sobral.rapadura.space \
+  --actions listing.read,listing.write
+```
+
+```prompt
+Show me my rapadura public profile and every project I could list on it, with rapadura profile show. Tell me which projects are public on the profile now and which are excluded. Do not change anything.
+```
+
+## Turn on your profile
+
+Pick a **handle**: it becomes your address, `https://<handle>.rapadura.net`.
+A handle is 1 to 63 lowercase letters, digits and single hyphens (no `--`).
+**A claimed handle is permanent**: you cannot rename it later, so choose
+carefully. A handle someone else holds is refused.
+
+In the browser: open **Public profile**, check **Enable public profile**,
+fill in **Profile handle**, **Display name** and **Bio**, choose the
+**Project listing** mode and save.
+
+In the terminal, read the current revision first, then claim:
+
+```sh
+rapadura profile show
+rapadura profile claim maria-dev --revision 0 --display-name "Maria" \
+  --bio "PHP and events in Sobral" --listing-mode selected
+```
+
+- `--revision` is the revision `profile show` printed. It is never guessed:
+  if the profile changed meanwhile, the save is refused with
+  `profile_revision_conflict` and the current revision; read again and retry.
+- `--display-name` (up to 80 characters) is required to enable a profile.
+- `--bio` is plain text, up to 280 characters, and may be empty (`--bio ""`).
+- `--listing-mode` is `selected` or `all` (see below).
+
+`rapadura profile show` prints your profile address, whether it is enabled,
+its revision, name, bio, listing mode and one line per project you own:
+host, selection, public title and description.
+
+```prompt
+Turn on my rapadura public profile with the handle maria-dev, display name "Maria" and bio "PHP and events in Sobral", listing only the projects I select. Read rapadura profile show first and use its revision. Before you claim the handle, remind me that it is permanent and wait for my yes. When it is done, give me the profile address.
+```
+
+## Choose which projects appear
+
+Only projects that are published, not deleted and not suspended can appear.
+Two listing modes decide the rest:
+
+- **`selected`** (recommended): a project appears only after you select it.
+  New projects stay off your profile until you choose them.
+- **`all`**: every eligible project appears, the current ones and every
+  future one, except those you excluded. Because it includes future
+  projects, every write in `all` mode needs the explicit confirmation
+  `--all-projects-confirmed` (in the browser, the checkbox **I agree to list
+  all eligible current and future projects**).
+
+Select or exclude one project by its full host, with the plain-text title
+(up to 120 characters) and description (up to 280) shown on the profile:
+
+```sh
+rapadura profile site set meetup-sobral.rapadura.space --revision 3 \
+  --listed=true --title "Meetup Sobral 2026" --description "Our first meetup, in March"
+rapadura profile site set old-test.rapadura.space --revision 4 \
+  --listed=false --title "" --description ""
+```
+
+`--listed=false` is an exclusion that holds in both modes. Selections are
+kept when you switch modes. An empty title shows the host instead.
+
+To change the name, bio or mode later, or to turn the profile off without
+losing the handle, use `profile set`. It replaces every setting, so pass them
+all:
+
+```sh
+rapadura profile set --revision 5 --handle maria-dev --enabled=true \
+  --display-name "Maria" --bio "PHP and events in Sobral" --listing-mode selected
+rapadura profile set --revision 6 --handle maria-dev --enabled=false \
+  --display-name "Maria" --bio "" --listing-mode selected
+```
+
+`--enabled=false` hides the profile and keeps your handle and selections.
+`--handle` must be the handle you already claimed (an empty one only before
+you claim; a different one is refused as `profile_handle_immutable`).
+
+## Opt a project into Explore
+
+Explore lists a project only when all of these hold:
+
+1. your public profile is enabled;
+2. the project appears on that profile (selected, or included in `all`
+   mode);
+3. you opted the project into Explore yourself.
+
+Publishing a site or selecting it on your profile does **not** put it in
+Explore. In the browser, open **Public profile**, expand **Explore listing
+for** the project, check **Discover … in Explore**, write the Explore title
+(up to 120 characters) and description (up to 280) and save. In the
+terminal:
+
+```sh
+rapadura listing show meetup-sobral.rapadura.space
+rapadura listing set meetup-sobral.rapadura.space --revision 0 \
+  --discoverable=true --title "Meetup Sobral 2026" \
+  --description "Talks, workshops and coffee for PHP people in Sobral"
+```
+
+`listing show` prints the host, revision, whether it is discoverable,
+whether the administrator hid it, and the saved title and description.
+`listing set` needs all four flags; `--discoverable=false` takes the project
+out of Explore and keeps the saved copy. The administrator can hide a
+listing that breaks the [rules](rules.md); a hidden project stays reachable
+at its own address.
+
+```prompt
+Put my site meetup-sobral.rapadura.space in rapadura Explore with the title "Meetup Sobral 2026" and a one-line description you propose from the site's content. First check with rapadura profile show that my profile is enabled and the site appears on it; if not, tell me what is missing instead of changing my profile. Show me the title and description and wait for my yes before rapadura listing set. Then confirm with rapadura listing show.
+```
+
+## What is public
+
+On your profile and in Explore people see only what you wrote: your handle,
+display name, bio and, for each listed project, its address, title,
+description and whether it is a site or an app. Your GitHub login, email,
+other projects and unsaved drafts are never shown. Everything is plain text:
+markup in a bio or description is shown as typed, not rendered.
+
+If the service answers `profile_disabled`, public profiles are switched off
+on this server for now; ask the administrator.

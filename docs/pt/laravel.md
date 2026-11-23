@@ -8,9 +8,10 @@
 
 Além dos hotsites, o servidor roda **apps Laravel**.
 O primeiro é o **`suite`**, o site da comunidade PHP Com Rapadura, em
-<https://phpcomrapadura.org> (o antigo site WordPress continua em
-`legacy.phpcomrapadura.org`, e `novo.phpcomrapadura.org` redireciona para o
-domínio principal).
+<https://phpcomrapadura.org> (o antigo site WordPress foi removido em
+2026-11-23: `legacy.phpcomrapadura.org`, `new.phpcomrapadura.org` e os antigos
+endereços do WordPress redirecionam para a página inicial, como
+`novo.phpcomrapadura.org` redireciona para o domínio principal).
 
 O `rapadura artisan` dá a você e ao seu agente o `artisan` do app: sem SSH,
 sem senha do servidor, com

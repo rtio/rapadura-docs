@@ -42,7 +42,7 @@ silêncio.
 - Nomes reservados (`www`, `mail`, `panel`, `agents`, `api`, `blog`, `admin`,
   entre outros) e nomes já usados por outro site no servidor são recusados.
   Isso inclui os sites da própria comunidade e os serviços da plataforma,
-  que não são hotsites (`legacy.phpcomrapadura.org`,
+  que não são hotsites (`esquemasdeyoung.com.br`,
   `sidequest.rapadura.net`, `stats.rapadura.net` e parecidos): o
   administrador mantém essa lista no servidor.
 - Um nome apagado recentemente fica reservado para restauração; escolha outro.

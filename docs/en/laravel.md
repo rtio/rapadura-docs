@@ -8,9 +8,10 @@
 
 Besides hotsites, the server runs **Laravel apps**. The
 first one is **`suite`**, the PHP Com Rapadura community site at
-<https://phpcomrapadura.org> (the old WordPress site lives on at
-`legacy.phpcomrapadura.org`, and `novo.phpcomrapadura.org` redirects to the
-apex).
+<https://phpcomrapadura.org> (the old WordPress site was removed on
+2026-11-23: `legacy.phpcomrapadura.org`, `new.phpcomrapadura.org` and the old
+WordPress addresses redirect to the home page, as `novo.phpcomrapadura.org`
+redirects to the apex).
 
 `rapadura artisan` lets you and your agent run the app's `artisan` without
 SSH or a server password. Its policy permits inspection and operation

@@ -208,8 +208,9 @@ Request and response examples for each call, and the same calls as MCP tools: [A
   any more (removed in 0.10.0): for a WordPress site, say so and point the
   person to the administrator.
 - The PHP Com Rapadura community site itself is a Laravel app, `suite`, at
-  https://phpcomrapadura.org (the old WordPress site is at
-  legacy.phpcomrapadura.org; novo.phpcomrapadura.org redirects to the apex).
+  https://phpcomrapadura.org (the old WordPress site was removed on
+  2026-11-23; legacy.phpcomrapadura.org, new.phpcomrapadura.org and
+  novo.phpcomrapadura.org redirect to the apex).
   `list_apps` / `rapadura artisan apps` shows the apps the person may
   operate; `artisan` / `rapadura artisan suite -- <args>` runs
   policy-filtered artisan there: inspect (`about`, `route:list`,

@@ -42,7 +42,7 @@ without a notice.
 - Reserved names (`www`, `mail`, `panel`, `agents`, `api`, `blog`, `admin`
   among others) and names already used by another site on the server are
   refused. That includes the community's own sites and the platform's
-  services, which are not hotsites (`legacy.phpcomrapadura.org`,
+  services, which are not hotsites (`esquemasdeyoung.com.br`,
   `sidequest.rapadura.net`, `stats.rapadura.net` and the like): the
   administrator keeps that list on the server.
 - A recently deleted name is held for restore; choose another.

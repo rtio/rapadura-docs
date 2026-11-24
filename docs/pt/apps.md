@@ -223,7 +223,7 @@ restaurado, e outras mudanças recebem `env_degraded` até uma pessoa
 inspecionar e aplicar uma revisão válida. `uncertain_result` significa que
 não foi possível confirmar o efeito; não repita a mudança às cegas.
 Inspecione a operação e procure o dono da plataforma. Veja
-[Operações (EN)](../en/operations.md#when-the-tenants-vm-does-not-answer).
+[Operações (EN)](../en/operations.md#when-the-apps-lane-does-not-answer).
 
 ```prompt
 Inspecione o estado do ambiente e a operação mais recente do app agenda. Diga quais revisões estão desejada, aplicada e saudável. Não altere nada nem repita a mudança. Se o resultado for incerto ou degradado, explique os fatos disponíveis e o que o dono da plataforma precisa verificar.

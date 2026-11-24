@@ -71,7 +71,7 @@ healthy, and the switch time:
 Agenda is live at https://agenda.rapadura.net (version 1).
   live: https://agenda.rapadura.net
   version: 1 (212 files, 0.9 MB)
-  build: 41.3s on the tenants VM, healthy after 1830 ms, switched in 620 ms
+  build: 41.3s in the tenants runtime, healthy after 1830 ms, switched in 620 ms
 ```
 
 The CLI excludes `.git`, `node_modules`, and `vendor` when it packs the upload.

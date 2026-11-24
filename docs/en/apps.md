@@ -265,11 +265,11 @@ container, so a redeploy that switched covers them. The answer says
 `verified: {container_env, fingerprint, healthy}`; the two values are keyed
 tags of the file's SHA-256, equal when the container runs what was applied
 (the digest itself would let a reader of the operation test guesses of a
-weak secret). The VM must be at least protocol 2 (its agentd reports the
+weak secret). The tenants runtime must be at least protocol 2 (its agentd reports the
 fingerprints); an older one fails the apply rather than skip the check.
 
 **When it does not come up.** If the run, the switch or the verification
-fails after the VM took the new file, the gateway sends the environment
+fails after the tenants runtime took the new file, the gateway sends the environment
 applied before back and verifies it the same way. Then the app serves the
 previous revision, the operation fails with reason `health_failed` or
 `activation_failed`, and its result says that revision was sent back; the

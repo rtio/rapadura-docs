@@ -29,7 +29,8 @@ refused: it printed the database connection URL as it is.
 ## Shipped: apps in containers (0.13.0) and their secrets (0.14.0)
 
 Since 0.13.0 staff run code of their own, a Laravel or plain PHP app or a
-Node app, in a container of its own on the tenants VM, published and
+Node app, in a container of its own (on the tenants VM then, in the
+cluster since 2026-11-21), published and
 rolled back like a hotsite (`rapadura app create`, then `rapadura
 publish`). Since 0.14.0 an app has two kinds of environment: variables
 (`rapadura app env`) and secrets (`rapadura app secret`). You set a

@@ -128,9 +128,9 @@ O gateway guarda uma parte do `.env` do site da comunidade: as variáveis
 (senhas e chaves, que ninguém lê de volta) que você define com os comandos
 dos [apps](apps.md#variaveis-e-segredos), com o nome `suite`.
 
-> **Ainda não está ligado.** O gateway já tem essa trilha, mas a VM dos
-> apps ainda não tem o aplicador dela: até o owner ligar, toda mudança
-> responde `app_env_unavailable` (503) e nada é gravado. Listar funciona.
+> O aplicador roda com o agentd do site da comunidade, no Pod dele. Onde
+> ele não está instalado, toda mudança responde `app_env_unavailable` (503)
+> e nada é gravado. Listar funciona.
 
 ```sh
 rapadura app env list suite                       # variáveis com valor, segredos com impressão digital
@@ -267,7 +267,7 @@ Liste as variáveis do site da comunidade (suite) e defina FEATURE_X=on lá. Se 
 | `not_found` | o app não existe, ou você não tem acesso a ele; `rapadura artisan apps` |
 | `forbidden` | seu token é só de leitura |
 | `artisan_unavailable` | a trilha Laravel está desligada neste gateway, ou a lista de apps do servidor está quebrada; avise o administrador |
-| `app_env_unavailable` | o ambiente do site da comunidade ainda não está ligado neste gateway (ou o aplicador não respondeu); nada foi gravado |
+| `app_env_unavailable` | o ambiente do site da comunidade não está ligado neste gateway (ou o aplicador não respondeu); nada foi gravado |
 | `app_env_protected` | uma chave protegida, que só o owner define, ou `APP_KEY`, `APP_ENV` ou `APP_PREVIOUS_KEYS`, que ficam com o root |
 | `app_env_apply_failed` | a mudança não aplicou: 502, o `.env`, o cache e as chaves antigas voltaram; 409, o bloco foi recusado e nada mudou |
 

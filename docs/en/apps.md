@@ -247,7 +247,7 @@ Prepare a batch to set APP_URL to https://agenda.example.com and remove OLD_FLAG
 `rapadura app env list` show them under `state`:
 
 - `desired`: the newest revision.
-- `applied`: the revision the tenants VM confirmed.
+- `applied`: the revision the apps lane confirmed.
 - `healthy`: the last revision that passed its health check.
 
 They agree (`in_sync`) when the last change worked. When a stored change did
@@ -257,7 +257,7 @@ pointers returns the newest applied revision for all three. The history
 (`env history`) keeps its text per revision.
 
 **Verified, not only written.** The apply of a live app succeeds only when
-the tenants VM, read back after the switch, reports that the container that
+the apps lane, read back after the switch, reports that the container that
 serves started with the environment file that was applied (the file's
 SHA-256 is stamped on the container as a label) and the container answered
 below 500 at the switch. The scheduled commands run inside that same
@@ -315,7 +315,7 @@ or turn it into a variable again. `list_app_env` with `history: true`
 shows your agent the revisions, and it gives you the command.
 
 `rapadura app env apply agenda` sends the environment as the gateway keeps
-it to the tenants VM again and redeploys a live app, as a revision
+it to the apps lane again and redeploys a live app, as a revision
 `apply`: yours, never an agent's.
 
 **The community site.** The same commands take `suite`, the community

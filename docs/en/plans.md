@@ -127,15 +127,15 @@ running it.
 An app's build runs at upload, in isolation, with the variables only. The
 version records the digest of the image it made, and the plan names that
 digest. Approving a held version **starts that image**: nothing is built
-again, and the result says so. If the tenants VM no longer has the image,
+again, and the result says so. If the apps lane no longer has the image,
 the approval is stale (`stale_approval`, "a new plan builds it again"): the
 version is closed, and nothing is built or started silently. A version held
 before images were recorded has no digest and is built when it is
 approved, as before.
 
-The VM checks it too. Every start of a version (a publish, an approval, a
+The lane checks it too. Every start of a version (a publish, an approval, a
 rollback, the redeploy of a change to the environment) carries the digest
-that was recorded, and the tenants VM reads the id of the image it is about
+that was recorded, and the apps lane reads the id of the image it is about
 to run and refuses when it is another: an image replaced or rebuilt there
 out of band. Nothing is started. For an approved request that ends as
 `stale_approval` (the executable is not the one that was approved); for any

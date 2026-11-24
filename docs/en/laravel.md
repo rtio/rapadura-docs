@@ -128,9 +128,9 @@ The gateway keeps part of the community site's `.env`: the variables
 secrets (passwords and keys, never shown back) that you set with the
 commands of the [apps](apps.md#variables-and-secrets), with `suite` as the name.
 
-> **Not on yet.** The gateway has this lane, but the apps VM does not have
-> its applier yet: until the owner turns it on, every change answers
-> `app_env_unavailable` (503) and nothing is written. Listing works.
+> The applier runs with the community site's agentd, in its Pod. Where it is
+> not installed, every change answers `app_env_unavailable` (503) and
+> nothing is written. Listing works.
 
 ```sh
 rapadura app env list suite                       # variables with values, secrets as fingerprints
@@ -201,7 +201,7 @@ artisan.
 failed, or the store was not put back), the answer is `env_degraded` (502),
 the history says `revert incomplete (DEGRADED, not restored)`, and `state`
 is `degraded` with the reason: never "restored". Until the owner has
-checked `.env` and `.env.rapadura-prev` on the apps VM and applied the
+checked `.env` and `.env.rapadura-prev` in the community site's Pod and applied the
 block again (`rapadura app env apply suite`), every other change is refused
 with `env_degraded` (409).
 
@@ -305,7 +305,7 @@ List the variables of the community site (suite) and set FEATURE_X=on there. If 
 | `not_found` | no such app, or you have no access to it; `rapadura artisan apps` |
 | `forbidden` | your token is read-only |
 | `artisan_unavailable` | the Laravel lane is off on this gateway, or the server's list of apps is broken; tell the administrator |
-| `app_env_unavailable` | the community site's environment is not on yet on this gateway (or its applier did not answer); nothing was written |
+| `app_env_unavailable` | the community site's environment is not on on this gateway (or its applier did not answer); nothing was written |
 | `app_env_protected` | a protected key that only the owner sets, or `APP_KEY`, `APP_ENV` or `APP_PREVIOUS_KEYS`, which stay with root |
 | `app_env_apply_failed` | the change did not apply: 502, the old `.env`, cache and keys are back; 409, the block was refused and nothing changed |
 

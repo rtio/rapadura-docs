@@ -211,7 +211,7 @@ Prepare um lote para definir APP_URL como https://agenda.example.com e remover O
 ```
 
 `rapadura app env list agenda` distingue três revisões: **desired** é a
-configuração desejada e salva; **applied**, a que a VM confirmou; **healthy**,
+configuração desejada e salva; **applied**, a que a pista de apps confirmou; **healthy**,
 a última que passou na checagem de saúde. Quando coincidem, o estado é
 `in_sync`. Salvar uma configuração não prova que ela está rodando: `pending`
 significa que ainda não foi aplicada.
@@ -250,7 +250,7 @@ pode remover um segredo ou fazer dele uma variável de novo.
 te dá o comando.
 
 `rapadura app env apply agenda` manda de novo o ambiente, como o gateway o
-guarda, para a VM tenants e reimplanta um app no ar, como uma revisão
+guarda, para a pista de apps e reimplanta um app no ar, como uma revisão
 `apply`: comando seu, nunca de um agente.
 
 **O site da comunidade.** Os mesmos comandos aceitam `suite`, o app

@@ -68,7 +68,7 @@ rapadura ops show op_01JB…        # state, reason, steps, what to do next
 rapadura ops list --host meetup.rapadura.net --state running
 rapadura ops wait op_01JB… --timeout 10m
 rapadura ops cancel op_01JB…
-rapadura admin ops resolve op_01JB… --outcome succeeded --note "the app is up on the VM"
+rapadura admin ops resolve op_01JB… --outcome succeeded --note "the app is up in the apps lane"
 ```
 
 `ops wait` polls until the operation is final and exits **0** when it
@@ -135,11 +135,11 @@ A change still running at the bound is cut and left to the recovery below, as
 a crash leaves it.
 
 Before it serves, the gateway looks at every operation that was running,
-against the actual state (the store, the files on disk, what the tenants VM
+against the actual state (the store, the files on disk, what the apps lane
 reports), and ends it: `succeeded` when the state is the change's, `failed`
 when nothing of it reached the state, `needs_attention` when the evidence
 disagrees or cannot be read. It never runs a change again to find out. For a rollback, a delete or a restore it
-reads the block on disk and the link (a static site) or the tenants VM (an
+reads the block on disk and the link (a static site) or the apps lane (an
 app) and weighs them against the store: if the change was applied there but
 the store was behind, the store is corrected and the operation is `succeeded`
 (with the receipt a retry gets); if neither shows it, `failed`; if they
@@ -152,7 +152,7 @@ approval are not touched.
 
 An environment change (`env.apply`, `laravel.env`) is inspected the same way.
 For an app, the record decides when it can (the revision's text and the
-pointers); when the apply never finished, the tenants VM says: the serving
+pointers); when the apply never finished, the apps lane says: the serving
 container started with the revision's file means `succeeded` (and the store
 is brought in line as a verified apply would), the file and container of the
 revision applied before mean `failed` (nothing changed), anything else is
@@ -181,10 +181,10 @@ while its app is busy answers 409 `request #n waits: ...; approve it again once
 the app is free`: the gateway does not retry those, the reason is stored as the
 request's result so the deadline applies, and a new yes runs it.
 An inspector says "failed" (and an approved request is run again) only when it
-read the tenants VM and saw the change did not happen; a VM that did not
-answer is `needs_attention`, because the VM is written before the store.
+read the apps lane and saw the change did not happen; a lane that did not
+answer is `needs_attention`, because the lane is written before the store.
 Resolving as `succeeded` the operation of an approved publish whose switch
-happened and was not recorded first checks that the VM serves the version
+happened and was not recorded first checks that the lane serves the version
 (the resolve is refused, with the reason, when it does not or cannot be
 read), then records it live and current, with an audit row, and brings web's
 block to it if the stop came before the block was written.
@@ -192,26 +192,26 @@ A held version whose request was never filed (the stop came between the two)
 is ended `failed` with a note to publish again, never left "held" with
 nothing to decide it.
 
-### When the tenants VM does not answer
+### When the apps lane does not answer
 
 If agentd does not answer the run or the switch of an app (a timeout, a
 connection reset), the change may or may not have happened, so the gateway
-asks the VM's status before it decides. The new container serving: the change
+asks the lane's status before it decides. The new container serving: the change
 goes on (the receipt warns that the answer was lost). The previous version
-serving: it failed, as when the VM refuses. The status unreadable too, or
+serving: it failed, as when the lane refuses. The status unreadable too, or
 serving neither: the operation ends `needs_attention` with reason
 `uncertain_result`, nothing is stopped or reverted, the store is not changed,
 and the owner looks at the app and resolves it.
 
 An environment change whose restart is uncertain this way ends the same: the
-file is stored and on the VM, nothing is sent back, `env_state` is degraded so
+file is stored and in the lane, nothing is sent back, `env_state` is degraded so
 that no other change follows blindly, and the answer is `uncertain_result`
 (502), not a failure. The community site's `.env` is the same when the
 applier does not confirm the write and putting the old block back does not
 complete.
 
 Known limit: resolving such an operation as `succeeded` or `failed` records
-the owner's word and changes nothing else. If the VM turned out to serve the
+the owner's word and changes nothing else. If the lane turned out to serve the
 new version, the store keeps naming the old one (and the new version stays
 `uploading`) until the next publish or rollback of the app puts the two back
 in line.
@@ -219,7 +219,7 @@ in line.
 ### The newer change wins
 
 When the gateway accepts a change, it assigns the next number for that site.
-Each request to the tenants VM carries that number. If the VM has since
+Each request to the apps lane carries that number. If the lane has since
 applied a higher number, it refuses the request. This can happen after a late
 retry or a request from another gateway. The operation ends `failed` with
 reason `stale_attempt`: "a newer change was applied". Nothing is undone;
@@ -320,7 +320,7 @@ receipt's `pending` names the request.
 The source is kept. If the recorded image is missing, the approval becomes
 stale. Request a new plan/publish instead of rebuilding under the old approval.
 When approved, the recorded image starts without a rebuild. A denied version keeps no source. Its image stays
-on the tenants VM until the next switch prunes it; the keep list excludes
+in the apps lane until the next switch prunes it; the keep list excludes
 it and the image never runs.
 
 ## What a rollback does not undo
@@ -328,7 +328,7 @@ it and the image never runs.
 Every receipt states it (`recovery`): a rollback puts the previous version of
 the **code** back. A database migration the code ran is not reversed, and
 messages sent or changes made outside the app are not. A rollback to a
-version whose image the VM pruned builds it again from the kept source and
+version whose image the lane pruned builds it again from the kept source and
 says so in the receipt's warnings.
 
 ## Reference
@@ -368,13 +368,13 @@ stated cause. "Next step" says whether a retry uses the **same** request key
 | `ok` | the change did what was asked | `core_ops_run.go` (`successReason`); `core_approvals.go`; `core_env_apply.go` | none: read the result |
 | `refused` | a check said no before anything ran | `core_ops.go` (`reasonOfError`: the codes `forbidden`, `grant_denied`, `unauthorized`, `invalid_request`, `not_found`, the archive and slug codes; any other error below 500) | a person when the cause is a grant or a permission; otherwise fix the request and send it with a **new** key |
 | `build_failed` | the build step failed | `core_apps.go` (`buildImage`, `rollbackApp`) | fix the source or the build; **new** key |
-| `activation_failed` | nginx, the tenants VM's switch or web's block refused; the previous version still serves. Also set when the gateway itself failed while the change ran (its text says "a bug; the state is unknown") | `core_ops.go` (`reasonOfError`, status 500 and up); `core_ops_run.go` (`finishWith`); `core_env_apply.go` (`applyEnv`, `takeBack`); `core_laravel_env.go` | after the cause is fixed, **new** key; for the "state is unknown" text, a person looks first |
+| `activation_failed` | nginx, the apps lane's switch or web's block refused; the previous version still serves. Also set when the gateway itself failed while the change ran (its text says "a bug; the state is unknown") | `core_ops.go` (`reasonOfError`, status 500 and up); `core_ops_run.go` (`finishWith`); `core_env_apply.go` (`applyEnv`, `takeBack`); `core_laravel_env.go` | after the cause is fixed, **new** key; for the "state is unknown" text, a person looks first |
 | `health_failed` | the new version did not answer its health check; the previous version serves | `core_env_apply.go` (`applyEnv`); `core_laravel_env.go` (`laravelRevert`) | **new** key once the app answers; a person reads its logs first |
 | `grant_revoked` | the actor's token or grant no longer covers the change when it was about to start | `core_ops.go` (`stopTokenOperations`, the claim of an approved request); `core_approvals.go` (`runApproval`); `core_ops_run.go` (`finishFailure`) | a **person** mints a new token or grant (`rapadura agent create`); the same token cannot succeed |
 | `cancelled` | stopped at a safe point, or cancelled while queued | `core_env_apply.go` (`cancelledEnv`); `store/operations.go` (`CancelOperation`); `core_ops_run.go` (`finishFailure`) | **new** key if the change is still wanted |
 | `gateway_restarted` | the gateway stopped while the change ran; the actual state was inspected and the operation ended by what it found | `core_ops.go` (`RecoverOperations`, `ResolveOperation`); `core_ops_inspect.go` (`found`); `core_ops_run.go` (`recoveredFailure`) | `needs_attention`: the owner resolves it. `failed`: **new** key |
-| `stale_attempt` | the tenants VM applied a newer change to the site since this one was accepted; this one changed nothing | `core_ops.go` (`reasonOfError`); `core_ops_run.go` (`staleError`); `core_env_apply.go` (`applyEnv`) | **no retry**: the newer change serves. A change that is still wanted needs a new plan and a **new** key |
-| `uncertain_result` | the tenants VM did not answer a run or a switch, or an environment change's restart or `.env` write is unconfirmed, and the status could not settle it. Nothing was reverted; the store was not changed | `core_ops.go` (`finishErr`: an error with code `uncertain_result` ends `needs_attention`); `core_apps.go` (`uncertainSwitch`, from `appGoLiveNote`); `core_env_apply.go` (`uncertainEnv`); `core_laravel_env.go` (`uncertainLaravelWrite`) | do not send it again yet: read the app, then a **person** (the owner) resolves the operation. A retry with the same key answers `operation_not_final` until then |
+| `stale_attempt` | the apps lane applied a newer change to the site since this one was accepted; this one changed nothing | `core_ops.go` (`reasonOfError`); `core_ops_run.go` (`staleError`); `core_env_apply.go` (`applyEnv`) | **no retry**: the newer change serves. A change that is still wanted needs a new plan and a **new** key |
+| `uncertain_result` | the apps lane did not answer a run or a switch, or an environment change's restart or `.env` write is unconfirmed, and the status could not settle it. Nothing was reverted; the store was not changed | `core_ops.go` (`finishErr`: an error with code `uncertain_result` ends `needs_attention`); `core_apps.go` (`uncertainSwitch`, from `appGoLiveNote`); `core_env_apply.go` (`uncertainEnv`); `core_laravel_env.go` (`uncertainLaravelWrite`) | do not send it again yet: read the app, then a **person** (the owner) resolves the operation. A retry with the same key answers `operation_not_final` until then |
 | `conflict` | another change to the site was running | `core_ops.go` (`reasonOfError`: `publish_in_progress`, `operation_conflict`); `core_approvals.go` (`reasonOfWait`) | wait for the other change (`rapadura ops wait <id>`), then send again with a **new** key if this operation was kept as failed |
 | `quota` | a limit or a reservation refused it | `core_ops.go` (`reasonOfError`: `quota_exceeded`, `storage_quota_exceeded`, `disk_space_low`, `capacity_exhausted`) | wait `retry_after` (see Retrying), or a **person** raises the limit; then a **new** key, since the failure replays |
 | `timeout` | the work passed its deadline | **not set by any code in this version** (`api/types.go` only) | not applicable in this version |

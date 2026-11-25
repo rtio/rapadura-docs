@@ -19,10 +19,10 @@ lista do que está errado.
 
 **Nada roda no servidor.** Arquivos `.php`, `.cgi`, `.py`, `.sh` e similares
 são recusados na hora do upload, e mesmo que um passasse, o servidor responde
-404 para eles. Isso é de propósito: hotsites são estáticos. Um projeto que
-precisa de PHP ou banco não é um hotsite: faça dele um [app](apps.md), seu
-próprio código num contêiner (SQLite no volume dele; servidor de banco
-ainda não há).
+404 para eles. Isso é de propósito: hotsites de membros são estritamente
+estáticos. Se o seu projeto precisa de código no servidor ou banco de dados,
+gere uma saída estática (HTML/CSS/JS) ou hospede o backend em outro lugar.
+(Apps em contêiner são exclusivos da equipe e organizadores da organização.)
 
 **Segredos são recusados.** `.env`, chaves (`.pem`, `.key`, `id_rsa`), pastas
 `.ssh`/`.aws`, `wp-config.php` e parecidos barram a publicação inteira, com a
@@ -61,40 +61,39 @@ hifens e pontos.
 
 ## Limites
 
-| o quê | padrão |
+| o quê | limite de membro |
 |---|---|
-| projetos guardados por pessoa, sites e apps juntos (incluindo os apagados) | 20 para um membro; o dono pode dar a uma conta um número próprio |
-| tamanho por site | 500 MB |
-| tamanho por arquivo | 100 MB |
-| arquivos por site | 20.000 |
-| versões guardadas | 20 (as mais antigas são apagadas, a versão no ar nunca) |
-| armazenamento por pessoa | 5 GB: toda versão guardada em disco, somando todos os seus sites, apagados inclusive |
+| sites guardados por membro (incluindo os apagados até remoção definitiva) | **5** (`+1` após a primeira publicação, até `+3` convidando pessoas novas que entram) |
+| tamanho máximo do arquivo/envio por publicação | **100 MB** |
+| tamanho máximo por arquivo | **100 MB** |
+| arquivos por site | **20.000** |
+| versões guardadas por site | **20** (as mais antigas são apagadas, a versão no ar nunca) |
+| armazenamento total por pessoa | **500 MB** somando todas as versões guardadas em disco, sites apagados inclusive |
 | disco livre que o servidor preserva | 10 GB: uma publicação que avançaria sobre ele é recusada, nada muda |
 
-`rapadura zones` mostra os valores em vigor; `rapadura whoami --full` e a
-página `/me` mostram quanto do seu armazenamento está em uso. Precisa de
-mais? Fale com o administrador.
+`rapadura zones` e `rapadura limits` mostram os valores em vigor para a sua
+conta; `rapadura whoami --full` e a página `/me` mostram quanto do seu
+armazenamento está em uso. Precisa de mais? Fale com o administrador.
 
-### Ganhando vagas extras de projeto
+### Ganhando vagas extras de sites
 
-O limite de sites guardados conta sites e apps juntos, e duas coisas somam a
-ele para você:
+Duas ações somam vagas bônus ao seu limite de sites:
 
-- **Publicar o seu primeiro projeto.** Uma vaga extra, uma vez. Publicar de
+- **Publicar o seu primeiro site.** `+1` vaga extra, uma vez. Publicar de
   novo, voltar versão ou restaurar não rende mais nada.
 - **Convidar alguém que depois entra.** `rapadura invite <login-do-github>`
-  registra o convite; quando essa pessoa entra no Rapadura você ganha uma
-  vaga, até um teto (5 por padrão). Enviar o convite não rende nada sozinho, e
-  não dá acesso à pessoa: ela entra pela organização como qualquer um. Um
-  login que já tem conta, o seu próprio, ou um que outra pessoa convidou
-  antes é recusado, e cada pessoa nova conta uma vez.
+  registra o convite; quando essa pessoa entra no Rapadura você ganha `+1`
+  vaga, até o teto de **`+3` vagas bônus**. Enviar o convite não rende nada
+  sozinho, e não dá acesso à pessoa: ela entra pela organização como qualquer
+  um. Um login que já tem conta, o seu próprio, ou um que outra pessoa
+  convidou antes é recusado, e cada pessoa nova conta uma vez.
   `rapadura invite --list` mostra os convites que ainda esperam e
   `rapadura invite --withdraw <login>` retira um.
 
-Essas vagas ampliam só o total. O limite separado de apps, o seu papel, as
-permissões dos seus agentes e os limites de CPU, memória e armazenamento
-continuam os mesmos. `rapadura limits` mostra a base, o que você ganhou e o
-que está esperando.
+Essas vagas ampliam só a contagem de sites guardados. O seu papel, o
+orçamento de armazenamento e as permissões dos seus agentes continuam os
+mesmos. `rapadura limits` mostra a base, o que você ganhou e o que está
+esperando.
 
 Tirar um site do ar mantém os arquivos e a vaga na cota, e os bytes dele
 continuam contando no seu armazenamento. O administrador precisa removê-lo

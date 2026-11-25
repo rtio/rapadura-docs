@@ -263,11 +263,11 @@ Look at the last 2000 requests to php-sobral-2026 on rapadura and tell me the mo
 
 ## Publish on every push (GitHub Actions)
 
-Ask the administrator for a token just for CI, one per repository (they
-mint it with `rapadura admin bootstrap-token`, see
-[Administration](admin.md#tokens)). Save it as the `RAPADURA_TOKEN` secret
-in the repository. Never reuse your computer's token and never put a token
-in a project file.
+Mint a scoped agent token for CI, one per repository (`rapadura agent create
+--name gh-actions --apps php-sobral-2026.rapadura.space --actions
+site.read,site.publish --ttl 90d`). Save it as the `RAPADURA_TOKEN` secret
+in the repository. Never reuse your computer's login token and never put a
+token in a project file.
 
 ```yaml
 # .github/workflows/publish.yml

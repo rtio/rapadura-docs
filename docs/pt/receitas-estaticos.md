@@ -266,10 +266,10 @@ Olhe os últimos 2000 acessos do php-sobral-2026 no rapadura e me diga as págin
 
 ## Publicar a cada push (GitHub Actions)
 
-Peça ao administrador um token só para o CI, um por repositório (ele cunha
-com `rapadura admin bootstrap-token`, veja [Administração](admin.md#tokens)).
-Salve como secret `RAPADURA_TOKEN` no repositório. Nunca use o token do seu
-computador nem cole token em arquivo do projeto.
+Crie um token de agente restrito para o CI, um por repositório
+(`rapadura agent create --name gh-actions --apps php-sobral-2026.rapadura.space --actions site.read,site.publish --ttl 90d`).
+Salve como secret `RAPADURA_TOKEN` no repositório. Nunca reutilize o token de
+login do seu computador nem cole token em arquivo do projeto.
 
 ```yaml
 # .github/workflows/publicar.yml

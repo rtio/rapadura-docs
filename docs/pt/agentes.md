@@ -63,9 +63,9 @@ leitura. Para consultar operações, conceda também `operation.read`
 explicitamente.
 
 A API de gerenciamento nunca devolve valores de segredos, nem ao dono da
-plataforma. O código de um app em execução pode ler seus próprios segredos;
-por isso código de agente em um app com segredos pode esperar sua revisão.
-Veja [Apps](apps.md#seus-agentes-e-seus-segredos) e [Planos (EN)](../en/plans.md).
+plataforma. Organizadores e equipe com acesso a apps em contêiner ou ao site
+Laravel da comunidade podem entrar em [/docs/staff/](/docs/staff/) para os
+guias de segredos, revisão de código e planos exatos.
 
 ```prompt
 Mostre os sites e apps que este agente pode acessar, os donos quando disponíveis e as ações permitidas pela concessão. Diferencie apps pessoais do app compartilhado da comunidade. Não altere nada nem revele credenciais ou segredos. Explique qual permissão falta e qual pessoa pode ajustá-la.
@@ -182,7 +182,7 @@ nesse endpoint com `agent_token_required`.
 
 A aprovação cria um token chamado `oauth:Claude`, que aparece, e pode ser
 cortado, na sua página <https://agents.rapadura.net/me> (o owner também o vê
-em `rapadura admin tokens`); desconectar o conector no claude.ai também o
+o responsável pode revogá-lo; desconectar o conector no claude.ai também o
 revoga. Ele se renova sozinho
 por até 90 dias sem perguntar de novo. Cada renovação usa o refresh token
 uma vez só: quando o mesmo refresh token volta depois de usado, mesmo no
@@ -232,17 +232,17 @@ explica o motivo; o cabeçalho com token continua funcionando.
 | `request_domain`, `list_approvals` | pede ao owner um domínio próprio para um site estático e acompanha o pedido |
 | `list_domains`, `remove_domain` | os domínios próprios ligados a um site estático, e desligar um na hora (sem aprovação; o agente deve confirmar com você antes) |
 | `site_logs` | últimas linhas do log de acesso |
-| `list_apps`, `artisan` | os apps Laravel que você pode operar (o site da comunidade é o `suite`) e um comando do `artisan` em um deles, dentro da política |
+| `show_limits` | seus limites, uso atual (sites, armazenamento, operações em andamento) e reservas |
 
 Toda escrita devolve um **recibo** lido de volta do servidor: endereço,
 versão, o que mudou e avisos. Peça ao agente para te dizer o endereço e a
-versão, não só "pronto".
+versão, não só "pronto". (Organizadores e equipe também têm ferramentas para
+apps e para o site da comunidade, documentadas em [/docs/staff/](/docs/staff/).)
 
 ## Prompts para testar
 
 Depois de conectar, comece por um destes. Mais exemplos, com os comandos que
-o agente vai rodar, em [Receitas: sites estáticos](receitas-estaticos.md)
-e [Apps Laravel](laravel.md#prompts-para-testar).
+o agente vai rodar, em [Receitas: sites estáticos](receitas-estaticos.md).
 
 ```prompt
 Quem sou eu no rapadura, e quais sites eu tenho? Mostre o endereço e a versão de cada um.
@@ -261,6 +261,5 @@ Crie um hotsite para o meetup PHP Sobral de novembro (data, local, tema e um lin
 
 Antes de montar uma receita, execute `rapadura recipe readiness ID --site HOST`
 para um site existente, ou omita `--site` para um projeto novo. A prontidão
-observada é separada da maturidade da receita. Formulários e salas ficam
-desligados até o operador ativá-los. Consulte a configuração em
-[Serviços de receitas](receitas-servicos.md).
+observada é separada da maturidade da receita. Formulários de contato e salas
+de trivia são experimentais e ficam desligados até o operador ativá-los.

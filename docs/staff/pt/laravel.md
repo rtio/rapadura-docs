@@ -3,8 +3,8 @@
 > **Para organizadores.** Operar o site Laravel da comunidade é para a
 > equipe e os organizadores da organização que receberam acesso, não um
 > recurso de toda conta de membro. Como membro convidado, você publica
-> [hotsites estáticos](comecando.md) em `rapadura.space` e mostra o que faz
-> no seu [perfil público e no Explore](perfil.md).
+> [hotsites estáticos](/docs/pt/comecando.html) em `rapadura.space` e mostra o que faz
+> no seu [perfil público e no Explore](/docs/pt/perfil.html).
 
 Além dos hotsites, o servidor roda **apps Laravel**.
 O primeiro é o **`suite`**, o site da comunidade PHP Com Rapadura, em
@@ -28,8 +28,7 @@ rodando e cuidar dele.
 
 - O **owner** usa todos os apps.
 - As demais pessoas usam os apps que o owner liberou para elas
-  (`rapadura admin artisan-access suite --grant <login>`; veja
-  [Administração](admin.md#apps-laravel)).
+  (`rapadurad admin artisan-access suite --grant <login>`).
 
 ```sh
 rapadura artisan apps
@@ -192,7 +191,7 @@ danificados) também são 409, e a dica diz o que fazer em cada uma.
 | voltar (rollback), aplicar (apply) | aplica | não | não | não |
 
 Um **membro** é alguém a quem o owner deu acesso ao app
-(`rapadura admin artisan-access suite --grant <login>`).
+(`rapadurad admin artisan-access suite --grant <login>`).
 
 **Chaves protegidas.** Só o owner, como pessoa (a CLI, a página), define;
 os demais, o agente do owner também, recebem `app_env_protected` (403). Um
@@ -271,4 +270,4 @@ Liste as variáveis do site da comunidade (suite) e defina FEATURE_X=on lá. Se 
 | `app_env_protected` | uma chave protegida, que só o owner define, ou `APP_KEY`, `APP_ENV` ou `APP_PREVIOUS_KEYS`, que ficam com o root |
 | `app_env_apply_failed` | a mudança não aplicou: 502, o `.env`, o cache e as chaves antigas voltaram; 409, o bloco foi recusado e nada mudou |
 
-Todos os códigos: [códigos de erro](../errors.md).
+Todos os códigos: [códigos de erro](/docs/errors.html).

@@ -1,0 +1,26 @@
+# rapadura (staff documentation)
+
+> Authenticated staff-only documentation for Rapadura organization staff/organizers and the platform owner, served under https://agents.rapadura.net/docs/staff/ with private caching and noindex headers. Covers container apps on the Kubernetes tenants runtime (`rapadura app`, PHP 8.4 / Laravel / Node 22, 1 app per staff account by default, 512 MB RAM / 1 vCPU / 2048 MB disk / 256 PIDs), the community Laravel site (`rapadura artisan suite -- ...`, env management on phpcomrapadura.org), organizer allowances (10 retained projects), operations and request keys, exact plans and approval bindings, and experimental recipe services. Public member docs (static hotsites on rapadura.space, profiles, Explore, recipe gallery) are at https://agents.rapadura.net/docs/ and https://agents.rapadura.net/llms.txt.
+
+## Staff reference (English)
+- [Staff overview](https://agents.rapadura.net/docs/staff/en/index.md)
+- [Apps: PHP 8.4, Laravel or Node 22 containers on the Kubernetes tenants runtime](https://agents.rapadura.net/docs/staff/en/apps.md)
+- [Community Laravel site: policy-filtered artisan and .env block on suite](https://agents.rapadura.net/docs/staff/en/laravel.md)
+- [Operations and request keys: states, held results, idempotency, cancellation and recovery](https://agents.rapadura.net/docs/staff/en/operations.md)
+- [Plans: exact approval bindings, image promotion and review states](https://agents.rapadura.net/docs/staff/en/plans.md)
+- [Recipe services: experimental contact forms and trivia rooms](https://agents.rapadura.net/docs/staff/en/recipe-services.md)
+- [Staff skill](https://agents.rapadura.net/docs/staff/skill.md)
+- [Staff CLI reference](https://agents.rapadura.net/docs/staff/cli/rapadura.md)
+
+## Documentação da equipe (Português)
+- [Visão geral da equipe](https://agents.rapadura.net/docs/staff/pt/index.md)
+- [Apps: contêineres PHP 8.4, Laravel ou Node 22 no runtime Kubernetes de tenants](https://agents.rapadura.net/docs/staff/pt/apps.md)
+- [Site Laravel da comunidade: artisan dentro da política e bloco .env no suite](https://agents.rapadura.net/docs/staff/pt/laravel.md)
+- [Serviços das receitas: formulários de contato e salas de trivia](https://agents.rapadura.net/docs/staff/pt/receitas-servicos.md)
+
+## Quick start (staff)
+- Check organizer allowance and app access: rapadura limits --json; rapadura zones --json
+- Create and publish an app: rapadura app create agenda --runtime php8.4 --json; rapadura publish ./agenda --site agenda --json
+- App variables and secrets: rapadura app env set agenda APP_URL=https://agenda.rapadura.space; rapadura app secret set agenda APP_KEY (human-only; agents call request_app_secret)
+- Community Laravel site: rapadura artisan apps --json; rapadura artisan suite -- about --json
+- Plans and operations: rapadura plan agenda --action site.rollback --version 2; rapadura ops show <id>; rapadura ops wait <id>

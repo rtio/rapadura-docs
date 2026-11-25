@@ -10,8 +10,7 @@ o agente usa.
 O acesso é por convite, mas você não precisa pedir à mão: na primeira vez
 que entrar (passo 3), o administrador recebe um pedido para aprovar, e o
 `rapadura login` responde `not_invited` até lá. Depois entre de novo. O
-administrador também pode te convidar antes, com
-`rapadura admin invite <seu-usuario>` (veja [Administração](admin.md)).
+administrador também pode te convidar antes.
 
 ## 2. Instale a CLI
 
@@ -74,21 +73,18 @@ Confira quem você é para o sistema:
 rapadura whoami
 ```
 
-### Seus apps e o acesso do agente
+### Seus sites e o acesso do agente
 
-Cada site/app registra como dono o usuário que o criou. `rapadura sites list`
+Cada site registra como dono o usuário que o criou. `rapadura sites list`
 lista o que você pode gerenciar; `rapadura sites show <host>` mostra o dono.
-Um app criado pelo agente pertence à pessoa do token dele. A concessão limita
-o acesso que essa pessoa já tem. Usuários comuns não podem conceder apps
-alheios; o acesso mais amplo do dono da plataforma também vale para seu
-agente quando a concessão permitir. Com o token
-do agente em uso, `rapadura agent grant` mostra seus apps e ações. Se faltar
-acesso, procure o dono do app ou da plataforma. O app Laravel da comunidade
-é compartilhado por membros autorizados, não um ambiente pessoal. Veja a
-[matriz de permissões](agentes.md#dono-e-permissoes).
+Um site criado pelo agente pertence à pessoa do token dele. A concessão limita
+o acesso que essa pessoa já tem. Membros comuns não podem conceder sites
+alheios aos seus agentes. Com o token do agente em uso, `rapadura agent grant`
+mostra seus sites e ações. Se faltar acesso, procure o dono do site ou da
+plataforma. Veja a [matriz de permissões](agentes.md#dono-e-permissoes).
 
 ```prompt
-Liste os apps que este agente pode gerenciar, seus donos e as ações permitidas. Diferencie apps pessoais dos compartilhados. Não altere nada nem revele valores de segredos. Se faltar uma concessão, diga quem precisa concedê-la.
+Liste os sites que este agente pode gerenciar, seus donos e as ações permitidas. Não altere nada nem revele credenciais. Se faltar uma concessão, diga quem precisa concedê-la.
 ```
 
 ### A sua página
@@ -102,10 +98,11 @@ um. Nada ali é sobre outra pessoa. A mesma visão pela CLI é
 `rapadura whoami --full`; o seu agente tem a ferramenta `whoami`.
 
 Na primeira vez que você entra, o topo da página diz **You're in**: o seu
-papel (um membro comum gerencia só os próprios sites e apps), os limites que
-valem para você (sites, armazenamento, o tamanho de um envio, quantas
-versões o gateway guarda) e o que fazer primeiro. O `rapadura login` mostra
-o mesmo resumo ao terminar, e os limites continuam na página depois.
+papel (um membro comum gerencia só os próprios hotsites estáticos), os limites
+que valem para você (5 sites guardados por padrão, 500 MB de armazenamento,
+100 MB por envio, 20 versões guardadas, mais vagas bônus) e o que fazer
+primeiro. O `rapadura login` mostra o mesmo resumo ao terminar, e os limites
+continuam na página depois.
 
 ## 4. Publique
 

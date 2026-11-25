@@ -19,10 +19,10 @@ fails and lists the errors.
 
 **Nothing runs on the server.** `.php`, `.cgi`, `.py`, `.sh` and similar
 files are refused at upload time, and even if one slipped through the server
-answers 404 for them. This is deliberate: hotsites are static. A project
-that needs PHP or a database is not a hotsite: make it an [app](apps.md),
-your own code in a container (SQLite in its volume; there is no database
-server yet).
+answers 404 for them. This is deliberate: member hotsites are strictly static.
+If your project needs server-side code or a database, build it as a static
+export (HTML/CSS/JS) or host the backend elsewhere. (Container apps are
+available only to organization staff/organizers.)
 
 **Secrets are refused.** `.env`, keys (`.pem`, `.key`, `id_rsa`), `.ssh` and
 `.aws` folders, `wp-config.php` and the like block the whole publish, with
@@ -60,38 +60,38 @@ hyphens and dots.
 
 ## Limits
 
-| what | default |
+| what | member limit |
 |---|---|
-| retained projects per person, sites and apps together (including deleted ones) | 20 for a member; the owner can give an account its own count |
-| size per site | 500 MB |
-| size per file | 100 MB |
-| files per site | 20,000 |
-| versions kept | 20 (older ones are pruned; the live version never) |
-| storage per person | 5 GB: every version kept on disk, across all your sites, deleted ones included |
+| retained sites per member (including deleted ones until purged) | **5** (`+1` after your first publish, up to `+3` from inviting newcomers who join) |
+| max archive / upload size per publish | **100 MB** |
+| max size per file | **100 MB** |
+| max files per site | **20,000** |
+| versions retained per site | **20** (older ones are pruned; the live version never) |
+| total storage per user | **500 MB** across every version kept on disk, deleted sites included |
 | free disk the server keeps | 10 GB: a publish that would eat into it is refused, nothing changes |
 
-`rapadura zones` shows the current values. `rapadura whoami --full` and the
-`/me` page show your storage use. Ask the administrator if you need more.
+`rapadura zones` and `rapadura limits` show the live values for your account.
+`rapadura whoami --full` and `/me` show your storage use. Ask the
+administrator if you need more.
 
-### Earning extra project slots
+### Earning extra site slots
 
-The retained-site limit counts sites and apps together, and two things add to
-it for you:
+Two things add bonus slots to your member site limit:
 
-- **Publish your first project.** One extra slot, once. Publishing again,
+- **Publish your first site.** `+1` extra slot, once. Publishing again,
   rolling back or restoring earns nothing more.
 - **Invite someone who then joins.** `rapadura invite <github-login>` records
-  the invitation; when that person joins Rapadura you earn one slot, up to a
-  ceiling (5 by default). Sending the invitation earns nothing by itself, and
+  the invitation; when that person joins Rapadura you earn `+1` slot, up to
+  **`+3` bonus slots**. Sending the invitation earns nothing by itself, and
   it gives the person no access: they join through the organization like
   everyone else. A login that already has an account, your own, or one
   someone else invited first is refused, and each newcomer counts once.
   `rapadura invite --list` shows invitations still waiting and
   `rapadura invite --withdraw <login>` takes one back.
 
-These slots widen the total only. The separate limit on apps, your role, your
-agents' grants and the CPU, memory and storage limits are what they were.
-`rapadura limits` shows the base, what you earned and what is waiting.
+These slots widen your retained-site count only. Your role, storage budget
+and agents' grants stay as they were. `rapadura limits` shows your base
+allowance, what you earned and what is waiting.
 
 Taking a site offline keeps its files and its quota slot, and its bytes keep
 counting against your storage. The administrator must permanently purge it

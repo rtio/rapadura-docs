@@ -1,18 +1,15 @@
 # rapadura
 
-> A community hosting network for the tech community, operated through a CLI and MCP tools. Every invited member publishes directories as static hotsites at https://<slug>.rapadura.space (sites created earlier under rapadura.net or phpcomrapadura.org keep their address) as immutable versions with one-call rollback, each retained version at https://<slug>--v<n>.rapadura.space; starts from the starter recipes; and can opt into a public profile at https://<handle>.rapadura.net and into Explore at https://rapadura.net/explore (`rapadura profile show|claim|set|site set`, `rapadura listing show|set`). Invite-only GitHub login; per-machine revocable tokens; audit log. The static lane never executes server-side code. For the organization's staff and organizers only: a Laravel lane runs policy-filtered artisan on the Laravel apps on the server, first of all `suite`, the phpcomrapadura.org community site (`rapadura artisan suite -- ...`, MCP tools `list_apps` and `artisan`). An apps lane runs a person's own PHP, Laravel or Node app in a container of its own, published like a hotsite (`rapadura app create <slug> --runtime php8.4|node22`, `rapadura publish`, `rapadura app env|secret|cron|logs`; MCP tools `create_app`, `set_app_env`, `list_app_env`, `unset_app_env`, `request_app_secret`, `set_app_cron`, `list_app_cron`; a secret's value never passes through an agent), on at agents.rapadura.net since 2026-10-21.
+> A community hosting network for the tech community, operated through a slim CLI (`rapadura`) and MCP tools. Every invited member publishes static hotsites at https://<slug>.rapadura.space (existing sites under rapadura.net or phpcomrapadura.org keep their address) as immutable versions with one-call rollback, each retained version at https://<slug>--v<n>.rapadura.space; starts from 57 starter recipes; and can opt into a public profile at https://<handle>.rapadura.net and Explore at https://rapadura.net/explore (`rapadura profile show|claim|set|site set`, `rapadura listing show|set`). Live member limits: 5 retained sites (+1 on first publish, up to +3 from inviting newcomers via `rapadura invite`), 500 MB total storage, 100 MB max archive/upload size, 100 MB max file size, 20,000 files per site, 20 retained versions. Invite-only GitHub login; per-machine revocable tokens; audit log. Static hotsites never execute server-side code. Organization staff and organizers with staff access sign in at https://agents.rapadura.net/docs/staff/ for container apps, the community Laravel site, operations and plans.
 
 ## For agents (English)
 - [Setup: install the CLI, sign the person in, connect this agent (start here)](https://agents.rapadura.net/docs/setup.md)
 - [Agent reference: CLI, stdio MCP, hosted MCP, tool list](https://agents.rapadura.net/docs/agents.md)
 - [Error codes](https://agents.rapadura.net/docs/errors.md)
-- [Operations: completion, held results, request keys, cancellation and recovery](https://agents.rapadura.net/docs/en/operations.md)
-- [Operator configuration: optional site-bound Kubernetes static serving and recovery](https://agents.rapadura.net/docs/en/admin.md#optional-kubernetes-static-serving)
-- [Plans: exact approvals, image promotion and review states](https://agents.rapadura.net/docs/en/plans.md)
 - [API and MCP examples](https://agents.rapadura.net/docs/en/api-examples.md)
 - [Agent skill](https://agents.rapadura.net/skill.md)
 - [CLI reference](https://agents.rapadura.net/docs/cli/rapadura.md)
-- Recipe catalog: a docs build made with `make docs` also publishes `/docs/recipes/index.json` (every recipe with its id, revision, maturity, localized guides, limits and source files; read this, not the HTML) and a searchable gallery at `/docs/en/recipes.html` and `/docs/pt/receitas.html`. Planned and Experimental recipes are not qualified. The index's `maturity` and `qualification` fields identify Supported recipes. Check the person's real account, grants, limits and setup before relying on any recipe.
+- Recipe catalog: a docs build made with `make docs` also publishes `/docs/recipes/index.json` (every recipe with its id, revision, maturity, localized guides, limits and source files; read this, not the HTML) and a searchable gallery at `/docs/en/recipes.html` and `/docs/pt/receitas.html`. Planned and Experimental recipes are not qualified. Check the person's real account, grants, limits and setup before relying on any recipe.
 
 ## For people (English)
 - [Overview](https://agents.rapadura.net/docs/en/index.md)
@@ -22,9 +19,6 @@
 - [Rules and limits](https://agents.rapadura.net/docs/en/rules.md)
 - [Troubleshooting](https://agents.rapadura.net/docs/en/troubleshooting.md)
 - [Recipes: static sites (plain HTML, generators, redirects, GitHub Actions)](https://agents.rapadura.net/docs/en/recipes-static.md)
-- [Community Laravel site, for organizers: artisan on the community site, access, artisan policy](https://agents.rapadura.net/docs/en/laravel.md)
-- [Apps, for organizers: a PHP, Laravel or Node app in a container (create, publish, env, cron, logs, rollback)](https://agents.rapadura.net/docs/en/apps.md)
-- [Recipe services: contact forms and trivia rooms (switches, permissions, operations, keys, backups)](https://agents.rapadura.net/docs/en/recipe-services.md)
 - [What's next](https://agents.rapadura.net/docs/en/roadmap.md)
 
 ## For people (Portuguese)
@@ -35,20 +29,15 @@
 - [Regras e limites](https://agents.rapadura.net/docs/pt/regras.md)
 - [Problemas comuns](https://agents.rapadura.net/docs/pt/problemas.md)
 - [Receitas: sites estáticos](https://agents.rapadura.net/docs/pt/receitas-estaticos.md)
-- [Site Laravel da comunidade, para organizadores](https://agents.rapadura.net/docs/pt/laravel.md)
-- [Apps, para organizadores](https://agents.rapadura.net/docs/pt/apps.md)
-- [Serviços das receitas](https://agents.rapadura.net/docs/pt/receitas-servicos.md)
 - [O que vem por aí](https://agents.rapadura.net/docs/pt/roadmap.md)
 
 ## Quick start
 - Install: curl -fsSL https://agents.rapadura.net/install.sh | sh
 - Login: rapadura login
 - Publish: rapadura publish ./site --site <slug> --create --json (a new site is <slug>.rapadura.space)
+- Check limits and bonus slots: rapadura limits --json; rapadura invite <github-login>
 - Profile and Explore (opt-in): rapadura profile show --json; rapadura profile claim <handle> --revision N --display-name ... --bio ... --listing-mode selected; rapadura listing set <host> --revision N --discoverable=true --title ... --description ...
-- Laravel: rapadura artisan apps; rapadura artisan suite -- about --json
-- The community site's .env: rapadura app env list|set|unset|import suite ..., rapadura app secret set suite KEY (a member's change waits for the owner; protected keys are the owner's; app_env_unavailable until the owner turns it on)
-- Apps: rapadura app create agenda --runtime php8.4; rapadura publish ./agenda --site agenda --json; rapadura app env set agenda APP_URL=https://agenda.rapadura.net (a variable); rapadura app env import agenda .env (the variables of a file in one change, given to the person to run; its secrets are listed, never sent); rapadura app secret set agenda MAIL_PASSWORD (a secret: prompted, never shown back; agents call request_app_secret and give the person the link)
 - MCP (local): claude mcp add rapadura -- rapadura mcp
 - MCP (hosted): https://agents.rapadura.net/mcp with OAuth or an agent token from rapadura agent create; never the person's login token
-- Completion: follow the operation; queued/running is not finished, and succeeded with reason held is not live
-- Retry: reuse the same request_key for the same change after uncertain delivery; inspect needs_attention instead of blindly resubmitting
+- Completion: follow the operation; queued/running is not finished
+- Retry: reuse the same request_key for the same change after uncertain delivery

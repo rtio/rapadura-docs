@@ -2,16 +2,16 @@
 
 > **Para organizadores.** Apps são para a equipe e os organizadores da
 > organização, não um recurso de toda conta de membro. Como membro
-> convidado, você publica [hotsites estáticos](comecando.md) em
+> convidado, você publica [hotsites estáticos](/docs/pt/comecando.html) em
 > `rapadura.space`, começa pela [galeria de receitas](/docs/pt/receitas.html)
-> e mostra o que faz no seu [perfil público e no Explore](perfil.md).
+> e mostra o que faz no seu [perfil público e no Explore](/docs/pt/perfil.html).
 
 Além dos hotsites, o rapadura roda **apps**: código seu (um app Laravel
-ou PHP puro, um app Node) num contêiner só dele,
-alcançado num endereço `https://` próprio como um hotsite, publicado com
-o mesmo `rapadura publish` e revertido com o mesmo `rapadura rollback`. A
-plataforma constrói no servidor, roda sob limites e guarda o fonte de
-cada versão para voltar.
+ou PHP puro, um app Node) num namespace e contêiner isolados no **runtime
+Kubernetes de tenants**, alcançado num endereço `https://` próprio como um
+hotsite, publicado com o mesmo `rapadura publish` e revertido com o mesmo
+`rapadura rollback`. A plataforma constrói no runtime, roda sob limites e
+guarda o fonte de cada versão para voltar.
 
 App é para a equipe; quem liga a pista é o dono. Enquanto ela está
 desligada, todo comando desta página responde `apps_unavailable`. Em
@@ -38,18 +38,18 @@ agents.rapadura.net ela está ligada desde 2026-10-21.
   app env` (listada com o valor, entregue ao build) e segredos que você
   define com `rapadura app secret` (nunca mostrados de volta, fora do
   build). O contêiner recebe os dois como variáveis de ambiente.
-- **Comandos agendados** (`rapadura app cron`), rodados dentro do seu
-  contêiner pelos timers do servidor, com pelo menos cinco minutos entre
-  eles.
-- **Logs**: o que o app imprime (`rapadura app logs`), do journal do
-  servidor.
+- **Comandos agendados** (`rapadura app cron`), rodados no namespace do seu
+  app como CronJobs do Kubernetes, com pelo menos cinco minutos entre eles.
+- **Logs**: o que o app imprime (`rapadura app logs`), lidos do runtime de
+  tenants.
 - **Versões**: cada publicação guarda o fonte; `rapadura rollback` roda de
-  novo a imagem guardada, ou a reconstrói do fonte se o servidor não a
+  novo a imagem guardada, ou a reconstrói do fonte se o runtime não a
   tem mais. `rapadura versions` lista.
 
 Ainda não: domínios próprios em apps, um servidor de banco (o SQLite em
 `/data` é o padrão; um MariaDB ao lado é decisão do dono, depois), mais de
-3 apps por pessoa (o dono aumenta), prévias por versão.
+1 app por conta de equipe por padrão (`RAPADURA_APPS_MAX_PER_USER=1`; o dono
+pode ajustar por conta), prévias por versão.
 
 ## Criar e publicar
 
@@ -75,7 +75,7 @@ Agenda is live at https://agenda.rapadura.net (version 1).
 
 A CLI exclui `.git`, `node_modules` e `vendor` ao empacotar o envio. O
 servidor também recusa `.git` em um arquivo criado por outro meio. O envio
-recusa `.env*`, chaves e arquivos de credenciais. Veja [Regras e limites](regras.md).
+recusa `.env*`, chaves e arquivos de credenciais. Veja [Regras e limites](/docs/pt/regras.html).
 O build recria `vendor/` e `node_modules/`.
 
 ### php8.4 e Laravel
@@ -474,17 +474,17 @@ rapadura sites delete agenda --yes  # parado no servidor, uma página 410 no end
 rapadura sites restore agenda       # a última versão no ar volta a rodar
 ```
 
-Os logs de um app são de quem é dono dele: o servidor dos apps também
-confere que o app é seu ali antes de ler o journal, e responde
-`not_found` (404) se não for, como para qualquer app que não é seu. Eles
-começam quando o app foi posto naquele servidor (o primeiro build, a
-primeira mudança de ambiente ou o primeiro comando agendado): um app que
-pega o nome de outro que o dono expurgou nunca vê as linhas daquele, e
-não tem nenhuma até lá.
+Os logs de um app são de quem é dono dele: o runtime de tenants também
+confere que o app é seu antes de ler os logs, e responde `not_found` (404)
+se não for, como para qualquer app que não é seu. Eles começam quando o app
+foi posto no runtime (o primeiro build, a primeira mudança de ambiente ou o
+primeiro comando agendado): um app que pega o nome de outro que o dono
+expurgou nunca vê as linhas daquele, e não tem nenhuma até lá.
 
 Um app apagado guarda versões, ambiente e `/data` até o dono expurgar
-(`rapadura admin purge-site`), o que remove as imagens e os dados de vez.
-Apps apagados contam nos seus 3.
+(`rapadurad admin purge-site`), o que remove as imagens e os dados de vez.
+Apps apagados contam na sua cota de apps (1 por padrão) e na sua cota de
+projetos de organizador (10 por padrão).
 
 ## Limites
 
@@ -524,6 +524,6 @@ claude.ai, do Claude Desktop ou do Claude Code) também é um, e um token
 de agente, em qualquer rota, a API REST inclusive, não define nem remove
 um segredo, não vê uma impressão digital, não decide um pedido e faz só
 o que a concessão dele cobre (`rapadura agent grant`, [Conectando seu
-agente](agentes.md)). O seu token de login é você com qualquer nome de
+agente](/docs/pt/agentes.html)). O seu token de login é você com qualquer nome de
 cliente ou rota, então um programa que você roda com ele é você; dê a um
 programa um token próprio com `rapadura agent create`.

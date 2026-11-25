@@ -3,8 +3,8 @@
 > **For organizers.** Operating the community's Laravel site is for the
 > organization's staff and organizers who were granted access, not a
 > feature of every member account. As an invited member you publish
-> [static hotsites](getting-started.md) on `rapadura.space` and show your
-> work on your [public profile and in Explore](profiles.md).
+> [static hotsites](/docs/en/getting-started.html) on `rapadura.space` and show your
+> work on your [public profile and in Explore](/docs/en/profiles.html).
 
 Besides hotsites, the server runs **Laravel apps**. The
 first one is **`suite`**, the PHP Com Rapadura community site at
@@ -28,8 +28,7 @@ and looking after it.
 
 - The **owner** uses every app.
 - Anyone else uses the apps the owner granted them
-  (`rapadura admin artisan-access suite --grant <login>`; see
-  [Administration](admin.md#laravel-apps)).
+  (`rapadurad admin artisan-access suite --grant <login>`).
 
 ```sh
 rapadura artisan apps
@@ -219,7 +218,7 @@ with `env_degraded` (409).
 | rollback, apply | applies | no | no | no |
 
 A **member** is someone the owner gave access to the app
-(`rapadura admin artisan-access suite --grant <login>`).
+(`rapadurad admin artisan-access suite --grant <login>`).
 
 **Protected keys.** Only the owner, as a person (the CLI, the page), sets
 them; everyone else, the owner's agent included, gets `app_env_protected`
@@ -309,4 +308,4 @@ List the variables of the community site (suite) and set FEATURE_X=on there. If 
 | `app_env_protected` | a protected key that only the owner sets, or `APP_KEY`, `APP_ENV` or `APP_PREVIOUS_KEYS`, which stay with root |
 | `app_env_apply_failed` | the change did not apply: 502, the old `.env`, cache and keys are back; 409, the block was refused and nothing changed |
 
-All codes: [error codes](../errors.md).
+All codes: [error codes](/docs/errors.html).

@@ -61,9 +61,9 @@ enabled. There is no read-only agent mint option. To inspect operations,
 also grant `operation.read` explicitly.
 
 Secret values are never returned by the management API, including to the
-platform owner. An app's running code can read its own runtime secrets;
-that is why agent code on an app with secrets may wait for your review.
-See [Apps](apps.md#your-agents-and-your-secrets) and [Plans](plans.md).
+platform owner. Organization staff/organizers with access to container apps or
+the community Laravel site can sign in at [/docs/staff/](/docs/staff/) for
+app secret handling, code review and exact plan guides.
 
 ```prompt
 Show the sites and apps this agent can access, their owners where available, and the actions this agent is allowed to take. Distinguish personal apps from the shared community app. Do not change anything or reveal credentials or secrets. Explain any missing grant and which person can change it.
@@ -180,7 +180,7 @@ is refused on this endpoint with `agent_token_required`.
 
 The approval creates a token named `oauth:Claude` that you can see, and
 cut off, on your page <https://agents.rapadura.net/me> (the owner also sees
-it in `rapadura admin tokens`); disconnecting the connector in claude.ai
+the owner can revoke it; disconnecting the connector in claude.ai
 revokes it too. It renews itself
 for up to 90 days without asking you again. Each renewal uses its refresh
 token once: when the same refresh token comes back after it was used,
@@ -230,22 +230,21 @@ token header keeps working.
 | `restore_site` | bring a deleted site back online |
 | `request_domain`, `list_approvals` | ask the owner to map a custom domain to a static site, and follow the request |
 | `list_domains`, `remove_domain` | the custom domains attached to a static site, and detaching one at once (no approval; the agent should confirm with you first) |
-| `show_limits` | your limits, what you use of them (sites, storage, changes in flight, uploads, builds) and what is reserved; 0 is no limit |
-| `plan_change` | what a change would be before you make it: the plan and its digest, whether it waits for a person and why, what it holds under and what cannot be undone; nothing is stored ([Plans](plans.md)) |
+| `show_limits` | your limits, what you use of them (sites, storage, changes in flight, uploads) and what is reserved; 0 is no limit |
+| `plan_change` | what a change would be before you make it: the plan and its digest, whether it waits for a person and why, what it holds under and what cannot be undone; nothing is stored |
 | `site_logs` | last lines of the access log |
-| `list_apps`, `artisan` | the Laravel apps you may operate (the community site is `suite`) and an `artisan` command on one, within the policy |
 
 Every write returns a **receipt** read back from the server. It includes the
 address, version, changes, warnings, and operation. An accepted or running
-operation is not finished. A held publish is not live. Ask for the operation
-ID, state, and next step. The agent follows it with `get_operation`. See
-[Operations](operations.md).
+operation is not finished. Ask for the operation ID, state, and next step.
+The agent follows it with `get_operation`. (Organization staff/organizers
+also have container-app and community-site tools documented in
+[/docs/staff/](/docs/staff/).)
 
 ## Prompts to try
 
 Once connected, start with one of these. More examples, with the commands
-the agent will run, are in [Recipes: static sites](recipes-static.md)
-and [Laravel apps](laravel.md#prompts-to-try).
+the agent will run, are in [Recipes: static sites](recipes-static.md).
 
 ```prompt
 Who am I on rapadura, and which sites do I have? Show each one's address and version.

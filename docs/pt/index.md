@@ -24,11 +24,11 @@ seu agente no rapadura.
 
 - [Conectar um agente](agentes.md) com uma credencial própria.
 - [Entender donos e permissões](agentes.md#dono-e-permissoes).
-- [Publicar um site](comecando.md#4-publique) e [acompanhar a operação (EN)](../en/operations.md#following-a-change).
+- [Publicar um site](comecando.md#4-publique) e conferir [regras e limites](regras.md).
 - [Começar de uma receita](/docs/pt/receitas.html): a galeria de receitas iniciais.
 - [Ligar o meu perfil público e listar projetos no Explore](perfil.md).
 - [Resolver uma recusa ou um resultado incerto](problemas.md).
-- [Ver o plano exato de uma mudança (EN)](../en/plans.md) ou usar os [exemplos de API (EN)](../en/api-examples.md).
+- [Usar os exemplos de API e MCP (EN)](../en/api-examples.md).
 
 Os guias de tarefas incluem exemplos com o botão **Copiar prompt**. Você
 pode copiar sem abrir o texto. Em tarefas exclusivas de pessoas, o agente
@@ -86,13 +86,9 @@ Quer que o seu agente faça isso por você? Veja [Conectando seu agente](agentes
 - [Galeria de receitas](/docs/pt/receitas.html): o catálogo pesquisável das receitas iniciais, com o índice bruto em [recipes/index.json](/docs/recipes/index.json). Uma receita é um ponto de partida, não uma promessa: a maturidade e os limites estão no cartão dela.
 - [Perfil público e Explore](perfil.md): a sua página em `<handle>.rapadura.net` e a vitrine da comunidade em [rapadura.net/explore](https://rapadura.net/explore).
 
-Para organizadores (a equipe da organização, não todo membro):
-
-- [Apps](apps.md): um app PHP, Laravel ou Node num contêiner só dele, publicado como um hotsite. Também: [revisar uma mudança do agente](apps.md#seus-agentes-e-seus-segredos) e [gerenciar a configuração do app](apps.md#variaveis-e-segredos).
-- [Site Laravel da comunidade](laravel.md): artisan no site da comunidade (phpcomrapadura.org) sem SSH.
-
-Para todos:
-- [Regras e limites](regras.md): o que pode ir no site, nomes, tamanhos, segurança.
+- [Regras e limites](regras.md): o que pode ir no site, nomes, tamanhos, cotas e segurança.
 - [Problemas comuns](problemas.md): o que fazer quando algo dá errado.
-- [O que vem por aí](roadmap.md): o que chegou há pouco e o que ainda falta.
+- [O que vem por aí](roadmap.md): o que chegou há pouco e o que ainda está nos planos.
 - [Referência da CLI](../cli/rapadura.md) (em inglês) e [códigos de erro](../errors.md).
+
+Para organizadores e equipe da organização com acesso de equipe, a documentação de apps em contêiner, site Laravel da comunidade, operações e planos fica na área autenticada em [/docs/staff/](/docs/staff/).

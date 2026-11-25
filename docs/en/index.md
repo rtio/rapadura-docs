@@ -23,11 +23,11 @@ agent to do on rapadura.
 
 - [Connect an agent](agents-setup.md) with its own credential.
 - [Understand ownership and access](agents-setup.md#ownership-and-permissions).
-- [Publish a site](getting-started.md#4-publish) and [follow its operation](operations.md#following-a-change).
+- [Publish a site](getting-started.md#4-publish) and check [rules and limits](rules.md).
 - [Start from a recipe](/docs/en/recipes.html): the gallery of starter recipes.
 - [Turn on my public profile and list projects in Explore](profiles.md).
 - [Recover from a refused or uncertain change](troubleshooting.md).
-- [Preview a change's exact plan](plans.md) or use [API examples](api-examples.md).
+- [Use API and MCP examples](api-examples.md).
 
 The task guides include **Copy prompt** examples for your agent. You can
 copy a prompt without expanding it. For human-only tasks, the agent can
@@ -85,13 +85,9 @@ Want your agent to do it for you? See [Connecting your agent](agents-setup.md).
 - [Recipe gallery](/docs/en/recipes.html): the searchable catalog of starter recipes, with the raw index at [recipes/index.json](/docs/recipes/index.json). A recipe is a starting point, not a promise: its maturity and limits are on its card.
 - [Public profile and Explore](profiles.md): your page at `<handle>.rapadura.net` and the community's gallery at [rapadura.net/explore](https://rapadura.net/explore).
 
-For organizers (the organization's staff, not every member):
-
-- [Apps](apps.md): a PHP, Laravel or Node app in a container of its own, published like a hotsite. Also: [review an agent's proposed change](apps.md#your-agents-and-your-secrets) and [manage app configuration](apps.md#variables-and-secrets).
-- [Community Laravel site](laravel.md): artisan on the community site (phpcomrapadura.org) without SSH.
-
-Everyone:
-- [Rules and limits](rules.md): what can go in a site, names, sizes, security.
+- [Rules and limits](rules.md): what can go in a site, names, sizes, quotas and security.
 - [Troubleshooting](troubleshooting.md): what to do when something fails.
-- [What's next](roadmap.md): what shipped recently and what is still missing.
+- [What's next](roadmap.md): what shipped recently and what is still planned.
 - [CLI reference](../cli/rapadura.md) and [error codes](../errors.md).
+
+Organization staff and organizers with staff access can sign in at [/docs/staff/](/docs/staff/) for container apps, the community Laravel site, operations and plans.

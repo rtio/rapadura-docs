@@ -140,15 +140,14 @@ to run and refuses when it is another: an image replaced or rebuilt there
 out of band. Nothing is started. For an approved request that ends as
 `stale_approval` (the executable is not the one that was approved); for any
 other change it fails, with a message that the image is not the one that was
-built, and the live version keeps serving. A gateway talking to an agentd
-from before this check (one that does not announce it, see
-[the agentd protocol](admin.md#the-agentd-protocol-and-the-order-of-upgrades))
-refuses the start, nothing started (it cannot check the image, and the digest
-cannot be sent: that agentd's strict decoder would refuse the field). Only
-`RAPADURA_ALLOW_UNPINNED_START=1`, a transition setting, lets it start
-unpinned, and then the receipt, the result and the operation's progress say
-`NOT PINNED` in words and `rapadura_unpinned_starts_total` counts it. Upgrade
-agentd before the gateway.
+built, and the live version keeps serving. A gateway talking to an agentd from before this check (one that does not
+announce protocol 2) refuses the start, nothing started (it cannot check the
+image, and the digest cannot be sent: that agentd's strict decoder would
+refuse the field). Only `RAPADURA_ALLOW_UNPINNED_START=1`, a transition
+setting, lets it start unpinned, and then the receipt, the result and the
+operation's progress say `NOT PINNED` in words and
+`rapadura_unpinned_starts_total` counts it. Upgrade agentd before the
+gateway.
 
 ## What a rollback does not undo
 
@@ -188,9 +187,9 @@ its secrets under a **named exception**: a kind, a note, the owner who made
 it and a deadline (at most a year).
 
 ```sh
-rapadura admin exception add agenda.rapadura.net --kind review_backfill --expires 90d --note "carried over from 0.15, read on 2026-10-28"
-rapadura admin exception list [--all]
-rapadura admin exception close 3
+rapadurad admin exception add agenda.rapadura.space --kind review_backfill --expires 90d --note "carried over from 0.15, read on 2026-10-28"
+rapadurad admin exception list [--all]
+rapadurad admin exception close 3
 ```
 
 While it is open, `show_site` shows `exception: {kind, owner, expires_at}` and the
@@ -198,4 +197,4 @@ approvals page says "runs under a named exception until <date>"; it is
 never shown as a review, the version stays `unknown`, and an agent's new
 code still waits for the person. When it expires it stops counting at once
 and the sweep closes it. Only the owner, as a person, makes, lists and
-closes exceptions. See [Administration](admin.md#migration-exceptions).
+closes exceptions (see `docs/en/admin.md` in the repository).

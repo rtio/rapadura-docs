@@ -1,0 +1,72 @@
+# Visão geral da documentação da equipe
+
+> **Seção autenticada da equipe.** Esta seção em `/docs/staff/` é servida
+> apenas para organizadores (equipe) e o dono da plataforma com sessão
+> autenticada. A documentação pública para membros (hotsites estáticos em
+> `rapadura.space`, perfil público, Explore e galeria de receitas) fica em
+> [/docs/](/docs/).
+
+Como organizador (equipe da organização), a sua conta reúne tudo o que um
+membro convidado pode fazer, mais uma cota maior de projetos e as trilhas de
+equipe abaixo. A administração do cluster e os runbooks do dono da plataforma
+(`rapadurad`, `docs/en/admin.md` e `docs/operations/*`) permanecem no
+repositório, separados da documentação da equipe.
+
+## Cotas e padrões de organizador
+
+Valores de produção em vigor para uma conta de organizador (`rapadura limits`
+mostra os seus números exatos):
+
+| o quê | membro | organizador (equipe) |
+|---|---|---|
+| projetos guardados (sites e apps juntos, apagados inclusive) | 5 (`RAPADURA_MAX_SITES=5`) | **10** (`RAPADURA_ORGANIZER_MAX_SITES=10`) |
+| vagas bônus de projeto | +1 na primeira publicação, até +3 por convites aceitos | igual (+1 na primeira publicação, até +3 por convites) |
+| apps em contêiner (`kind app`) | desabilitado (`apps_allowed: false`) | **1** por padrão (`RAPADURA_APPS_MAX_PER_USER=1`) |
+| limites padrão por app | — | 512 MB RAM, 1 vCPU, 2048 MB de disco em `/data`, 256 processos |
+| armazenamento por pessoa | 500 MB (`RAPADURA_MAX_BYTES_PER_USER_MB=500`) | 500 MB (o dono pode ajustar por conta) |
+| tamanho máximo do envio / arquivo | 100 MB (`RAPADURA_MAX_ARCHIVE_MB=100`) | 100 MB |
+| site Laravel da comunidade (`suite`) | sem acesso | liberado por app pelo dono |
+
+O dono da plataforma não tem limite de contagem de projetos ou apps (os
+limites de bytes, arquivos e taxa continuam valendo).
+
+## Guias nesta seção
+
+- [Apps](apps.md): criar e publicar contêineres PHP 8.4, Laravel ou Node 22
+  no **runtime Kubernetes de tenants**, gerenciar variáveis e segredos,
+  agendar comandos cron, ler logs, voltar versão e revisar ou aprovar
+  mudanças propostas por agentes.
+- [Site Laravel da comunidade](laravel.md): rodar comandos do
+  `rapadura artisan` dentro da política no `suite` (`https://phpcomrapadura.org`)
+  e propor alterações de ambiente com aprovação do dono.
+- [Operações e chaves de requisição (EN)](../en/operations.md): estados de
+  operação (`awaiting_approval`, `queued`, `running`, `succeeded`, `failed`,
+  `cancelled`, `needs_attention`), builds `held`, tentativas seguras com
+  `Idempotency-Key` / `request_key` e cancelamento.
+- [Planos (EN)](../en/plans.md): prever planos exatos (`rapadura plan` /
+  `plan_change`), aprovações ligadas ao digest, `stale_approval`, promoção de
+  imagem e estados de revisão.
+- [Serviços das receitas](receitas-servicos.md): configuração, permissões e
+  limites operacionais de formulários de contato e salas de trivia
+  experimentais.
+- [Referência da CLI da equipe (EN)](../cli/rapadura.md): referência gerada
+  de `rapadura app`, `rapadura artisan`, `rapadura ops`, `rapadura plan` e
+  `rapadura approvals`.
+
+## Prompts para agentes da equipe
+
+Combine a habilidade pública em `/skill.md` com
+`https://agents.rapadura.net/docs/staff/skill.md` (enviando um token Bearer
+de equipe ou dono se o agente buscar o arquivo diretamente).
+
+```prompt
+Confira os meus limites no Rapadura, a minha cota de apps e quais apps Laravel compartilhados eu posso operar (show_limits, list_zones, list_apps). Informe o uso atual, os limites e eventuais aprovações pendentes sem alterar nada.
+```
+
+```prompt
+Confira a saúde do site da comunidade (suite) usando rapadura artisan: mostre o resumo do ambiente, se o modo de manutenção está ligado e se há alguma migration pendente. Não altere nada.
+```
+
+```prompt
+Planeje a publicação de ./agenda como um app php8.4 no Rapadura. Confira primeiro a concessão deste agente, meus limites de apps e se alguma aprovação será necessária antes de enviar qualquer arquivo. Não peça segredos.
+```

@@ -12,8 +12,10 @@ Esta página é para quem opera o gateway e para quem é dono do site. Agentes r
 
 ## Ligar (quem opera)
 
-Os dois interruptores ficam em `/etc/rapadura/gateway.env` e são lidos na partida. Qualquer palavra que não seja
-`on`/`off` (ou `1`/`0`) impede o gateway de subir, com uma mensagem que cita a configuração.
+Os dois interruptores ficam no ambiente do gateway (Secret `gateway-env-*` em
+`rapadura-web`, documentado em `deploy/gateway.env.example`) e são lidos na
+partida. Qualquer palavra que não seja `on`/`off` (ou `1`/`0`) impede o
+gateway de subir, com uma mensagem que cita a configuração.
 
 | Configuração | Significado |
 |---|---|
@@ -126,8 +128,8 @@ da receita não mudam. Sem a opção, nada roda.
 
 ## Chaves, backups e restaurações
 
-* Os valores selados (mensagens, endereços, tokens de confirmação) são selados de novo por `rapadura admin
-  env-reseal`, junto com o resto, e aparecem em `rapadura admin env-keys inventory`.
+* Os valores selados (mensagens, endereços, tokens de confirmação) são selados de novo por `rapadurad admin
+  env-reseal`, junto com o resto, e aparecem em `rapadurad admin env-keys inventory`.
 * Apagar uma mensagem deixa uma lápide com chave e sem conteúdo por 30 dias, para que uma repetição seja recusada
   em vez de aceita de novo. Os contadores contra abuso e o resumo do destinatário verificado também usam chave.
   Eles **não podem ser selados de novo**. Uma chave que fez algum deles fica até que expirem: `env-keys retire`

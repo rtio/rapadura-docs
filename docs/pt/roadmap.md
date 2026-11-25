@@ -1,70 +1,53 @@
 # O que vem por aí
 
-O rapadura tem três trilhas: hotsites estáticos, apps e artisan no site da
-comunidade. Veja [Apps](apps.md) e [Apps Laravel](laravel.md). Os outros
-guias descrevem o que funciona hoje. Esta página registra mudanças entregues
-e recursos ainda planejados. Se um agente tentar usar um recurso indisponível,
-receberá `not_found` ou `invalid_request`.
+Todo membro convidado publica hotsites estáticos em `rapadura.space`, começa
+pela [galeria de receitas](/docs/pt/receitas.html) e pode ligar o
+[perfil público e o Explore](perfil.md). Organizadores e equipe da organização
+também operam apps em contêiner e o site Laravel da comunidade (documentados
+em [/docs/staff/](/docs/staff/)). Esta página registra mudanças entregues e
+recursos ainda planejados. Se um agente tentar usar um recurso indisponível,
+receberá `not_found`, `forbidden` ou `invalid_request`.
 
-## Removida na 0.10.0: a trilha WordPress
+## Entregue na v0.25.0: lançamento para membros em `rapadura.space`
 
-O rapadura não cria mais sites WordPress. A trilha no multisite de
-rapadura.net só teve conteúdo de exemplo, e ninguém da equipe criou um site
-lá, então ela foi aposentada em vez de carregada adiante. Foram embora com
-ela: `rapadura wp` (`create`, `blueprints`, `credentials`, `password` e
-`rapadura wp <site> -- …`), `rapadura admin wp-account` e
-`rapadura admin wp-plugins`, e as ferramentas MCP `list_blueprints`,
-`create_wp_site`, `wp_cli`, `wp_credentials` e `wp_reset_password`
-(veja o [inventário atual de ferramentas (EN)](../agents.md)). Um projeto que precisa de PHP ou banco não é um hotsite;
-desde a 0.13.0 ele pode ser um app (abaixo), e o site da comunidade continua com a trilha dele.
+- **Modelo em três papéis (`member`, `staff`/organizador, `owner`):** membros
+  convidados publicam hotsites estáticos em `*.rapadura.space` (5 sites
+  guardados, 500 MB de armazenamento, 100 MB por envio, `+1` vaga bônus na
+  primeira publicação e até `+3` por convites aceitos); organizadores têm cota
+  de 10 projetos, apps em contêiner no runtime Kubernetes de tenants e acesso
+  ao site Laravel da comunidade.
+- **CLI enxuta (`rapadura`) separada do binário de operação (`rapadurad`):**
+  o binário distribuído por `/install.sh` e `/dl/` contém só a CLI de membro e
+  o servidor MCP local, sem código de servidor nem de administração.
+- **Perfis públicos, Explore e receitas iniciais:** perfis opcionais em
+  `https://<handle>.rapadura.net`, descoberta em
+  [rapadura.net/explore](https://rapadura.net/explore) e 57 receitas iniciais
+  na [galeria](/docs/pt/receitas.html).
+- **Produção 100% em Kubernetes:** gateway, site da comunidade e runtime de
+  tenants rodam no cluster Talos Kubernetes.
 
-## Entregue: artisan no site da comunidade
+## Entregue antes
 
-O site do PHP Com Rapadura roda em Laravel, e o `rapadura artisan` opera ele
-sem SSH: inspeção, caches e modo de manutenção, dentro de uma política e com
-acesso por app liberado pelo owner. Veja [Apps Laravel](laravel.md). O
-deploy continua passando pelo repositório do app. Desde a 0.13.1 o
-`db:show` é recusado: ele mostrava a URL de conexão do banco como está.
-
-## Entregue: apps em contêiner (0.13.0) e os segredos deles (0.14.0)
-
-Desde a 0.13.0 a equipe roda código próprio, um app Laravel, PHP puro ou
-Node, num contêiner só dele na VM de tenants, publicado e revertido como
-um hotsite (`rapadura app create`, depois `rapadura publish`). Desde a
-0.14.0 um app tem dois tipos de ambiente: variáveis (`rapadura app env`) e
-segredos (`rapadura app secret`). Você define um segredo no navegador ou
-num prompt da CLI; ele nunca é mostrado de volta, nunca vai para o build e
-nunca passa pelo seu agente. Veja [Apps](apps.md).
-
-## Entregue: aprovações e domínio próprio para sites estáticos
-
-Operações que só o owner pode liberar ficam pendentes até ele aprovar na
-página `/approvals` ou com `rapadura approvals approve`. A primeira delas
-está no ar: `rapadura domain add` mapeia um domínio seu para um hotsite
-**estático**. Veja [Administração](admin.md#aprovacoes) e
-[Regras e limites](regras.md#nomes).
-
-Desde a 0.7.0 uma entrada com GitHub sem convite abre um **pedido de
-acesso** na mesma página, e o owner é avisado de todo pedido novo no
-Telegram e por e-mail. Veja [Administração](admin.md).
-
-Desde a 0.8.0 a mesma página termina com **estatísticas de uso** e insights,
-também disponíveis como `rapadura admin stats`; veja [Administração](admin.md).
-
-Desde a 0.9.0 todo mundo tem uma **página pessoal**, `/me`: os seus sites,
-as máquinas e agentes com um token no seu nome, o que os seus agentes
-fizeram e o que a política recusou, e os seus pedidos; veja
-[Começando](comecando.md#a-sua-pagina).
-
-## Entregue: conectores do claude.ai
-
-O MCP hospedado faz login por OAuth, então claude.ai, Claude Desktop e Claude
-Code conectam sem token para colar. Veja
-[Conectando seu agente](agentes.md#3-mcp-hospedado-sem-instalar-nada).
+- **Domínio próprio para hotsites estáticos** (`rapadura domain add`, com
+  aprovação do dono) e certificados HTTPS automáticos. Veja
+  [Regras e limites](regras.md#nomes).
+- **Página pessoal (`/me`)**: seus sites, máquinas e agentes com tokens,
+  ações recentes e recusas, e pedidos abertos. Veja
+  [Começando](comecando.md#a-sua-pagina).
+- **MCP hospedado com OAuth 2.1**: conecte claude.ai, Claude Desktop e Claude
+  Code sem colar tokens. Veja
+  [Conectando seu agente](agentes.md#3-mcp-hospedado-sem-instalar-nada).
+- **Apps em contêiner e site Laravel da comunidade (equipe/organizadores)**:
+  apps PHP 8.4, Laravel e Node 22 no runtime Kubernetes de tenants, além do
+  `rapadura artisan` dentro da política em `phpcomrapadura.org`. Equipe
+  autenticada acessa os guias em [/docs/staff/](/docs/staff/).
+- **Trilha WordPress removida (0.10.0)**: aposentada em favor dos hotsites
+  estáticos e (para organizadores) dos apps em contêiner.
 
 ## Também no plano
 
-Ainda não existe para apps, e pode vir depois: domínio próprio, um
-servidor de banco (um MariaDB ao lado, decisão do dono) e prévia por
-versão; veja [Apps](apps.md). Mande outras ideias e pedidos para o
-administrador; a ordem segue o que a equipe mais precisar.
+Entre as melhorias planejadas estão a qualificação de mais receitas iniciais,
+formulários de contato e salas de trivia opcionais (hoje Experimentais e
+desligados por padrão) e — para a trilha de apps da equipe — domínios
+próprios, um servidor de banco e prévias por versão. Mande ideias e pedidos
+para o administrador.

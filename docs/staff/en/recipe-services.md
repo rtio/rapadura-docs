@@ -13,8 +13,10 @@ information from the two readiness routes, `GET /v1/recipe-readiness` and `GET /
 
 ## Turn them on (operators)
 
-Both switches are in `/etc/rapadura/gateway.env`. The gateway reads them at start. If a value is not
-`on`/`off` or `1`/`0`, the gateway stops and names the setting.
+Both switches are set in the gateway's environment (`gateway-env-*` Secret in
+`rapadura-web`, documented in `deploy/gateway.env.example`). The gateway
+reads them at start. If a value is not `on`/`off` or `1`/`0`, the gateway
+stops and names the setting.
 
 | Setting | Meaning |
 |---|---|
@@ -125,8 +127,8 @@ recipe's Experimental maturity are not changed. Without the flag nothing runs.
 
 ## Keys, backups and restores
 
-* The sealed values (messages, addresses, confirmation tokens) are resealed by `rapadura admin env-reseal`
-  with everything else, and are in `rapadura admin env-keys inventory`.
+* The sealed values (messages, addresses, confirmation tokens) are resealed by `rapadurad admin env-reseal`
+  with everything else, and are in `rapadurad admin env-keys inventory`.
 * The deletion of a message leaves a content-free keyed tombstone for 30 days so a replay is refused rather
   than accepted again. The abuse counters and the digest of a verified recipient are keyed the same way. These
   **cannot be sealed again**. A key that made one stays until the tags it made have expired: `env-keys

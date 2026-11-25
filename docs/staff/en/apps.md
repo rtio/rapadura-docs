@@ -2,15 +2,16 @@
 
 > **For organizers.** Apps are for the organization's staff and organizers,
 > not a feature of every member account. As an invited member you publish
-> [static hotsites](getting-started.md) on `rapadura.space`, start from the
-> [recipe gallery](/docs/en/recipes.html) and show your work on your
-> [public profile and in Explore](profiles.md).
+> [static hotsites](/docs/en/getting-started.html) on `rapadura.space`, start
+> from the [recipe gallery](/docs/en/recipes.html) and show your work on your
+> [public profile and in Explore](/docs/en/profiles.html).
 
 Rapadura also runs **apps**, such as Laravel, PHP, and Node apps.
-Each app runs in its own container. Like a hotsite, it has its own
-`https://` address. Publish it with `rapadura publish` and
-roll it back with `rapadura rollback`. The platform builds the app on the
-server, runs it under caps, and keeps each version's source for rollback.
+Each app runs in its own isolated namespace and container on the Kubernetes
+**tenants runtime**. Like a hotsite, it has its own `https://` address.
+Publish it with `rapadura publish` and roll it back with `rapadura rollback`.
+The platform builds the app in the tenants runtime, runs it under caps, and
+keeps each version's source for rollback.
 
 Apps are for staff. The owner turns the apps lane on. While it is off, every
 command on this page returns `apps_unavailable`. At agents.rapadura.net, the
@@ -40,17 +41,18 @@ lane has been on since 2026-10-21.
   env` (listed with its values, given to the build) and secrets you set
   with `rapadura app secret` (never shown back, kept out of the build).
   The container gets both as environment variables.
-- **Scheduled commands** (`rapadura app cron`), run inside your container
-  by the server's timers, at least five minutes apart.
-- **Logs**: what your app prints (`rapadura app logs`), from the server's
-  journal.
+- **Scheduled commands** (`rapadura app cron`), run inside your app's
+  namespace as Kubernetes CronJobs, at least five minutes apart.
+- **Logs**: what your app prints (`rapadura app logs`), read from the
+  tenants runtime.
 - **Versions**: every publish keeps its source; `rapadura rollback` runs
-  the kept image again, or builds it again from the source if the server
+  the kept image again, or builds it again from the source if the runtime
   no longer has it. `rapadura versions` lists them.
 
 Not (yet): custom domains on apps, a database server (SQLite in `/data`
-is the default; a MariaDB sidecar is the owner's call, later), more than 3
-apps per person (the owner raises it), previews per version.
+is the default; a MariaDB sidecar is the owner's call, later), more than 1
+app per staff account by default (`RAPADURA_APPS_MAX_PER_USER=1`; the owner
+can raise an account's allowance), previews per version.
 
 ## Create and publish
 
@@ -76,7 +78,7 @@ Agenda is live at https://agenda.rapadura.net (version 1).
 
 The CLI excludes `.git`, `node_modules`, and `vendor` when it packs the upload.
 The server also refuses `.git` in an archive made elsewhere. The upload refuses
-`.env*`, keys, and credential files. See [Rules and limits](rules.md). The build
+`.env*`, keys, and credential files. See [Rules and limits](/docs/en/rules.html). The build
 recreates `vendor/` and `node_modules/`.
 
 ### php8.4 and Laravel
@@ -452,7 +454,7 @@ A version or a job from before anyone recorded who made it has the review
 state `unknown`, not `reviewed`, and waits for a review the same way;
 `rapadura versions` and `list_versions` show `review_state`. The owner can
 cover an app's old code with a named, expiring exception
-(`rapadura admin exception add`; see [Plans](plans.md#review-states-and-named-exceptions)):
+(`rapadurad admin exception add`; see [Plans](plans.md#review-states-and-named-exceptions)):
 then the app says it runs under an exception, which is not a review.
 
 ```prompt
@@ -531,16 +533,17 @@ rapadura sites delete agenda --yes  # stopped on the server, a 410 page at the a
 rapadura sites restore agenda       # the last live version runs again
 ```
 
-An app's logs are its owner's: the tenants server checks too that the app
-is yours there before it reads the journal, and answers `not_found`
-(404) otherwise, like any app that is not yours. They start when the app
-was placed on that server (its first build, environment change or
-scheduled command): an app that takes the name of one the owner purged
-never sees that app's lines, and has none until then.
+An app's logs are its owner's: the tenants runtime checks too that the app
+is yours before reading its logs, and answers `not_found` (404) otherwise,
+like any app that is not yours. They start when the app was placed on the
+runtime (its first build, environment change or scheduled command): an app
+that takes the name of one the owner purged never sees that app's lines, and
+has none until then.
 
 A deleted app keeps its versions, its environment and its `/data` until
-the owner purges it (`rapadura admin purge-site`), which removes the
-images and the data for good. Deleted apps count against your 3.
+the owner purges it (`rapadurad admin purge-site`), which removes the
+images and the data for good. Deleted apps count against your app allowance
+(1 by default) and your organizer project allowance (10 by default).
 
 ### What a rollback does not undo
 
@@ -601,6 +604,6 @@ token your MCP client got when you connected it (the OAuth sign-in of
 claude.ai, Claude Desktop or Claude Code) is one too, and an agent token
 on any route, the REST API included, cannot set or remove a secret, see
 a fingerprint or decide a request, and does only what its grant covers
-(`rapadura agent grant`, [Connecting your agent](agents-setup.md)). Your own
+(`rapadura agent grant`, [Connecting your agent](/docs/en/agents-setup.html)). Your own
 login token is you with any client name or route, so a program you run
 with it is you; give a program its own token with `rapadura agent create`.

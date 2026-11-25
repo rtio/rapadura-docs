@@ -8,15 +8,14 @@ calls. `rpd_...` represents a token secret, which the gateway shows once. Replac
 
 The shapes come from the wire types in `internal/api` (the JSON names are their
 `json` tags) and from the end-to-end tests. An answer marked **abridged** leaves
-fields out; its values are illustrative. The meaning of every state, reason and
-retry is in [Operations and request keys](operations.md#reference).
+fields out; its values are illustrative. Detailed operations and request-key
+contracts for staff/organizers live in [/docs/staff/](/docs/staff/).
 
-Send one `Idempotency-Key` header per change. Repeat it on a retry (see
-[request keys](operations.md#request-keys)). A change that ended `failed`
-replays its failure for the same key. After you fix the cause, send a new key
-to try again. The response includes the operation in the `Rapadura-Operation`
-header. The body includes an `operation` that is final only when its `state`
-is `succeeded`.
+Send one `Idempotency-Key` header per change. Repeat it on a retry. A change
+that ended `failed` replays its failure for the same key. After you fix the
+cause, send a new key to try again. The response includes the operation in the
+`Rapadura-Operation` header. The body includes an `operation` that is final
+only when its `state` is `succeeded`.
 
 ## Minting an agent token
 
@@ -147,7 +146,7 @@ agent's publish on an app with secrets may be held. A held publish is **not live
 curl -sS https://agents.example.test/v1/operations/op_01JB3Q8Z0M6W0V1K7T4N2R9XYA \
   -H "Authorization: Bearer $RAPADURA_TOKEN"
 
-curl -sS "https://agents.example.test/v1/operations?host=meetup.rapadura.net&state=running" \
+curl -sS "https://agents.example.test/v1/operations?host=meetup.rapadura.space&state=running" \
   -H "Authorization: Bearer $RAPADURA_TOKEN"
 
 curl -sS -X POST https://agents.example.test/v1/operations/op_01JB3Q8Z0M6W0V1K7T4N2R9XYA/cancel \
@@ -166,7 +165,7 @@ says that the owner resolves it) and the operation stays as it was.
 {
   "id": "op_01JB3Q8Z0M6W0V1K7T4N2R9XYA",
   "seq": 17,
-  "host": "meetup.rapadura.net",
+  "host": "meetup.rapadura.space",
   "action": "site.publish",
   "state": "running",
   "actor": "example-user",
@@ -301,11 +300,11 @@ curl -sS https://agents.example.test/v1/me/limits \
 ```json
 {
   "limits": {
-    "max_sites_per_user": 10,
-    "max_bytes_per_user": 0,
-    "max_apps_per_user": 2,
-    "max_cpus_per_user": 2,
-    "max_memory_mb_per_user": 2048,
+    "max_sites_per_user": 5,
+    "max_bytes_per_user": 524288000,
+    "max_apps_per_user": 0,
+    "max_cpus_per_user": 0,
+    "max_memory_mb_per_user": 0,
     "max_pending": 2,
     "max_uploads": 2,
     "max_builds": 1,
@@ -315,14 +314,18 @@ curl -sS https://agents.example.test/v1/me/limits \
   },
   "role": "member",
   "allowance_source": "default",
-  "usage": {"sites": 3, "apps": 1, "deleted_sites": 1, "deleted_apps": 0, "bytes": 1048576, "pending": 1, "uploads": 0, "builds": 0, "cpus": 1, "memory_mb": 512, "worker_slots_busy": 2},
+  "usage": {"sites": 2, "apps": 0, "deleted_sites": 0, "deleted_apps": 0, "bytes": 1048576, "pending": 1, "uploads": 0, "builds": 0, "cpus": 0, "memory_mb": 0, "worker_slots_busy": 1},
   "reservations": [
     {"kind": "publish", "amount": 1, "holder": "op:op_01JB3Q8Z0M6W0V1K7T4N2R9XYA", "expires_at": "2026-10-29T12:31:02Z"}
   ],
-  "apps": [{"host": "agenda.example.test", "caps": {"memory_mb": 512, "cpus": 1, "disk_mb": 2048, "pids": 256}}],
+  "apps": [],
   "notes": ["..."]
 }
 ```
+
+Organizers (staff) have `role: "organizer"`, higher site allowances (`10` by
+default), and container app caps (`max_apps_per_user`, `max_cpus_per_user`,
+`max_memory_mb_per_user`, plus the `apps` list).
 
 ## Refusals an agent meets most
 
@@ -363,7 +366,7 @@ not cover its app gets the message without them.
 ```json
 {"error": {
   "code": "request_key_conflict",
-  "message": "request key \"publish-meetup-2026-10-29-001\" was used for another change: op_01JB3Q8Z0M6W0V1K7T4N2R9XYA (site.publish meetup.rapadura.net)",
+  "message": "request key \"publish-meetup-2026-10-29-001\" was used for another change: op_01JB3Q8Z0M6W0V1K7T4N2R9XYA (site.publish meetup.rapadura.space)",
   "hint": "a new change takes a new key; a retry of the same change keeps its key and gets the same operation back",
   "operation_id": "op_01JB3Q8Z0M6W0V1K7T4N2R9XYA"
 }}
@@ -415,7 +418,8 @@ the envelope (**abridged**). A new plan and a new approval are needed.
 The hosted MCP endpoint (`/mcp`) takes an agent's token. Each tool's arguments
 are its JSON fields; `request_key` is the MCP form of the `Idempotency-Key`
 header; the write tools that take one are marked in the table by the `request_key?` argument. Tools with no REST call of their own are noted.
-Source: `internal/mcpserver/tools.go` and `tools_plan.go`. There are 30 tools.
+For the full tool inventory split by member vs. staff capabilities, see
+[Agent inventory](../agents.md) (source: `internal/mcpserver/tools.go` and `tools_plan.go`). Container app (`*_app_*`, `create_app`) and Laravel (`list_apps`, `artisan`) tools require staff/organizer access.
 
 | MCP tool | arguments | REST call |
 |---|---|---|

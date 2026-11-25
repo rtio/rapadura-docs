@@ -36,11 +36,10 @@ already used.
 
 ## "Your access is paused"
 
-An organizer suspended your account (`forbidden`). Your browser sessions,
-tokens and your agents' tokens do not work and you cannot sign in until they
-resume it, whatever your GitHub membership says. Your sites and apps were not
-touched. Contact an organizer; they resume it with
-`rapadura admin resume <your-login>`.
+An organizer or administrator suspended your account (`forbidden`). Your
+browser sessions, tokens and your agents' tokens do not work and you cannot
+sign in until they resume it, whatever your GitHub membership says. Your
+sites were not touched. Contact the administrator to have access resumed.
 
 ## `slug_taken`, `slug_reserved`, `invalid_slug`
 
@@ -58,25 +57,23 @@ the build output directory, or remove the files. There is no override.
 
 Three different limits, three different fixes:
 
-- `archive_too_large`: the build is over the size limit. Shrink it.
-  `rapadura zones` shows the limits.
-- `quota_exceeded`: you keep as many projects as your allowance says, and
-  nothing was created. The message names the maximum: "your project limit
-  is 20 (sites and apps together)" or "your app limit is 3", with how many
-  you keep and how many of those are deleted. A deleted project keeps its
-  slot until the owner purges it, and so does a stopped app. Delete what
-  you no longer need and ask the owner to purge it, which is what frees the
-  slot; for more slots, ask an organizer of your community to take the
-  request to the owner. `rapadura limits` shows your numbers and whether
-  you are over after a reduction ([roles and allowances](admin.md#roles-and-allowances)).
+- `archive_too_large`: the build is over the 100 MB archive size limit.
+  Shrink it. `rapadura zones` shows the current limits.
+- `quota_exceeded`: you keep as many sites as your allowance says (5 by
+  default for members, plus earned bonus slots), and nothing was created.
+  A deleted site keeps its slot until the owner purges it. Delete what you
+  no longer need and ask the owner to purge it, which is what frees the slot;
+  you can also earn `+1` slot on your first publish and up to `+3` from
+  inviting newcomers who join ([Rules and limits](rules.md#limits)).
+  `rapadura limits` shows your numbers and bonus slots.
 - `storage_quota_exceeded`: the versions you keep on disk, across all your
-  sites and deleted ones included, would pass your storage budget.
+  sites and deleted ones included, would pass your 500 MB storage budget.
   `rapadura whoami --full` shows how much is in use. Publish a smaller
   build, or delete sites and ask the owner to purge them.
 
-`capacity_exhausted` is a fourth thing: the shared hosts, or the CPU and
-memory caps of your apps, are short for now. It does not mean your count is
-used up, and freeing a slot does not fix it (see below).
+`capacity_exhausted` is a fourth thing: the shared gateway slots or rate
+limits are busy for now. It does not mean your site count is used up, and
+freeing a slot does not fix it (see below).
 
 ## `disk_space_low`
 
@@ -107,14 +104,13 @@ values. The agent can inspect only what its grant permits.
 | `uncertain_result` | The worker's answer and checks could not establish what happened | Read the operation and stop writes. The platform owner inspects the runtime and resolves `needs_attention`; cancelling or blindly retrying does not establish the result. |
 
 ```prompt
-Inspect the error and, if available, operation op_EXAMPLE for my agenda app using only this agent's permitted reads. Explain what is confirmed, what remains unknown and the next authorized step. Do not submit or repeat changes, decide approvals, resolve the operation or request secrets. If access is denied, explain the missing permission and who can grant it.
+Inspect the error and, if available, operation op_EXAMPLE for my meetup-sobral site using only this agent's permitted reads. Explain what is confirmed, what remains unknown and the next authorized step. Do not submit or repeat changes, decide approvals, resolve the operation or request secrets. If access is denied, explain the missing permission and who can grant it.
 ```
 
 After a dropped response, the same change with the same request key retrieves
 its recorded operation; a fresh invocation's default key is a new attempt.
-An operation finished with `held` still waits for a person and is not live.
-See [Operations](operations.md), [Plans](plans.md) and the full
-[error reference](../errors.md).
+See the full [error reference](../errors.md). Staff/organizers can also read
+the detailed operations and plans guides in [/docs/staff/](/docs/staff/).
 
 ## `publish_failed`
 
@@ -122,25 +118,12 @@ The server refused the configuration or the post-publish check failed. The
 previous version is still live. Try again; if it persists, send the full
 message to the administrator.
 
-## `artisan_refused`
+## `forbidden` on container apps or `not_found` on the community Laravel site
 
-The artisan command would run code, change the database, the release or the
-secrets, or it is not on the list. The usual cases:
-
-- `tinker`: not available. Ask the app's maintainers for a command, or the
-  administrator for what you need to know.
-- `migrate`: migrations run by themselves with each deploy, after a database
-  dump. `migrate:status` shows where they stand.
-- `config:show`: it prints passwords. `about` shows the configuration without
-  secrets.
-- An abbreviation (`mig:st`, `tink`): write the command's full name.
-
-The full list is in [Laravel apps](laravel.md#what-is-allowed).
-
-## `not_found` for a Laravel app
-
-You have no access to that app, or it does not exist (the answer is the
-same). `rapadura artisan apps` lists yours; access is granted by the owner.
+Container apps (`kind app`) and `rapadura artisan` on the community site are
+restricted to organization staff/organizers and the platform owner. Invited
+member accounts publish static hotsites on `rapadura.space`. If you are an
+organizer who needs staff access, ask the administrator.
 
 ## The site does not open over HTTPS right after publishing
 

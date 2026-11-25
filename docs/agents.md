@@ -4,12 +4,11 @@ Rapadura exposes the same operations in three ways. Choose the one that
 matches where the agent runs. For installation, sign-in, and MCP registration,
 follow [setup.md](setup.md).
 
-The optional Kubernetes static backend uses the same publish, version and
-rollback operations and the same token grants. Its local infrastructure
-commands (`static-source-init`, `static-cache` and the `static-source`/`static-probe`
-daemon roles) are operator entry points requiring scoped files and certificates;
-they are not MCP tools or additional agent grants. See the
-[operator configuration and recovery boundary](en/admin.md#optional-kubernetes-static-serving).
+This reference focuses on invited member capabilities (static hotsites on
+`rapadura.space`, starter recipes, public profiles and Explore). Organization
+staff and organizers with access to container apps or the community Laravel
+site can sign in at [/docs/staff/](/docs/staff/) for the staff guides and
+`/docs/staff/skill.md`.
 
 ## 1. CLI (any agent that can run commands)
 
@@ -40,25 +39,19 @@ directories:
 claude mcp add rapadura -- rapadura mcp
 ```
 
-Tools: `whoami` (who is signed in, and their own overview: sites, tokens
-and connectors, recent actions and refusals, requests), `list_zones`, `list_sites`, `show_site`, `create_site`,
-`publish_site` (with `path` or inline `files`), `list_versions`,
-`rollback_site`, `delete_site`, `restore_site`, `site_logs`; Laravel lane:
-`list_apps`, `artisan`; apps (your own code in a container): `create_app`,
-`list_app_env`, `set_app_env`, `unset_app_env` (variables), `apply_app_env`
-(a validated variables-only batch, one revision and one operation),
-`request_app_secret` (the secret page's link and the command for the
-person; no tool takes or removes a secret), `list_app_cron`,
-`set_app_cron`; custom domains:
-`request_domain` (asks the owner to map a custom domain to a static site),
-`list_domains`, `remove_domain` (detaches one at once, no approval needed);
-approvals: `list_approvals` (the requests your person filed, on the apps the
-token's grant names); operations: `get_operation`, `list_operations`,
-`cancel_operation`; your limits and usage: `show_limits`; the plan of a
-change before you make it (the digest an approval would bind, whether it
-waits for a person and why, the limits of undoing it): `plan_change`. The usage
-statistics and the other administrative views are the person's:
-`rapadura admin stats` and the admin page; an agent's token is refused them.
+Tools for invited members: `whoami` (who is signed in, and their own overview:
+sites, tokens and connectors, recent actions and refusals, requests),
+`list_zones`, `list_sites`, `show_site`, `create_site`, `publish_site` (with
+`path` or inline `files`), `list_versions`, `rollback_site`, `delete_site`,
+`restore_site`, `site_logs`; custom domains: `request_domain` (asks the owner
+to map a custom domain to a static site), `list_domains`, `remove_domain`
+(detaches one at once, no approval needed); approvals: `list_approvals`;
+operations: `get_operation`, `list_operations`, `cancel_operation`; your
+limits and usage: `show_limits`; and `plan_change` (preview the exact plan
+and digest of a change before making it). Organization staff/organizers also
+have container-app and community-Laravel tools documented in
+[/docs/staff/](/docs/staff/). Administrative views belong to the platform
+owner only and are refused to agent tokens.
 
 ## 3. Hosted MCP (no install)
 
@@ -91,7 +84,7 @@ Settings → Connectors → Add custom connector → URL
 `https://agents.rapadura.net/mcp` → Connect → sign in → Approve. Claude Code:
 `claude mcp add --transport http rapadura https://agents.rapadura.net/mcp`,
 then `/mcp` to sign in. The access token is an ordinary rapadura token named
-`oauth:<client>`, visible and revocable with `rapadura admin tokens`.
+the `oauth:<client>` token is visible and revocable on `/me`.
 
 ## An agent has an identity of its own
 
@@ -153,10 +146,11 @@ send the same key if you must send the same change again, and you get the
 first attempt's operation and receipt back instead of a second change. The same
 key with another archive or payload is `409 request_key_conflict`; a key is
 kept while its operation is active and 7 days after. A change of the same site
-that is still running is `409 operation_conflict`, naming it; an agent with
-`limits.max_pending` changes queued or running gets `429 capacity_exhausted`.
-See [Operations and request keys](en/operations.md).
-Request and response examples for each call, and the same calls as MCP tools: [API examples](en/api-examples.md).
+that is still running is `409 operation_conflict`, naming it; an agent with `limits.max_pending` changes queued or running gets `429
+capacity_exhausted`. Request and response examples for each call, and the
+same calls as MCP tools: [API examples](en/api-examples.md). Detailed
+operations and plans documentation for staff/organizers lives in
+[/docs/staff/](/docs/staff/).
 
 ## What an agent should know
 
@@ -171,55 +165,17 @@ Request and response examples for each call, and the same calls as MCP tools: [A
   `rapadura profile` and `rapadura listing`, no MCP tools yet, revision
   required on every write, the handle permanent. Ask before claiming a
   handle or switching to `all` mode. Guide: [en/profiles.md](en/profiles.md).
-- Apps and the community Laravel site are for the organization's staff and
-  organizers; an ordinary member has neither.
-- `publish_site` with `create=true` is the one-step path for a new site.
-- Every write returns a receipt built from reading the system back. Report
-  `live_url` and the version number to the person; do not claim success from
-  the request alone.
-- A site under a platform zone is served at once: the zone has one wildcard
-  certificate. A custom domain's first HTTPS visit can take a few seconds while
-  its own certificate is issued.
-- Deletion is soft and reversible with `restore_site`, but ask the person
-  before calling `delete_site`. Deleted sites still occupy quota while
-  retained; only an owner purge frees the slot.
-- A custom domain for a static site is a request, not a write:
-  `rapadura domain add <site> <domain>` / `request_domain` files it for the
-  owner's approval and the receipt says which DNS record to create (an A
-  record to the edge); follow it with `rapadura approvals` / `list_approvals`
-  and never report the domain as live before it is approved. Once approved
-  it shows in `rapadura domain list` / `list_domains`; `rapadura domain
-  remove` / `remove_domain` detaches it at once, no approval needed, so ask
-  the person first.
-- On an app with a secret (`show_site`: `app.code_gate` true), `publish_site`,
-  a `set_app_cron` with a new command and every `set_app_env` or
-  `unset_app_env` wait for the person who owns the app (the environment
-  steers the code and where it sends the secrets): the result is not an
-  error, it carries `pending` (the request) and says NOT live or NOT
-  applied. Tell the person what waits and where they decide
-  (`rapadura approvals approve <id>` or their `/me` page); no tool decides
-  ([Apps: your agents and your secrets](en/apps.md#your-agents-and-your-secrets)).
-  Code you published or scheduled before the app had a secret is not
-  reviewed: the person's secret is refused (`app_code_unreviewed`) until
-  they read it and run `rapadura app review <host>`.
-- Nothing server-side runs on the static lane. A site that needs PHP or a
-  database is not a hotsite: it is an app ([en/apps.md](en/apps.md); SQLite
-  in its volume, no database server yet). rapadura has no WordPress lane
-  any more (removed in 0.10.0): for a WordPress site, say so and point the
-  person to the administrator.
-- The PHP Com Rapadura community site itself is a Laravel app, `suite`, at
-  https://phpcomrapadura.org (the old WordPress site was removed on
-  2026-11-23; legacy.phpcomrapadura.org, new.phpcomrapadura.org and
-  novo.phpcomrapadura.org redirect to the apex).
-  `list_apps` / `rapadura artisan apps` shows the apps the person may
-  operate; `artisan` / `rapadura artisan suite -- <args>` runs
-  policy-filtered artisan there: inspect (`about`, `route:list`,
-  `migrate:status`, `db:table`), caches (`config:cache`, `cache:clear`,
-  `optimize`), maintenance (`down`, `up`). Code, migrations and secrets are
-  out of reach (`tinker`, `migrate`, `make:*`, `config:show`, `db:show`
-  are refused); code changes go through the app's repository, whose merges
-  deploy themselves. Ask before `down`: it takes the site offline for everyone.
-  Details: [en/laravel.md](en/laravel.md).
+- Live member limits: 5 retained sites (`+1` on first publish, up to `+3`
+  from inviting newcomers who join), 500 MB total storage, 100 MB max
+  archive/upload size, 100 MB max file size, 20,000 files per site, 20
+  versions retained. Run `show_limits` or `rapadura limits --json` to read
+  the caller's exact numbers.
+- Apps and the community Laravel site are for organization staff and
+  organizers only (`apps_allowed: false` for members); staff guides live in
+  [/docs/staff/](/docs/staff/).
+- Nothing server-side runs on static hotsites. A site that needs PHP or a
+  database cannot run as a static hotsite. rapadura has no WordPress lane
+  (removed in 0.10.0).
 - Worked examples with real output: [en/recipes-static.md](en/recipes-static.md).
 - Recipe catalog (docs built with `make docs`):
   `/docs/recipes/index.json` is the machine entry point (id, revision,

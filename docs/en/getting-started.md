@@ -9,8 +9,7 @@ CLI first: your agent uses it too.
 Access is by invitation. The first time you sign in (step 3), the
 administrator receives an approval request. Until they approve it,
 `rapadura login` returns `not_invited`. Sign in again after approval.
-The administrator can also invite you in advance with
-`rapadura admin invite <your-username>`. See [Administration](admin.md).
+The administrator can also invite you in advance.
 
 ## 2. Install the CLI
 
@@ -82,21 +81,19 @@ Check who you are to the system:
 rapadura whoami
 ```
 
-### Your apps and your agent's access
+### Your sites and your agent's access
 
-Each site/app records the user who created it as its owner. `rapadura sites
-list` lists what you can manage; `rapadura sites show <host>` shows its owner.
-An agent-created app belongs to the person behind the agent's token.
-An agent's grant restricts its person's existing access. Ordinary users
-cannot grant other people's apps; the platform owner's broader access also
-extends to their agent when its grant permits. With the agent's token in
-use, `rapadura agent grant` shows its
-apps and actions. Ask the app/platform owner when access is missing.
-The community Laravel app is shared by explicitly granted members, not a
-personal environment. See the [permissions matrix](agents-setup.md#ownership-and-permissions).
+Each site records the user who created it as its owner. `rapadura sites list`
+lists what you can manage; `rapadura sites show <host>` shows its owner.
+An agent-created site belongs to the person behind the agent's token.
+An agent's grant restricts its person's existing access. Ordinary members
+cannot grant other people's sites to their agents. With the agent's token in
+use, `rapadura agent grant` shows its sites and actions. Ask the site or
+platform owner when access is missing. See the
+[permissions matrix](agents-setup.md#ownership-and-permissions).
 
 ```prompt
-List the apps this agent can manage, their owners and the allowed actions. Distinguish personal apps from shared ones. Do not change anything or reveal secret values. If a grant is missing, tell me who needs to grant it.
+List the sites this agent can manage, their owners and the allowed actions. Do not change anything or reveal credentials. If a grant is missing, tell me who needs to grant it.
 ```
 
 ### Your page
@@ -110,10 +107,11 @@ it is about anyone else. The same view from the CLI is
 `rapadura whoami --full`; your agent gets it from the `whoami` tool.
 
 The first time you sign in, the top of the page says **You're in**: your
-role (an ordinary member manages only their own sites and apps), the limits
-that bind you (sites, storage, the size of one upload, how many versions the
-gateway keeps) and what to do first. `rapadura login` prints the same
-summary when it finishes, and the limits stay on the page afterwards.
+role (a member manages only their own static hotsites), the limits
+that bind you (5 retained sites by default, 500 MB storage, 100 MB per upload,
+20 retained versions, plus bonus slots) and what to do first. `rapadura login`
+prints the same summary when it finishes, and the limits stay on the page
+afterwards.
 
 ## 4. Publish
 

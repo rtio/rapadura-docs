@@ -65,10 +65,10 @@ does not undo" below).
 
 ```sh
 rapadura ops show op_01JB…        # state, reason, steps, what to do next
-rapadura ops list --host meetup.rapadura.net --state running
+rapadura ops list --host meetup.rapadura.space --state running
 rapadura ops wait op_01JB… --timeout 10m
 rapadura ops cancel op_01JB…
-rapadura admin ops resolve op_01JB… --outcome succeeded --note "the app is up in the apps lane"
+rapadurad admin ops resolve op_01JB… --outcome succeeded --note "the app is up in the apps lane"
 ```
 
 `ops wait` polls until the operation is final and exits **0** when it
@@ -107,7 +107,7 @@ marked `failed`. The person whose change it is, or the owner, cancels; an
 agent cancels only its own.
 
 An operation that is `needs_attention` is **not** cancelled: it is the owner's
-to resolve, after a look at the app (`rapadura admin ops resolve`, below), so
+to resolve, after a look at the app (`rapadurad admin ops resolve`, below), so
 that nobody ends it and quiets its alert without looking. Only the owner,
 acting as a person (not through an agent or the connector), closes it with a
 cancel. A cancel from the person or the agent whose change it is gets `409`,
@@ -123,14 +123,11 @@ rotated refresh token. Refresh-token reuse revokes the whole connection.
 
 ### When the gateway stops and restarts
 
-A stop (SIGTERM, which every restart and deploy sends) drains first: the
-gateway stops accepting new requests (a request that arrives meanwhile is
+A stop (SIGTERM, which every restart and successor rollout sends) drains first:
+the gateway stops accepting new requests (a request that arrives meanwhile is
 refused at the connection, as for any restart), lets the requests and the
 changes in flight finish, and exits; the bound is `--drain-timeout` (120 s by
-default, `RAPADURA_DRAIN_TIMEOUT`), below the unit's `TimeoutStopSec` (150 s).
-A unit installed before this release has systemd's 90 s and cuts the drain
-with SIGKILL: install the unit and `daemon-reload` before the swap (README,
-"To update"; docs/en/admin.md, "Order of an upgrade").
+default, `RAPADURA_DRAIN_TIMEOUT`), below the Pod's termination grace period.
 A change still running at the bound is cut and left to the recovery below, as
 a crash leaves it.
 
@@ -334,8 +331,8 @@ says so in the receipt's warnings.
 ## Reference
 
 Every value an operation, a refusal or a retry can carry, with where the code
-sets it. The request and answer bodies are in [API examples](api-examples.md);
-every error code has a row in [Error codes](../errors.md). Sources are files
+sets it. The request and answer bodies are in [API examples](/docs/en/api-examples.html);
+every error code has a row in [Error codes](/docs/errors.html). Sources are files
 under `internal/`; "set in" names the function that writes the value.
 
 `timeout` is defined in `api/types.go` and no code sets it in this version:
@@ -352,7 +349,7 @@ switch and the environment paths named in its row.
 | `succeeded` | done; the result is the receipt. With reason `held` it is **not live** | read the result; the change is live only if the result says so | `core_ops_run.go` (`finishWith`, `successReason`); `core_approvals.go`; `core_env_apply.go` |
 | `failed` | ended with an error; `reason` and `reason_text` say why and what was kept | read the reason; send the change again with a **new** key once the cause is fixed. The same key only replays this failure | `core_ops_run.go` (`finishFailure`); `core_ops.go` (`ResolveOperation` with `failed`) |
 | `cancelled` | stopped on request, or because the token that asked lost its right; nothing that ran was undone | read what stopped and what remains; a **new** key if the change is still wanted | `store/operations.go` (`CancelOperation`); `core_ops.go` (`stopTokenOperations`); `core_approvals.go` (`runApproval`); `core_ops_run.go` (`finishFailure`) |
-| `needs_attention` | the gateway cannot tell how far the change got; it will not change by itself | a person inspects the app and the operation's progress; the owner resolves it with `rapadura admin ops resolve <id>` (or `POST /v1/operations/{id}/resolve`): `succeeded`, `failed`, or `retry` for an approved request only. For a direct change, `failed` and then a **new** key. A cancel from anyone but the owner as a person is refused (`409`) | `core_ops.go` (`RecoverOperations`, `finishErr` for `uncertain_result`); `core_ops_inspect.go` (`found`) |
+| `needs_attention` | the gateway cannot tell how far the change got; it will not change by itself | a person inspects the app and the operation's progress; the owner resolves it with `rapadurad admin ops resolve <id>` (or `POST /v1/operations/{id}/resolve`): `succeeded`, `failed`, or `retry` for an approved request only. For a direct change, `failed` and then a **new** key. A cancel from anyone but the owner as a person is refused (`409`) | `core_ops.go` (`RecoverOperations`, `finishErr` for `uncertain_result`); `core_ops_inspect.go` (`found`) |
 
 A state is final when it is `succeeded`, `failed` or `cancelled`
 (`api.OperationFinal`). `needs_attention` is not final.
@@ -459,7 +456,7 @@ used by any automatic path.
   succeed; a person mints a grant that covers the action and the app.
 - `request_key_required` (400): not a retry; send a key.
 - `app_env_protected`, `app_code_unreviewed` and `app_env_kind_conflict`: the
-  step is a person's. [Error codes](../errors.md) names it.
+  step is a person's. [Error codes](/docs/errors.html) names it.
 
 **Retry-After and retry_after.** A 429 `capacity_exhausted` or `rate_limited`
 says when to come back in two places with the same number: the `Retry-After`

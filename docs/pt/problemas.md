@@ -38,11 +38,11 @@ Na CLI isso significa rodar `rapadura login` outra vez, porque o código
 
 ## "Your access is paused"
 
-Um organizador suspendeu a sua conta (`forbidden`). As sessões do navegador,
-os seus tokens e os de seus agentes não funcionam e você não consegue entrar
-até que ela seja retomada, seja qual for a sua associação no GitHub. Seus
-sites e apps não foram tocados. Fale com um organizador; ele retoma com
-`rapadura admin resume <seu-login>`.
+Um organizador ou administrador suspendeu a sua conta (`forbidden`). As
+sessões do navegador, os seus tokens e os de seus agentes não funcionam e
+você não consegue entrar até que ela seja retomada, seja qual for a sua
+associação no GitHub. Seus sites não foram tocados. Fale com o administrador
+para retomar o acesso.
 
 ## `slug_taken`, `slug_reserved`, `invalid_slug`
 
@@ -61,27 +61,23 @@ forçar.
 
 São três limites diferentes, e cada um tem o seu conserto:
 
-- `archive_too_large`: o build passou do tamanho. Reduza-o. `rapadura zones`
-  mostra os limites.
-- `quota_exceeded`: você já guarda todos os projetos que o seu limite
-  permite, e nada foi criado. A mensagem diz qual é o máximo: "your project
-  limit is 20 (sites and apps together)" (sites e apps juntos) ou "your app
-  limit is 3" (só os apps), com quantos você guarda e quantos deles estão
-  apagados. Um projeto apagado continua ocupando a vaga até o dono
-  removê-lo de vez, e um app parado também. Apague o que não usa mais e
-  peça ao dono para remover de vez, que é o que libera a vaga; para ter
-  mais vagas, fale com um organizador da sua comunidade, que leva o pedido
-  ao dono. `rapadura limits` mostra os seus números e se você ficou acima
-  depois de uma redução ([papéis e limites (EN)](../en/admin.md#roles-and-allowances)).
+- `archive_too_large`: o build passou do limite de 100 MB por envio.
+  Reduza-o. `rapadura zones` mostra os limites em vigor.
+- `quota_exceeded`: você já guarda todos os sites que a sua cota permite
+  (5 por padrão para membros, mais vagas bônus), e nada foi criado. Um site
+  apagado continua ocupando a vaga até o dono removê-lo de vez. Apague o que
+  não usa mais e peça ao dono para remover de vez, que é o que libera a vaga;
+  você também pode ganhar `+1` vaga na primeira publicação e até `+3`
+  convidando pessoas novas que entram ([Regras e limites](regras.md#limites)).
+  `rapadura limits` mostra os seus números e vagas bônus.
 - `storage_quota_exceeded`: as versões que você guarda em disco, somando
-  todos os seus sites e os apagados, passariam do seu orçamento de
-  armazenamento. `rapadura whoami --full` mostra quanto está em uso.
-  Publique um build menor, ou apague sites e peça ao dono para removê-los
-  de vez.
+  todos os seus sites e os apagados, passariam do seu orçamento de 500 MB.
+  `rapadura whoami --full` mostra quanto está em uso. Publique um build menor,
+  ou apague sites e peça ao dono para removê-los de vez.
 
-`capacity_exhausted` é uma quarta coisa: os servidores compartilhados, ou os
-tetos de CPU e memória dos seus apps, estão curtos por agora. Não quer dizer
-que a sua contagem acabou, e liberar uma vaga não resolve (veja abaixo).
+`capacity_exhausted` é uma quarta coisa: as vagas compartilhadas do gateway
+ou os limites de taxa estão ocupados por agora. Não quer dizer que a sua
+contagem de sites acabou, e liberar uma vaga não resolve (veja abaixo).
 
 ## `disk_space_low`
 
@@ -112,14 +108,14 @@ segredos. O agente só inspeciona o que sua concessão permite.
 | `uncertain_result` | A resposta do worker e as checagens não confirmaram o efeito | Leia a operação e pare as escritas. O dono da plataforma inspeciona a execução e resolve `needs_attention`; cancelar ou repetir às cegas não confirma o resultado. |
 
 ```prompt
-Inspecione o erro e, se disponível, a operação op_EXAMPLE do meu app agenda, usando só as leituras permitidas a este agente. Explique o que está confirmado, o que continua incerto e o próximo passo autorizado. Não envie nem repita mudanças, decida aprovações, resolva a operação ou peça segredos. Se faltar acesso, explique a permissão e quem pode concedê-la.
+Inspecione o erro e, se disponível, a operação op_EXAMPLE do meu site meetup-sobral, usando só as leituras permitidas a este agente. Explique o que está confirmado, o que continua incerto e o próximo passo autorizado. Não envie nem repita mudanças, decida aprovações, resolva a operação ou peça segredos. Se faltar acesso, explique a permissão e quem pode concedê-la.
 ```
 
 Após perder uma resposta, a mesma mudança com a mesma chave recupera a
 operação registrada; uma nova invocação com chave automática é outra
-tentativa. Uma operação encerrada com `held` ainda espera uma pessoa e não
-está no ar. Veja [Operações (EN)](../en/operations.md),
-[Planos (EN)](../en/plans.md) e os [códigos completos (EN)](../errors.md).
+tentativa. Veja os [códigos completos (EN)](../errors.md). Organizadores e
+equipe também encontram os guias de operações e planos em
+[/docs/staff/](/docs/staff/).
 
 ## `publish_failed`
 
@@ -127,24 +123,12 @@ O servidor recusou a configuração ou a verificação pós-publicação falhou.
 A versão anterior continua no ar. Tente de novo; se persistir, mande a
 mensagem completa ao administrador.
 
-## `artisan_refused`
+## `forbidden` em apps ou `not_found` no site Laravel da comunidade
 
-O comando do artisan rodaria código, mexeria no banco, na versão ou nos
-segredos, ou não está na lista. Os casos mais comuns:
-
-- `tinker`: não está disponível. Peça um comando a quem mantém o app, ou ao
-  administrador o que você precisa saber.
-- `migrate`: as migrations rodam sozinhas a cada deploy, depois de um dump
-  do banco. O `migrate:status` mostra em que pé estão.
-- `config:show`: mostra senhas. O `about` mostra a configuração sem segredos.
-- Uma abreviação (`mig:st`, `tink`): escreva o nome inteiro do comando.
-
-A lista completa está em [Apps Laravel](laravel.md#o-que-e-permitido).
-
-## `not_found` em um app Laravel
-
-Você não tem acesso a esse app, ou ele não existe (a resposta é a mesma).
-`rapadura artisan apps` lista os seus; quem libera acesso é o owner.
+Apps em contêiner (`kind app`) e `rapadura artisan` no site da comunidade
+são exclusivos da equipe/organizadores e do dono da plataforma. Contas de
+membros convidados publicam hotsites estáticos em `rapadura.space`. Se você
+é organizador e precisa desse acesso, fale com o administrador.
 
 ## O site não abre em HTTPS logo depois de publicar
 

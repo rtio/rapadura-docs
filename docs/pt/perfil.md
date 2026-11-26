@@ -110,6 +110,65 @@ rapadura profile set --revision 6 --handle maria-dev --enabled=false \
 `--handle` tem de ser o handle que você já reivindicou (vazio só antes de
 reivindicar; outro é recusado com `profile_handle_immutable`).
 
+## Escolha a aparência do perfil
+
+No navegador, abra **Public profile** e expanda **Appearance of your public
+profile**. Quatro coisas são suas para escolher:
+
+- **Accent colours**: as duas cores atrás do seu nome e em volta das suas
+  iniciais. **From your handle** mantém o par que o seu handle dá; a lista
+  tem doze pares com nome para escolher no lugar.
+- **Card finish**: o brilho que o cartão de um projeto mostra quando o mouse
+  passa por cima. **Glyph**, o que a página tem até você escolher, transforma
+  a capa em caracteres; **Prism** é um arco-íris em faixas, **Pearl** são
+  manchas suaves de cor, **Sparkle** são pontinhos de luz e **Metal** é uma
+  faixa de luz nas cores da própria capa. Quem visita pelo celular, ou pede
+  movimento reduzido ao sistema, vê os cartões sem brilho.
+- **Show my GitHub picture**: desligado até você marcar. Ligado, a foto da
+  sua conta do GitHub é copiada para o serviço e aparece ao lado do seu nome
+  no lugar das iniciais. Ela aparece mais ou menos um minuto depois de
+  gravar, e acompanha uma troca de foto no GitHub em até uma semana.
+  Desmarque e grave, e a foto some da sua página e do serviço na hora. A
+  página continua sem dizer o seu login do GitHub, mas quem conhece a foto
+  consegue saber qual é a sua conta.
+- **Links**: até cinco, cada um com um rótulo de até 40 caracteres e um
+  endereço `https://`. Aparecem embaixo da bio, na ordem em que você os põe.
+
+**Save appearance** grava tudo junto. A aparência é gravada à parte do
+resto do perfil: não precisa da revisão do perfil nem a altera. Se a
+aparência mudou em outro lugar desde que você a abriu, a gravação é
+recusada; recarregue e faça a mudança de novo. O terminal ainda não tem
+comando para a aparência.
+
+## Dê uma capa própria a um projeto
+
+O cartão de um projeto mostra uma capa. Num site estático você escolhe a
+imagem: indique-a no `<head>` da primeira página do site (`index.html`) e
+publique.
+
+```html
+<meta property="og:image" content="/cover.png">
+```
+
+- A imagem é um arquivo do próprio site, PNG ou JPEG de até 4 MB, com pelo
+  menos 200 por 125 pixels e no máximo 4096 de lado. Uma imagem de outro
+  site não é usada.
+- Use 1200 por 750 pixels ou outra imagem do mesmo formato (16:10). Uma
+  imagem de outro formato é cortada nesse formato a partir do centro.
+- O cartão mostra uma cópia que o serviço desenha do seu arquivo, com no
+  máximo 960 por 600 pixels. Só os pixels da imagem ficam: a posição da
+  câmera ou outros dados guardados no arquivo não vão para a cópia.
+- A capa aparece mais ou menos um minuto depois da publicação, e é
+  desenhada de novo a cada publicação. É a mesma imagem que um chat ou uma
+  rede social mostra quando alguém compartilha o endereço do seu site.
+
+Um site que não indica imagem, e todo app, fica com a capa que a página
+desenha a partir do endereço.
+
+```prompt
+Dê ao meu site meetup-sobral.rapadura.space no rapadura uma capa para o meu perfil público. Faça ou escolha um PNG ou JPEG de 1200 por 750 nos arquivos do site, indique-o no index.html com <meta property="og:image" content="/cover.png"> (use o caminho real), me mostre a imagem e a mudança, e espere o meu sim antes de publicar.
+```
+
 ## Inscreva um projeto no Explore
 
 O Explore lista um projeto só quando tudo isto vale:
@@ -145,10 +204,28 @@ Coloque o meu site meetup-sobral.rapadura.space no Explore do rapadura com o tí
 
 No perfil e no Explore as pessoas veem só o que você escreveu: o handle, o
 nome de exibição, a bio e, para cada projeto listado, o endereço, o título, a
-descrição e se é um site ou um app. O seu login do GitHub, o e-mail, os
-outros projetos e rascunhos não salvos nunca aparecem. Tudo é texto simples:
-marcação numa bio ou descrição aparece como foi digitada, sem ser
-interpretada.
+descrição e se é um site ou um app. O perfil mostra também os links, as
+cores e o brilho dos cartões que você escolheu para ele, e a sua foto do
+GitHub se você pediu. O seu login do GitHub, o e-mail, os outros projetos e
+rascunhos não salvos nunca aparecem.
+Tudo é texto simples: marcação numa bio ou descrição aparece como foi
+digitada, sem ser interpretada.
+
+O cartão de um projeto diz **New** por duas semanas depois que o projeto foi
+criado, e **Updated** por duas semanas depois que você o publica de novo.
+Para isso a página recebe dois dias de cada projeto listado, o dia em que
+foi criado e o dia da versão que ele serve agora, em UTC: o dia, nunca a
+hora.
+
+O perfil mostra cada projeto como um cartão com uma capa. Se o site indica
+uma imagem própria (veja "Dê uma capa própria a um projeto"), a capa é essa
+imagem, numa cópia que o serviço guarda e serve ele mesmo. Senão, ela é
+desenhada a partir do endereço do projeto (as cores e o padrão, com as
+iniciais do título), igual para todo visitante. Nos dois casos a página do
+perfil não carrega nada do seu site, e nenhuma captura de tela dele é feita.
+O primeiro projeto é o cartão grande, e os três primeiros aparecem ao lado
+do seu nome numa tela larga. Quem visita pode copiar o endereço do seu
+perfil na página.
 
 Se o serviço responder `profile_disabled`, os perfis públicos estão
 desligados neste servidor por enquanto; fale com o administrador.

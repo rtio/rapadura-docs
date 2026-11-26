@@ -110,6 +110,66 @@ rapadura profile set --revision 6 --handle maria-dev --enabled=false \
 `--handle` must be the handle you already claimed (an empty one only before
 you claim; a different one is refused as `profile_handle_immutable`).
 
+## Choose how your profile looks
+
+In the browser, open **Public profile** and expand **Appearance of your
+public profile**. Four things are yours to choose:
+
+- **Accent colours**: the two colours behind your name and round your
+  initials. **From your handle** keeps the pair your handle gives; the list
+  has twelve named pairs to pick from instead.
+- **Card finish**: the foil a project card shows when a mouse moves over
+  it. **Glyph**, the one a page has until you choose, turns the cover into
+  type characters; **Prism** is a rainbow in bands, **Pearl** is soft pools
+  of colour, **Sparkle** is small points of light and **Metal** is one band
+  of light in the cover's own colours. Visitors on a phone, and those who
+  ask their system for reduced motion, see the cards without foil.
+- **Show my GitHub picture**: off until you check it. When it is on, the
+  picture of your GitHub account is copied to the service and shown beside
+  your name in place of your initials. It appears about a minute after you
+  save, and follows a change of picture on GitHub within a week. Uncheck it
+  and save, and the picture is gone from your page and from the service at
+  once. Your page still never names your GitHub login, but anyone who knows
+  the picture can tell which account is yours.
+- **Links**: up to five, each a label of up to 40 characters and an
+  `https://` address. They are shown under your bio in the order you give
+  them.
+
+**Save appearance** saves them together. It is saved apart from the
+rest of the profile, so it neither needs nor changes the profile's revision.
+If the appearance was changed somewhere else since you opened it, the save
+is refused; reload it and make your change again. The terminal has no
+command for the appearance yet.
+
+## Give a project a cover of its own
+
+A project's card shows a cover. For a static site you can choose the
+picture: name it in the `<head>` of the site's first page (`index.html`)
+and publish.
+
+```html
+<meta property="og:image" content="/cover.png">
+```
+
+- The picture is one of the site's own files, a PNG or a JPEG of up to
+  4 MB, at least 200 by 125 pixels and at most 4096 on a side. A picture on
+  another site is not used.
+- Use 1200 by 750 pixels or another picture of the same shape (16:10). A
+  picture of another shape is cut to that shape from its centre.
+- The card shows a copy the service draws from your file, at most 960 by
+  600 pixels. Nothing but the picture's pixels is kept: a camera's position
+  or other data stored in the file is not in the copy.
+- The cover appears within about a minute of the publish, and is drawn
+  again each time you publish. It is the same picture a chat or a social
+  network shows when someone shares your site's address.
+
+A site that names no picture, and every app, keeps the cover the page draws
+from its address.
+
+```prompt
+Give my rapadura site meetup-sobral.rapadura.space a cover for my public profile. Make or pick a 1200 by 750 PNG or JPEG in the site's files, name it in index.html with <meta property="og:image" content="/cover.png"> (use the real path), show me the picture and the change, and wait for my yes before publishing.
+```
+
 ## Opt a project into Explore
 
 Explore lists a project only when all of these hold:
@@ -147,9 +207,25 @@ Put my site meetup-sobral.rapadura.space in rapadura Explore with the title "Mee
 
 On your profile and in Explore people see only what you wrote: your handle,
 display name, bio and, for each listed project, its address, title,
-description and whether it is a site or an app. Your GitHub login, email,
-other projects and unsaved drafts are never shown. Everything is plain text:
+description and whether it is a site or an app. Your profile also shows the
+links, colours and card finish you chose for it, and your GitHub picture if
+you asked for it. Your GitHub login, email, other projects and unsaved
+drafts are never shown. Everything is plain text:
 markup in a bio or description is shown as typed, not rendered.
+
+A project's card says **New** for two weeks after the project was made, and
+**Updated** for two weeks after you publish it again. For that the page is
+told two days for each listed project, the day it was made and the day of
+the version it serves now, in UTC: the day, never the hour.
+
+Your profile shows each project as a card with a cover. If the site names a
+picture of its own (see "Give a project a cover of its own"), the cover is
+that picture, in a copy the service keeps and serves itself. Otherwise it is
+drawn from the project's address (its colours and pattern, with the initials
+of its title), the same for every visitor. Either way the profile page loads
+nothing from your site, and no screenshot of it is taken. The first project
+is the large card, and the first three are shown beside your name on a wide
+screen. Visitors can copy your profile's address from the page.
 
 If the service answers `profile_disabled`, public profiles are switched off
 on this server for now; ask the administrator.

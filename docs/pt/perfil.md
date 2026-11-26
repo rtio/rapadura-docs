@@ -162,8 +162,16 @@ publique.
   desenhada de novo a cada publicação. É a mesma imagem que um chat ou uma
   rede social mostra quando alguém compartilha o endereço do seu site.
 
-Um site que não indica imagem, e todo app, fica com a capa que a página
-desenha a partir do endereço.
+Para um site estático que não indica imagem, e para todo app, o serviço faz
+uma captura da primeira página pública do projeto num navegador isolado e
+guarda uma cópia no mesmo tamanho de 960 por 600 pixels. O `og:image` sempre
+vem primeiro: se um site estático indica um arquivo próprio, nenhuma captura é
+feita. A captura é feita de forma anônima (sem login nem cookies), nunca segue
+redirecionamento para outro host, é refeita a cada publicação e semanalmente, e
+volta para a capa desenhada quando a página não pode ser renderizada ou não
+responde com uma página HTML (por exemplo, a raiz de uma API ou um desafio de
+login `401`/`403`; uma página HTML de login do próprio projeto no mesmo host é
+capturada como sua página inicial).
 
 ```prompt
 Dê ao meu site meetup-sobral.rapadura.space no rapadura uma capa para o meu perfil público. Faça ou escolha um PNG ou JPEG de 1200 por 750 nos arquivos do site, indique-o no index.html com <meta property="og:image" content="/cover.png"> (use o caminho real), me mostre a imagem e a mudança, e espere o meu sim antes de publicar.
@@ -217,12 +225,14 @@ Para isso a página recebe dois dias de cada projeto listado, o dia em que
 foi criado e o dia da versão que ele serve agora, em UTC: o dia, nunca a
 hora.
 
-O perfil mostra cada projeto como um cartão com uma capa. Se o site indica
-uma imagem própria (veja "Dê uma capa própria a um projeto"), a capa é essa
-imagem, numa cópia que o serviço guarda e serve ele mesmo. Senão, ela é
+O perfil mostra cada projeto como um cartão com uma capa. Se um site estático
+indica uma imagem própria (veja "Dê uma capa própria a um projeto"), a capa é
+essa imagem; senão, para sites estáticos sem imagem e para apps, a capa é uma
+captura da primeira página pública do projeto feita por um serviço isolado e
+guardada pelo rapadura. Quando nenhuma das duas está disponível, a capa é
 desenhada a partir do endereço do projeto (as cores e o padrão, com as
-iniciais do título), igual para todo visitante. Nos dois casos a página do
-perfil não carrega nada do seu site, e nenhuma captura de tela dele é feita.
+iniciais do título), igual para todo visitante. Em todos os casos a página do
+perfil serve a capa do próprio host e não carrega nada do seu site.
 O primeiro projeto é o cartão grande, e os três primeiros aparecem ao lado
 do seu nome numa tela larga. Quem visita pode copiar o endereço do seu
 perfil na página.

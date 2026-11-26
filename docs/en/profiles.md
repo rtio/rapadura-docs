@@ -163,8 +163,16 @@ and publish.
   again each time you publish. It is the same picture a chat or a social
   network shows when someone shares your site's address.
 
-A site that names no picture, and every app, keeps the cover the page draws
-from its address.
+For a static site that names no picture, and for every app, the service takes
+a picture of the project's public first page in an isolated browser and keeps a
+copy at the same 960 by 600 size. `og:image` always comes first: if a static
+site names one of its own files, no screenshot is taken. A captured cover is
+taken anonymously (with no sign-in or cookies), follows no redirect to another
+host, is refreshed on publish and weekly thereafter, and falls back to the
+generated cover whenever a page cannot be rendered or does not answer with an
+HTML page (for example, an API root or a `401`/`403` login challenge; a
+project's own HTML sign-in page on the same host is captured as its front
+page).
 
 ```prompt
 Give my rapadura site meetup-sobral.rapadura.space a cover for my public profile. Make or pick a 1200 by 750 PNG or JPEG in the site's files, name it in index.html with <meta property="og:image" content="/cover.png"> (use the real path), show me the picture and the change, and wait for my yes before publishing.
@@ -218,12 +226,14 @@ A project's card says **New** for two weeks after the project was made, and
 told two days for each listed project, the day it was made and the day of
 the version it serves now, in UTC: the day, never the hour.
 
-Your profile shows each project as a card with a cover. If the site names a
-picture of its own (see "Give a project a cover of its own"), the cover is
-that picture, in a copy the service keeps and serves itself. Otherwise it is
-drawn from the project's address (its colours and pattern, with the initials
-of its title), the same for every visitor. Either way the profile page loads
-nothing from your site, and no screenshot of it is taken. The first project
+Your profile shows each project as a card with a cover. If a static site names
+a picture of its own (see "Give a project a cover of its own"), the cover is
+that picture; otherwise, for static sites without one and for apps, the cover
+is a picture of the project's public first page taken by an isolated capture
+service and kept by rapadura. When neither is available, the cover is drawn
+from the project's address (its colours and pattern, with the initials of its
+title), the same for every visitor. In every case the profile page serves the
+cover from its own host and loads nothing from your site. The first project
 is the large card, and the first three are shown beside your name on a wide
 screen. Visitors can copy your profile's address from the page.
 

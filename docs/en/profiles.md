@@ -110,6 +110,30 @@ rapadura profile set --revision 6 --handle maria-dev --enabled=false \
 `--handle` must be the handle you already claimed (an empty one only before
 you claim; a different one is refused as `profile_handle_immutable`).
 
+## Choose how your profile looks
+
+In the browser, open **Public profile** and expand **Appearance of your
+public profile**. Three things are yours to choose:
+
+- **Accent colours**: the two colours behind your name and round your
+  initials. **From your handle** keeps the pair your handle gives; the list
+  has twelve named pairs to pick from instead.
+- **Card finish**: the foil a project card shows when a mouse moves over
+  it. **Prism** is a rainbow in bands, **Glyph** turns the cover into type
+  characters, **Pearl** is soft pools of colour, **Sparkle** is small points
+  of light and **Metal** is one band of light in the cover's own colours.
+  Visitors on a phone, and those who ask their system for reduced motion,
+  see the cards without foil.
+- **Links**: up to five, each a label of up to 40 characters and an
+  `https://` address. They are shown under your bio in the order you give
+  them.
+
+**Save appearance** saves the three together. It is saved apart from the
+rest of the profile, so it neither needs nor changes the profile's revision.
+If the appearance was changed somewhere else since you opened it, the save
+is refused; reload it and make your change again. The terminal has no
+command for the appearance yet.
+
 ## Opt a project into Explore
 
 Explore lists a project only when all of these hold:
@@ -147,9 +171,15 @@ Put my site meetup-sobral.rapadura.space in rapadura Explore with the title "Mee
 
 On your profile and in Explore people see only what you wrote: your handle,
 display name, bio and, for each listed project, its address, title,
-description and whether it is a site or an app. Your GitHub login, email,
+description and whether it is a site or an app. Your profile also shows the
+links, colours and card finish you chose for it. Your GitHub login, email,
 other projects and unsaved drafts are never shown. Everything is plain text:
 markup in a bio or description is shown as typed, not rendered.
+
+A project's card says **New** for two weeks after the project was made, and
+**Updated** for two weeks after you publish it again. For that the page is
+told two days for each listed project, the day it was made and the day of
+the version it serves now, in UTC: the day, never the hour.
 
 Your profile shows each project as a card with a cover: a picture drawn
 from the project's address (its colours and pattern, with the initials of

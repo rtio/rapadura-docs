@@ -110,6 +110,29 @@ rapadura profile set --revision 6 --handle maria-dev --enabled=false \
 `--handle` tem de ser o handle que você já reivindicou (vazio só antes de
 reivindicar; outro é recusado com `profile_handle_immutable`).
 
+## Escolha a aparência do perfil
+
+No navegador, abra **Public profile** e expanda **Appearance of your public
+profile**. Três coisas são suas para escolher:
+
+- **Accent colours**: as duas cores atrás do seu nome e em volta das suas
+  iniciais. **From your handle** mantém o par que o seu handle dá; a lista
+  tem doze pares com nome para escolher no lugar.
+- **Card finish**: o brilho que o cartão de um projeto mostra quando o mouse
+  passa por cima. **Prism** é um arco-íris em faixas, **Glyph** transforma a
+  capa em caracteres, **Pearl** são manchas suaves de cor, **Sparkle** são
+  pontinhos de luz e **Metal** é uma faixa de luz nas cores da própria capa.
+  Quem visita pelo celular, ou pede movimento reduzido ao sistema, vê os
+  cartões sem brilho.
+- **Links**: até cinco, cada um com um rótulo de até 40 caracteres e um
+  endereço `https://`. Aparecem embaixo da bio, na ordem em que você os põe.
+
+**Save appearance** grava os três juntos. A aparência é gravada à parte do
+resto do perfil: não precisa da revisão do perfil nem a altera. Se a
+aparência mudou em outro lugar desde que você a abriu, a gravação é
+recusada; recarregue e faça a mudança de novo. O terminal ainda não tem
+comando para a aparência.
+
 ## Inscreva um projeto no Explore
 
 O Explore lista um projeto só quando tudo isto vale:
@@ -145,10 +168,17 @@ Coloque o meu site meetup-sobral.rapadura.space no Explore do rapadura com o tí
 
 No perfil e no Explore as pessoas veem só o que você escreveu: o handle, o
 nome de exibição, a bio e, para cada projeto listado, o endereço, o título, a
-descrição e se é um site ou um app. O seu login do GitHub, o e-mail, os
-outros projetos e rascunhos não salvos nunca aparecem. Tudo é texto simples:
-marcação numa bio ou descrição aparece como foi digitada, sem ser
-interpretada.
+descrição e se é um site ou um app. O perfil mostra também os links, as
+cores e o brilho dos cartões que você escolheu para ele. O seu login do
+GitHub, o e-mail, os outros projetos e rascunhos não salvos nunca aparecem.
+Tudo é texto simples: marcação numa bio ou descrição aparece como foi
+digitada, sem ser interpretada.
+
+O cartão de um projeto diz **New** por duas semanas depois que o projeto foi
+criado, e **Updated** por duas semanas depois que você o publica de novo.
+Para isso a página recebe dois dias de cada projeto listado, o dia em que
+foi criado e o dia da versão que ele serve agora, em UTC: o dia, nunca a
+hora.
 
 O perfil mostra cada projeto como um cartão com uma capa: uma imagem
 desenhada a partir do endereço do projeto (as cores e o padrão, com as

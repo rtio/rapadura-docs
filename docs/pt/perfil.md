@@ -113,17 +113,11 @@ reivindicar; outro é recusado com `profile_handle_immutable`).
 ## Escolha a aparência do perfil
 
 No navegador, abra **Public profile** e expanda **Appearance of your public
-profile**. Quatro coisas são suas para escolher:
+profile**. Três coisas são suas para escolher:
 
 - **Accent colours**: as duas cores atrás do seu nome e em volta das suas
   iniciais. **From your handle** mantém o par que o seu handle dá; a lista
   tem doze pares com nome para escolher no lugar.
-- **Card finish**: o brilho que o cartão de um projeto mostra quando o mouse
-  passa por cima. **Glyph**, o que a página tem até você escolher, transforma
-  a capa em caracteres; **Prism** é um arco-íris em faixas, **Pearl** são
-  manchas suaves de cor, **Sparkle** são pontinhos de luz e **Metal** é uma
-  faixa de luz nas cores da própria capa. Quem visita pelo celular, ou pede
-  movimento reduzido ao sistema, vê os cartões sem brilho.
 - **Show my GitHub picture**: desligado até você marcar. Ligado, a foto da
   sua conta do GitHub é copiada para o serviço e aparece ao lado do seu nome
   no lugar das iniciais. Ela aparece mais ou menos um minuto depois de
@@ -134,7 +128,10 @@ profile**. Quatro coisas são suas para escolher:
 - **Links**: até cinco, cada um com um rótulo de até 40 caracteres e um
   endereço `https://`. Aparecem embaixo da bio, na ordem em que você os põe.
 
-**Save appearance** grava tudo junto. A aparência é gravada à parte do
+**Save appearance** grava tudo junto. O brilho dos cartões não é uma
+escolha: com o mouse em cima, a capa de todo cartão vira caracteres, e quem
+visita pelo celular, ou pede movimento reduzido ao sistema, vê os cartões sem
+ele. A aparência é gravada à parte do
 resto do perfil: não precisa da revisão do perfil nem a altera. Se a
 aparência mudou em outro lugar desde que você a abriu, a gravação é
 recusada; recarregue e faça a mudança de novo. O terminal ainda não tem
@@ -212,9 +209,8 @@ Coloque o meu site meetup-sobral.rapadura.space no Explore do rapadura com o tí
 
 No perfil e no Explore as pessoas veem só o que você escreveu: o handle, o
 nome de exibição, a bio e, para cada projeto listado, o endereço, o título, a
-descrição e se é um site ou um app. O perfil mostra também os links, as
-cores e o brilho dos cartões que você escolheu para ele, e a sua foto do
-GitHub se você pediu. O seu login do GitHub, o e-mail, os outros projetos e
+descrição e se é um site ou um app. O perfil mostra também os links e as
+cores que você escolheu para ele, e a sua foto do GitHub se você pediu. O seu login do GitHub, o e-mail, os outros projetos e
 rascunhos não salvos nunca aparecem.
 Tudo é texto simples: marcação numa bio ou descrição aparece como foi
 digitada, sem ser interpretada.

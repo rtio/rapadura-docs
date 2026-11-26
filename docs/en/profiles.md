@@ -113,17 +113,11 @@ you claim; a different one is refused as `profile_handle_immutable`).
 ## Choose how your profile looks
 
 In the browser, open **Public profile** and expand **Appearance of your
-public profile**. Four things are yours to choose:
+public profile**. Three things are yours to choose:
 
 - **Accent colours**: the two colours behind your name and round your
   initials. **From your handle** keeps the pair your handle gives; the list
   has twelve named pairs to pick from instead.
-- **Card finish**: the foil a project card shows when a mouse moves over
-  it. **Glyph**, the one a page has until you choose, turns the cover into
-  type characters; **Prism** is a rainbow in bands, **Pearl** is soft pools
-  of colour, **Sparkle** is small points of light and **Metal** is one band
-  of light in the cover's own colours. Visitors on a phone, and those who
-  ask their system for reduced motion, see the cards without foil.
 - **Show my GitHub picture**: off until you check it. When it is on, the
   picture of your GitHub account is copied to the service and shown beside
   your name in place of your initials. It appears about a minute after you
@@ -135,7 +129,10 @@ public profile**. Four things are yours to choose:
   `https://` address. They are shown under your bio in the order you give
   them.
 
-**Save appearance** saves them together. It is saved apart from the
+**Save appearance** saves them together. The foil of the project cards is
+not a choice: under a mouse every card's cover turns into type characters,
+and visitors on a phone, or who ask their system for reduced motion, see the
+cards without it. It is saved apart from the
 rest of the profile, so it neither needs nor changes the profile's revision.
 If the appearance was changed somewhere else since you opened it, the save
 is refused; reload it and make your change again. The terminal has no
@@ -216,8 +213,8 @@ Put my site meetup-sobral.rapadura.space in rapadura Explore with the title "Mee
 On your profile and in Explore people see only what you wrote: your handle,
 display name, bio and, for each listed project, its address, title,
 description and whether it is a site or an app. Your profile also shows the
-links, colours and card finish you chose for it, and your GitHub picture if
-you asked for it. Your GitHub login, email, other projects and unsaved
+links and colours you chose for it, and your GitHub picture if you asked
+for it. Your GitHub login, email, other projects and unsaved
 drafts are never shown. Everything is plain text:
 markup in a bio or description is shown as typed, not rendered.
 

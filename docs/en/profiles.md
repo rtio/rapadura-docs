@@ -134,6 +134,35 @@ If the appearance was changed somewhere else since you opened it, the save
 is refused; reload it and make your change again. The terminal has no
 command for the appearance yet.
 
+## Give a project a cover of its own
+
+A project's card shows a cover. For a static site you can choose the
+picture: name it in the `<head>` of the site's first page (`index.html`)
+and publish.
+
+```html
+<meta property="og:image" content="/cover.png">
+```
+
+- The picture is one of the site's own files, a PNG or a JPEG of up to
+  4 MB, at least 200 by 125 pixels and at most 4096 on a side. A picture on
+  another site is not used.
+- Use 1200 by 750 pixels or another picture of the same shape (16:10). A
+  picture of another shape is cut to that shape from its centre.
+- The card shows a copy the service draws from your file, at most 960 by
+  600 pixels. Nothing but the picture's pixels is kept: a camera's position
+  or other data stored in the file is not in the copy.
+- The cover appears within about a minute of the publish, and is drawn
+  again each time you publish. It is the same picture a chat or a social
+  network shows when someone shares your site's address.
+
+A site that names no picture, and every app, keeps the cover the page draws
+from its address.
+
+```prompt
+Give my rapadura site meetup-sobral.rapadura.space a cover for my public profile. Make or pick a 1200 by 750 PNG or JPEG in the site's files, name it in index.html with <meta property="og:image" content="/cover.png"> (use the real path), show me the picture and the change, and wait for my yes before publishing.
+```
+
 ## Opt a project into Explore
 
 Explore lists a project only when all of these hold:
@@ -181,11 +210,13 @@ A project's card says **New** for two weeks after the project was made, and
 told two days for each listed project, the day it was made and the day of
 the version it serves now, in UTC: the day, never the hour.
 
-Your profile shows each project as a card with a cover: a picture drawn
-from the project's address (its colours and pattern, with the initials of
-its title), the same for every visitor. It is not a screenshot, and the
-profile page loads nothing from your site to make it. The first project is
-the large card, and the first three are shown beside your name on a wide
+Your profile shows each project as a card with a cover. If the site names a
+picture of its own (see "Give a project a cover of its own"), the cover is
+that picture, in a copy the service keeps and serves itself. Otherwise it is
+drawn from the project's address (its colours and pattern, with the initials
+of its title), the same for every visitor. Either way the profile page loads
+nothing from your site, and no screenshot of it is taken. The first project
+is the large card, and the first three are shown beside your name on a wide
 screen. Visitors can copy your profile's address from the page.
 
 If the service answers `profile_disabled`, public profiles are switched off

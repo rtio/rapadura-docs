@@ -133,6 +133,35 @@ aparência mudou em outro lugar desde que você a abriu, a gravação é
 recusada; recarregue e faça a mudança de novo. O terminal ainda não tem
 comando para a aparência.
 
+## Dê uma capa própria a um projeto
+
+O cartão de um projeto mostra uma capa. Num site estático você escolhe a
+imagem: indique-a no `<head>` da primeira página do site (`index.html`) e
+publique.
+
+```html
+<meta property="og:image" content="/cover.png">
+```
+
+- A imagem é um arquivo do próprio site, PNG ou JPEG de até 4 MB, com pelo
+  menos 200 por 125 pixels e no máximo 4096 de lado. Uma imagem de outro
+  site não é usada.
+- Use 1200 por 750 pixels ou outra imagem do mesmo formato (16:10). Uma
+  imagem de outro formato é cortada nesse formato a partir do centro.
+- O cartão mostra uma cópia que o serviço desenha do seu arquivo, com no
+  máximo 960 por 600 pixels. Só os pixels da imagem ficam: a posição da
+  câmera ou outros dados guardados no arquivo não vão para a cópia.
+- A capa aparece mais ou menos um minuto depois da publicação, e é
+  desenhada de novo a cada publicação. É a mesma imagem que um chat ou uma
+  rede social mostra quando alguém compartilha o endereço do seu site.
+
+Um site que não indica imagem, e todo app, fica com a capa que a página
+desenha a partir do endereço.
+
+```prompt
+Dê ao meu site meetup-sobral.rapadura.space no rapadura uma capa para o meu perfil público. Faça ou escolha um PNG ou JPEG de 1200 por 750 nos arquivos do site, indique-o no index.html com <meta property="og:image" content="/cover.png"> (use o caminho real), me mostre a imagem e a mudança, e espere o meu sim antes de publicar.
+```
+
 ## Inscreva um projeto no Explore
 
 O Explore lista um projeto só quando tudo isto vale:
@@ -180,12 +209,15 @@ Para isso a página recebe dois dias de cada projeto listado, o dia em que
 foi criado e o dia da versão que ele serve agora, em UTC: o dia, nunca a
 hora.
 
-O perfil mostra cada projeto como um cartão com uma capa: uma imagem
+O perfil mostra cada projeto como um cartão com uma capa. Se o site indica
+uma imagem própria (veja "Dê uma capa própria a um projeto"), a capa é essa
+imagem, numa cópia que o serviço guarda e serve ele mesmo. Senão, ela é
 desenhada a partir do endereço do projeto (as cores e o padrão, com as
-iniciais do título), igual para todo visitante. Não é uma captura de tela, e
-a página do perfil não carrega nada do seu site para fazê-la. O primeiro
-projeto é o cartão grande, e os três primeiros aparecem ao lado do seu nome
-numa tela larga. Quem visita pode copiar o endereço do seu perfil na página.
+iniciais do título), igual para todo visitante. Nos dois casos a página do
+perfil não carrega nada do seu site, e nenhuma captura de tela dele é feita.
+O primeiro projeto é o cartão grande, e os três primeiros aparecem ao lado
+do seu nome numa tela larga. Quem visita pode copiar o endereço do seu
+perfil na página.
 
 Se o serviço responder `profile_disabled`, os perfis públicos estão
 desligados neste servidor por enquanto; fale com o administrador.

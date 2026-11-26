@@ -150,5 +150,12 @@ outros projetos e rascunhos não salvos nunca aparecem. Tudo é texto simples:
 marcação numa bio ou descrição aparece como foi digitada, sem ser
 interpretada.
 
+O perfil mostra cada projeto como um cartão com uma capa: uma imagem
+desenhada a partir do endereço do projeto (as cores e o padrão, com as
+iniciais do título), igual para todo visitante. Não é uma captura de tela, e
+a página do perfil não carrega nada do seu site para fazê-la. O primeiro
+projeto é o cartão grande, e os três primeiros aparecem ao lado do seu nome
+numa tela larga. Quem visita pode copiar o endereço do seu perfil na página.
+
 Se o serviço responder `profile_disabled`, os perfis públicos estão
 desligados neste servidor por enquanto; fale com o administrador.

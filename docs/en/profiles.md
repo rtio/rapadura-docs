@@ -151,5 +151,12 @@ description and whether it is a site or an app. Your GitHub login, email,
 other projects and unsaved drafts are never shown. Everything is plain text:
 markup in a bio or description is shown as typed, not rendered.
 
+Your profile shows each project as a card with a cover: a picture drawn
+from the project's address (its colours and pattern, with the initials of
+its title), the same for every visitor. It is not a screenshot, and the
+profile page loads nothing from your site to make it. The first project is
+the large card, and the first three are shown beside your name on a wide
+screen. Visitors can copy your profile's address from the page.
+
 If the service answers `profile_disabled`, public profiles are switched off
 on this server for now; ask the administrator.

@@ -181,9 +181,9 @@ nesse endpoint com `agent_token_required`.
    logado no claude.ai.
 
 A aprovação cria um token chamado `oauth:Claude`, que aparece, e pode ser
-cortado, na sua página <https://agents.rapadura.net/me> (o owner também o vê
-o responsável pode revogá-lo; desconectar o conector no claude.ai também o
-revoga. Ele se renova sozinho
+cortado, na sua página <https://agents.rapadura.net/me> (o owner também pode
+vê-lo e revogá-lo); desconectar o conector no claude.ai também o revoga.
+Ele se renova sozinho
 por até 90 dias sem perguntar de novo. Cada renovação usa o refresh token
 uma vez só: quando o mesmo refresh token volta depois de usado, mesmo no
 mesmo instante (uma cópia dele em outras mãos), o gateway encerra essa
@@ -221,7 +221,7 @@ explica o motivo; o cabeçalho com token continua funcionando.
 
 | ferramenta | para quê |
 |---|---|
-| `whoami` | quem está logado, papel, escopos, e a sua própria visão: sites, máquinas e agentes, ações recentes e recusas, pedidos |
+| `whoami` | quem está logado, papel, escopos do token e limites da concessão do agente, além da visão geral da sua conta: tokens e conectores no seu nome, uso nos últimos 30 dias, ações recentes e recusas da política, e próximos passos de entrada (use `list_sites`, `show_site`, `list_approvals`, `list_operations` e `show_limits` para detalhes específicos) |
 | `list_zones` | domínios disponíveis, nomes reservados, limites |
 | `list_sites`, `show_site` | seus hotsites e o estado de cada um |
 | `create_site` | reserva um endereço sem publicar nada |
@@ -231,13 +231,16 @@ explica o motivo; o cabeçalho com token continua funcionando.
 | `restore_site` | traz de volta um site apagado |
 | `request_domain`, `list_approvals` | pede ao owner um domínio próprio para um site estático e acompanha o pedido |
 | `list_domains`, `remove_domain` | os domínios próprios ligados a um site estático, e desligar um na hora (sem aprovação; o agente deve confirmar com você antes) |
+| `show_limits` | seus limites, quanto você usa deles (sites, armazenamento, mudanças em andamento, envios) e o que está reservado; 0 é sem limite |
+| `plan_change` | o que uma mudança seria antes de fazê-la: o plano e o digest dele, se espera uma pessoa e por quê, sob o que fica retida e o que não pode ser desfeito; nada é gravado |
 | `site_logs` | últimas linhas do log de acesso |
-| `show_limits` | seus limites, uso atual (sites, armazenamento, operações em andamento) e reservas |
 
-Toda escrita devolve um **recibo** lido de volta do servidor: endereço,
-versão, o que mudou e avisos. Peça ao agente para te dizer o endereço e a
-versão, não só "pronto". (Organizadores e equipe também têm ferramentas para
-apps e para o site da comunidade, documentadas em [/docs/staff/](/docs/staff/).)
+Toda escrita devolve um **recibo** lido de volta do servidor. Ele traz o
+endereço, a versão, o que mudou, avisos e a operação. Uma operação aceita ou
+em andamento não está concluída. Peça o ID da operação, o estado e o próximo
+passo. O agente acompanha com `get_operation`. (Organizadores e equipe também
+têm ferramentas para apps em contêiner e para o site da comunidade,
+documentadas em [/docs/staff/](/docs/staff/).)
 
 ## Prompts para testar
 
@@ -255,7 +258,6 @@ O que os meus agentes fizeram no rapadura nos últimos 30 dias, algo foi recusad
 ```prompt
 Crie um hotsite para o meetup PHP Sobral de novembro (data, local, tema e um link de inscrição), publique no rapadura como meetup-sobral-nov e me diga o endereço.
 ```
-
 
 ### Prontidão das receitas
 

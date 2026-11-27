@@ -179,9 +179,9 @@ is refused on this endpoint with `agent_token_required`.
    Desktop shows the same connectors once you are signed in to claude.ai.
 
 The approval creates a token named `oauth:Claude` that you can see, and
-cut off, on your page <https://agents.rapadura.net/me> (the owner also sees
-the owner can revoke it; disconnecting the connector in claude.ai
-revokes it too. It renews itself
+cut off, on your page <https://agents.rapadura.net/me> (the owner can also
+see and revoke it); disconnecting the connector in claude.ai revokes it
+too. It renews itself
 for up to 90 days without asking you again. Each renewal uses its refresh
 token once: when the same refresh token comes back after it was used,
 even at the same moment (a copy of it in other hands), the gateway ends
@@ -220,7 +220,7 @@ token header keeps working.
 
 | tool | purpose |
 |---|---|
-| `whoami` | who is signed in, role, scopes, and your own overview: sites, machines and agents, recent actions and refusals, requests |
+| `whoami` | who is signed in, role, token scopes and agent grant bounds, plus your account overview: tokens and connectors in your name, 30-day usage, recent actions and policy refusals, and onboarding next steps (use `list_sites`, `show_site`, `list_approvals`, `list_operations` and `show_limits` for dedicated details) |
 | `list_zones` | available domains, reserved names, limits |
 | `list_sites`, `show_site` | your hotsites and their state |
 | `create_site` | reserve an address without publishing anything |
@@ -257,3 +257,10 @@ What did my agents do on rapadura in the last 30 days, was anything refused, and
 ```prompt
 Build a hotsite for the November PHP Sobral meetup (date, venue, topic and a sign-up link), publish it on rapadura as meetup-sobral-nov and tell me the address.
 ```
+
+### Recipe readiness
+
+Before setting up a recipe, run `rapadura recipe readiness ID --site HOST` for
+an existing site, or omit `--site` for a new project. Observed readiness is
+separate from recipe maturity. Contact forms and trivia rooms are
+experimental and stay off until the operator enables them.

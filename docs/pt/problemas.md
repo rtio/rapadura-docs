@@ -99,7 +99,7 @@ segredos. O agente só inspeciona o que sua concessão permite.
 | Código | Significado | Próximo passo seguro |
 |---|---|---|
 | `agent_token_required` | Um token pessoal foi usado no MCP hospedado | A pessoa conecta por OAuth ou cria um token próprio de agente. Não cole o token de login; veja a [configuração](agentes.md#3-mcp-hospedado-sem-instalar-nada). |
-| `client_outdated` | Um cliente MCP local antigo usa um token pessoal | A pessoa atualiza a CLI; o MCP local obtém um token de agente. |
+| `client_outdated` | Um cliente MCP local antigo usa um token pessoal | A pessoa roda `rapadura update` (ou o instalador) e reinicia o agente; o MCP local obtém um token de agente. Isso não é perda de login nem falta de permissão. |
 | `grant_denied` | Falta acesso ao app/ação, o token expirou ou mudanças de agentes estão desligadas | Inspecione a concessão. A pessoa pode criar um substituto com o acesso necessário; o administrador controla se mudanças estão habilitadas. Não contorne a recusa. |
 | `operation_conflict` | Outra operação ocupa este site | Acompanhe a operação indicada com `rapadura ops show` ou `wait` e confira o resultado. As leituras do agente continuam limitadas à concessão. |
 | `capacity_exhausted` | Um limite de pedidos, builds, uploads, workers ou recursos foi atingido | Consulte `rapadura limits` / `show_limits`; espere o `retry_after` quando houver. A soma de CPU/memória pode exigir reduzir alocações ou uma decisão do dono; só esperar pode não resolver. |

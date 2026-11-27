@@ -137,6 +137,7 @@ rapadura app env set suite FEATURE_X=on           # uma variável
 rapadura app secret set suite PUSHER_APP_SECRET   # um segredo: pedido no prompt, nunca na linha de comando
 rapadura app env unset suite FEATURE_X
 rapadura app env import suite .env.suite          # várias variáveis numa mudança só
+rapadura app env apply-batch suite --set FEATURE_X=on --unset OLD   # variáveis e segredos numa mudança só
 rapadura app env history suite                    # cada mudança: quem, quando, se aplicou
 rapadura app env rollback suite 6                 # só o owner
 rapadura app env apply suite                      # só o owner: grava o bloco de novo
@@ -176,6 +177,33 @@ recusada antes de qualquer mudança (`app_env_apply_failed`, 409): o root
 tira ela de lá primeiro. As outras recusas do aplicador (um deploy
 segurando o lock do `.env`, o dono ou o modo do arquivo, marcadores
 danificados) também são 409, e a dica diz o que fazer em cada uma.
+
+**Uma mudança, uma operação.** Uma mudança no ambiente do site da comunidade,
+incluindo o lote (`PUT /v1/sites/suite/env` com `set` e `unset`,
+`apply_app_env`, `apply-batch`), é validada por inteiro antes de qualquer
+gravação, gerando uma revisão e uma operação `laravel.env` (`rapadura ops
+show`). Um lote que deixa o ambiente como está não cria revisão nem grava
+nada (`changed: false`). A mesma trava dos apps recusa uma variável cujo
+nome ou valor pareça segredo, a menos que a chave seja liberada com
+`not_secret`; o tipo que você escolhe decide o que é confidencial, nunca o
+palpite. Uma mudança que espera o owner leva um segredo, ou apenas
+variáveis: envie um segredo sozinho.
+
+**Três ponteiros.** `state` aparece em toda resposta e em `rapadura app env
+list`. Ele mostra a revisão desejada (`desired`, a mais nova), a revisão
+aplicada (`applied`, o bloco foi gravado e `config:cache` rodou) e a revisão
+saudável (`healthy`, `/up` e `/` responderam). Uma mudança só fica `healthy`
+quando essas checagens passam. Os workers em execução carregam o bloco via
+`config:cache`; o agendador roda o mesmo artisan.
+
+**Degradado.** Quando uma mudança falha e a reversão não termina (o `.env`
+antigo não voltou, `config:cache` ou a checagem depois da reversão falhou,
+ou o banco não foi restaurado), a resposta é `env_degraded` (502), o
+histórico diz `revert incomplete (DEGRADED, not restored)`, e `state` fica
+`degraded` com o motivo: nunca "restaurado". Até o owner conferir `.env` e
+`.env.rapadura-prev` no Pod do site da comunidade e aplicar o bloco de novo
+(`rapadura app env apply suite`), qualquer outra mudança é recusada com
+`env_degraded` (409).
 
 **Quem pode o quê.**
 
@@ -239,6 +267,16 @@ nome que termina em `*` vale para toda chave que começa com ele.
   colunas, índices e tamanho das tabelas, não senhas nem dados de conexão.
 - **Auditoria.** Todo comando, recusado ou não, vai para o log de auditoria
   como `artisan.run`, com os valores de `--secret=` e parecidos escondidos.
+
+## O que uma reversão não desfaz
+
+O deploy do site da comunidade faz dump do banco e roda `migrate` antes da
+troca. Restaurar um release anterior restaura o código dele, mas não desfaz
+uma migration do release mais novo. Restaure o dump anterior do banco para
+revertê-la. A reversão também não desfaz ações externas como e-mails,
+pagamentos ou chamadas a outros serviços. O mesmo vale para apps na pista de
+apps: os contêineres deles rodam `migrate` em toda partida e não sobem se ela
+falhar. Veja [Apps](apps.md#o-que-uma-reversao-nao-desfaz).
 
 ## Prompts para testar
 

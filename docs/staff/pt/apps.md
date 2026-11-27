@@ -27,7 +27,10 @@ agents.rapadura.net ela está ligada desde 2026-10-21.
   script `build` (php8.4); `npm ci` (ou `npm install`) e `npm run build`
   (node22). O build roda num contêiner descartável sem acesso à rede
   local, sob limites próprios de memória, CPU e tempo (10 minutos).
-- **Um contêiner por versão**, iniciado ao lado do antigo, checado,
+- **Um contêiner por versão**, iniciado ao lado do antigo, checado na
+  saúde (precisa responder em `/` com qualquer código abaixo de 500,
+  seguindo redirecionamentos internos do app: um 401 ou 404 indica um app
+  no ar; um 500 ou 503 mantém a versão anterior servindo e é reportado),
   então trocado; o antigo só para quando o novo responde. O sistema de
   arquivos é só leitura; `/data` é seu (2 GB por padrão), `/tmp` é um
   tmpfs. **Limites**: 512 MB de memória, 1 vCPU, 256 processos. Nenhuma
@@ -126,6 +129,15 @@ rapadura app env list agenda      # todas as chaves: o valor da variável, a imp
 rapadura app secret list agenda   # só os segredos, e o endereço da página de segredos
 ```
 
+```text
+agenda.rapadura.net: 3 environment keys
+KEY                  KIND      VALUE                        BY     WHEN
+APP_URL              variable  https://agenda.rapadura.net  maria  2026-10-23 14:02
+MAIL_PASSWORD        secret    fingerprint 3f9a1c0b2e4d     maria  2026-10-23 14:05
+VITE_PUSHER_APP_KEY  variable  4f2a1c                       maria  2026-10-23 14:06
+Applied: version 4 was redeployed with this environment.
+```
+
 **A página de segredos.** `https://agents.rapadura.net/apps/<host>/secrets`
 faz no navegador o que `app secret` faz no terminal: entre com o GitHub,
 informe o nome e o valor, e a página responde com a impressão digital.
@@ -146,8 +158,10 @@ A mudança de uma variável só chega aos arquivos do build (um bundle do
 Vite) no próximo `rapadura publish`; o recibo avisa. Quando esse redeploy
 falha (o contêiner novo não responde, ou o web recusa o bloco dele), o
 contêiner novo é removido e o que está no ar continua servindo como
-estava, com os comandos agendados; o comando falha, a mudança fica
-guardada, e a próxima mudança aplica o ambiente inteiro de novo.
+estava, com os comandos agendados; o arquivo de ambiente anterior é enviado
+de volta e verificado (veja "Quando não sobe" abaixo); o comando falha, a
+mudança fica guardada como o ambiente desejado, e a próxima mudança aplica o
+ambiente inteiro de novo.
 Uma publicação cujas variáveis não abrem (uma chave que o gateway não tem
 mais, depois que o dono a trocou) falha antes de qualquer build:
 `app_env_unavailable` diz qual chave, a versão fica `failed` no
@@ -192,52 +206,115 @@ rapadura app env import agenda .env             # uma revisão, uma reimplantaç
 
 ### Alterar várias variáveis e conferir o resultado
 
-`rapadura app env apply-batch` (ferramenta `apply_app_env`) altera várias
-chaves em um pedido: uma revisão e uma aplicação, em vez de reiniciar o
-app a cada variável. Todas as entradas são validadas antes de gravar;
-uma recusa impede o lote inteiro. Agentes só alteram variáveis, nunca
-valores de segredos. Para segredos, a pessoa usa a entrada protegida.
+**Um lote.** `PUT /v1/sites/{host}/env` (a ferramenta MCP `apply_app_env`,
+`rapadura app env apply-batch`) altera várias chaves, variáveis e segredos,
+em um pedido. O corpo é `{"set": [{"key", "value", "kind"}], "unset":
+[{"key", "kind"}], "not_secret": ["KEY"], "dry_run": false, "request_key":
+"..."}`; um corpo com `variables` é a importação anterior e funciona como
+antes. As ferramentas de chave única (`env set`, `env unset`, `secret set`,
+`set_app_env`, `unset_app_env`) são um lote de uma entrada.
+
+- **Tudo ou nada.** Cada entrada é conferida antes de qualquer gravação: o
+  formato da chave, o tipo (`kind`), quem pode definir (segredo é de uma
+  pessoa; segredo enviado por agente é recusado com `forbidden`), as chaves
+  reservadas da plataforma, os tamanhos, os limites do ambiente inteiro após
+  o lote (100 chaves, 64 KiB) e a trava abaixo. Uma entrada recusada recusa
+  o lote inteiro (`app_env_import_refused` lista cada uma com o motivo), e a
+  configuração desejada não muda: nenhuma chave, nenhuma revisão, nenhuma
+  operação. `dry_run` devolve o mesmo plano sem gravar nada.
+- **Uma revisão, uma operação.** Um lote que passa gera uma revisão (`batch:
+  set variable A, unset secret B`, só nomes) e uma operação `env.apply`: a
+  resposta traz a operação (`rapadura ops show`), e o plano dela nomeia as
+  variáveis com os valores e os segredos só pelo nome. Nenhum valor de
+  segredo entra em plano, nota de progresso, resultado, linha de auditoria
+  ou linha de log. Repetir com o mesmo `request_key` (ou `Idempotency-Key`)
+  devolve a operação criada.
+- **Um no-op não faz nada.** Um lote cujo resultado é o ambiente que o app
+  já tem não cria revisão nem reinicia, e responde `changed: false`. Definir
+  uma chave para o valor que ela já tem é esse caso.
+- **A trava não é o classificador.** Uma variável cujo nome parece segredo
+  (`PASSWORD`, `TOKEN`, `KEY`...) ou cujo valor é uma URL com senha é
+  recusada. A trava só pega engano: ela nunca decide o que é confidencial. O
+  tipo decide: o que você define como segredo é segredo qualquer que seja o
+  nome, e uma variável é mostrada a todos que gerenciam o app qualquer que
+  pareça ser o valor. Quando um nome só parece segredo e o valor é público,
+  `not_secret` (a chave da entrada na lista, `--not-secret CHAVE`) libera a
+  trava para aquela chave; uma URL com senha é recusada de qualquer jeito.
 
 ```sh
-rapadura app env apply-batch agenda --set APP_URL=https://agenda.example.com --unset OLD_FLAG --dry-run
+rapadura app env apply-batch agenda --set APP_URL=https://agenda.rapadura.net --unset OLD_FLAG --dry-run
+rapadura app env apply-batch agenda --file .env.production --secret MAIL_PASSWORD --request-key deploy-42
 ```
-
-O exemplo só prepara o plano. Retirar `--dry-run` aplica o lote. Repetir
-o mesmo pedido com o mesmo `--request-key` recupera a operação anterior;
-um lote que já corresponde ao ambiente não cria revisão nem reinicia o app.
 
 ```prompt
 Prepare um lote para definir APP_URL como https://agenda.example.com e remover OLD_FLAG no meu app agenda. Confira a concessão e mostre o plano sem aplicar. Se depender de aprovação, explique o pedido necessário. Não peça nem altere segredos.
 ```
 
-`rapadura app env list agenda` distingue três revisões: **desired** é a
-configuração desejada e salva; **applied**, a que a pista de apps confirmou; **healthy**,
-a última que passou na checagem de saúde. Quando coincidem, o estado é
-`in_sync`. Salvar uma configuração não prova que ela está rodando: `pending`
-significa que ainda não foi aplicada.
+**Três ponteiros.** O ambiente tem três ponteiros. Toda resposta e
+`rapadura app env list` os mostram em `state`:
 
-Uma aplicação verifica a configuração do contêiner em execução. Se a
-nova não passa, o sistema tenta restaurar e conferir a anterior. Se isso
-também falha, o estado fica `degraded`: nada diz que o ambiente foi
-restaurado, e outras mudanças recebem `env_degraded` até uma pessoa
-inspecionar e aplicar uma revisão válida. `uncertain_result` significa que
-não foi possível confirmar o efeito; não repita a mudança às cegas.
-Inspecione a operação e procure o dono da plataforma. Veja
-[Operações (EN)](../en/operations.md#when-the-apps-lane-does-not-answer).
+- `desired`: a revisão mais nova.
+- `applied`: a revisão que a pista de apps confirmou.
+- `healthy`: a última revisão que passou na checagem de saúde.
+
+Concordam (`in_sync`) quando a última mudança funcionou. Quando uma mudança
+salva não foi aplicada, `desired` fica à frente (`pending`). O app não roda
+o ambiente salvo; `rapadura app env apply` tenta de novo. Um banco anterior
+aos ponteiros devolve a revisão aplicada mais nova para os três. O histórico
+(`env history`) mantém o texto por revisão.
+
+**Verificado, não só gravado.** A aplicação em um app no ar só conclui com
+sucesso quando a pista de apps, relida depois da troca, informa que o
+contêiner que serve iniciou com o arquivo de ambiente aplicado (o SHA-256 do
+arquivo é carimbado no contêiner como rótulo) e respondeu abaixo de 500 na
+troca. Os comandos agendados rodam dentro desse mesmo contêiner, então um
+redeploy que trocou cobre eles também. A resposta traz
+`verified: {container_env, fingerprint, healthy}`; os dois valores são tags
+com chave do SHA-256 do arquivo, iguais quando o contêiner roda o que foi
+aplicado (o próprio digest permitiria a quem lê a operação testar palpites
+de uma senha fraca). O runtime de tenants precisa estar pelo menos no
+protocolo 2 (o agentd dele informa as impressões); um mais antigo faz a
+aplicação falhar em vez de pular a checagem.
+
+**Quando não sobe.** Se a execução, a troca ou a verificação falhar depois
+que o runtime de tenants recebeu o arquivo novo, o gateway envia de volta o
+ambiente aplicado antes e o verifica do mesmo jeito. Então o app serve a
+revisão anterior, a operação falha com motivo `health_failed` ou
+`activation_failed`, e o resultado diz que aquela revisão foi enviada de
+volta; a revisão nova continua gravada como `desired`. A chamada responde
+com o erro; a operação com falha, com o progresso dela, fica na lista de
+operações do app. Se enviar de volta também falhar, o estado fica
+**degradado** (`degraded`): a operação falha com motivo `degraded` (erro
+`env_degraded`), o histórico e a listagem dizem isso, e nada diz
+"restaurado". Até uma pessoa olhar e aplicar uma revisão que passe
+(`rapadura app env apply`, ou `rollback`), qualquer outra mudança é recusada
+com `env_degraded` (409). Uma mudança que um agente protocolou e uma pessoa
+aprovou nesse meio tempo é encerrada do mesmo jeito, com as palavras
+"nothing ran" ("nada rodou"): o reparo é uma revisão própria, então o agente
+pede de novo depois e o novo pedido é decidido contra o ambiente como está.
+Se o resultado for `uncertain_result`, não foi possível confirmar o efeito;
+não repita a mudança às cegas, inspecione a operação e procure o dono da
+plataforma. Veja [Operações (EN)](../en/operations.md#when-the-apps-lane-does-not-answer).
 
 ```prompt
 Inspecione o estado do ambiente e a operação mais recente do app agenda. Diga quais revisões estão desejada, aplicada e saudável. Não altere nada nem repita a mudança. Se o resultado for incerto ou degradado, explique os fatos disponíveis e o que o dono da plataforma precisa verificar.
 ```
 
-**Histórico e volta.** Cada mudança (um set, um unset, uma importação, uma
-volta) é uma revisão do ambiente inteiro: o gateway guarda as últimas 50
-de cada app, além das revisões antigas necessárias ao ambiente no ar ou à recuperação,
-seladas como as chaves, cada uma com o que mudou (`set
+**Histórico e volta.** Cada mudança (um set, um unset, uma importação, um
+lote, uma volta) é uma revisão do ambiente inteiro: o gateway guarda as
+últimas 50 de cada app, além das revisões antigas necessárias ao ambiente no
+ar ou à recuperação, seladas como as chaves, cada uma com o que mudou (`set
 variable APP_URL`, `unset secret MAIL_PASSWORD`, nunca um valor), quem,
 quando e se foi aplicada. Voltar põe de novo cada chave de uma revisão com
 o tipo e o valor dela, reimplanta um app no ar e é uma revisão também,
-então você desfaz do mesmo jeito. Uma chave cujo valor não decifrava
-quando a revisão foi feita fica como está agora; o recibo diz o nome dela.
+então você desfaz do mesmo jeito. Antes de gravar qualquer coisa, o gateway
+abre cada valor da revisão com as chaves que possui; um valor que não abriu
+quando a revisão foi feita (a chave de selagem mudou) recusa a volta com
+`env_rollback_unreadable`, que nomeia as chaves. Defini-las de novo não
+limpa isso, porque o valor ilegível fica naquela revisão para sempre: volte
+para uma revisão feita depois que as chaves foram definidas (o histórico as
+lista), ou defina as chaves à mão e siga com o ambiente que você tem. Uma
+volta nunca coloca de volta parte de uma revisão.
 
 ```sh
 rapadura app env history agenda       # as revisões; * marca a aplicada agora
@@ -392,11 +469,13 @@ rapadura app review agenda         # você leu: a versão no ar e as tarefas fic
 rapadura app secret set agenda MAIL_PASSWORD
 ```
 
-Versões e tarefas antigas cuja autoria não foi registrada têm revisão
-`unknown`, não `reviewed`, e também precisam de revisão antes de receber
-segredos. Uma exceção nomeada e com prazo, criada pelo dono da plataforma,
-pode cobrir código antigo; ela aparece como exceção, não como revisão.
-Veja [estados de revisão (EN)](../en/plans.md#review-states-and-named-exceptions).
+Uma versão ou tarefa de antes de alguém registrar quem a fez tem o estado de
+revisão `unknown`, não `reviewed`, e espera revisão do mesmo jeito;
+`rapadura versions` e `list_versions` mostram `review_state`. O dono da
+plataforma pode cobrir o código antigo de um app com uma exceção nomeada e
+com prazo (`rapadurad admin exception add`; veja
+[estados de revisão (EN)](../en/plans.md#review-states-and-named-exceptions)):
+o app então informa que roda sob uma exceção, o que não é uma revisão.
 
 ```prompt
 Mostre a versão publicada e as tarefas do meu app agenda, seus estados de revisão e os pedidos pendentes. Explique o que eu preciso revisar antes de adicionar um segredo. Não marque código como revisado, não decida pedidos e não solicite o valor do segredo; forneça o link protegido quando for apropriado.
@@ -485,6 +564,30 @@ Um app apagado guarda versões, ambiente e `/data` até o dono expurgar
 (`rapadurad admin purge-site`), o que remove as imagens e os dados de vez.
 Apps apagados contam na sua cota de apps (1 por padrão) e na sua cota de
 projetos de organizador (10 por padrão).
+
+### O que uma reversão não desfaz
+
+Uma reversão coloca de volta o **código** de uma versão anterior: a imagem
+guardada volta a rodar, ou é reconstruída a partir do fonte se o servidor
+não a tem mais. Ela não desfaz o que o código mais novo fez:
+
+- **Migrations.** A imagem `php8.4` roda `php artisan migrate --force` em
+  toda partida, então uma reversão para código mais antigo roda o comando
+  sobre o esquema que o código mais novo deixou, e a próxima partida migra
+  de novo. Uma migration que a versão mais nova rodou não é revertida.
+  Planeje para isso: escreva migrations com as quais o código anterior
+  consiga conviver, e faça uma cópia de `/data` antes de uma arriscada.
+- **Uma migration que falha.** O contêiner não sobe (ele encerra e a
+  checagem de saúde da troca falha), então a versão anterior continua
+  servindo e o recibo diz que a nova não está no ar. O que a migration com
+  falha já alterou continua alterado. `RAPADURA_MIGRATE=0` no ambiente pula
+  as migrations; a partir daí elas ficam por sua conta.
+- **Dados e mundo externo.** `/data` (SQLite, uploads) pertence ao app, não
+  a uma versão. E-mails enviados, pagamentos cobrados e chamadas feitas a
+  outros serviços não são desfeitos por nenhuma reversão.
+
+Todo recibo e o `rapadura plan` trazem a mesma declaração: `recovery` tem
+`code`, `data` e `external`. Veja [Planos (EN)](../en/plans.md).
 
 ## Limites
 

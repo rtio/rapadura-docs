@@ -96,7 +96,9 @@ act on, the actions it may take (`site.read`, `site.publish`,
 `site.rollback`, `site.delete`, `site.restore`, `site.create`, `env.read`,
 `env.write` for variables, `cron.write`, `caps.read`, `domain.request`,
 `artisan.run`, `approval.request`, `operation.read`) and when it expires, at
-most 90 days. Nothing else can be granted: an agent never sets or removes a
+most 90 days. Managed PostgreSQL and one-off command actions (`db.read`,
+`db.request`, `app.run`) and recipe permissions are excluded from default grants
+and must be minted explicitly via `--actions`. Nothing else can be granted: an agent never sets or removes a
 secret, decides a request, reviews code, changes who may do what, or mints,
 lists or revokes a token. What the grant does not cover is `403
 grant_denied`, naming the action and the app.
@@ -115,6 +117,7 @@ login. `rapadura mcp` mints one for itself the first time it starts (named
 credentials file beside your login and replaces it a day before it ends;
 `rapadura logout` revokes both. The connector you add in claude.ai gets the
 same kind of token with the same grant when you approve it. Recipe permissions
+and managed database/command actions (`db.read`, `db.request`, `app.run`)
 are excluded from these defaults; a person must mint them explicitly for exact
 hosts. Every change an
 agent makes is recorded in the audit log with you as the person and

@@ -599,16 +599,50 @@ ou rollback:
 rapadura app caps agenda --memory 1024 --cpus 2 --disk 4096
 ```
 
+## Bancos PostgreSQL gerenciados e comandos avulsos
+
+Apps podem anexar um banco PostgreSQL gerenciado mediante aprovação do dono
+(`db.provision`), contabilizado no orçamento da pista e nos limites de CPU e
+memória do dono do app (`256 MiB / 0,5 vCPU / 2048 MiB` por padrão, até o teto de
+`1024 MiB / 1 vCPU / 4096 MiB`).
+
+- Ao provisionar (direto para o dono da plataforma; por pedido de aprovação para
+  staff ou agentes), a plataforma injeta `DB_CONNECTION`, `DB_HOST`, `DB_PORT`,
+  `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` e `DATABASE_URL` no ambiente de
+  execução do contêiner, e nunca na etapa de build.
+- Essas sete chaves passam a ser gerenciadas pela plataforma: `env set`,
+  `secret set`, `unset`, `apply-batch`, `import` e `rollback` recusam alterar ou
+  remover essas chaves, e anexar um banco recusa se alguma delas já estiver
+  definida no app.
+- Ao apagar um app, o workload do banco é parado mantendo o PVC e o registro; ao
+  restaurar, o banco sobe antes de colocar o app no ar; no expurgo, os objetos
+  do banco e as credenciais guardadas são removidos.
+
+```sh
+rapadura app create agenda --runtime php8.4 --db postgres --rationale "banco transacional"
+rapadura app db create agenda --memory 512 --cpus 0.5 --disk 2048
+rapadura app db status agenda --size
+rapadura app db caps agenda --memory 512 --cpus 1 --disk 4096   # só o dono; disco não reduz
+rapadura app db rotate-password agenda
+rapadura app db dump agenda -o agenda.dump                     # stream verificado (SHA-256 + bytes); só pessoa
+rapadura app run agenda -- php artisan migrate --force
+```
+
 ## Agentes
 
 As ferramentas MCP espelham a CLI: `create_app`, `publish_site` (com
 `runtime` ao criar), `list_app_env`, `set_app_env` e `unset_app_env`
-(variáveis), `request_app_secret`, `list_app_cron`, `set_app_cron`, e as
+(variáveis), `request_app_secret`, `list_app_cron`, `set_app_cron`,
+`show_app_db`, `request_app_db`, `run_app_command`, e as
 ferramentas de hotsite `list_versions`, `rollback_site`, `site_logs`,
 `delete_site`, `restore_site` num app. `list_zones` diz se a pista está
 ligada (`apps.enabled`) e quais runtimes existem.
 
-Num app com segredo, `publish_site`, um `set_app_cron` com comando novo,
+Agentes precisam de ações opt-in explícitas na concessão para bancos
+gerenciados e comandos avulsos (`db.read`, `db.request`, `app.run`), e todo app
+com banco gerenciado ativa a barreira de código de agentes exatamente como um
+segredo. Num app com segredo ou banco gerenciado, `publish_site`, um
+`set_app_cron` com comando novo, `run_app_command`,
 `set_app_env` e `unset_app_env` esperam a sua decisão ([Seus agentes e
 seus segredos](#seus-agentes-e-seus-segredos)); `list_approvals` mostra
 os pedidos.

@@ -578,17 +578,50 @@ rollback:
 rapadura app caps agenda --memory 1024 --cpus 2 --disk 4096
 ```
 
+## Managed PostgreSQL databases and one-off commands
+
+Apps can attach an owner-gated managed PostgreSQL database (`db.provision`),
+counting toward both the lane budget and the app owner's per-tenant CPU/memory
+caps (`256 MiB / 0.5 vCPU / 2048 MiB` by default, up to `1024 MiB / 1 vCPU /
+4096 MiB`).
+
+- Provisioning (direct for the platform owner; owner approval request for
+  staff or agents) automatically injects `DB_CONNECTION`, `DB_HOST`, `DB_PORT`,
+  `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, and `DATABASE_URL` into the
+  container runtime environment and never into the build step.
+- Those seven keys become platform-managed: `env set`, `secret set`, `unset`,
+  `apply-batch`, `import`, and `rollback` refuse to overwrite or remove them,
+  and attaching a database refuses if any of those keys are already set on the
+  app.
+- Deleting an app stops the database workload while retaining its PVC and row;
+  restoring restarts the database before bringing the app live; purging removes
+  all database objects and stored credentials.
+
+```sh
+rapadura app create agenda --runtime php8.4 --db postgres --rationale "need transactional storage"
+rapadura app db create agenda --memory 512 --cpus 0.5 --disk 2048
+rapadura app db status agenda --size
+rapadura app db caps agenda --memory 512 --cpus 1 --disk 4096   # owner only; disk cannot shrink
+rapadura app db rotate-password agenda
+rapadura app db dump agenda -o agenda.dump                     # verified SHA-256 + byte stream; person only
+rapadura app run agenda -- php artisan migrate --force
+```
+
 ## Agents
 
 The MCP tools mirror the CLI: `create_app`, `publish_site` (with
 `runtime` when creating), `list_app_env`, `set_app_env` and
 `unset_app_env` (variables), `request_app_secret`, `list_app_cron`,
-`set_app_cron`, and the hotsite tools `list_versions`, `rollback_site`,
+`set_app_cron`, `show_app_db`, `request_app_db`, `run_app_command`, and the
+hotsite tools `list_versions`, `rollback_site`,
 `site_logs`, `delete_site`, `restore_site` on an app. `list_zones` says
 whether the lane is on (`apps.enabled`) and which runtimes exist.
 
-On an app with a secret, `publish_site`, a `set_app_cron` with a new
-command, `set_app_env` and `unset_app_env` wait for your decision ([Your
+Agents need explicit opt-in grant actions for managed databases and one-off
+commands (`db.read`, `db.request`, `app.run`), and any app with a managed
+database enables the agent code gate just like a user secret. On an app with a
+secret or managed database, `publish_site`, a `set_app_cron` with a new
+command, `run_app_command`, `set_app_env` and `unset_app_env` wait for your decision ([Your
 agents and your secrets](#your-agents-and-your-secrets));
 `list_approvals` shows the requests.
 

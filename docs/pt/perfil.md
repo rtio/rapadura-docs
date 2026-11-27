@@ -32,7 +32,7 @@ rapadura agent create --name explore-helper --apps meetup-sobral.rapadura.space 
 ```
 
 ```prompt
-Mostre o meu perfil público no rapadura e todos os projetos que eu poderia listar nele, com rapadura profile show. Diga quais projetos aparecem no perfil agora e quais estão excluídos. Não mude nada.
+Mostre o meu perfil público no rapadura e todos os projetos que eu poderia listar nele com rapadura profile show. Diga quais projetos aparecem no perfil agora e quais estão excluídos. Apenas leitura: não mude nada nem revele credenciais. Se o acesso for negado ou retornar profile_disabled, pare e me diga qual concessão preciso adicionar ou que o administrador deixou os perfis desligados.
 ```
 
 ## Ligue o seu perfil
@@ -66,7 +66,7 @@ revisão, o nome, a bio, o modo de listagem e uma linha por projeto seu:
 host, seleção, título e descrição públicos.
 
 ```prompt
-Ligue o meu perfil público no rapadura com o handle maria-dev, nome de exibição "Maria" e bio "PHP e eventos em Sobral", listando só os projetos que eu selecionar. Leia rapadura profile show primeiro e use a revisão dele. Antes de reivindicar o handle, lembre que ele é permanente e espere o meu sim. No fim, me dê o endereço do perfil.
+Ligue o meu perfil público no rapadura com o handle maria-dev, nome de exibição "Maria" e bio "PHP e eventos em Sobral", listando só os projetos que eu selecionar. Leia rapadura profile show primeiro e use a revisão dele. Não mude para o modo all, não liste projetos que eu não selecionei nem revele credenciais. Antes de reivindicar o handle, lembre que ele é permanente e espere minha confirmação. Se o handle não estiver disponível, ocorrer profile_revision_conflict ou grant_denied, ou retornar profile_disabled, pare e me diga o que preciso escolher, conceder ou pedir ao administrador. Após minha confirmação e conclusão, confira com rapadura profile show e me dê o endereço do perfil.
 ```
 
 ## Escolha os projetos que aparecem
@@ -171,7 +171,7 @@ login `401`/`403`; uma página HTML de login do próprio projeto no mesmo host �
 capturada como sua página inicial).
 
 ```prompt
-Dê ao meu site meetup-sobral.rapadura.space no rapadura uma capa para o meu perfil público. Faça ou escolha um PNG ou JPEG de 1200 por 750 nos arquivos do site, indique-o no index.html com <meta property="og:image" content="/cover.png"> (use o caminho real), me mostre a imagem e a mudança, e espere o meu sim antes de publicar.
+Dê ao meu site meetup-sobral.rapadura.space no rapadura uma capa para o meu perfil público. Faça ou escolha um PNG ou JPEG de 1200 por 750 nos arquivos do site e indique-o no index.html com <meta property="og:image" content="/cover.png"> (usando o caminho real). Não altere outras páginas, configurações do perfil nem outros sites. Mostre a imagem e o diff e espere minha confirmação antes de publicar. Se faltar acesso, algum arquivo for recusado ou a publicação falhar, pare e me diga o que precisa ser corrigido ou concedido. Após minha confirmação, publique com uma chave de pedido, acompanhe a operação e informe a URL no ar e a versão confirmadas no recibo.
 ```
 
 ## Inscreva um projeto no Explore
@@ -202,7 +202,7 @@ desrespeite as [regras](regras.md); um projeto escondido continua no ar no
 próprio endereço.
 
 ```prompt
-Coloque o meu site meetup-sobral.rapadura.space no Explore do rapadura com o título "Meetup Sobral 2026" e uma descrição de uma linha que você proponha a partir do conteúdo do site. Primeiro confira com rapadura profile show se o meu perfil está ligado e se o site aparece nele; se não, me diga o que falta em vez de mudar o meu perfil. Mostre o título e a descrição e espere o meu sim antes do rapadura listing set. Depois confirme com rapadura listing show.
+Coloque o meu site meetup-sobral.rapadura.space no Explore do rapadura com o título "Meetup Sobral 2026" e uma descrição de uma linha que você proponha a partir do conteúdo do site. Primeiro confira com rapadura profile show e rapadura listing show se o meu perfil está ligado e se o site aparece nele; não altere o meu perfil nem outro site. Se o perfil estiver desligado, o site não aparecer nele, faltar acesso ou um administrador tiver escondido a listagem, pare e me diga o que falta e quem precisa agir. Mostre o título e a descrição propostos e espere minha confirmação antes de rodar rapadura listing set com a revisão atual. Depois, confirme a listagem gravada com rapadura listing show.
 ```
 
 ## O que fica público

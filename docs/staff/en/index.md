@@ -57,13 +57,13 @@ a staff or owner Bearer token if fetching directly) alongside the public
 member skill at `/skill.md`.
 
 ```prompt
-Check my Rapadura limits, apps allowance and which shared Laravel apps I can operate (show_limits, list_zones, list_apps). Report my current usage, caps and any pending approvals without making changes.
+Check my Rapadura limits, apps allowance, and which shared Laravel apps I can operate (show_limits, list_zones, list_apps, list_approvals). Report my current usage, caps, and any pending approvals. Read only: do not change anything or reveal credentials or secrets. If apps_allowed is false, an app is unavailable, or a grant is missing, stop and tell me which permission or organizer access I need to request from the platform owner.
 ```
 
 ```prompt
-Check the health of the community site (suite) using rapadura artisan: report the environment summary, whether maintenance mode is on, and whether any migration is pending. Do not change anything.
+Check the health of the community site (suite) using only read-only rapadura artisan commands (about and migrate:status): report the environment summary, whether maintenance mode is on, and whether any migration is pending. Do not change configuration, toggle maintenance mode, run migrations, touch other apps, or reveal secrets. If access is denied (not_found or grant_denied) or artisan_unavailable is returned, stop and tell me that the platform owner needs to grant access or check the service.
 ```
 
 ```prompt
-Plan a publish of ./agenda as a php8.4 app on Rapadura. Check my agent grant, app limits and whether approval is required before uploading anything. Do not request secrets.
+Plan a publish of ./agenda as a php8.4 app named agenda on Rapadura. Check this agent's grant, my app limits, and whether approval will be required, and report the plan without creating the app or uploading anything. Do not request secrets, decide approvals, or touch any other app. If a grant is missing, my app allowance is full, or ./agenda contains forbidden files, stop and tell me what I or the platform owner need to fix or grant before I confirm a publish.
 ```

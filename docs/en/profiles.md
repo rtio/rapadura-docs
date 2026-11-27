@@ -32,7 +32,7 @@ rapadura agent create --name explore-helper --apps meetup-sobral.rapadura.space 
 ```
 
 ```prompt
-Show me my rapadura public profile and every project I could list on it, with rapadura profile show. Tell me which projects are public on the profile now and which are excluded. Do not change anything.
+Show me my rapadura public profile and every project I could list on it with rapadura profile show. Tell me which projects are public on the profile now and which are excluded. Read only: do not change anything or reveal credentials. If access is denied or profile_disabled is returned, stop and tell me which grant I need to add or that the administrator has profiles switched off.
 ```
 
 ## Turn on your profile
@@ -66,7 +66,7 @@ its revision, name, bio, listing mode and one line per project you own:
 host, selection, public title and description.
 
 ```prompt
-Turn on my rapadura public profile with the handle maria-dev, display name "Maria" and bio "PHP and events in Sobral", listing only the projects I select. Read rapadura profile show first and use its revision. Before you claim the handle, remind me that it is permanent and wait for my yes. When it is done, give me the profile address.
+Turn on my rapadura public profile with the handle maria-dev, display name "Maria", and bio "PHP and events in Sobral", listing only the projects I select. Read rapadura profile show first and use its revision. Do not switch to all mode, list projects I did not select, or reveal credentials. Before you claim the handle, remind me that it is permanent and wait for my confirmation. If the handle is unavailable, a profile_revision_conflict or grant_denied error occurs, or profile_disabled is returned, stop and tell me what I need to choose, grant, or ask the administrator. When confirmed and done, verify with rapadura profile show and give me the profile address.
 ```
 
 ## Choose which projects appear
@@ -172,7 +172,7 @@ project's own HTML sign-in page on the same host is captured as its front
 page).
 
 ```prompt
-Give my rapadura site meetup-sobral.rapadura.space a cover for my public profile. Make or pick a 1200 by 750 PNG or JPEG in the site's files, name it in index.html with <meta property="og:image" content="/cover.png"> (use the real path), show me the picture and the change, and wait for my yes before publishing.
+Give my rapadura site meetup-sobral.rapadura.space a cover for my public profile. Make or pick a 1200 by 750 PNG or JPEG inside the site's files and reference it in index.html with <meta property="og:image" content="/cover.png"> (using the real path). Do not change other pages, profile settings, or other sites. Show me the image and the diff and wait for my confirmation before publishing. If access is denied, a file is refused, or publishing fails, stop and tell me what needs fixing or granting. After I confirm, publish with a request key, follow the operation, and report the confirmed live URL and version from the receipt.
 ```
 
 ## Opt a project into Explore
@@ -205,7 +205,7 @@ listing that breaks the [rules](rules.md); a hidden project stays reachable
 at its own address.
 
 ```prompt
-Put my site meetup-sobral.rapadura.space in rapadura Explore with the title "Meetup Sobral 2026" and a one-line description you propose from the site's content. First check with rapadura profile show that my profile is enabled and the site appears on it; if not, tell me what is missing instead of changing my profile. Show me the title and description and wait for my yes before rapadura listing set. Then confirm with rapadura listing show.
+Put my site meetup-sobral.rapadura.space in rapadura Explore with the title "Meetup Sobral 2026" and a one-line description you propose from the site's content. First check with rapadura profile show and rapadura listing show that my profile is enabled and the site appears on it; do not change my profile or any other site. If the profile is off, the site is not listed on it, access is denied, or an administrator hid the listing, stop and tell me what is missing and who needs to act. Show me the proposed title and description and wait for my confirmation before running rapadura listing set with the current revision. Afterward, confirm the saved listing with rapadura listing show.
 ```
 
 ## What is public

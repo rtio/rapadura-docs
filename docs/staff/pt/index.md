@@ -60,13 +60,13 @@ Combine a habilidade pública em `/skill.md` com
 de equipe ou dono se o agente buscar o arquivo diretamente).
 
 ```prompt
-Confira os meus limites no Rapadura, a minha cota de apps e quais apps Laravel compartilhados eu posso operar (show_limits, list_zones, list_apps). Informe o uso atual, os limites e eventuais aprovações pendentes sem alterar nada.
+Confira os meus limites no Rapadura, a minha cota de apps e quais apps Laravel compartilhados eu posso operar (show_limits, list_zones, list_apps, list_approvals). Informe o uso atual, os limites e eventuais aprovações pendentes. Apenas leitura: não altere nada nem revele credenciais ou segredos. Se apps_allowed for false, algum app estiver indisponível ou faltar concessão, pare e me diga qual permissão ou acesso de organizador preciso pedir ao dono da plataforma.
 ```
 
 ```prompt
-Confira a saúde do site da comunidade (suite) usando rapadura artisan: mostre o resumo do ambiente, se o modo de manutenção está ligado e se há alguma migration pendente. Não altere nada.
+Confira a saúde do site da comunidade (suite) usando apenas comandos somente leitura do rapadura artisan (about e migrate:status): mostre o resumo do ambiente, se o modo de manutenção está ligado e se há alguma migration pendente. Não altere configuração, não mude o modo de manutenção, não rode migrations, não mexa em outros apps nem revele segredos. Se o acesso for negado (not_found ou grant_denied) ou retornar artisan_unavailable, pare e me diga que o dono da plataforma precisa conceder acesso ou verificar o serviço.
 ```
 
 ```prompt
-Planeje a publicação de ./agenda como um app php8.4 no Rapadura. Confira primeiro a concessão deste agente, meus limites de apps e se alguma aprovação será necessária antes de enviar qualquer arquivo. Não peça segredos.
+Planeje a publicação de ./agenda como um app php8.4 chamado agenda no Rapadura. Confira a concessão deste agente, meus limites de apps e se será necessária aprovação, e informe o plano sem criar o app nem enviar nenhum arquivo. Não peça segredos, não decida aprovações nem mexa em outro app. Se faltar concessão, minha cota de apps estiver cheia ou ./agenda contiver arquivos proibidos, pare e me diga o que eu ou o dono da plataforma precisamos corrigir ou conceder antes de eu confirmar uma publicação.
 ```

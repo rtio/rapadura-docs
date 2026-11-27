@@ -60,14 +60,23 @@ Inspect: `rapadura sites show <slug>`, `rapadura versions <slug>`, `rapadura log
   script file in the publish directory. The upload is refused with the list
   of offending files; publish only the built output directory, never look for
   a workaround.
-- Do not call `delete_site` or `rapadura sites delete` without the person's
-  explicit confirmation. Deletion is soft, taking the site offline now;
-  `rapadura sites restore <slug>` (or `restore_site`) brings it back. Deleted
-  sites keep counting toward quota until the owner purges them.
+- Ask for the person's explicit confirmation before publishing or updating a
+  live site (`publish_site` / `rapadura publish`), rolling back a version
+  (`rollback_site` / `rapadura rollback`), taking a site offline
+  (`delete_site` / `rapadura sites delete`), detaching a custom domain
+  (`remove_domain` / `rapadura domain remove`), claiming a permanent profile
+  handle, switching profile listing mode to `all`, or changing Explore
+  discoverability. Read-only inspection and explicitly requested restores of a
+  retained deleted site (`rapadura sites restore` / `restore_site`) do not
+  require an extra confirmation pause (never recreate a purged site or publish
+  new code). Deletion is soft, taking the site offline now; deleted sites
+  keep counting toward quota until the owner purges them.
 - Custom domain for a static site: `rapadura domain add <site> <domain> --reason "…"`
-  (or `request_domain`) files a request the owner must approve; relay the DNS
-  instruction from the receipt (A record to the edge IP), say the certificate
-  is issued on the first visit after approval, and follow up with
+  (or `request_domain`) files a request the owner must approve; confirm the
+  site, domain, and reason with the person first, relay the DNS instructions
+  from the receipt (the `_rapadura-verify.<domain>` TXT verification record
+  with `rapadura-verify=<token>` and the A record to the edge IP), say the
+  certificate is issued on the first visit after approval, and follow up with
   `rapadura approvals` / `list_approvals`. Do not say the domain is live
   before approval. Once approved, `rapadura domain list` / `list_domains`
   shows it; `rapadura domain remove` / `remove_domain` detaches it at once,

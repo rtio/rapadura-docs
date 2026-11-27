@@ -58,6 +58,11 @@ proposing app or community-site actions. Ordinary invited members have
   (N >= 5), `every Nh`, `daily at HH:MM`.
 - Logs, versions, rollback, delete: `rapadura app logs <host>` (`site_logs`),
   `rapadura versions`, `rapadura rollback`, `rapadura sites delete|restore`.
+  Ask for the person's confirmation before creating/publishing an app, rolling
+  back a version, deleting an app, or applying live environment or cron
+  changes; read-only inspection, dry-run plans, and explicitly requested
+  restores of retained deleted apps do not require an extra confirmation pause
+  (never recreate a purged app or publish new code).
 - Details: https://agents.rapadura.net/docs/staff/en/apps.md
 
 ## The community site (Laravel — `suite`)
@@ -77,8 +82,12 @@ proposing app or community-site actions. Ordinary invited members have
   `auth:clear-resets`, `sanctum:prune-expired`. Use full command names (no
   abbreviations), `=` for options, never `--env`.
 - `down` takes the site offline for everyone: confirm with the person first,
-  offer `--secret=<word>`, and remember `up`.
-- Environment commands also accept `suite` as `host`. Non-owner changes wait
+  offer `--secret=<word>` using a one-time random bypass word (never reuse a
+  password, token, or existing credential), and run `up` only when explicitly
+  asked. Confirm with the person before running `config:cache` as well.
+- Environment commands also accept `suite` as `host`; confirm with the person
+  before proposing or applying live environment changes, and stop without
+  blind retries on `env_degraded` or `uncertain_result`. Non-owner changes wait
   for owner approval; protected keys (`APP_*`, `DB_*`, `MAIL_*`, `AWS_*`,
   `R2_*`, `VITE_*`, etc.) are owner-only (`app_env_protected`); `APP_KEY`,
   `APP_ENV` and `APP_PREVIOUS_KEYS` remain root-only.

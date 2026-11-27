@@ -49,7 +49,7 @@ What the server does with that folder:
   name too (`style.v2.css`) if everyone must see it right away.
 
 ```prompt
-Build a one-page hotsite for PHP Sobral 2026 (November 14, Sobral, Ceará) in ./site: intro, schedule, speakers and a sign-up button pointing at https://www.sympla.com.br/. Plain HTML and CSS, no frameworks. Then publish it on rapadura as php-sobral-2026 and tell me the address and the version.
+Build a one-page hotsite for PHP Sobral 2026 (November 14, Sobral, Ceará) in ./site: intro, schedule, speakers, and a sign-up button pointing at https://www.sympla.com.br/. Use plain HTML and CSS only, with no frameworks, secrets, or server-side scripts, and do not modify files outside ./site or any other rapadura site. Show me the planned files and ask for my confirmation before creating or publishing php-sobral-2026. If the slug is unavailable, access is denied, or a limit blocks publishing, stop and tell me what I need to change or grant. When confirmed, publish ./site with a request key, follow the operation, and report the confirmed live URL, version, and version URL from the receipt.
 ```
 
 ## The network badge
@@ -116,7 +116,7 @@ There is no way to force it. Publish the output directory or remove the
 files. `.git`, `node_modules`, `vendor` and `.cache` are skipped silently.
 
 ```prompt
-Build this project and publish the output directory on rapadura as php-sobral-2026, creating the site if it does not exist yet. If rapadura refuses any file, show me the list and do not try to work around it.
+Build this project and identify its generated static output directory (never the repository root). Tell me which output directory you will upload and ask for my confirmation before creating or publishing php-sobral-2026 on rapadura. Do not modify other sites, include .env or server-side files, or try to work around any refusal. If the build fails, rapadura refuses any file, or access/limits block the publish, stop and show me the exact error and list of files so I can fix or grant what is needed. Once confirmed, publish with a request key, follow the operation, and report the confirmed live URL and version from the receipt.
 ```
 
 ## Update, check, roll back
@@ -160,7 +160,7 @@ To move forward again, run `rollback` with the newer version's number. The
 last 20 versions are kept.
 
 ```prompt
-The last publish of php-sobral-2026 broke the home page. Look at its versions on rapadura, roll back to the previous one and confirm by opening the site.
+The last publish of php-sobral-2026 broke the home page. List the retained versions of php-sobral-2026 on rapadura, tell me which version is currently live and which previous version you plan to restore, and ask for my confirmation before rolling back. Do not publish new code, delete anything, or change any other site. If there is no earlier retained version, access is denied, or the rollback fails or returns an uncertain result, stop and tell me what happened and who needs to act. After I confirm, run the rollback with a request key, follow the operation, and confirm the live version from the receipt and by checking the site.
 ```
 
 ## Redirects and the 404 page
@@ -208,6 +208,14 @@ php-sobral-2026.rapadura.space is back online at https://php-sobral-2026.rapadur
 
 The site comes back with the version that was live and all its history.
 
+```prompt
+I want to take php-sobral-2026 offline on rapadura. First check its current status and this agent's permissions, explain that deletion returns 410 Gone while keeping files until the platform owner purges them, and ask for my confirmation before deleting it. Do not touch any other site, and do not attempt to purge the site. If access is denied or the operation fails, stop and tell me what permission or action is needed. After I confirm, delete php-sobral-2026 with a request key, follow the operation, and report the confirmed offline status and how to restore it.
+```
+
+```prompt
+Restore my deleted php-sobral-2026 hotsite on rapadura if its retained files still exist and this agent has permission. Use a request key and do not recreate a missing site, publish new code, or change any other site. If the site was already purged (not_found), access is denied, or the operation fails, stop and tell me the exact error and what I or the administrator need to do. Follow the operation and report the confirmed live URL and version from the receipt.
+```
+
 ## Your own domain
 
 A static hotsite can also answer at a domain the event owns, like
@@ -235,7 +243,7 @@ no approval. The rules (which names are refused) are in
 [Rules and limits](rules.md#names).
 
 ```prompt
-Ask rapadura to map www.phpsobral.com.br to the php-sobral-2026 hotsite, tell me exactly which DNS record I must create and how I can follow the request.
+Check my access and existing domains for the php-sobral-2026 hotsite, then ask for my confirmation on the target site, domain (www.phpsobral.com.br), and reason before submitting a custom-domain request on rapadura. Do not remove any existing domain, change any other site, try to approve the request, or claim the domain is live before approval. If access is denied or the domain is refused, stop and tell me why and who can act. After submitting, report the request number, the exact DNS records from the receipt (including the _rapadura-verify TXT verification record and the A record I must create), and how I can follow the request until the owner approves.
 ```
 
 ## Other zones
@@ -261,7 +269,7 @@ rapadura --json logs php-sobral-2026 -n 2000 \
 ```
 
 ```prompt
-Look at the last 2000 requests to php-sobral-2026 on rapadura and tell me the most visited pages, how many 404s there were and for which paths.
+Read the last 2000 access log lines for php-sobral-2026 on rapadura and report the most visited pages, how many 404 responses occurred, and which paths returned 404. Use read-only calls only; do not change the site, add redirects, inspect other sites, or print credentials. If access is denied or the logs cannot be read, stop and tell me the exact error and who can fix or grant access.
 ```
 
 ## Publish on every push (GitHub Actions)
@@ -303,10 +311,10 @@ If the publish fails, the step fails and the previous version stays live.
 ## More prompts to try
 
 ```prompt
-List my hotsites on rapadura with each one's version and tell me which have not been published to in more than 30 days.
+List the hotsites this agent can access on rapadura, showing each site's address, status, live version, and last publish date, and identify which ones have not been published to in more than 30 days. Read only: do not publish, delete, or change any site, and never print credentials. If access is denied or a site's version history is unavailable, stop and tell me what is missing and who can grant it.
 ```
 
 ```prompt
-Update only the schedule of php-sobral-2026 from programacao.csv (columns: time, title, speaker). Keep the rest of the site as is, publish with the message "schedule updated" and send me the address.
+Update only the schedule section of php-sobral-2026 from programacao.csv (columns: time, title, speaker), keeping the rest of the site unchanged. Show me the diff and ask for my confirmation before publishing. Do not modify any other site or include secrets or server-side scripts. If programacao.csv is missing or malformed, or if access, limits, or file checks block the publish, stop and tell me what needs fixing or granting. Once I confirm, publish with a request key and the message "schedule updated", follow the operation, and report the confirmed live URL and version from the receipt.
 ```
 

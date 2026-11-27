@@ -78,7 +78,7 @@ o seu ambiente permitir, acompanha você no login do GitHub e se conecta
 sozinho:
 
 ```prompt
-Configure o rapadura para mim seguindo https://agents.rapadura.net/docs/setup.md. Instale a CLI se este ambiente permitir, me ajude a entrar com o GitHub e conecte o rapadura a este agente. No fim, me diga quem eu sou no rapadura e quais sites eu tenho.
+Configure o rapadura para este agente seguindo https://agents.rapadura.net/docs/setup.md. Peça minha confirmação antes de instalar a CLI ou editar qualquer arquivo de configuração local, e mantenha todos os outros servidores MCP e configurações intactos. Não crie, publique nem altere sites, e nunca imprima ou me peça para colar um token ou credencial. Pare para eu concluir o login no GitHub ou a aprovação do conector MCP hospedado; se a conta responder not_invited, pare e avise para aguardar a aprovação do administrador. Ao terminar, confirme com whoami e liste meus sites com os endereços, ou diga que ainda não tenho nenhum.
 ```
 
 Ele segue os passos abaixo; você também pode fazer à mão. As maneiras 1 e 2
@@ -94,7 +94,7 @@ permissões. Não entregue o token de login a ele. Veja
 [credenciais de agentes (EN)](../agents.md#an-agent-has-an-identity-of-its-own).
 
 ```prompt
-Publique a pasta ./dist como o hotsite meetup-sobral no rapadura, crie se não existir, e me diga o endereço.
+Publique apenas a pasta ./dist como o hotsite meetup-sobral no rapadura, criando o site se ainda não existir. Confira primeiro o acesso e os limites deste agente e peça minha confirmação antes de criar ou publicar o site. Use um token próprio de agente e uma chave de pedido; não use meu token de login pessoal, não publique arquivos fora de ./dist nem altere outro site. Se o rapadura recusar arquivos, negar acesso ou acusar limite, pare e me diga o que falhou e o que preciso corrigir ou conceder. Aguarde a operação terminar e informe a URL no ar e a versão confirmadas no recibo.
 ```
 
 O agente vai rodar algo como `rapadura publish ./dist --site meetup-sobral --create --json`
@@ -248,15 +248,15 @@ Depois de conectar, comece por um destes. Mais exemplos, com os comandos que
 o agente vai rodar, em [Receitas: sites estáticos](receitas-estaticos.md).
 
 ```prompt
-Quem sou eu no rapadura, e quais sites eu tenho? Mostre o endereço e a versão de cada um.
+Verifique quem eu sou no rapadura e liste os sites que este agente pode acessar, mostrando o endereço, o estado e a versão no ar de cada um. Use apenas leituras; não altere nada nem imprima tokens ou credenciais. Se o agente não estiver autenticado ou faltar acesso, pare e me diga se preciso entrar novamente ou ajustar a concessão do agente.
 ```
 
 ```prompt
-O que os meus agentes fizeram no rapadura nos últimos 30 dias, algo foi recusado, e quais máquinas e agentes têm um token no meu nome?
+Usando a visão geral da minha conta no rapadura (whoami), resuma o que os meus agentes fizeram nos últimos 30 dias, se alguma ação foi recusada e quais máquinas e agentes têm um token no meu nome. Apenas leitura: não altere nada, não tente revogar tokens e nunca imprima valores de tokens ou credenciais. Se algum token precisar ser revogado ou faltar acesso a este agente, pare e me diga o que fazer em https://agents.rapadura.net/me ou na CLI.
 ```
 
 ```prompt
-Crie um hotsite para o meetup PHP Sobral de novembro (data, local, tema e um link de inscrição), publique no rapadura como meetup-sobral-nov e me diga o endereço.
+Crie um hotsite estático para o meetup PHP Sobral de novembro (data, local, tema e link de inscrição) na pasta ./meetup-sobral-nov e prepare a publicação no rapadura como meetup-sobral-nov. Se faltar algum detalhe do evento, pergunte antes em vez de inventar. Mostre os arquivos gerados e peça minha confirmação antes de criar ou publicar o site. Publique apenas ./meetup-sobral-nov com uma chave de pedido; não altere outro site nem inclua segredos ou scripts de servidor. Se o nome não estiver disponível, algum arquivo for recusado ou o acesso/limite impedir a publicação, pare e me diga o que preciso mudar ou conceder. Ao concluir, informe a URL no ar e a versão confirmadas no recibo.
 ```
 
 ### Prontidão das receitas

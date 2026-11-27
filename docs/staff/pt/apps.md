@@ -57,7 +57,7 @@ pode ajustar por conta), prévias por versão.
 ## Criar e publicar
 
 ```prompt
-Publique meu código ./agenda como um app chamado agenda com runtime php8.4. Confira primeiro o acesso e os limites deste agente. Use uma chave de pedido e acompanhe a operação. Se precisar de aprovação, informe a versão compilada e o pedido, sem dizer que está no ar. Caso contrário, informe a URL e a versão confirmadas. Não peça segredos nem altere outro app.
+Prepare a publicação do meu código ./agenda como um app chamado agenda com runtime php8.4. Confira primeiro o acesso deste agente, os limites de apps e se será necessária aprovação, e peça minha confirmação antes de criar ou publicar o app. Não peça segredos, não inclua arquivos .env ou de credenciais nem altere outro app. Se faltar acesso, os limites impedirem a publicação, algum arquivo for recusado ou o resultado for incerto, pare e me diga o que falhou e quem precisa agir. Após minha confirmação, use uma chave de pedido e acompanhe a operação; se precisar de aprovação, informe a versão compilada e o número do pedido sem dizer que está no ar; caso contrário, informe a URL e a versão confirmadas no recibo.
 ```
 
 ```sh
@@ -247,7 +247,7 @@ rapadura app env apply-batch agenda --file .env.production --secret MAIL_PASSWOR
 ```
 
 ```prompt
-Prepare um lote para definir APP_URL como https://agenda.example.com e remover OLD_FLAG no meu app agenda. Confira a concessão e mostre o plano sem aplicar. Se depender de aprovação, explique o pedido necessário. Não peça nem altere segredos.
+Prepare um lote em dry-run para definir APP_URL como https://agenda.example.com e remover OLD_FLAG no meu app agenda. Confira a concessão deste agente e mostre o plano sem aplicar; não peça nem altere segredos nem mexa em outro app. Explique qualquer aprovação necessária e, se faltar concessão ou alguma chave for recusada, pare e me diga quem precisa conceder ou corrigir. Informe o plano exato do dry-run e espere minha confirmação antes de aplicar qualquer mudança.
 ```
 
 **Três ponteiros.** O ambiente tem três ponteiros. Toda resposta e
@@ -297,7 +297,7 @@ não repita a mudança às cegas, inspecione a operação e procure o dono da
 plataforma. Veja [Operações (EN)](../en/operations.md#when-the-apps-lane-does-not-answer).
 
 ```prompt
-Inspecione o estado do ambiente e a operação mais recente do app agenda. Diga quais revisões estão desejada, aplicada e saudável. Não altere nada nem repita a mudança. Se o resultado for incerto ou degradado, explique os fatos disponíveis e o que o dono da plataforma precisa verificar.
+Inspecione o estado do ambiente e a operação mais recente do meu app agenda. Informe as revisões desejada, aplicada e saudável. Não altere nada, não repita a mudança nem revele segredos. Se faltar acesso, diga qual concessão falta; se o resultado for incerto ou degradado, explique os fatos disponíveis e o que o dono da plataforma precisa verificar.
 ```
 
 **Histórico e volta.** Cada mudança (um set, um unset, uma importação, um
@@ -512,7 +512,7 @@ um agente a opção (`app.agent_code`) e se o código dele vai esperar
 ## Comandos agendados
 
 ```prompt
-Inspecione as tarefas atuais do meu app agenda e planeje uma tarefa chamada schedule para rodar php artisan schedule:run a cada cinco minutos. Preserve as outras tarefas. Mostre a lista proposta e qualquer aprovação necessária antes de aplicar; não decida uma aprovação por mim.
+Inspecione as tarefas agendadas atuais do meu app agenda e planeje uma tarefa chamada schedule para rodar php artisan schedule:run a cada cinco minutos, preservando todas as outras tarefas. Mostre a lista proposta e qualquer exigência de aprovação e espere minha confirmação antes de aplicar. Não mexa em outros apps, não peça segredos nem decida uma aprovação por mim. Se faltar acesso ou o plano for recusado, pare e me diga o que é necessário. Após minha confirmação, aplique a lista com uma chave de pedido, acompanhe a operação e informe se foi aplicada ou se aguarda minha aprovação.
 ```
 
 ```sh
@@ -530,19 +530,19 @@ está no ar, como o usuário do app, com limite de dez minutos; no máximo
 ## Logs, versões, voltar, apagar
 
 ```prompt
-Mostre as últimas 50 linhas de log e as versões guardadas do meu app agenda usando só as leituras permitidas a este agente. Identifique a versão no ar e o estado de revisão de cada uma. Não altere o app nem revele segredos.
+Mostre as últimas 50 linhas de log e as versões guardadas do meu app agenda usando só as leituras permitidas a este agente. Identifique a versão no ar e o estado de revisão de cada versão. Não altere o app, não mexa em outros apps nem revele segredos. Se faltar acesso ou os logs não estiverem disponíveis, pare e me diga qual concessão falta e quem pode atualizá-la.
 ```
 
 ```prompt
-Planeje voltar meu app agenda para a versão 3. Explique as exigências de revisão/aprovação e o que a volta não desfaz. Não aplique antes da minha confirmação. Se eu confirmar, use uma chave de pedido, acompanhe a operação e informe o resultado real.
+Planeje voltar meu app agenda para a versão 3. Explique as exigências de revisão ou aprovação e o que a reversão não desfaz, e não aplique antes da minha confirmação. Não altere outro app, não publique código novo nem revele segredos. Se a versão 3 não estiver revisada, não estiver disponível, faltar acesso ou o resultado for incerto, pare e me diga o que eu ou o dono da plataforma precisamos fazer. Após minha confirmação, faça a reversão com uma chave de pedido, acompanhe a operação e informe a versão no ar e o resultado confirmados no recibo.
 ```
 
 ```prompt
-Quero tirar meu app agenda do ar. Explique o que a exclusão mantém e peça minha confirmação antes de apagar. Confira as permissões deste agente, acompanhe a operação e diga como restaurar. Não expurgue nada.
+Quero tirar meu app agenda do ar. Confira primeiro as permissões deste agente, explique o que a exclusão mantém (versões, ambiente e /data até o dono da plataforma expurgar) e peça minha confirmação antes de apagar. Não expurgue nada nem mexa em outro app. Se faltar acesso ou a exclusão falhar, pare e me diga o erro e quem precisa agir. Após minha confirmação, apague o agenda com uma chave de pedido, acompanhe a operação e informe o estado offline confirmado e como posso restaurá-lo.
 ```
 
 ```prompt
-Restaure meu app agenda apagado se os arquivos guardados ainda existirem e este agente tiver permissão. Acompanhe a operação e informe a versão e a URL realmente no ar, ou a recusa e o próximo passo autorizado. Não recrie um app ausente nem publique código novo.
+Restaure meu app agenda apagado se os arquivos guardados ainda existirem e este agente tiver permissão. Use uma chave de pedido; não recrie um app ausente, não publique código novo nem mexa em outro app. Acompanhe a operação e informe a versão e a URL confirmadas no recibo; se o app foi expurgado, faltar acesso ou o resultado for incerto, pare e informe a recusa e quem precisa tomar o próximo passo autorizado.
 ```
 
 ```sh

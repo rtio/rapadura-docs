@@ -281,19 +281,19 @@ fails. See [Apps](apps.md#what-a-rollback-does-not-undo).
 ## Prompts to try
 
 ```prompt
-Is the community site healthy? With rapadura artisan on suite, show me the environment, whether maintenance mode is on and whether any migration is pending.
+Check whether the community site (suite) is healthy using only read-only rapadura artisan commands (about and migrate:status). Report the environment summary, whether maintenance mode is on, and whether any migration is pending. Do not change configuration, clear caches, toggle maintenance mode, run migrations, touch any other app, or reveal secrets. If access is denied (not_found or grant_denied) or artisan_unavailable is returned, stop and tell me what failed and that the platform owner needs to grant access or check the service.
 ```
 
 ```prompt
-The administrator changed .env on the community site. Apply it with rapadura artisan (config:cache on suite) and confirm https://phpcomrapadura.org still answers.
+The administrator changed .env on the community site (suite). Check my access first and ask for my confirmation before running rapadura artisan suite -- config:cache. Do not run any other artisan command, edit environment variables, request secrets, or touch another app. After I confirm, run config:cache with a request key, follow the operation, and check whether https://phpcomrapadura.org still answers cleanly. If access is denied, the command fails, the result is uncertain (uncertain_result), or the site does not answer, stop without retrying blindly and report the exact error and operation ID so the platform owner can investigate.
 ```
 
 ```prompt
-Put the suite in maintenance mode with a secret bypass word, give me the bypass URL, and bring it back up only when I tell you to.
+Prepare to put the community site (suite) into maintenance mode with a one-time random bypass word (never reuse a password, token, or existing credential). First remind me that artisan down returns 503 to all visitors on https://phpcomrapadura.org and ask for my confirmation before running it. Do not change anything else, do not touch other apps, and do not run artisan up until I explicitly tell you to. If access is denied, a flag is refused, or the command fails or returns uncertain_result, stop and report the exact error and operation ID so I or the platform owner can act. After I confirm, run artisan down with a request key, follow the operation, verify maintenance mode is active, and give me the bypass URL.
 ```
 
 ```prompt
-List the variables of the community site (suite) and set FEATURE_X=on there. If it waits for the owner, tell me the request number.
+List the current variables and environment state of the community site (suite), then ask for my confirmation before setting FEATURE_X=on. Change only FEATURE_X on suite: do not touch protected keys, secrets, or other apps, and do not try to approve requests or roll back the environment. After I confirm, submit the change with a request key and follow the operation. If it waits for the owner, report the request number and do not claim it is applied; if it applies directly, report the confirmed desired, applied, and healthy revisions. If the gateway returns app_env_protected, grant_denied, env_degraded, or uncertain_result, stop without retrying blindly and explain the evidence and what the platform owner needs to inspect or approve.
 ```
 
 ## Errors

@@ -57,7 +57,7 @@ can raise an account's allowance), previews per version.
 ## Create and publish
 
 ```prompt
-Publish my ./agenda source as an app named agenda with the php8.4 runtime. Check this agent's access and limits first. Use a request key and follow the operation. If approval is required, report the built version and request instead of claiming it is live. Otherwise report the verified live URL and version. Do not request secrets or change another app.
+Prepare to publish my ./agenda source as an app named agenda with the php8.4 runtime. Check this agent's access, app limits, and whether approval will be required first, and ask for my confirmation before creating or publishing the app. Do not request secrets, include .env or credential files, or change another app. If access is denied, limits block the publish, files are refused, or the result is uncertain, stop and tell me what failed and who needs to act. After I confirm, use a request key and follow the operation; if approval is required, report the built version and request ID without claiming it is live, and otherwise report the verified live URL and version from the receipt.
 ```
 
 ```sh
@@ -242,7 +242,7 @@ rapadura app env apply-batch agenda --file .env.production --secret MAIL_PASSWOR
 ```
 
 ```prompt
-Prepare a batch to set APP_URL to https://agenda.example.com and remove OLD_FLAG on my agenda app. Check the grant and show the plan without applying it. Explain any approval needed. Do not request or change secrets.
+Prepare a dry-run batch to set APP_URL to https://agenda.example.com and remove OLD_FLAG on my agenda app. Check this agent's grant and show the plan without applying it; do not request or change secrets or touch any other app. Explain any approval needed, and if a grant is missing or a key is refused, stop and tell me who needs to grant or fix it. Report the exact dry-run plan and wait for my confirmation before applying anything.
 ```
 
 **Three pointers.** The environment has three pointers. Every response and
@@ -288,7 +288,7 @@ repair is a revision of its own, so the agent asks again afterwards and the
 new request is decided against the environment as it is.
 
 ```prompt
-Inspect the environment state and most recent operation for my agenda app. Report the desired, applied and healthy revisions. Do not change anything or retry the write. If the result is uncertain or degraded, explain the evidence and what the platform owner needs to inspect.
+Inspect the environment state and most recent operation for my agenda app. Report the desired, applied, and healthy revisions. Do not change anything, retry the write, or reveal secrets. If access is denied, tell me which grant is missing; if the result is uncertain or degraded, explain the evidence and what the platform owner needs to inspect.
 ```
 
 **History and rollback.** Every change (a set, an unset, an import, a
@@ -492,7 +492,7 @@ code will wait (`app.code_gate`).
 ## Scheduled commands
 
 ```prompt
-Inspect my agenda app's current jobs and plan a job named schedule that runs php artisan schedule:run every five minutes. Preserve other jobs. Show me the proposed list and any approval requirement before applying it; do not decide an approval yourself.
+Inspect my agenda app's current scheduled jobs and plan a job named schedule that runs php artisan schedule:run every five minutes while preserving all other jobs. Show me the proposed job list and any approval requirement, and wait for my confirmation before applying it. Do not touch other apps, request secrets, or decide an approval yourself. If access is denied or the plan is refused, stop and tell me what is needed. After I confirm, apply the list with a request key, follow the operation, and report whether it applied or is awaiting my approval.
 ```
 
 ```sh
@@ -510,19 +510,19 @@ Laravel app's scheduler is the one job above.
 ## Logs, versions, rollback, delete
 
 ```prompt
-Show the last 50 log lines and retained versions of my agenda app using this agent's permitted reads. Identify the live version and each review state. Do not change the app or reveal secrets.
+Show the last 50 log lines and retained versions of my agenda app using only this agent's permitted reads. Identify the live version and each version's review state. Do not change the app, touch other apps, or reveal secrets. If access is denied or logs are unavailable, stop and tell me which grant is missing and who can update it.
 ```
 
 ```prompt
-Plan a rollback of my agenda app to version 3. Explain its review/approval requirements and what the rollback cannot undo. Do not apply it until I confirm. If I confirm, use a request key, follow the operation and report the actual outcome.
+Plan a rollback of my agenda app to version 3. Explain its review or approval requirements and what the rollback cannot undo, and do not apply it until I confirm. Do not change any other app, publish new code, or reveal secrets. If version 3 is unreviewed, unavailable, access is denied, or the result is uncertain, stop and tell me what I or the platform owner need to do. After I confirm, run the rollback with a request key, follow the operation, and report the confirmed live version and outcome from the receipt.
 ```
 
 ```prompt
-I want to take my agenda app offline. Explain what deletion retains and ask me to confirm before deleting it. Check this agent's permissions, follow the operation and report how I can restore it. Do not purge anything.
+I want to take my agenda app offline. Check this agent's permissions first, explain what deletion retains (versions, environment, and /data until the platform owner purges it), and ask for my confirmation before deleting it. Do not purge anything or touch any other app. If access is denied or the deletion fails, stop and tell me the error and who needs to act. After I confirm, delete agenda with a request key, follow the operation, and report the confirmed offline status and how I can restore it.
 ```
 
 ```prompt
-Restore my deleted agenda app if its retained files still exist and this agent has permission. Follow the operation and report the actual live version and URL, or the refusal and next authorized step. Do not recreate a missing app or publish new code.
+Restore my deleted agenda app if its retained files still exist and this agent has permission. Use a request key; do not recreate a missing app, publish new code, or touch any other app. Follow the operation and report the confirmed live version and URL from the receipt, or if the app was purged, access is denied, or the result is uncertain, stop and report the refusal and who needs to take the next authorized step.
 ```
 
 ```sh

@@ -129,10 +129,11 @@ public profile**. Three things are yours to choose:
   `https://` address. They are shown under your bio in the order you give
   them.
 
-**Save appearance** saves them together. The foil of the project cards is
-not a choice: under a mouse every card's cover turns into type characters,
-and visitors on a phone, or who ask their system for reduced motion, see the
-cards without it. It is saved apart from the
+**Save appearance** saves them together. How the project cards move is not a
+choice: under a mouse a card leans towards the pointer, and the pointer leaves
+a trail of type characters on it that fades, as it does behind your name.
+Visitors on a phone, or who ask their system for reduced motion, see the cards
+without either. The appearance is saved apart from the
 rest of the profile, so it neither needs nor changes the profile's revision.
 If the appearance was changed somewhere else since you opened it, the save
 is refused; reload it and make your change again. The terminal has no

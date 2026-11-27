@@ -229,6 +229,9 @@ Request #2 (domain.add www.phpsobral.com.br → php-sobral-2026.rapadura.space) 
   next: Undecided, the request expires on 2026-10-20. Follow it with: rapadura approvals
 ```
 
+Antes da aprovação do owner, publique o TXT `_rapadura-verify.<domínio>`
+(`rapadura-verify=<token>`) mostrado no pedido; você pode removê-lo depois.
+
 Acompanhe com `rapadura approvals`; depois de aprovado,
 `rapadura domain list php-sobral-2026` mostra o domínio.
 `rapadura domain remove` desliga sem precisar de aprovação. As regras

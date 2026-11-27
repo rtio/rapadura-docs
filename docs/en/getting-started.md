@@ -45,6 +45,9 @@ update, restart any agent that runs `rapadura mcp`.
 
 Interactive commands print a one-line notice on stderr when an update exists.
 Turn it off with `rapadura update --notices=off` or `RAPADURA_NO_UPDATE_CHECK=1`.
+Online requests also carry passive version/platform `User-Agent` and coarse
+`Rapadura-Client-Context` headers with zero extra calls; see
+[CLI request headers and privacy](rules.md#cli-request-headers-and-privacy).
 
 **Manual download (including Windows).** Download the binary for your system
 and `SHA256SUMS` from <https://agents.rapadura.net/dl/>. Before running it,

@@ -116,6 +116,28 @@ time server-wide; the rest wait their turn rather than fail.
 - **Never** paste your token into chat, a commit, an issue or a log. If it
   leaked, revoke it.
 
+### CLI request headers and privacy
+
+Requests the CLI, self-updater, and local MCP server already make include a
+platform-enriched `User-Agent` and bounded interaction hints in
+`Rapadura-Client-Context`:
+
+- `User-Agent`: `rapadura-cli/<version> (<os>/<arch>)`,
+  `rapadura-mcp/<version> (<os>/<arch>)`, and
+  `rapadura-cli-update/<version> (<os>/<arch>)`.
+- `Rapadura-Client-Context`: coarse allowlisted hints `fmt=human|json`,
+  `env=tty|pipe|ci`, and for `rapadura mcp`, `host=claude-desktop|claude-code|cursor|other`.
+
+These signals are strictly passive:
+
+- Offline commands make zero network requests, and online commands never make
+  extra phone-home calls beyond the gateway request they already perform.
+- No tokens, logins, hostnames, file paths, command arguments, or persistent
+  device IDs are sent or stored.
+- The gateway normalizes every `User-Agent` and `Rapadura-Client-Context`
+  value to fixed allowlists (`other`/`unknown` for anything unexpected) before
+  writing metrics or HTTP logs.
+
 ## Versions and rollback
 
 Each publish is an immutable version, numbered from 1. The switch between

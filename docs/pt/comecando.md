@@ -48,6 +48,9 @@ mesmas verificações. Depois de atualizar, reinicie qualquer agente que rode
 Comandos interativos imprimem um aviso de uma linha no stderr quando há
 atualização. Desligue com `rapadura update --notices=off` ou
 `RAPADURA_NO_UPDATE_CHECK=1`.
+Requisições online também incluem versão/plataforma no `User-Agent` e dicas
+limitadas em `Rapadura-Client-Context` sem chamadas extras; veja
+[Cabeçalhos da CLI e privacidade](regras.md#cabecalhos-da-cli-e-privacidade).
 
 **Download manual (incluindo Windows).** Baixe o binário para seu sistema e
 `SHA256SUMS` em <https://agents.rapadura.net/dl/>. Antes de executar, compare o

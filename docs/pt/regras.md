@@ -118,6 +118,30 @@ outros esperam a vez em vez de falhar.
 - Toda ação fica no registro de auditoria: quem, o quê, em qual site, quando.
 - **Nunca** cole o seu token em chat, commit, issue ou log. Se vazou, revogue.
 
+### Cabeçalhos da CLI e privacidade
+
+As requisições que a CLI, o atualizador e o servidor MCP local já fazem enviam
+o `User-Agent` com plataforma e versão além de dicas limitadas no cabeçalho
+`Rapadura-Client-Context`:
+
+- `User-Agent`: `rapadura-cli/<versão> (<os>/<arch>)`,
+  `rapadura-mcp/<versão> (<os>/<arch>)` e
+  `rapadura-cli-update/<versão> (<os>/<arch>)`.
+- `Rapadura-Client-Context`: dicas em lista fechada `fmt=human|json`,
+  `env=tty|pipe|ci` e, para `rapadura mcp`,
+  `host=claude-desktop|claude-code|cursor|other`.
+
+Esses sinais são estritamente passivos:
+
+- Comandos offline não fazem nenhuma requisição de rede, e comandos online
+  nunca disparam chamadas extras além da requisição ao gateway que já iriam
+  fazer.
+- Nenhum token, login, hostname, caminho de arquivo, argumento de comando ou
+  identificador persistente de dispositivo é enviado ou armazenado.
+- O gateway normaliza todo valor de `User-Agent` e `Rapadura-Client-Context`
+  contra listas fechadas (`other`/`unknown` para qualquer valor inesperado)
+  antes de registrar métricas ou logs HTTP.
+
 ## Versões e volta
 
 Cada publicação é uma versão imutável, numerada a partir de 1. A troca de

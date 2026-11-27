@@ -48,6 +48,10 @@ Turn it off with `rapadura update --notices=off` or `RAPADURA_NO_UPDATE_CHECK=1`
 Online requests also carry passive version/platform `User-Agent` and coarse
 `Rapadura-Client-Context` headers with zero extra calls; see
 [CLI request headers and privacy](rules.md#cli-request-headers-and-privacy).
+Optional local/pre-flight CLI telemetry is **off by default**: inspect the
+exact schema with `rapadura telemetry show`, toggle it with
+`rapadura telemetry on|off|status`, or override it with `DO_NOT_TRACK=1` or
+`RAPADURA_TELEMETRY=0` ([Opt-in CLI telemetry](rules.md#opt-in-cli-telemetry)).
 
 **Manual download (including Windows).** Download the binary for your system
 and `SHA256SUMS` from <https://agents.rapadura.net/dl/>. Before running it,

@@ -131,12 +131,49 @@ platform-enriched `User-Agent` and bounded interaction hints in
 These signals are strictly passive:
 
 - Offline commands make zero network requests, and online commands never make
-  extra phone-home calls beyond the gateway request they already perform.
+  extra phone-home calls beyond the gateway request they already perform (unless
+  you explicitly opt into Tier 2 telemetry below).
 - No tokens, logins, hostnames, file paths, command arguments, or persistent
   device IDs are sent or stored.
 - The gateway normalizes every `User-Agent` and `Rapadura-Client-Context`
   value to fixed allowlists (`other`/`unknown` for anything unexpected) before
   writing metrics or HTTP logs.
+
+### Opt-in CLI telemetry
+
+To measure failures that never reach an API route—such as local-only commands
+(`rapadura recipe form export`, `rapadura plan`, `--help`), pre-flight
+`rapadura update` or archive-packing errors, and local `rapadura mcp` startup
+failures—the CLI supports optional Tier 2 telemetry.
+
+- **Off by default.** Zero Tier 2 events are sent unless you explicitly run
+  `rapadura telemetry on`.
+- **Controls.** `rapadura telemetry status` shows the current state,
+  `rapadura telemetry off` turns it off, and `rapadura telemetry show` prints
+  the exact schema and a concrete sample payload before you decide.
+- **Highest-precedence environment overrides.** Setting `DO_NOT_TRACK=1` or
+  `RAPADURA_TELEMETRY=0` disables telemetry immediately and overrides any saved
+  `rapadura telemetry on` preference.
+- **Fire-and-forget delivery.** When enabled, after a command finishes the CLI
+  makes a single unauthenticated `POST /v1/telemetry/cli` request with a short
+  timeout (`<= 500ms`), no cookies or tokens, no retries, and no noisy error
+  output if the network fails. The `rapadura telemetry` subcommands never emit
+  events.
+- **Allowed fields only.** Every event contains only these strictly allowlisted
+  fields: `version`, `goos`, `goarch`, `channel` (`cli`, `mcp-local`,
+  `cli-update`), coarse `command`, coarse `outcome` (`ok`,
+  `update_permission`, `update_package_managed`, `update_checksum`,
+  `update_network`, `update_metadata`, `update_dev`, `update_failed`,
+  `archive_forbidden`, `archive_too_large`, `archive_invalid`, `unauthorized`,
+  `invalid_flags`, `mcp_startup_failed`, `pdf_helper_missing`,
+  `pdf_check_failed`, `export_failed`, `cancelled`, `error`), `env`
+  (`tty|pipe|ci`), `fmt` (`human|json`), and `duration_bucket`
+  (`lt_100ms|100ms_1s|1s_10s|gt_10s`).
+- **Forbidden fields.** Persistent device/machine UUIDs, raw CLI arguments or
+  flags, file paths, site slugs or hostnames, git remotes, usernames,
+  environment variables, raw error messages or stack traces, tokens, and client
+  IP correlation are never sent, logged, or stored. The gateway rejects unknown
+  or out-of-allowlist payloads and records aggregate Prometheus counters only.
 
 ## Versions and rollback
 

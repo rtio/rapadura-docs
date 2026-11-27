@@ -51,6 +51,10 @@ atualização. Desligue com `rapadura update --notices=off` ou
 Requisições online também incluem versão/plataforma no `User-Agent` e dicas
 limitadas em `Rapadura-Client-Context` sem chamadas extras; veja
 [Cabeçalhos da CLI e privacidade](regras.md#cabecalhos-da-cli-e-privacidade).
+A telemetria opcional para comandos locais e falhas prévias vem **desligada por
+padrão**: veja o esquema exato com `rapadura telemetry show`, controle com
+`rapadura telemetry on|off|status` ou desative por ambiente com `DO_NOT_TRACK=1`
+ou `RAPADURA_TELEMETRY=0` ([Telemetria opcional da CLI](regras.md#telemetria-opcional-da-cli)).
 
 **Download manual (incluindo Windows).** Baixe o binário para seu sistema e
 `SHA256SUMS` em <https://agents.rapadura.net/dl/>. Antes de executar, compare o

@@ -135,12 +135,47 @@ Esses sinais são estritamente passivos:
 
 - Comandos offline não fazem nenhuma requisição de rede, e comandos online
   nunca disparam chamadas extras além da requisição ao gateway que já iriam
-  fazer.
+  fazer (a menos que você ative explicitamente a telemetria opcional abaixo).
 - Nenhum token, login, hostname, caminho de arquivo, argumento de comando ou
   identificador persistente de dispositivo é enviado ou armazenado.
 - O gateway normaliza todo valor de `User-Agent` e `Rapadura-Client-Context`
   contra listas fechadas (`other`/`unknown` para qualquer valor inesperado)
   antes de registrar métricas ou logs HTTP.
+
+### Telemetria opcional da CLI
+
+Para medir falhas que nunca chegam a uma rota autenticada—como comandos locais
+(`rapadura recipe form export`, `rapadura plan`, `--help`), erros prévios de
+`rapadura update` ou empacotamento de arquivo e falhas de inicialização do
+`rapadura mcp`—a CLI oferece telemetria opcional (Tier 2).
+
+- **Desligada por padrão.** Nenhum evento Tier 2 é enviado a menos que você
+  execute explicitamente `rapadura telemetry on`.
+- **Controles.** `rapadura telemetry status` mostra o estado atual,
+  `rapadura telemetry off` desliga e `rapadura telemetry show` imprime o
+  esquema exato e um exemplo concreto do JSON antes da decisão.
+- **Variáveis de ambiente com prioridade máxima.** Definir `DO_NOT_TRACK=1` ou
+  `RAPADURA_TELEMETRY=0` desativa a telemetria imediatamente e prevalece sobre
+  qualquer preferência salva por `rapadura telemetry on`.
+- **Envio sem bloqueio.** Quando ativada, ao final do comando a CLI envia um
+  único `POST /v1/telemetry/cli` sem autenticação, sem cookies ou tokens, com
+  timeout curto (`<= 500ms`), sem retentativas e sem mensagens de erro em falha
+  de rede. Os subcomandos de `rapadura telemetry` nunca enviam eventos.
+- **Apenas campos em lista fechada.** Cada evento contém somente `version`,
+  `goos`, `goarch`, `channel` (`cli`, `mcp-local`, `cli-update`), `command`
+  grosso, `outcome` (`ok`, `update_permission`, `update_package_managed`,
+  `update_checksum`, `update_network`, `update_metadata`, `update_dev`,
+  `update_failed`, `archive_forbidden`, `archive_too_large`, `archive_invalid`,
+  `unauthorized`, `invalid_flags`, `mcp_startup_failed`, `pdf_helper_missing`,
+  `pdf_check_failed`, `export_failed`, `cancelled`, `error`), `env`
+  (`tty|pipe|ci`), `fmt` (`human|json`) e `duration_bucket`
+  (`lt_100ms|100ms_1s|1s_10s|gt_10s`).
+- **Campos proibidos.** Identificadores persistentes de dispositivo/máquina,
+  argumentos ou flags brutos, caminhos de arquivo, slugs ou hostnames, remotes
+  git, nomes de usuário, variáveis de ambiente, mensagens de erro ou stack
+  traces brutos, tokens e correlação por IP nunca são enviados, registrados em
+  log ou armazenados. O gateway recusa campos desconhecidos ou fora da lista e
+  mantém apenas contadores agregados no Prometheus.
 
 ## Versões e volta
 

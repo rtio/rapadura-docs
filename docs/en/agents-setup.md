@@ -76,7 +76,7 @@ your environment allows, walks you through the GitHub sign-in and connects
 itself:
 
 ```prompt
-Set up rapadura for me by following https://agents.rapadura.net/docs/setup.md. Install the CLI if this environment allows it, help me sign in with GitHub and connect rapadura to this agent. When you are done, tell me who I am on rapadura and which sites I have.
+Set up rapadura for this agent by following https://agents.rapadura.net/docs/setup.md. Ask for my confirmation before installing the CLI or editing any local configuration file, and keep all other MCP servers and settings untouched. Do not create, publish, or change any sites, and never print or ask me to paste a token or credential. Pause for me to complete the GitHub sign-in or hosted MCP connector approval, and if my account returns not_invited, stop and tell me to wait for administrator approval. When setup is done, confirm with whoami and list my sites with their addresses, or tell me I have none yet.
 ```
 
 The prompt follows the steps below. You can also do them yourself. Options 1
@@ -92,7 +92,7 @@ permissions. Do not give your login token to the agent.
 See [agent credentials](../agents.md#an-agent-has-an-identity-of-its-own).
 
 ```prompt
-Publish the ./dist folder as the meetup-sobral hotsite on rapadura, create it if needed, and tell me the address.
+Publish only the ./dist folder as the meetup-sobral hotsite on rapadura, creating it if it does not exist yet. First check this agent's access and limits, and ask for my confirmation before creating or publishing the site. Use a dedicated agent token and a request key; do not use my personal login token, publish files outside ./dist, or change any other site. If rapadura refuses files, denies access, or reports a limit error, stop and tell me what failed and what I need to fix or grant. Wait for the operation to finish and report the confirmed live URL and version from the receipt.
 ```
 
 The agent will run something like
@@ -247,15 +247,15 @@ Once connected, start with one of these. More examples, with the commands
 the agent will run, are in [Recipes: static sites](recipes-static.md).
 
 ```prompt
-Who am I on rapadura, and which sites do I have? Show each one's address and version.
+Check who I am on rapadura and list the sites this agent can access, showing each site's address, status, and live version. Use read-only calls only; do not change anything or print tokens or credentials. If the agent is not authenticated or lacks access, stop and tell me whether I need to sign in or update the agent's grant.
 ```
 
 ```prompt
-What did my agents do on rapadura in the last 30 days, was anything refused, and which machines and agents hold a token in my name?
+Using my rapadura account overview (whoami), summarize what my agents did in the last 30 days, whether any action was refused, and which machines and agents hold a token in my name. Read only: do not change anything, do not try to revoke tokens, and never print token values or credentials. If a token should be revoked or if this agent lacks access, stop and tell me what to do on https://agents.rapadura.net/me or with the CLI.
 ```
 
 ```prompt
-Build a hotsite for the November PHP Sobral meetup (date, venue, topic and a sign-up link), publish it on rapadura as meetup-sobral-nov and tell me the address.
+Build a static hotsite for the November PHP Sobral meetup (date, venue, topic, and sign-up link) in ./meetup-sobral-nov and prepare to publish it on rapadura as meetup-sobral-nov. If any event detail is missing, ask me first instead of inventing it. Show me the generated files and ask for my confirmation before creating or publishing the site. Publish only ./meetup-sobral-nov with a request key; do not change any other site or include secrets or server-side scripts. If the slug is unavailable, a file is refused, or access/limits block the publish, stop and tell me what I need to change or grant. When done, report the confirmed live URL and version from the receipt.
 ```
 
 ### Recipe readiness

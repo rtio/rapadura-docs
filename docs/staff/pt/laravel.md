@@ -281,19 +281,19 @@ falhar. Veja [Apps](apps.md#o-que-uma-reversao-nao-desfaz).
 ## Prompts para testar
 
 ```prompt
-O site da comunidade está saudável? Com o rapadura artisan no suite, me mostre o ambiente, se o modo de manutenção está ligado e se tem alguma migration pendente.
+Verifique se o site da comunidade (suite) está saudável usando apenas comandos somente leitura do rapadura artisan (about e migrate:status). Informe o resumo do ambiente, se o modo de manutenção está ligado e se há alguma migration pendente. Não altere configuração, não limpe caches, não mude o modo de manutenção, não rode migrations, não mexa em outro app nem revele segredos. Se o acesso for negado (not_found ou grant_denied) ou retornar artisan_unavailable, pare e me diga o que falhou e que o dono da plataforma precisa conceder acesso ou verificar o serviço.
 ```
 
 ```prompt
-O administrador mudou o .env do site da comunidade. Aplique com o rapadura artisan (config:cache no suite) e confirme que https://phpcomrapadura.org continua respondendo.
+O administrador mudou o .env do site da comunidade (suite). Confira primeiro meu acesso e peça minha confirmação antes de rodar rapadura artisan suite -- config:cache. Não rode nenhum outro comando do artisan, não altere variáveis de ambiente, não peça segredos nem mexa em outro app. Após minha confirmação, rode config:cache com uma chave de pedido, acompanhe a operação e confirme se https://phpcomrapadura.org continua respondendo normalmente. Se faltar acesso, o comando falhar, o resultado for incerto (uncertain_result) ou o site não responder, pare sem repetir às cegas e informe o erro exato e o ID da operação para o dono da plataforma investigar.
 ```
 
 ```prompt
-Coloque o suite em modo de manutenção com uma palavra secreta para passar, me dê o endereço de acesso e só tire do modo de manutenção quando eu pedir.
+Prepare para colocar o site da comunidade (suite) em modo de manutenção com uma palavra aleatória de uso único para passar (nunca reutilize uma senha, token ou credencial existente). Primeiro lembre que artisan down responde 503 para todos os visitantes em https://phpcomrapadura.org e peça minha confirmação antes de executar. Não altere nada além disso, não mexa em outros apps e só rode artisan up quando eu pedir explicitamente. Se faltar acesso, alguma opção for recusada ou o comando falhar ou retornar uncertain_result, pare e informe o erro exato e o ID da operação para eu ou o dono da plataforma agirmos. Após minha confirmação, rode artisan down com uma chave de pedido, acompanhe a operação, confirme que o modo de manutenção está ativo e me dê a URL de acesso.
 ```
 
 ```prompt
-Liste as variáveis do site da comunidade (suite) e defina FEATURE_X=on lá. Se ficar esperando o owner, me diga o número do pedido.
+Liste as variáveis atuais e o estado do ambiente do site da comunidade (suite) e peça minha confirmação antes de definir FEATURE_X=on. Altere apenas FEATURE_X no suite: não mexa em chaves protegidas, segredos ou outros apps, e não tente aprovar pedidos nem reverter o ambiente. Após minha confirmação, envie a mudança com uma chave de pedido e acompanhe a operação. Se ficar esperando o owner, informe o número do pedido e não diga que foi aplicada; se aplicar diretamente, informe as revisões desired, applied e healthy confirmadas. Se o gateway responder app_env_protected, grant_denied, env_degraded ou uncertain_result, pare sem repetir às cegas e explique os fatos e o que o dono da plataforma precisa verificar ou aprovar.
 ```
 
 ## Erros

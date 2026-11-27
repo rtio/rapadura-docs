@@ -154,6 +154,12 @@ operations and plans documentation for staff/organizers lives in
 
 ## What an agent should know
 
+- Confirm before mutating: ask for the person's explicit confirmation before
+  publishing or updating a live site, rolling back a version, deleting a site,
+  detaching a custom domain, or making permanent/public profile or Explore
+  changes. Read-only inspection, dry-run plans, and explicitly requested
+  restores of retained deleted sites do not require an extra confirmation pause
+  (never recreate a purged site or publish new code).
 - A site is `slug.zone`. Slugs are lowercase letters, digits and single
   hyphens. A new site is created under `rapadura.space`
   (`<slug>.rapadura.space`, each retained version at

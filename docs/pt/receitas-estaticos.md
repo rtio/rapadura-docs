@@ -49,7 +49,7 @@ O que o servidor faz com essa pasta:
   troque o nome (`style.v2.css`) se precisar que todo mundo veja na hora.
 
 ```prompt
-Crie um hotsite de uma página para o PHP Sobral 2026 (14 de novembro, Sobral, Ceará) na pasta ./site: apresentação, programação, palestrantes e um botão de inscrição apontando para https://www.sympla.com.br/. HTML e CSS puros, sem frameworks. Depois publique no rapadura como php-sobral-2026 e me diga o endereço e a versão.
+Crie um hotsite de uma página para o PHP Sobral 2026 (14 de novembro, Sobral, Ceará) na pasta ./site: apresentação, programação, palestrantes e um botão de inscrição apontando para https://www.sympla.com.br/. Use apenas HTML e CSS puros, sem frameworks, segredos ou scripts de servidor, e não altere arquivos fora de ./site nem outros sites no rapadura. Mostre os arquivos planejados e peça minha confirmação antes de criar ou publicar php-sobral-2026. Se o nome não estiver disponível, faltar acesso ou algum limite impedir a publicação, pare e me diga o que preciso alterar ou conceder. Quando eu confirmar, publique ./site com uma chave de pedido, acompanhe a operação e informe a URL no ar, a versão e a URL da versão confirmadas no recibo.
 ```
 
 ## O selo da rede
@@ -117,7 +117,7 @@ Não existe forma de forçar. Publique a pasta de saída ou tire os arquivos.
 `.git`, `node_modules`, `vendor` e `.cache` são ignorados sem aviso.
 
 ```prompt
-Faça o build deste projeto e publique a pasta de saída no rapadura como php-sobral-2026, criando o site se ainda não existir. Se o rapadura recusar algum arquivo, me mostre a lista e não tente contornar.
+Faça o build deste projeto e identifique a pasta de saída estática gerada (nunca a raiz do repositório). Informe qual pasta de saída será enviada e peça minha confirmação antes de criar ou publicar php-sobral-2026 no rapadura. Não altere outros sites, não inclua arquivos .env ou código de servidor e não tente contornar nenhuma recusa. Se o build falhar, o rapadura recusar algum arquivo ou o acesso/limite impedir a publicação, pare e me mostre o erro exato e a lista de arquivos para que eu corrija ou conceda o que falta. Após minha confirmação, publique com uma chave de pedido, acompanhe a operação e informe a URL no ar e a versão confirmadas no recibo.
 ```
 
 ## Atualizar, conferir e voltar
@@ -162,7 +162,7 @@ Para avançar de novo, rode `rollback` com o número da versão mais nova. As
 últimas 20 versões ficam guardadas.
 
 ```prompt
-A última publicação do php-sobral-2026 quebrou a página inicial. Veja as versões no rapadura, volte para a anterior e confirme abrindo o site.
+A última publicação do php-sobral-2026 quebrou a página inicial. Liste as versões guardadas de php-sobral-2026 no rapadura, diga qual versão está no ar agora e para qual versão anterior você pretende voltar, e peça minha confirmação antes de executar a reversão. Não publique código novo, não apague nada nem altere outro site. Se não houver versão anterior guardada, faltar acesso ou a reversão falhar ou retornar resultado incerto, pare e me diga o que aconteceu e quem precisa agir. Após minha confirmação, faça a reversão com uma chave de pedido, acompanhe a operação e confirme a versão no ar pelo recibo e verificando o site.
 ```
 
 ## Redirecionamentos e página 404
@@ -211,6 +211,14 @@ php-sobral-2026.rapadura.space is back online at https://php-sobral-2026.rapadur
 
 O site volta com a versão que estava no ar e todo o histórico.
 
+```prompt
+Quero tirar o php-sobral-2026 do ar no rapadura. Confira primeiro o estado atual e as permissões deste agente, explique que a exclusão responde 410 Gone enquanto mantém os arquivos até o dono da plataforma expurgar, e peça minha confirmação antes de apagar. Não mexa em nenhum outro site nem tente expurgar o site. Se faltar acesso ou a operação falhar, pare e me diga qual permissão ou ação é necessária. Após minha confirmação, apague o php-sobral-2026 com uma chave de pedido, acompanhe a operação e informe o estado offline confirmado e como restaurar o site.
+```
+
+```prompt
+Restaure meu hotsite apagado php-sobral-2026 no rapadura se os arquivos guardados ainda existirem e este agente tiver permissão. Use uma chave de pedido e não recrie um site ausente, não publique código novo nem altere outro site. Se o site já foi expurgado (not_found), faltar acesso ou a operação falhar, pare e me diga o erro exato e o que eu ou o administrador precisamos fazer. Acompanhe a operação e informe a URL no ar e a versão confirmadas no recibo.
+```
+
 ## Um domínio próprio
 
 Um hotsite estático também pode responder num domínio do evento, como
@@ -238,7 +246,7 @@ Acompanhe com `rapadura approvals`; depois de aprovado,
 (nomes recusados) estão em [Regras e limites](regras.md#nomes).
 
 ```prompt
-Peça ao rapadura para ligar www.phpsobral.com.br ao hotsite php-sobral-2026, me diga exatamente qual registro de DNS eu preciso criar e como acompanho o pedido.
+Confira meu acesso e os domínios atuais do hotsite php-sobral-2026 e peça minha confirmação sobre o site, o domínio (www.phpsobral.com.br) e o motivo antes de enviar o pedido de domínio próprio no rapadura. Não remova nenhum domínio existente, não altere outro site, não tente aprovar o pedido nem diga que o domínio está no ar antes da aprovação. Se faltar acesso ou o domínio for recusado, pare e me diga o motivo e quem precisa agir. Depois de enviar, informe o número do pedido, os registros de DNS exatos do recibo (incluindo o TXT de verificação _rapadura-verify e o registro A que eu preciso criar) e como acompanhar o pedido até a aprovação do owner.
 ```
 
 ## Outras zonas
@@ -264,7 +272,7 @@ rapadura --json logs php-sobral-2026 -n 2000 \
 ```
 
 ```prompt
-Olhe os últimos 2000 acessos do php-sobral-2026 no rapadura e me diga as páginas mais visitadas, quantos 404 houve e em quais endereços.
+Leia as últimas 2000 linhas do log de acesso do php-sobral-2026 no rapadura e informe as páginas mais visitadas, quantas respostas 404 houve e em quais caminhos. Use apenas leituras; não altere o site, não adicione redirecionamentos, não inspecione outros sites nem imprima credenciais. Se faltar acesso ou os logs não puderem ser lidos, pare e me diga o erro exato e quem pode corrigir ou conceder acesso.
 ```
 
 ## Publicar a cada push (GitHub Actions)
@@ -305,10 +313,10 @@ Se a publicação falhar, o passo falha e a versão anterior continua no ar.
 ## Mais prompts para testar
 
 ```prompt
-Liste meus hotsites no rapadura com a versão de cada um e me diga quais não recebem publicação há mais de 30 dias.
+Liste os hotsites que este agente pode acessar no rapadura, mostrando endereço, estado, versão no ar e data da última publicação de cada um, e indique quais não recebem publicação há mais de 30 dias. Apenas leitura: não publique, apague nem altere nenhum site e nunca imprima credenciais. Se faltar acesso ou o histórico de versões de algum site não estiver disponível, pare e me diga o que falta e quem pode conceder.
 ```
 
 ```prompt
-Atualize só a programação do php-sobral-2026 a partir do arquivo programacao.csv (colunas: horário, título, palestrante). Mantenha o resto do site igual, publique com a mensagem "programação atualizada" e me mande o endereço.
+Atualize apenas a seção de programação do php-sobral-2026 a partir do arquivo programacao.csv (colunas: horário, título, palestrante), mantendo o restante do site igual. Mostre o diff e peça minha confirmação antes de publicar. Não altere nenhum outro site nem inclua segredos ou scripts de servidor. Se programacao.csv estiver ausente ou malformado, ou se acesso, limites ou checagens de arquivo impedirem a publicação, pare e me diga o que precisa ser corrigido ou concedido. Após minha confirmação, publique com uma chave de pedido e a mensagem "programação atualizada", acompanhe a operação e informe a URL no ar e a versão confirmadas no recibo.
 ```
 

@@ -26,10 +26,11 @@ stops and names the setting.
 | `RAPADURA_SMTP_HOST`, `_USER`, `_PASSWORD`, `_FROM` | The mail transport, the same settings the owner's notifications use. `_FROM` is the one fixed sender and defaults to `_USER`. |
 | `RAPADURA_RECIPES_SMTP_TLS` | `starttls` (default) or `implicit`. There is no plaintext mode and no fallback; the server's certificate is always verified. |
 | `RAPADURA_PUBLIC_URL` | Must be an `https` origin when forms are on: the confirmation link in the verification mail is built from it. |
+| `RAPADURA_RECIPES_MAX_IN_FLIGHT_PER_ADDRESS` | How many recipe requests one address may have in flight at once: a whole number from 1 to 128, default 16. Anything else stops the gateway at start. See "Limits, in one place". |
 
 No recipe setting is a command-line secret: the SMTP password is read from the environment as it is for
-notifications, is never printed, logged or put in an error, and the only new flags are the two switches and the
-TLS mode.
+notifications, is never printed, logged or put in an error, and the only new flags are the two switches, the
+TLS mode and the per-address cap.
 
 When the forms switch is **off**, the service stops new forms, submissions, verification mail, and
 deliveries. When the trivia switch is **off**, it stops new rooms and joins. The owner can still read or delete accepted data. Retention still applies: 30 days for messages
@@ -146,6 +147,12 @@ recipe's Experimental maturity are not changed. Without the flag nothing runs.
 The following limits are proposals:
 
 - Each gateway process permits 128 concurrent recipe requests, with a 10-second deadline per request.
+- One address may hold 16 of those 128 at once (`RAPADURA_RECIPES_MAX_IN_FLIGHT_PER_ADDRESS`). The next request
+  from that address is refused with `429 capacity_exhausted` and `Retry-After: 1`; other addresses are served.
+  The cap keeps one address from holding every place. A venue whose guests share one address needs more: at 16,
+  five trivia rooms of fifty guests, each room behind one address and polling every two seconds, had 343 of
+  about 69,000 requests refused and retried (measured 2026-11-27 on the devbox). Raise it to 64 for such an
+  event. Every place given to one address is one fewer address a slow client needs to hold them all.
 - Two mail sends can run at a time, with 15 seconds for each send.
 - A client can send ten accepted messages per ten minutes; a site can receive 200 per day.
 - A room permits 50 players, and the gateway permits five active rooms.

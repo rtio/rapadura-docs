@@ -25,10 +25,11 @@ gateway de subir, com uma mensagem que cita a configuração.
 | `RAPADURA_SMTP_HOST`, `_USER`, `_PASSWORD`, `_FROM` | O transporte de e-mail, as mesmas configurações das notificações do dono. `_FROM` é o único remetente fixo e, se vazio, usa `_USER`. |
 | `RAPADURA_RECIPES_SMTP_TLS` | `starttls` (padrão) ou `implicit`. Não existe modo sem criptografia nem retorno a ele; o certificado do servidor é sempre verificado. |
 | `RAPADURA_PUBLIC_URL` | Precisa ser uma origem `https` com os formulários ligados: o link de confirmação do e-mail é feito a partir dela. |
+| `RAPADURA_RECIPES_MAX_IN_FLIGHT_PER_ADDRESS` | Quantos pedidos das receitas um endereço pode ter em andamento ao mesmo tempo: um número inteiro de 1 a 128, padrão 16. Qualquer outro valor impede o gateway de subir. Veja "Limites, num lugar só". |
 
 Nenhuma configuração das receitas é segredo de linha de comando: a senha SMTP vem do ambiente, como nas
-notificações, nunca é impressa, registrada nem posta em erro, e as únicas flags novas são os dois interruptores e
-o modo de TLS.
+notificações, nunca é impressa, registrada nem posta em erro, e as únicas flags novas são os dois interruptores,
+o modo de TLS e o limite por endereço.
 
 Com o interruptor de formulários **desligado**, o serviço interrompe novos formulários, envios, e-mails de
 verificação e entregas. Com o interruptor de trivia **desligado**, interrompe novas salas e entradas. Tudo que
@@ -143,6 +144,14 @@ da receita não mudam. Sem a opção, nada roda.
   site não traz nada disso de volta. Eliminar (purge) um site remove toda linha que cita o site.
 
 ## Limites, num lugar só
+
+Um endereço pode ocupar 16 dessas 128 vagas ao mesmo tempo (`RAPADURA_RECIPES_MAX_IN_FLIGHT_PER_ADDRESS`). O
+pedido seguinte desse endereço é recusado com `429 capacity_exhausted` e `Retry-After: 1`; os outros endereços
+continuam atendidos. O limite impede que um endereço ocupe todas as vagas. Um local cujos convidados saem por um
+endereço só precisa de mais: com 16, cinco salas de trivia de cinquenta convidados, cada sala atrás de um endereço e
+consultando a cada dois segundos, tiveram 343 de cerca de 69.000 pedidos recusados e repetidos (medido em
+2026-11-27 no devbox). Suba para 64 num evento assim. Cada vaga dada a um endereço é um endereço a menos de que
+um cliente lento precisa para ocupar todas.
 
 128 pedidos simultâneos das receitas e prazo de 10 segundos por pedido, por processo do gateway; dois envios de
 e-mail por vez, 15 segundos cada; dez mensagens aceitas por cliente a cada dez minutos e 200 por site por dia; 50

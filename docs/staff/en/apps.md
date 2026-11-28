@@ -596,6 +596,11 @@ caps (`256 MiB / 0.5 vCPU / 2048 MiB` by default, up to `1024 MiB / 1 vCPU /
 - Deleting an app stops the database workload while retaining its PVC and row;
   restoring restarts the database before bringing the app live; purging removes
   all database objects and stored credentials.
+- Active staff apps (`/data`, including consistent SQLite copies via
+  `VACUUM INTO`, and any running managed PostgreSQL database via
+  `pg_dump --format=custom`) are backed up daily off-cluster to encrypted restic
+  storage. While an app is soft-deleted, its last off-cluster snapshot stays
+  retained; once purged by an owner, snapshots age out under normal retention.
 
 ```sh
 rapadura app create agenda --runtime php8.4 --db postgres --rationale "need transactional storage"

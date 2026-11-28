@@ -617,6 +617,12 @@ memória do dono do app (`256 MiB / 0,5 vCPU / 2048 MiB` por padrão, até o tet
 - Ao apagar um app, o workload do banco é parado mantendo o PVC e o registro; ao
   restaurar, o banco sobe antes de colocar o app no ar; no expurgo, os objetos
   do banco e as credenciais guardadas são removidos.
+- Apps de staff ativos (`/data`, com cópia consistente de bancos SQLite via
+  `VACUUM INTO`, e qualquer PostgreSQL gerenciado ativo via
+  `pg_dump --format=custom`) recebem backup diário criptografado fora do
+  cluster via restic. Enquanto o app estiver apagado antes do expurgo, o último
+  snapshot é preservado; após o expurgo pelo dono, os snapshots expiram na
+  retenção normal.
 
 ```sh
 rapadura app create agenda --runtime php8.4 --db postgres --rationale "banco transacional"

@@ -571,12 +571,31 @@ Every receipt and `rapadura plan` carry the same statement: `recovery` has
 ## Caps
 
 The owner can raise an app's caps within the server's ceiling (4 GB, 4
-vCPU, 20 GB, 1024 processes); they apply on the app's next publish or
-rollback:
+vCPU, 20 GB, 1024 processes, up to 3 replicas); they apply on the app's
+next publish or rollback:
 
 ```sh
-rapadura app caps agenda --memory 1024 --cpus 2 --disk 4096
+rapadura app caps agenda --memory 1024 --cpus 2 --disk 4096 --replicas 2
 ```
+
+### Multi-replica HA (`--replicas 2..3`)
+
+Setting `--replicas` above `1` distributes pod replicas across cluster nodes
+behind a round-robin/failover `tenants-ingress` proxy, protected by a
+`PodDisruptionBudget` (`minAvailable: 1`) and `RollingUpdate`
+(`maxUnavailable: 0, maxSurge: 1`):
+
+- **Requirements**: a running managed PostgreSQL database (`db.provision`),
+  zero active `.sqlite*` files on `/data` (run `rapadura app db migrate-sqlite`
+  first), and HA release distribution on the tenants runtime (`app_ha`).
+- **Quota accounting**: per-tenant CPU/memory caps (`RAPADURA_MAX_CPUS_PER_USER`,
+  `RAPADURA_MAX_MEMORY_MB_PER_USER`) and runtime admission budgets multiply
+  `cpus` and `memory_mb` by `--replicas`.
+- **Ephemeral `/data` and Cloudflare R2**: multi-replica pods do **not**
+  mount a shared persistent `/data` PVC (`emptyDir` per pod). Move user
+  uploads and shared mutable assets to external object storage (e.g. Cloudflare
+  R2 using `FILESYSTEM_DISK=s3`, `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`,
+  `AWS_BUCKET`, `AWS_ENDPOINT`, `R2_*` via `rapadura app env` / `secret`).
 
 ## Managed PostgreSQL databases and one-off commands
 

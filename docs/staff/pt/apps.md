@@ -592,12 +592,30 @@ Todo recibo e o `rapadura plan` trazem a mesma declaração: `recovery` tem
 ## Limites
 
 O dono pode aumentar os limites de um app dentro do teto do servidor (4
-GB, 4 vCPU, 20 GB, 1024 processos); valem a partir da próxima publicação
-ou rollback:
+GB, 4 vCPU, 20 GB, 1024 processos, até 3 réplicas); valem a partir da próxima
+publicação ou rollback:
 
 ```sh
-rapadura app caps agenda --memory 1024 --cpus 2 --disk 4096
+rapadura app caps agenda --memory 1024 --cpus 2 --disk 4096 --replicas 2
 ```
+
+### Alta disponibilidade com múltiplas réplicas (`--replicas 2..3`)
+
+Definir `--replicas` acima de `1` distribui os pods entre os nós do cluster
+atrás do proxy round-robin/failover `tenants-ingress`, com `PodDisruptionBudget`
+(`minAvailable: 1`) e `RollingUpdate` (`maxUnavailable: 0, maxSurge: 1`):
+
+- **Pré-requisitos**: banco PostgreSQL gerenciado ativo (`db.provision`), zero
+  arquivos `.sqlite*` ativos em `/data` (execute `rapadura app db migrate-sqlite`
+  antes) e distribuição HA de releases no runtime de tenants (`app_ha`).
+- **Contabilização de cota**: os limites por usuário (`RAPADURA_MAX_CPUS_PER_USER`,
+  `RAPADURA_MAX_MEMORY_MB_PER_USER`) e o orçamento do runtime multiplicam
+  `cpus` e `memory_mb` pelo número de réplicas.
+- **`/data` efêmero e Cloudflare R2**: pods multi-réplica **não** montam o PVC
+  compartilhado em `/data` (`emptyDir` por pod). Armazene uploads e arquivos
+  mutáveis em armazenamento de objetos externo (como Cloudflare R2 via
+  `FILESYSTEM_DISK=s3`, `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`,
+  `AWS_BUCKET`, `AWS_ENDPOINT`, `R2_*` com `rapadura app env` / `secret`).
 
 ## Bancos PostgreSQL gerenciados e comandos avulsos
 

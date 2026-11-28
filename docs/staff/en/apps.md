@@ -609,6 +609,9 @@ rapadura app db status agenda --size
 rapadura app db caps agenda --memory 512 --cpus 1 --disk 4096   # owner only; disk cannot shrink
 rapadura app db rotate-password agenda
 rapadura app db dump agenda -o agenda.dump                     # verified SHA-256 + byte stream; person only
+rapadura app db sqlite agenda                                  # inspect SQLite files and quarantines in /data
+rapadura app db migrate-sqlite agenda --create-schema          # fenced cutover: verify rows, PKs, SHA-256, pg_dump, quarantine
+rapadura app db cleanup-sqlite agenda --confirm-backup         # owner only after soak window (default 24h)
 rapadura app run agenda -- php artisan migrate --force
 ```
 

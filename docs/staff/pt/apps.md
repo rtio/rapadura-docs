@@ -631,6 +631,9 @@ rapadura app db status agenda --size
 rapadura app db caps agenda --memory 512 --cpus 1 --disk 4096   # só o dono; disco não reduz
 rapadura app db rotate-password agenda
 rapadura app db dump agenda -o agenda.dump                     # stream verificado (SHA-256 + bytes); só pessoa
+rapadura app db sqlite agenda                                  # inspeciona bancos SQLite e quarentenas em /data
+rapadura app db migrate-sqlite agenda --create-schema          # cutover cercado: linhas, PKs, SHA-256, pg_dump, quarentena
+rapadura app db cleanup-sqlite agenda --confirm-backup         # só o dono após janela de quarentena (padrão 24h)
 rapadura app run agenda -- php artisan migrate --force
 ```
 

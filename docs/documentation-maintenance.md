@@ -30,7 +30,10 @@ Documentation is split into three surfaces with strict boundaries:
    `docs/en/admin.md`, `docs/pt/admin.md`, `docs/operations/*`,
    `docs/security-upgrade.md`, `docs/documentation-maintenance.md`, and
    `infra/*/README.md`. Excluded from public `/docs/` exports by
-   `internal/docsite/site.go` (`isPublicExcluded`).
+   `internal/docsite/site.go` (`isPublicExcluded`). The visual design system
+   specifications and standalone HTML specimens live outside this repository in
+   [rtio/rapadura-design](https://github.com/rtio/rapadura-design) and are
+   published at `https://design.rapadura.net/`.
 
 ## When behavior changes
 

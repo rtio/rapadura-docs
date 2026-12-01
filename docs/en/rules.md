@@ -43,8 +43,8 @@ without a notice.
   among others) and names already used by another site on the server are
   refused. That includes the community's own sites and the platform's
   services, which are not hotsites (`esquemasdeyoung.com.br`,
-  `sidequest.rapadura.net`, `stats.rapadura.net` and the like): the
-  administrator keeps that list on the server.
+  `stats.rapadura.net` and the like): the administrator keeps that list on
+  the server.
 - A recently deleted name is held for restore; choose another.
 
 **Custom domain.** A static hotsite can also answer at a domain you own,

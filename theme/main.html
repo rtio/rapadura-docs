@@ -9,12 +9,21 @@
 <link rel="stylesheet" href="/docs/assets/tokens.css"><link rel="stylesheet" href="/docs/assets/docs.css">
 <link rel="alternate" type="text/markdown" href="/docs/{{ page.file.src_uri }}">
 <meta name="description" content="{{ (page.meta.description or page.content|striptags|trim|truncate(180))|e }}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rapadura Network">
+<meta property="og:title" content="{{ page.title|e }}"><meta property="og:description" content="{{ (page.meta.description or page.content|striptags|trim|truncate(180))|e }}">
+<meta property="og:url" content="{{ config.site_url }}{{ page.file.dest_uri.removesuffix('index.html') }}"><meta property="og:image" content="{{ config.site_url }}og-2.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="rapadura · PHP Com Rapadura">
+<meta property="og:locale" content="{{ 'pt_BR' if landing or language == 'pt' else 'en_US' }}">{% if landing %}<meta property="og:locale:alternate" content="en_US">{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+{% if section == 'member' and not landing and not shared and local in menu[language].values()|map('list')|sum(start=[]) %}
+{% for lang, locale in [('pt','pt-BR'), ('en','en'), ('en','x-default')] %}<link rel="alternate" hreflang="{{ locale }}" href="{{ config.site_url }}{{ choices[lang].removesuffix('index.html') }}">{% endfor %}
+{% endif %}
 <script defer src="/docs/assets/docs.js"></script>
 </head>
 <body class="{{ 'landing' if landing else 'docs' }}" data-docs-labels="{{ labels|tojson|forceescape }}">
 <a class="docs-skip" href="#docs-content">{{ 'Ir para o conteúdo' if language == 'pt' else 'Skip to content' }}</a>
 <header class="top"><div class="top-in"><a class="brand" href="{{ base }}"><img src="/docs/favicon.svg" width="32" height="32" alt="">Rapadura Network</a><span class="tag">PHP Com Rapadura{% if section == 'staff' %} · Staff{% endif %}</span>
-<nav class="langs" aria-label="Idioma / Language">{% for lang in ['pt','en'] %}{% if landing or shared %}<button class="rp-button" data-set-lang="{{ lang }}">{{ lang|upper }}</button>{% else %}<a class="rp-button" href="{{ base }}{{ choices[lang] }}" data-lang-to="{{ lang }}"{% if lang == language %} aria-current="page"{% endif %}>{{ lang|upper }}</a>{% endif %}{% endfor %}</nav>
+<nav class="langs" aria-label="Idioma / Language">{% for lang in ['pt','en'] %}{% if landing or shared %}<button class="rp-button" data-set-lang="{{ lang }}" lang="{{ 'pt-BR' if lang=='pt' else 'en' }}" aria-pressed="{{ 'true' if lang==('pt' if landing else language) else 'false' }}">{{ lang|upper }}</button>{% else %}<a class="rp-button" href="{{ base }}{{ choices[lang] }}" data-lang-to="{{ lang }}" hreflang="{{ 'pt-BR' if lang=='pt' else 'en' }}"{% if lang == language %} aria-current="page"{% endif %}>{{ lang|upper }}</a>{% endif %}{% endfor %}</nav>
 {% if not landing %}<button class="menu rp-button" hidden aria-controls="docs-navigation" aria-expanded="false">Menu</button>{% endif %}</div></header>
 <div class="wrap">
 {% if not landing %}<div id="docs-navigation" class="docs-navigation">{% for lang in (['pt','en'] if shared else [language]) %}<nav class="side{% if shared %} l-{{ lang }}{% endif %}" lang="{{ lang }}" aria-label="{{ labels[lang].NavAria }}">
@@ -24,5 +33,5 @@
 {% set headings = page.toc.items[0].children if page.toc.items and page.toc.items[0].level == 1 else page.toc.items %}
 {% if not landing and headings|length >= 4 %}<details class="toc" open><summary>{{ labels[language].OnThisPage }}</summary><ul>{% for heading in headings %}<li><a href="#{{ heading.id }}">{{ heading.title }}</a></li>{% endfor %}</ul></details>{% endif %}
 <main class="content" id="docs-content" tabindex="-1">{% if shared and not landing %}<p class="only-en l-pt" lang="pt-BR">{{ labels.pt.OnlyEnglish }}</p>{% endif %}<div class="docs-body">{{ page.content }}</div>
-<footer class="foot"><span>rapadura</span><a href="https://agents.rapadura.net">https://agents.rapadura.net</a><span>{{ labels[language].Footer }}</span></footer></main></div>
+<footer class="foot"><span>rapadura</span><a href="https://agents.rapadura.net">https://agents.rapadura.net</a><span>{% if landing or shared %}<span class="l-pt" lang="pt-BR">{{ labels.pt.Footer }}</span><span class="l-en" lang="en">{{ labels.en.Footer }}</span>{% else %}{{ labels[language].Footer }}{% endif %}</span></footer></main></div>
 </body></html>

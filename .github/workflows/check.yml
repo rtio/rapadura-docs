@@ -16,6 +16,7 @@ jobs:
       - uses: astral-sh/setup-uv@1e862dfacbd1d6d858c55d9b792c756523627244
         with:
           python-version: '3.13'
+      - run: go test ./...
       - run: scripts/check.sh "$RUNNER_TEMP/context"
       - run: uv run --locked playwright install --with-deps chromium
       - run: uv run --locked python scripts/test_presentation.py

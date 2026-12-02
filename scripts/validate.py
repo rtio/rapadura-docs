@@ -1,5 +1,6 @@
 """Validate the generated site and its existing route contracts offline."""
 import json
+import re
 import sys
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -17,12 +18,18 @@ GALLERY = {"en/recipes.html", "pt/receitas.html", "pt/recipes.html"}
 
 def validate():
     errors = [issue for path in Path("docs").rglob("*.md") for issue in check_source(path)]
+    stylesheets = "\n".join(p.read_text() for p in (SITE / "assets").glob("*.css"))
+    tokens = set(re.findall(r"(--[\w-]+)\s*:", stylesheets))
     ids = {}
     links = []
     for f in SITE.rglob("*.html"):
         path = f.relative_to(SITE).as_posix()
         soup = BeautifulSoup(f.read_bytes(), "html.parser", from_encoding="utf-8")
         ids[path] = {node["id"] for node in soup.select("[id]")}
+        for node in soup.select("[style]"):
+            for variable in re.findall(r"var\(\s*(--[\w-]+)", node["style"]):
+                if variable not in tokens:
+                    errors.append(f"{path}: undefined inline style variable {variable}")
         for a in soup.select("a[href],script[src],link[href]"):
             links.append((path, a.get("href") or a.get("src")))
         if path.startswith("staff/"):

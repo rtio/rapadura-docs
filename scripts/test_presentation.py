@@ -57,6 +57,17 @@ class PresentationTests(unittest.TestCase):
                 }""")
                 self.assertEqual(width, 1920)
 
+    def test_link_previews_alternates_and_language_switch(self):
+        self.page.goto(ORIGIN + "/docs/en/profiles.html")
+        expect(self.page.locator('meta[property="og:locale"]')).to_have_attribute("content", "en_US", timeout=1000)
+        expect(self.page.locator('head link[hreflang="pt-BR"]')).to_have_attribute("href", "https://agents.rapadura.net/docs/pt/perfil.html")
+        expect(self.page.locator('head link[hreflang="x-default"]')).to_have_attribute("href", "https://agents.rapadura.net/docs/en/profiles.html")
+        expect(self.page.locator('nav.side section').first.locator('a.active')).to_have_attribute('href', '/docs/en/profiles.html')
+        self.page.goto(ORIGIN + "/docs/")
+        for lang, contact in (("pt", "Dúvidas? Fale com o administrador."), ("en", "Questions? Ask the administrator.")):
+            self.page.locator(f'[data-set-lang="{lang}"]').click()
+            expect(self.page.locator('.foot')).to_contain_text(contact, use_inner_text=True)
+
     def test_sidebar_and_footer(self):
         self.page.goto(ORIGIN + "/docs/en/getting-started.html")
         expect(self.page.locator(".menu")).to_be_hidden(timeout=1000)

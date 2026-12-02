@@ -1,0 +1,127 @@
+package guides
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func mdRead(t *testing.T, rel string) string {
+	t.Helper()
+	b, err := os.ReadFile(filepath.Join("docs", filepath.FromSlash(rel)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(b)
+}
+
+func dsWant(t *testing.T, page, label string, wants ...string) {
+	t.Helper()
+	for _, w := range wants {
+		if !strings.Contains(page, w) {
+			t.Errorf("%s: missing %q", label, w)
+		}
+	}
+}
+
+func dsRefuse(t *testing.T, page, label string, refused ...string) {
+	t.Helper()
+	for _, r := range refused {
+		if strings.Contains(page, r) {
+			t.Errorf("%s: should not contain %q", label, r)
+		}
+	}
+}
+
+// Every command and flag the profile guides show is the CLI's
+// (internal/cli/profile.go and listing.go), in both languages, with the
+// addresses a member is sent to.
+func TestMemberProfileGuidesNameTheRealCommands(t *testing.T) {
+	for _, rel := range []string{"en/profiles.md", "pt/perfil.md"} {
+		page := mdRead(t, rel)
+		dsWant(t, page, rel,
+			"https://<handle>.rapadura.net", "https://rapadura.net/explore", "https://agents.rapadura.net/me/profile",
+			"rapadura profile show", "rapadura profile claim maria-dev --revision 0 --display-name", "--listing-mode selected",
+			"--all-projects-confirmed", "rapadura profile site set meetup-sobral.rapadura.space --revision 3",
+			"--listed=true --title", "--listed=false", "rapadura profile set --revision 5 --handle maria-dev --enabled=true",
+			"--enabled=false", "rapadura listing show meetup-sobral.rapadura.space",
+			"rapadura listing set meetup-sobral.rapadura.space --revision 0", "--discoverable=true", "--discoverable=false",
+			"profile_revision_conflict", "profile_handle_immutable", "profile_disabled", "```prompt")
+		dsRefuse(t, page, rel, "rapadura profile enable", "rapadura explore", "--public", "rapadura listing add")
+	}
+}
+
+// The landing and both overviews lead a member to rapadura.space, the
+// profile guide, Explore and the recipe gallery, and say apps and the
+// community Laravel site are for organizers. The gallery exists only in a
+// build with the catalog, so the landing links to it by its gateway path.
+func TestMemberLandingLeadsWithTheMemberPath(t *testing.T) {
+	landing := mdRead(t, "index.md")
+	dsWant(t, landing, "index.md",
+		"nome.rapadura.space", "name.rapadura.space", `href="pt/perfil.html"`, `href="en/profiles.html"`,
+		`href="/docs/pt/receitas.html"`, `href="/docs/en/recipes.html"`, "https://rapadura.net/explore",
+		"organizadores", "organizers")
+	dsRefuse(t, landing, "index.md", "nome.rapadura.net", "name.rapadura.net")
+	for rel, wants := range map[string][]string{
+		"en/index.md":           {"rapadura.space", "profiles.md", "/docs/en/recipes.html", "https://rapadura.net/explore", "organizers"},
+		"pt/index.md":           {"rapadura.space", "perfil.md", "/docs/pt/receitas.html", "https://rapadura.net/explore", "organizadores"},
+		"en/getting-started.md": {"meetup-sobral.rapadura.space", "meetup-sobral--v1.rapadura.space", "profiles.md"},
+		"pt/comecando.md":       {"meetup-sobral.rapadura.space", "meetup-sobral--v1.rapadura.space", "perfil.md"},
+		"staff/en/apps.md":      {"organizers"},
+		"staff/pt/apps.md":      {"organizadores"},
+		"staff/en/laravel.md":   {"organizers"},
+		"staff/pt/laravel.md":   {"organizadores"},
+		"setup.md":              {"<name>.rapadura.space", "organizers"},
+		"skill.md":              {"<slug>.rapadura.space", "rapadura profile", "rapadura listing"},
+		"llms.txt":              {"rapadura.space", "rapadura profile", "rapadura listing", "https://rapadura.net/explore"},
+		"agents.md":             {"rapadura.space", "en/profiles.md"},
+	} {
+		dsWant(t, mdRead(t, rel), rel, wants...)
+	}
+	for _, rel := range []string{"en/getting-started.md", "pt/comecando.md"} {
+		dsRefuse(t, mdRead(t, rel), rel, "meetup-sobral.rapadura.net", "--zone phpcomrapadura.org")
+	}
+}
+
+func TestCLIPassiveTelemetryDocumented(t *testing.T) {
+	dsWant(t, mdRead(t, "en/rules.md"), "en/rules.md",
+		"rapadura-cli/", "rapadura-mcp/", "rapadura-cli-update/",
+		"Rapadura-Client-Context", "fmt=human|json", "env=tty|pipe|ci",
+		"claude-desktop|claude-code|cursor|other", "Offline commands make zero network requests",
+	)
+	dsWant(t, mdRead(t, "pt/regras.md"), "pt/regras.md",
+		"rapadura-cli/", "rapadura-mcp/", "rapadura-cli-update/",
+		"Rapadura-Client-Context", "fmt=human|json", "env=tty|pipe|ci",
+		"claude-desktop|claude-code|cursor|other", "Comandos offline não fazem nenhuma requisição de rede",
+	)
+	dsWant(t, mdRead(t, "en/getting-started.md"), "en/getting-started.md",
+		"rules.md#cli-request-headers-and-privacy", "Rapadura-Client-Context",
+	)
+	dsWant(t, mdRead(t, "pt/comecando.md"), "pt/comecando.md",
+		"regras.md#cabecalhos-da-cli-e-privacidade", "Rapadura-Client-Context",
+	)
+}
+
+func TestCLIOptInTelemetryDocumented(t *testing.T) {
+	dsWant(t, mdRead(t, "en/rules.md"), "en/rules.md",
+		"Opt-in CLI telemetry", "rapadura telemetry on", "rapadura telemetry off",
+		"rapadura telemetry status", "rapadura telemetry show",
+		"DO_NOT_TRACK=1", "RAPADURA_TELEMETRY=0", "POST /v1/telemetry/cli",
+		"duration_bucket", "update_package_managed", "archive_forbidden",
+		"mcp_startup_failed", "Offline commands make zero network requests",
+	)
+	dsWant(t, mdRead(t, "pt/regras.md"), "pt/regras.md",
+		"Telemetria opcional da CLI", "rapadura telemetry on", "rapadura telemetry off",
+		"rapadura telemetry status", "rapadura telemetry show",
+		"DO_NOT_TRACK=1", "RAPADURA_TELEMETRY=0", "POST /v1/telemetry/cli",
+		"duration_bucket", "update_package_managed", "archive_forbidden",
+		"mcp_startup_failed", "Comandos offline não fazem nenhuma requisição de rede",
+	)
+	dsWant(t, mdRead(t, "en/getting-started.md"), "en/getting-started.md",
+		"rapadura telemetry show", "rapadura telemetry on|off|status", "DO_NOT_TRACK=1", "RAPADURA_TELEMETRY=0",
+	)
+	dsWant(t, mdRead(t, "pt/comecando.md"), "pt/comecando.md",
+		"rapadura telemetry show", "rapadura telemetry on|off|status", "DO_NOT_TRACK=1", "RAPADURA_TELEMETRY=0",
+	)
+}

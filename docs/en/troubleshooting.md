@@ -137,6 +137,26 @@ The installer puts the binary in `~/.local/bin`. Add it to your PATH
 (`export PATH="$HOME/.local/bin:$PATH"` in `.bashrc`/`.zshrc`) or call it by
 its full path. On Windows see [Getting started](getting-started.md#2-install-the-cli).
 
+## "unknown command"
+
+Errors like `unknown command "update" for "rapadura"` or
+`unknown command "agent" for "rapadura"` come from the CLI binary on your
+machine before any request reaches the gateway. They mean your installed CLI
+is older than `v0.19.0` (which added `rapadura update` and newer subcommands).
+
+Check your version with `rapadura --version` (or `rapadura -v`) and reinstall
+with the installer:
+
+```sh
+curl -fsSL https://agents.rapadura.net/install.sh | sh
+```
+
+Reinstalling replaces only the binary and keeps your existing login and
+configuration. On Windows, download the latest release manually from
+<https://agents.rapadura.net/dl/> as described in
+[Getting started](getting-started.md#2-install-the-cli). After updating,
+restart any agent that runs `rapadura mcp`.
+
 ## The agent says it cannot find the MCP server
 
 Make sure `rapadura` is on the PATH the agent uses, or register it with the

@@ -125,3 +125,58 @@ func TestCLIOptInTelemetryDocumented(t *testing.T) {
 		"rapadura telemetry show", "rapadura telemetry on|off|status", "DO_NOT_TRACK=1", "RAPADURA_TELEMETRY=0",
 	)
 }
+
+func TestCustomDomainDocsCoverOwnerApprovalAndDNSOnly(t *testing.T) {
+	dsWant(t, mdRead(t, "en/recipes-static.md"), "en/recipes-static.md",
+		"A record, DNS-only, not proxied through a CDN at least until the certificate exists",
+		"Set the A record to DNS-only (not proxied through a CDN) at least until the\ncertificate is issued",
+		"When the sole owner files a request from the CLI, R-AUTH-4\nrefuses the filing token so the browser `/approvals` page is the intended\nsingle-machine approval route (or another machine's login).",
+	)
+	dsWant(t, mdRead(t, "pt/receitas-estaticos.md"), "pt/receitas-estaticos.md",
+		"A record, DNS-only, not proxied through a CDN at least until the certificate exists",
+		"Configure o registro A como somente DNS (sem proxy de CDN) pelo menos até o\ncertificado ser emitido",
+		"Quando o único owner abre um pedido pela CLI, a regra\nR-AUTH-4 recusa o token que abriu o pedido, então a página `/approvals` no\nnavegador é o caminho previsto de aprovação numa única máquina (ou o login em\noutra máquina).",
+	)
+}
+
+func TestUnknownCommandTroubleshootingDocumented(t *testing.T) {
+	for _, rel := range []string{"en/troubleshooting.md", "pt/problemas.md"} {
+		dsWant(t, mdRead(t, rel), rel,
+			`## "unknown command"`,
+			`unknown command "update"`,
+			`unknown command "agent"`,
+			"v0.19.0",
+			"curl -fsSL https://agents.rapadura.net/install.sh | sh",
+		)
+	}
+}
+
+func TestStaticSiteCIRecipeAndPWACachingDocumented(t *testing.T) {
+	shared := []string{
+		"application/manifest+json",
+		"sw.js",
+		"service-worker.js",
+		"Cache-Control: no-cache",
+		"workflow_dispatch:",
+		"concurrency:",
+		"group: rapadura-publish",
+		"cancel-in-progress: false",
+		"permissions:",
+		"contents: read",
+		"timeout-minutes: 15",
+		"corepack enable",
+		"cache: pnpm",
+		"pnpm install --frozen-lockfile",
+		"--ttl 90d",
+	}
+	en := mdRead(t, "en/recipes-static.md")
+	dsWant(t, en, "en/recipes-static.md", append(shared,
+		"Agent tokens expire in at most 90 days",
+		"update the `RAPADURA_TOKEN` secret",
+	)...)
+	pt := mdRead(t, "pt/receitas-estaticos.md")
+	dsWant(t, pt, "pt/receitas-estaticos.md", append(shared,
+		"Tokens de agente expiram em no máximo 90 dias",
+		"atualize o secret `RAPADURA_TOKEN`",
+	)...)
+}

@@ -46,7 +46,10 @@ What the server does with that folder:
   redirects there).
 - `404.html` becomes the "not found" page.
 - Images, CSS and JS are cached for a week. When you change one, change its
-  name too (`style.v2.css`) if everyone must see it right away.
+  name too (`style.v2.css`) if everyone must see it right away. HTML pages,
+  `.webmanifest` files (served as `application/manifest+json`), and service
+  workers (`sw.js`, `service-worker.js`) always answer
+  `Cache-Control: no-cache`, so updates reach visitors on the next visit.
 
 ```prompt
 Build a one-page hotsite for PHP Sobral 2026 (November 14, Sobral, Ceará) in ./site: intro, schedule, speakers, and a sign-up button pointing at https://www.sympla.com.br/. Use plain HTML and CSS only, with no frameworks, secrets, or server-side scripts, and do not modify files outside ./site or any other rapadura site. Show me the planned files and ask for my confirmation before creating or publishing php-sobral-2026. If the slug is unavailable, access is denied, or a limit blocks publishing, stop and tell me what I need to change or grant. When confirmed, publish ./site with a request key, follow the operation, and report the confirmed live URL, version, and version URL from the receipt.
@@ -166,7 +169,8 @@ The last publish of php-sobral-2026 broke the home page. List the retained versi
 ## Redirects and the 404 page
 
 A `_redirects` file at the site root, one rule per line:
-`source target [301|302]`. Exact paths only, no wildcards.
+`source target [301|302]`. Exact paths only, no wildcards (except the single
+opt-in SPA fallback line `/* /index.html 200`, described below).
 
 ```
 /inscricoes   https://www.sympla.com.br/   302
@@ -184,6 +188,34 @@ location: https://www.sympla.com.br/
 
 `_redirects` itself is never served, and an invalid line refuses the publish
 saying which one. For the error page, a `404.html` at the root is enough.
+
+## Single-page apps (SPA routing)
+
+For apps with client-side history routing (React, Vue, Svelte, Vite) where deep
+links should serve `index.html` with `200`, opt in by adding this exact rule to
+`_redirects` at the root of the published directory (in Vite, place it in
+`public/_redirects` so it lands in `dist/_redirects`):
+
+```
+/*   /index.html   200
+```
+
+Without this line, unknown paths continue to return `404`. You can combine it
+with exact `301`/`302` rules, and it applies to both the live site and version
+preview URLs. `/* /index.html 200` is the only wildcard and only `200` rule
+accepted, and it may appear at most once; any other wildcard, other `200`
+target/source, or duplicate line refuses the publish and names the exact line.
+
+Precedence and missing assets:
+
+- Existing files and exact `_redirects` rules win over the SPA fallback.
+- Missing files with static asset extensions (`.css`, `.js`, `.mjs`, `.map`,
+  `.wasm`, `.webmanifest`, `.png`, `.jpg`, `.jpeg`, `.gif`, `.svg`, `.webp`,
+  `.avif`, `.ico`, `.woff`, `.woff2`, `.ttf`, `.otf`, `.mp4`, `.webm`, `.pdf`,
+  `.json`, `.xml`, `.txt`) return `404` (serving `404.html` if present) instead
+  of `index.html`, so broken scripts or source maps never come back as HTML.
+- Hidden paths (`/.`), forbidden script extensions (`.php`, etc.), and
+  `/_redirects` always return `404`.
 
 ## Take a site offline and bring it back
 
@@ -228,7 +260,7 @@ rapadura domain add php-sobral-2026 www.phpsobral.com.br --reason "event domain,
 
 ```text
 Request #2 (domain.add www.phpsobral.com.br → php-sobral-2026.rapadura.space) is waiting for the owner's approval.
-  next: Point www.phpsobral.com.br at 168.196.105.251 (A record) — the certificate is issued automatically on first visit after approval.
+  next: Point www.phpsobral.com.br at 168.196.105.251 (A record, DNS-only, not proxied through a CDN at least until the certificate exists) — the certificate is issued automatically on first visit after approval.
   next: Nothing changes until the owner approves; the site keeps answering at https://php-sobral-2026.rapadura.space.
   next: The owner decides at https://agents.rapadura.net/approvals or with: rapadura approvals approve 2
   next: Undecided, the request expires on 2026-10-20. Follow it with: rapadura approvals
@@ -236,6 +268,11 @@ Request #2 (domain.add www.phpsobral.com.br → php-sobral-2026.rapadura.space) 
 
 Before the owner approves, publish the `_rapadura-verify.<domain>` TXT record
 (`rapadura-verify=<token>`) shown in the request; you can remove it afterwards.
+Set the A record to DNS-only (not proxied through a CDN) at least until the
+certificate is issued, otherwise the proxy intercepts HTTPS validation and
+causes redirect loops. When the sole owner files a request from the CLI, R-AUTH-4
+refuses the filing token so the browser `/approvals` page is the intended
+single-machine approval route (or another machine's login).
 
 Follow it with `rapadura approvals`; once approved, `rapadura domain list
 php-sobral-2026` shows the domain. `rapadura domain remove` detaches it with
@@ -280,21 +317,38 @@ site.read,site.publish --ttl 90d`). Save it as the `RAPADURA_TOKEN` secret
 in the repository. Never reuse your computer's login token and never put a
 token in a project file.
 
+Agent tokens expire in at most 90 days (`--ttl 90d`). When the token expires,
+the Publish step fails with an authentication error while the previous live
+version stays up; mint a replacement with the same `rapadura agent create`
+command and update the `RAPADURA_TOKEN` secret in the repository.
+
+With `npm`:
+
 ```yaml
 # .github/workflows/publish.yml
 name: publish
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: rapadura-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - run: npm ci && npm run build
       - name: Install the rapadura CLI
         run: |
@@ -306,7 +360,50 @@ jobs:
           RAPADURA_TOKEN: ${{ secrets.RAPADURA_TOKEN }}
 ```
 
-If the publish fails, the step fails and the previous version stays live.
+With `pnpm`:
+
+```yaml
+# .github/workflows/publish.yml
+name: publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: rapadura-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Install the rapadura CLI
+        run: |
+          curl -fsSL https://agents.rapadura.net/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Publish
+        run: rapadura publish ./dist --site php-sobral-2026 -m "commit ${GITHUB_SHA::7}"
+        env:
+          RAPADURA_TOKEN: ${{ secrets.RAPADURA_TOKEN }}
+```
+
+`concurrency` (`cancel-in-progress: false`) queues back-to-back pushes so they
+do not publish out of order, and `workflow_dispatch` lets you run a publish
+again from GitHub without pushing a new commit. If the publish fails, the step
+fails and the previous version stays live.
 
 ## More prompts to try
 

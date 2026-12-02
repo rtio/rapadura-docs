@@ -142,6 +142,26 @@ O instalador coloca o binário em `~/.local/bin`. Adicione ao PATH
 (`export PATH="$HOME/.local/bin:$PATH"` no seu `.bashrc`/`.zshrc`) ou chame
 pelo caminho completo. No Windows, veja [Começando](comecando.md#2-instale-a-cli).
 
+## "unknown command"
+
+Erros como `unknown command "update" for "rapadura"` ou
+`unknown command "agent" for "rapadura"` vêm do binário da CLI na sua máquina
+antes de qualquer requisição chegar ao gateway. Eles significam que a CLI
+instalada é anterior à `v0.19.0` (que trouxe o `rapadura update` e os
+subcomandos mais novos).
+
+Confira a versão instalada com `rapadura --version` (ou `rapadura -v`) e
+reinstale com o instalador:
+
+```sh
+curl -fsSL https://agents.rapadura.net/install.sh | sh
+```
+
+A reinstalação troca só o binário e mantém o seu login e a sua configuração.
+No Windows, baixe a versão mais recente manualmente em
+<https://agents.rapadura.net/dl/> conforme [Começando](comecando.md#2-instale-a-cli).
+Depois de atualizar, reinicie qualquer agente que rode `rapadura mcp`.
+
 ## O agente diz que não encontra o servidor MCP
 
 Garanta que `rapadura` está no PATH que o agente usa, ou registre com o

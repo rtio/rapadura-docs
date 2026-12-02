@@ -91,4 +91,4 @@ Quer que o seu agente faça isso por você? Veja [Conectando seu agente](agentes
 - [O que vem por aí](roadmap.md): o que chegou há pouco e o que ainda está nos planos.
 - [Referência da CLI](../cli/rapadura.md) (em inglês) e [códigos de erro](../errors.md).
 
-Para organizadores e equipe da organização com acesso de equipe, a documentação de apps em contêiner, site Laravel da comunidade, operações e planos fica na área autenticada em [/docs/staff/](/docs/staff/).
+Para organizadores e equipe da organização com acesso de equipe, a documentação de apps em contêiner, site Laravel da comunidade, operações e planos fica na seção da equipe em [/docs/staff/](/docs/staff/).

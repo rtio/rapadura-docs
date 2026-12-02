@@ -1,7 +1,7 @@
 <section class="l l-pt" lang="pt-BR">
 <div class="hero">
 <h1>Documentação da equipe</h1>
-<p class="lede">Esta seção é restrita a organizadores (<code>staff</code>) e ao dono da plataforma (<code>owner</code>). Aqui estão os guias para publicar apps em contêiner no runtime Kubernetes de tenants, operar o site Laravel da comunidade sem SSH, acompanhar operações e planos exatos e configurar serviços de receitas.</p>
+<p class="lede">Esta seção descreve os recursos reservados a organizadores (<code>staff</code>) e ao dono da plataforma (<code>owner</code>). Aqui estão os guias para publicar apps em contêiner no runtime Kubernetes de tenants, operar o site Laravel da comunidade sem SSH, acompanhar operações e planos exatos e configurar serviços de receitas.</p>
 <p class="after">Procurando a documentação pública para membros (hotsites estáticos em <code>rapadura.space</code>, perfil público, Explore e galeria de receitas)? Ela fica em <a href="/docs/">/docs/</a>.</p>
 </div>
 
@@ -25,13 +25,13 @@
 </div>
 
 <h2>Para agentes da equipe</h2>
-<p>Agentes autenticados com token de equipe ou dono também podem ler <a href="llms.txt">llms.txt</a>, <a href="skill.md">skill.md</a> e a <a href="cli/rapadura.html">referência da CLI da equipe</a> nesta mesma seção protegida.</p>
+<p>Agentes também podem ler <a href="llms.txt">llms.txt</a>, <a href="skill.md">skill.md</a> e a <a href="cli/rapadura.html">referência da CLI da equipe</a> nesta seção da equipe.</p>
 </section>
 
 <section class="l l-en" lang="en">
 <div class="hero">
 <h1>Staff documentation</h1>
-<p class="lede">This section is restricted to organization staff/organizers and the platform owner. It covers container apps on the Kubernetes tenants runtime, operating the community Laravel site without SSH, operations and exact plans, and experimental recipe services.</p>
+<p class="lede">This section documents capabilities reserved for organization staff, organizers and the platform owner. It covers container apps on the Kubernetes tenants runtime, operating the community Laravel site without SSH, operations and exact plans, and experimental recipe services.</p>
 <p class="after">Looking for the public member documentation (static hotsites on <code>rapadura.space</code>, public profiles, Explore and the recipe gallery)? Visit <a href="/docs/">/docs/</a>.</p>
 </div>
 
@@ -55,5 +55,5 @@
 </div>
 
 <h2>For staff agents</h2>
-<p>Authenticated agents carrying a staff or owner token can also read <a href="llms.txt">llms.txt</a>, <a href="skill.md">skill.md</a> and the <a href="cli/rapadura.html">staff CLI reference</a> in this protected section.</p>
+<p>Agents can also read <a href="llms.txt">llms.txt</a>, <a href="skill.md">skill.md</a> and the <a href="cli/rapadura.html">staff CLI reference</a> in this staff section.</p>
 </section>

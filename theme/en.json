@@ -1,0 +1,14 @@
+{
+  "NavAria": "Documentation",
+  "ViewMarkdown": "view as Markdown",
+  "Footer": "Questions? Ask the administrator.",
+  "OnlyEnglish": "",
+  "Prompt": "Ask your agent",
+  "Output": "output",
+  "Copy": "Copy",
+  "CopyPrompt": "Copy prompt",
+  "Copied": "Copied",
+  "OnThisPage": "On this page",
+  "ViewPrompt": "View prompt",
+  "CopyFailed": "Could not copy. Open the text and copy it manually."
+}

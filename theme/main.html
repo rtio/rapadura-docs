@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ 'pt-BR' if landing or language == 'pt' else 'en' }}" {% if landing or shared %}data-lang="{{ 'pt' if landing else language }}"{% endif %}{% if landing %} data-docs-landing{% endif %}>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if landing %}Rapadura Network{% else %}{{ page.title|e }} · Rapadura Network{% endif %}</title>
+<link rel="canonical" href="{{ config.site_url }}{{ page.file.dest_uri.removesuffix('index.html') }}">
+{% if section == 'staff' %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<link rel="icon" href="/docs/favicon.svg"><link rel="preload" href="/docs/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/docs/assets/tokens.css"><link rel="stylesheet" href="/docs/assets/docs.css">
+<link rel="alternate" type="text/markdown" href="/docs/{{ page.file.src_uri }}">
+<meta name="description" content="{{ (page.meta.description or page.content|striptags|trim|truncate(180))|e }}">
+<script defer src="/docs/assets/docs.js"></script>
+</head>
+<body class="{{ 'landing' if landing else 'docs' }}" data-docs-labels="{{ labels|tojson|forceescape }}">
+<a class="docs-skip" href="#docs-content">{{ 'Ir para o conteúdo' if language == 'pt' else 'Skip to content' }}</a>
+<header class="top"><div class="top-in"><a class="brand" href="{{ base }}"><img src="/docs/favicon.svg" width="32" height="32" alt="">Rapadura Network</a><span class="tag">PHP Com Rapadura{% if section == 'staff' %} · Staff{% endif %}</span>
+<nav class="langs" aria-label="Idioma / Language">{% for lang in ['pt','en'] %}{% if landing or shared %}<button class="rp-button" data-set-lang="{{ lang }}">{{ lang|upper }}</button>{% else %}<a class="rp-button" href="{{ base }}{{ choices[lang] }}" data-lang-to="{{ lang }}"{% if lang == language %} aria-current="page"{% endif %}>{{ lang|upper }}</a>{% endif %}{% endfor %}</nav>
+{% if not landing %}<button class="menu rp-button" hidden aria-controls="docs-navigation" aria-expanded="false">Menu</button>{% endif %}</div></header>
+<div class="wrap">
+{% if not landing %}<div id="docs-navigation" class="docs-navigation">{% for lang in (['pt','en'] if shared else [language]) %}<nav class="side{% if shared %} l-{{ lang }}{% endif %}" lang="{{ lang }}" aria-label="{{ labels[lang].NavAria }}">
+{% for title, links in menu[lang].items() %}<section><h2>{{ title }}</h2><ul>{% for url, label in links.items() %}<li><a href="{{ base }}{{ url }}"{% if url == local %} class="active" aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}</ul></section>{% endfor %}
+<p class="small"><a href="{{ base }}llms.txt">llms.txt</a> <a href="{{ base }}skill.md">skill.md</a> <a href="/docs/{{ page.file.src_uri }}">{{ labels[lang].ViewMarkdown }}</a>{% if section == 'staff' %} <a href="/docs/">{{ 'Docs públicas' if lang=='pt' else 'Public docs' }}</a>{% endif %}</p>
+</nav>{% endfor %}</div>{% endif %}
+{% set headings = page.toc.items[0].children if page.toc.items and page.toc.items[0].level == 1 else page.toc.items %}
+{% if not landing and headings|length >= 4 %}<details class="toc" open><summary>{{ labels[language].OnThisPage }}</summary><ul>{% for heading in headings %}<li><a href="#{{ heading.id }}">{{ heading.title }}</a></li>{% endfor %}</ul></details>{% endif %}
+<main class="content" id="docs-content" tabindex="-1">{% if shared and not landing %}<p class="only-en l-pt" lang="pt-BR">{{ labels.pt.OnlyEnglish }}</p>{% endif %}<div class="docs-body">{{ page.content }}</div>
+<footer class="foot"><span>rapadura</span><a href="https://agents.rapadura.net">https://agents.rapadura.net</a><span>{{ labels[language].Footer }}</span></footer></main></div>
+</body></html>

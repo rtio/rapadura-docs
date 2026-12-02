@@ -8,7 +8,7 @@ first publish and up to `+3` from inviting newcomers), can start from the
 57 starter recipes in the gallery, and can opt into a public profile
 (`<handle>.rapadura.net`) and Explore (`https://rapadura.net/explore`).
 Container apps and the community's Laravel site are for organization staff
-and organizers only (documented in the authenticated staff section at
+and organizers only (documented in the public staff section at
 `/docs/staff/`); do not offer them to a member who has no such access. Agents
 operate only within their own token's app/action grant. Secret entry,
 approvals, code review and credential administration stay with people.

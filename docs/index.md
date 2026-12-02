@@ -45,7 +45,7 @@
 <p><a href="pt/perfil.html">Perfil público e Explore</a></p>
 </div>
 </div>
-<p>Para organizadores e equipe da organização, recursos adicionais (apps em contêiner e o site Laravel da comunidade) ficam na área autenticada da equipe em <a href="/docs/staff/">/docs/staff/</a>. Esses recursos não fazem parte de uma conta de membro.</p>
+<p>Para organizadores e equipe da organização, recursos adicionais (apps em contêiner e o site Laravel da comunidade) ficam na documentação pública da equipe em <a href="/docs/staff/">/docs/staff/</a>. Esses recursos não fazem parte de uma conta de membro.</p>
 
 <h2>Prefere o terminal</h2>
 <div class="terminal">
@@ -103,7 +103,7 @@ rapadura publish ./site --site meetup-sobral --create</code></pre>
 <p><a href="en/profiles.html">Public profile and Explore</a></p>
 </div>
 </div>
-<p>Organization staff and organizers have additional capabilities (container apps and the community Laravel site), documented in the authenticated staff section at <a href="/docs/staff/">/docs/staff/</a>. These are not part of a member account.</p>
+<p>Organization staff and organizers have additional capabilities (container apps and the community Laravel site), documented in the public staff section at <a href="/docs/staff/">/docs/staff/</a>. These are not part of a member account.</p>
 
 <h2>Rather use the terminal</h2>
 <div class="terminal">

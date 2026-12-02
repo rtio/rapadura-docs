@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /docs/staff/
+Disallow: /v1/
+Disallow: /oauth/
+Disallow: /web/
+Disallow: /me
+Disallow: /approvals/
+
+Sitemap: https://agents.rapadura.net/sitemap.xml

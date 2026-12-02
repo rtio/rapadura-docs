@@ -1,0 +1,82 @@
+{
+  "member": {
+    "en": {
+      "Start": {
+        "en/index.html": "Overview",
+        "en/getting-started.html": "Getting started",
+        "en/agents-setup.html": "Connecting your agent",
+        "en/profiles.html": "Public profile and Explore"
+      },
+      "Guides": {
+        "en/recipes-static.html": "Recipes: static sites",
+        "en/recipes.html": "Recipes: gallery"
+      },
+      "Operating": {
+        "en/rules.html": "Rules and limits",
+        "en/troubleshooting.html": "Troubleshooting",
+        "en/api-examples.html": "API examples",
+        "en/roadmap.html": "What's next"
+      },
+      "Reference": {
+        "cli/rapadura.html": "CLI reference",
+        "agents.html": "Agent reference",
+        "errors.html": "Error codes"
+      }
+    },
+    "pt": {
+      "Começo": {
+        "pt/index.html": "Início",
+        "pt/comecando.html": "Começando",
+        "pt/agentes.html": "Conectando seu agente",
+        "pt/perfil.html": "Perfil público e Explore"
+      },
+      "Guias": {
+        "pt/receitas-estaticos.html": "Receitas: sites estáticos",
+        "pt/receitas.html": "Receitas: galeria"
+      },
+      "Operação": {
+        "pt/regras.html": "Regras e limites",
+        "pt/problemas.html": "Problemas comuns",
+        "en/api-examples.html": "Exemplos de API (EN)",
+        "pt/roadmap.html": "O que vem por aí"
+      },
+      "Referência": {
+        "cli/rapadura.html": "Referência da CLI (EN)",
+        "agents.html": "Referência para agentes (EN)",
+        "errors.html": "Códigos de erro (EN)"
+      }
+    }
+  },
+  "staff": {
+    "en": {
+      "Staff": {
+        "en/index.html": "Staff overview",
+        "en/apps.html": "Apps",
+        "en/laravel.html": "Community Laravel site"
+      },
+      "Operating": {
+        "en/operations.html": "Operations and request keys",
+        "en/plans.html": "Plans",
+        "en/recipe-services.html": "Recipe services"
+      },
+      "Reference": {
+        "cli/rapadura.html": "Staff CLI reference"
+      }
+    },
+    "pt": {
+      "Equipe": {
+        "pt/index.html": "Visão geral (equipe)",
+        "pt/apps.html": "Apps",
+        "pt/laravel.html": "Site Laravel da comunidade"
+      },
+      "Operação": {
+        "en/operations.html": "Operações e chaves de requisição (EN)",
+        "en/plans.html": "Planos (EN)",
+        "pt/receitas-servicos.html": "Serviços das receitas"
+      },
+      "Referência": {
+        "cli/rapadura.html": "Referência da CLI da equipe (EN)"
+      }
+    }
+  }
+}

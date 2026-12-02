@@ -1,0 +1,15 @@
+site_name: Rapadura Network
+site_url: https://agents.rapadura.net/docs/
+use_directory_urls: false
+theme:
+  name: null
+  custom_dir: theme
+plugins: []
+exclude_docs: |
+  /documentation-maintenance.md
+markdown_extensions:
+  - tables
+  - fenced_code
+  - toc
+hooks:
+  - scripts/site.py

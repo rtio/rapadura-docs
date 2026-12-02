@@ -1,0 +1,139 @@
+function enhanceDocs() {
+    const root = document.documentElement;
+    if (!document.body.dataset.docsLabels || document.body.classList.contains('docs-enhanced')) return;
+    const labels = JSON.parse(document.body.dataset.docsLabels);
+    document.body.classList.add('docs-enhanced');
+    const code = (lang)=>lang?.startsWith('pt') ? 'pt' : 'en';
+    const langOf = (element)=>{
+        const section = element.closest('[lang]');
+        return section && section !== root ? code(section.getAttribute('lang')) : code(root.dataset.lang || root.lang);
+    };
+    const relabel = ()=>{
+        document.querySelectorAll('button.copy').forEach((button)=>{
+            if (!button.hasAttribute('data-busy')) button.textContent = labels[langOf(button)][button.dataset.kind === 'prompt' ? 'CopyPrompt' : 'Copy'];
+        });
+        document.querySelectorAll('.prompt-details summary').forEach((summary)=>{
+            summary.textContent = labels[langOf(summary)].ViewPrompt;
+        });
+        document.querySelectorAll('.copy-status[data-feedback]').forEach((status)=>{
+            status.textContent = labels[langOf(status)][status.dataset.feedback === 'done' ? 'Copied' : 'CopyFailed'];
+        });
+    };
+    const remember = (lang)=>{
+        try {
+            localStorage.setItem('rapadura-lang', lang);
+        } catch  {}
+    };
+    const setLang = (lang)=>{
+        root.dataset.lang = lang;
+        if (root.hasAttribute('data-docs-landing')) root.lang = lang === 'pt' ? 'pt-BR' : 'en';
+        document.querySelectorAll('[data-set-lang]').forEach((button)=>button.setAttribute('aria-pressed', String(button.getAttribute('data-set-lang') === lang)));
+        relabel();
+    };
+    if (root.hasAttribute('data-lang')) {
+        let lang = null;
+        try {
+            lang = localStorage.getItem('rapadura-lang');
+        } catch  {}
+        if (lang !== 'pt' && lang !== 'en') lang = code((navigator.languages ?? [
+            navigator.language
+        ]).find((language)=>/^(pt|en)/i.test(language))?.toLowerCase());
+        setLang(lang === 'pt' ? 'pt' : 'en');
+        document.querySelectorAll('[data-set-lang]').forEach((button)=>button.addEventListener('click', ()=>{
+                const selected = button.dataset.setLang === 'pt' ? 'pt' : 'en';
+                setLang(selected);
+                remember(selected);
+            }));
+        window.addEventListener('pageshow', (event)=>{
+            if (!event.persisted) return;
+            try {
+                const remembered = localStorage.getItem('rapadura-lang');
+                if (remembered === 'pt' || remembered === 'en') setLang(remembered);
+            } catch  {}
+        });
+    }
+    document.querySelectorAll('[data-lang-to]').forEach((link)=>link.addEventListener('click', ()=>remember(link.dataset.langTo)));
+    document.querySelectorAll('.content .codeblock:not(.output), .content figure.prompt').forEach((block)=>{
+        const pre = block.querySelector('pre');
+        const strip = block.querySelector('.bar, figcaption');
+        if (!pre || !strip) return;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'rp-button copy';
+        button.dataset.kind = block.tagName === 'FIGURE' ? 'prompt' : 'copy';
+        const status = document.createElement('span');
+        status.className = 'copy-status';
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+        let reset;
+        const clear = ()=>{
+            delete status.dataset.feedback;
+            status.textContent = '';
+        };
+        button.addEventListener('click', async ()=>{
+            clearTimeout(reset);
+            button.style.width = `${button.getBoundingClientRect().width}px`;
+            button.disabled = true;
+            button.dataset.busy = '';
+            clear();
+            try {
+                if (!navigator.clipboard?.writeText) throw new Error('clipboard unavailable');
+                await navigator.clipboard.writeText((pre.querySelector('code') ?? pre).textContent?.replace(/\n$/, '') ?? '');
+                button.textContent = labels[langOf(button)].Copied;
+                status.dataset.feedback = 'done';
+                status.textContent = labels[langOf(status)].Copied;
+                reset = setTimeout(()=>{
+                    delete button.dataset.busy;
+                    button.style.width = '';
+                    clear();
+                    relabel();
+                }, 1500);
+            } catch  {
+                const details = block.querySelector('.prompt-details');
+                if (details) details.open = true;
+                status.dataset.feedback = 'failed';
+                delete button.dataset.busy;
+                button.style.width = '';
+                relabel();
+            } finally{
+                button.disabled = false;
+            }
+        });
+        strip.append(button, status);
+    });
+    relabel();
+    const header = document.querySelector('.top');
+    if (header) {
+        const publish = ()=>root.style.setProperty('--docs-top', `${header.offsetHeight}px`);
+        publish();
+        if (typeof ResizeObserver !== 'undefined') new ResizeObserver(publish).observe(header);
+    }
+    const menu = document.querySelector('.menu');
+    if (menu) {
+        menu.hidden = false;
+        const toggle = (open = !document.body.classList.contains('nav-open'))=>{
+            document.body.classList.toggle('nav-open', open);
+            menu.setAttribute('aria-expanded', String(open));
+        };
+        menu.addEventListener('click', ()=>toggle());
+        document.addEventListener('keydown', (event)=>{
+            if (event.key !== 'Escape' || !document.body.classList.contains('nav-open')) return;
+            toggle(false);
+            menu.focus();
+        });
+    }
+    document.querySelectorAll('.side').forEach((side)=>{
+        const active = side.querySelector('a.active');
+        if (!active || side.scrollHeight <= side.clientHeight) return;
+        const offset = active.getBoundingClientRect().top - side.getBoundingClientRect().top + side.scrollTop;
+        side.scrollTop = Math.max(0, offset - (side.clientHeight - active.offsetHeight) / 2);
+    });
+    if (window.matchMedia?.('(max-width: 75rem)').matches) document.querySelector('details.toc')?.removeAttribute('open');
+}
+if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhanceDocs, {
+        once: true
+    });
+    else enhanceDocs();
+}
+

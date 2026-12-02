@@ -19,7 +19,8 @@ jobs:
       - run: scripts/check.sh "$RUNNER_TEMP/context"
       - run: uv run --locked playwright install --with-deps chromium
       - run: uv run --locked python scripts/test_presentation.py
-      - run: docker build "$RUNNER_TEMP/context"
+      - run: docker build -t rapadura-docs:check "$RUNNER_TEMP/context"
+      - run: python3 scripts/test_image.py
   publish:
     needs: validate
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

@@ -17,6 +17,8 @@ jobs:
         with:
           python-version: '3.13'
       - run: scripts/check.sh "$RUNNER_TEMP/context"
+      - run: uv run --locked playwright install --with-deps chromium
+      - run: uv run --locked python scripts/test_presentation.py
       - run: docker build "$RUNNER_TEMP/context"
   publish:
     needs: validate

@@ -45,6 +45,8 @@ def on_page_content(html, *, page, config, files):
     soup = BeautifulSoup(html, "html.parser")
     labels = LABELS["pt" if "pt" in Path(page.file.src_uri).parts else "en"]
     for pre in list(soup.select("pre:has(> code)")):
+        if pre.find_parent("figure", class_="prompt") is not None:
+            continue
         code = pre.code
         language = next((item.removeprefix("language-") for item in code.get("class", [])), "")
         prompt = language == "prompt"

@@ -21,7 +21,16 @@
 <h2>Funciona com qualquer agente</h2>
 <p>Se o agente roda comandos no terminal, ele usa a CLI do rapadura. Se fala MCP, ele se conecta direto, no seu computador ou pela web com login do GitHub. Isso cobre os agentes de uso comum e qualquer outro que siga o protocolo.</p>
 <ul class="agents">
-<li>Claude Code</li><li>claude.ai</li><li>Claude Desktop</li><li>Cursor</li><li>Codex</li><li>VS Code</li><li>Gemini CLI</li><li>Windsurf</li><li>Zed</li><li>qualquer cliente MCP</li>
+<li><img src="media/agents/claudecode-color.svg" alt="" width="36" height="36"><span>Claude Code</span></li>
+<li><img src="media/agents/claude-color.svg" alt="" width="36" height="36"><span>claude.ai</span></li>
+<li><img src="media/agents/claude-color.svg" alt="" width="36" height="36"><span>Claude Desktop</span></li>
+<li><img src="media/agents/cursor.svg" alt="" width="36" height="36"><span>Cursor</span></li>
+<li><img src="media/agents/codex-color.svg" alt="" width="36" height="36"><span>Codex</span></li>
+<li><img src="media/agents/vscode.svg" alt="" width="36" height="36"><span>VS Code</span></li>
+<li><img src="media/agents/geminicli-color.svg" alt="" width="36" height="36"><span>Gemini CLI</span></li>
+<li><img src="media/agents/windsurf.svg" alt="" width="36" height="36"><span>Windsurf</span></li>
+<li><img src="media/agents/zed.svg" alt="" width="36" height="36"><span>Zed</span></li>
+<li><img src="media/agents/mcp.svg" alt="" width="36" height="36"><span>qualquer cliente MCP</span></li>
 </ul>
 
 <h2>O que pedir</h2>
@@ -79,7 +88,16 @@ rapadura publish ./site --site meetup-sobral --create</code></pre>
 <h2>Works with any agent</h2>
 <p>An agent that runs terminal commands can use the rapadura CLI. An MCP client can connect on your computer or over the web with a GitHub sign-in.</p>
 <ul class="agents">
-<li>Claude Code</li><li>claude.ai</li><li>Claude Desktop</li><li>Cursor</li><li>Codex</li><li>VS Code</li><li>Gemini CLI</li><li>Windsurf</li><li>Zed</li><li>any MCP client</li>
+<li><img src="media/agents/claudecode-color.svg" alt="" width="36" height="36"><span>Claude Code</span></li>
+<li><img src="media/agents/claude-color.svg" alt="" width="36" height="36"><span>claude.ai</span></li>
+<li><img src="media/agents/claude-color.svg" alt="" width="36" height="36"><span>Claude Desktop</span></li>
+<li><img src="media/agents/cursor.svg" alt="" width="36" height="36"><span>Cursor</span></li>
+<li><img src="media/agents/codex-color.svg" alt="" width="36" height="36"><span>Codex</span></li>
+<li><img src="media/agents/vscode.svg" alt="" width="36" height="36"><span>VS Code</span></li>
+<li><img src="media/agents/geminicli-color.svg" alt="" width="36" height="36"><span>Gemini CLI</span></li>
+<li><img src="media/agents/windsurf.svg" alt="" width="36" height="36"><span>Windsurf</span></li>
+<li><img src="media/agents/zed.svg" alt="" width="36" height="36"><span>Zed</span></li>
+<li><img src="media/agents/mcp.svg" alt="" width="36" height="36"><span>any MCP client</span></li>
 </ul>
 
 <h2>What to ask for</h2>

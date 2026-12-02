@@ -102,6 +102,25 @@ function enhanceDocs() {
         strip.append(button, status);
     });
     relabel();
+    const dockMotion = window.matchMedia('(any-hover: hover) and (prefers-reduced-motion: no-preference)');
+    document.querySelectorAll('.agents').forEach((dock)=>{
+        const items = Array.from(dock.children);
+        dock.addEventListener('pointermove', (event)=>{
+            if (!dockMotion.matches || event.pointerType === 'touch') return;
+            // Measure the stationary slots so scaling never moves the target.
+            const scales = items.map((item)=>{
+                const rect = item.getBoundingClientRect();
+                if (event.clientY < rect.top || event.clientY > rect.bottom) return 1;
+                const distance = Math.abs(event.clientX - rect.left - rect.width / 2);
+                const proximity = Math.min(distance / (2 * rect.width), 1);
+                return 1 + .21 * (1 + Math.cos(Math.PI * proximity));
+            });
+            items.forEach((item, index)=>item.style.setProperty('--agent-scale', scales[index].toFixed(3)));
+        });
+        dock.addEventListener('pointerleave', ()=>{
+            items.forEach((item)=>item.style.removeProperty('--agent-scale'));
+        });
+    });
     const header = document.querySelector('.top');
     if (header) {
         const publish = ()=>root.style.setProperty('--docs-top', `${header.offsetHeight}px`);

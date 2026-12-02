@@ -7,3 +7,8 @@ import "embed"
 //
 //go:embed docs/staff/en/laravel.md docs/staff/pt/laravel.md
 var Laravel embed.FS
+
+// AgentIndex is the published machine-readable member index.
+//
+//go:embed docs/llms.txt
+var AgentIndex string

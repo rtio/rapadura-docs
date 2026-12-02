@@ -1,12 +1,13 @@
 """Validate the generated site and its existing route contracts offline."""
 import json
-import posixpath
 import sys
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
 from bs4 import BeautifulSoup
+
+from prompts import check_source
 
 SITE = Path("site")
 ORIGIN = "https://agents.rapadura.net"
@@ -15,7 +16,7 @@ GALLERY = {"en/recipes.html", "pt/receitas.html", "pt/recipes.html"}
 
 
 def validate():
-    errors = []
+    errors = [issue for path in Path("docs").rglob("*.md") for issue in check_source(path)]
     ids = {}
     links = []
     for f in SITE.rglob("*.html"):
@@ -30,8 +31,11 @@ def validate():
                 errors.append(f"{path}: missing staff label or noindex")
         elif soup.select('nav.side a[href^="/docs/staff/"]'):
             errors.append(f"{path}: staff route in member navigation")
-        if soup.select("code.language-prompt") and not soup.select("figure.prompt details.prompt-details"):
-            errors.append(f"{path}: missing prompt controls")
+        for prompt in soup.select("code.language-prompt"):
+            details = prompt.find_parent("details", class_="prompt-details")
+            if not details or details.has_attr("open") or not details.find_parent("figure", class_="prompt"):
+                errors.append(f"{path}: missing collapsed prompt controls")
+
     recipes = set(Path("validation/recipe-paths.txt").read_text().splitlines())
     for source, href in links:
         url = urlsplit(urljoin(DOCS + source, href))
@@ -56,6 +60,9 @@ def validate():
         return {node.text for node in ET.parse(file).iterfind(".//{*}loc")}
     for url in sitemap("validation/previous-sitemap.xml") - sitemap(SITE / "sitemap.xml"):
         errors.append("missing canonical URL " + url)
+    labels = {lang: json.loads(Path(f"theme/{lang}.json").read_text()) for lang in ("en", "pt")}
+    if labels["en"].keys() != labels["pt"].keys():
+        errors.append("English and Portuguese label catalogs differ")
     menus = json.loads(Path("theme/menu.json").read_text())
     for section, languages in menus.items():
         pairs = [[list(group) for group in menu.values()] for menu in languages.values()]

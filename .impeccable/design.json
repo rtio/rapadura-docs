@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:48:56+00:00",
+  "title": "Design System: Rapadura Network documentation",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Caramel",
+        "tonalRamp": [
+          "oklch(15% 0.06013 51.54)",
+          "oklch(26% 0.10422 51.54)",
+          "oklch(38% 0.14030 51.54)",
+          "oklch(50% 0.14030 51.54)",
+          "oklch(62% 0.14030 51.54)",
+          "oklch(74% 0.14030 51.54)",
+          "oklch(86% 0.07857 51.54)",
+          "oklch(95% 0.02806 51.54)"
+        ]
+      },
+      "molasses-950": {
+        "role": "primary",
+        "displayName": "Molasses 950",
+        "tonalRamp": [
+          "oklch(15% 0.01398 51.05)",
+          "oklch(26% 0.02424 51.05)",
+          "oklch(38% 0.03263 51.05)",
+          "oklch(50% 0.03263 51.05)",
+          "oklch(62% 0.03263 51.05)",
+          "oklch(74% 0.03263 51.05)",
+          "oklch(86% 0.01827 51.05)",
+          "oklch(95% 0.00653 51.05)"
+        ]
+      },
+      "molasses-900": {
+        "role": "primary",
+        "displayName": "Molasses 900",
+        "tonalRamp": [
+          "oklch(15% 0.01819 51.65)",
+          "oklch(26% 0.03152 51.65)",
+          "oklch(38% 0.04243 51.65)",
+          "oklch(50% 0.04243 51.65)",
+          "oklch(62% 0.04243 51.65)",
+          "oklch(74% 0.04243 51.65)",
+          "oklch(86% 0.02376 51.65)",
+          "oklch(95% 0.00849 51.65)"
+        ]
+      },
+      "cane-100": {
+        "role": "primary",
+        "displayName": "Cane",
+        "tonalRamp": [
+          "oklch(15% 0.01629 77.62)",
+          "oklch(26% 0.02824 77.62)",
+          "oklch(38% 0.03801 77.62)",
+          "oklch(50% 0.03801 77.62)",
+          "oklch(62% 0.03801 77.62)",
+          "oklch(74% 0.03801 77.62)",
+          "oklch(86% 0.02129 77.62)",
+          "oklch(95% 0.00760 77.62)"
+        ]
+      },
+      "surface-page": {
+        "role": "neutral",
+        "displayName": "Warm paper",
+        "tonalRamp": [
+          "oklch(15% 0.00245 84.57)",
+          "oklch(26% 0.00424 84.57)",
+          "oklch(38% 0.00571 84.57)",
+          "oklch(50% 0.00571 84.57)",
+          "oklch(62% 0.00571 84.57)",
+          "oklch(74% 0.00571 84.57)",
+          "oklch(86% 0.00320 84.57)",
+          "oklch(95% 0.00114 84.57)"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Raised warm paper",
+        "tonalRamp": [
+          "oklch(15% 0.00583 78.26)",
+          "oklch(26% 0.01011 78.26)",
+          "oklch(38% 0.01361 78.26)",
+          "oklch(50% 0.01361 78.26)",
+          "oklch(62% 0.01361 78.26)",
+          "oklch(74% 0.01361 78.26)",
+          "oklch(86% 0.00762 78.26)",
+          "oklch(95% 0.00272 78.26)"
+        ]
+      },
+      "surface-code": {
+        "role": "neutral",
+        "displayName": "Code paper",
+        "tonalRamp": [
+          "oklch(15% 0.00657 77.07)",
+          "oklch(26% 0.01139 77.07)",
+          "oklch(38% 0.01533 77.07)",
+          "oklch(50% 0.01533 77.07)",
+          "oklch(62% 0.01533 77.07)",
+          "oklch(74% 0.01533 77.07)",
+          "oklch(86% 0.00859 77.07)",
+          "oklch(95% 0.00307 77.07)"
+        ]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.00779 62.88)",
+          "oklch(26% 0.01350 62.88)",
+          "oklch(38% 0.01817 62.88)",
+          "oklch(50% 0.01817 62.88)",
+          "oklch(62% 0.01817 62.88)",
+          "oklch(74% 0.01817 62.88)",
+          "oklch(86% 0.01018 62.88)",
+          "oklch(95% 0.00363 62.88)"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "tonalRamp": [
+          "oklch(15% 0.01030 67.24)",
+          "oklch(26% 0.01786 67.24)",
+          "oklch(38% 0.02404 67.24)",
+          "oklch(50% 0.02404 67.24)",
+          "oklch(62% 0.02404 67.24)",
+          "oklch(74% 0.02404 67.24)",
+          "oklch(86% 0.01346 67.24)",
+          "oklch(95% 0.00481 67.24)"
+        ]
+      },
+      "border-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle warm border",
+        "tonalRamp": [
+          "oklch(15% 0.01145 76.77)",
+          "oklch(26% 0.01984 76.77)",
+          "oklch(38% 0.02671 76.77)",
+          "oklch(50% 0.02671 76.77)",
+          "oklch(62% 0.02671 76.77)",
+          "oklch(74% 0.02671 76.77)",
+          "oklch(86% 0.01496 76.77)",
+          "oklch(95% 0.00534 76.77)"
+        ]
+      },
+      "border-control": {
+        "role": "neutral",
+        "displayName": "Control border",
+        "tonalRamp": [
+          "oklch(15% 0.01496 70.18)",
+          "oklch(26% 0.02593 70.18)",
+          "oklch(38% 0.03490 70.18)",
+          "oklch(50% 0.03490 70.18)",
+          "oklch(62% 0.03490 70.18)",
+          "oklch(74% 0.03490 70.18)",
+          "oklch(86% 0.01955 70.18)",
+          "oklch(95% 0.00698 70.18)"
+        ]
+      },
+      "link": {
+        "role": "primary",
+        "displayName": "Brown link and focus",
+        "tonalRamp": [
+          "oklch(15% 0.06082 46.23)",
+          "oklch(26% 0.10542 46.23)",
+          "oklch(38% 0.14191 46.23)",
+          "oklch(50% 0.14191 46.23)",
+          "oklch(62% 0.14191 46.23)",
+          "oklch(74% 0.14191 46.23)",
+          "oklch(86% 0.07947 46.23)",
+          "oklch(95% 0.02838 46.23)"
+        ]
+      },
+      "link-strong": {
+        "role": "primary",
+        "displayName": "Strong brown link",
+        "tonalRamp": [
+          "oklch(15% 0.05153 46.08)",
+          "oklch(26% 0.08932 46.08)",
+          "oklch(38% 0.12024 46.08)",
+          "oklch(50% 0.12024 46.08)",
+          "oklch(62% 0.12024 46.08)",
+          "oklch(74% 0.12024 46.08)",
+          "oklch(86% 0.06734 46.08)",
+          "oklch(95% 0.02405 46.08)"
+        ]
+      },
+      "info-text": {
+        "role": "neutral",
+        "displayName": "Information text",
+        "tonalRamp": [
+          "oklch(15% 0.03126 230.82)",
+          "oklch(26% 0.05419 230.82)",
+          "oklch(38% 0.07295 230.82)",
+          "oklch(50% 0.07295 230.82)",
+          "oklch(62% 0.07295 230.82)",
+          "oklch(74% 0.07295 230.82)",
+          "oklch(86% 0.04085 230.82)",
+          "oklch(95% 0.01459 230.82)"
+        ]
+      },
+      "info-surface": {
+        "role": "neutral",
+        "displayName": "Information surface",
+        "tonalRamp": [
+          "oklch(15% 0.00433 228.89)",
+          "oklch(26% 0.00751 228.89)",
+          "oklch(38% 0.01011 228.89)",
+          "oklch(50% 0.01011 228.89)",
+          "oklch(62% 0.01011 228.89)",
+          "oklch(74% 0.01011 228.89)",
+          "oklch(86% 0.00566 228.89)",
+          "oklch(95% 0.00202 228.89)"
+        ]
+      },
+      "dark-surface-page": {
+        "role": "neutral",
+        "displayName": "Dark page",
+        "tonalRamp": [
+          "oklch(15% 0.00380 59.08)",
+          "oklch(26% 0.00658 59.08)",
+          "oklch(38% 0.00886 59.08)",
+          "oklch(50% 0.00886 59.08)",
+          "oklch(62% 0.00886 59.08)",
+          "oklch(74% 0.00886 59.08)",
+          "oklch(86% 0.00496 59.08)",
+          "oklch(95% 0.00177 59.08)"
+        ]
+      },
+      "dark-surface-raised": {
+        "role": "neutral",
+        "displayName": "Dark raised surface",
+        "tonalRamp": [
+          "oklch(15% 0.00475 60.83)",
+          "oklch(26% 0.00823 60.83)",
+          "oklch(38% 0.01108 60.83)",
+          "oklch(50% 0.01108 60.83)",
+          "oklch(62% 0.01108 60.83)",
+          "oklch(74% 0.01108 60.83)",
+          "oklch(86% 0.00620 60.83)",
+          "oklch(95% 0.00222 60.83)"
+        ]
+      },
+      "dark-surface-code": {
+        "role": "neutral",
+        "displayName": "Dark code surface",
+        "tonalRamp": [
+          "oklch(15% 0.00428 52.90)",
+          "oklch(26% 0.00743 52.90)",
+          "oklch(38% 0.01000 52.90)",
+          "oklch(50% 0.01000 52.90)",
+          "oklch(62% 0.01000 52.90)",
+          "oklch(74% 0.01000 52.90)",
+          "oklch(86% 0.00560 52.90)",
+          "oklch(95% 0.00200 52.90)"
+        ]
+      },
+      "dark-text-primary": {
+        "role": "neutral",
+        "displayName": "Light reading text",
+        "tonalRamp": [
+          "oklch(15% 0.00782 78.24)",
+          "oklch(26% 0.01355 78.24)",
+          "oklch(38% 0.01824 78.24)",
+          "oklch(50% 0.01824 78.24)",
+          "oklch(62% 0.01824 78.24)",
+          "oklch(74% 0.01824 78.24)",
+          "oklch(86% 0.01021 78.24)",
+          "oklch(95% 0.00365 78.24)"
+        ]
+      },
+      "dark-text-secondary": {
+        "role": "neutral",
+        "displayName": "Muted dark-mode text",
+        "tonalRamp": [
+          "oklch(15% 0.01308 74.16)",
+          "oklch(26% 0.02268 74.16)",
+          "oklch(38% 0.03053 74.16)",
+          "oklch(50% 0.03053 74.16)",
+          "oklch(62% 0.03053 74.16)",
+          "oklch(74% 0.03053 74.16)",
+          "oklch(86% 0.01709 74.16)",
+          "oklch(95% 0.00611 74.16)"
+        ]
+      },
+      "dark-border-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle dark border",
+        "tonalRamp": [
+          "oklch(15% 0.00901 57.94)",
+          "oklch(26% 0.01562 57.94)",
+          "oklch(38% 0.02102 57.94)",
+          "oklch(50% 0.02102 57.94)",
+          "oklch(62% 0.02102 57.94)",
+          "oklch(74% 0.02102 57.94)",
+          "oklch(86% 0.01177 57.94)",
+          "oklch(95% 0.00420 57.94)"
+        ]
+      },
+      "dark-border-control": {
+        "role": "neutral",
+        "displayName": "Dark control border",
+        "tonalRamp": [
+          "oklch(15% 0.01510 70.14)",
+          "oklch(26% 0.02617 70.14)",
+          "oklch(38% 0.03523 70.14)",
+          "oklch(50% 0.03523 70.14)",
+          "oklch(62% 0.03523 70.14)",
+          "oklch(74% 0.03523 70.14)",
+          "oklch(86% 0.01973 70.14)",
+          "oklch(95% 0.00705 70.14)"
+        ]
+      },
+      "dark-info-text": {
+        "role": "neutral",
+        "displayName": "Dark-mode information text",
+        "tonalRamp": [
+          "oklch(15% 0.02591 226.80)",
+          "oklch(26% 0.04491 226.80)",
+          "oklch(38% 0.06046 226.80)",
+          "oklch(50% 0.06046 226.80)",
+          "oklch(62% 0.06046 226.80)",
+          "oklch(74% 0.06046 226.80)",
+          "oklch(86% 0.03386 226.80)",
+          "oklch(95% 0.01209 226.80)"
+        ]
+      },
+      "dark-info-surface": {
+        "role": "neutral",
+        "displayName": "Dark-mode information surface",
+        "tonalRamp": [
+          "oklch(15% 0.01022 228.50)",
+          "oklch(26% 0.01771 228.50)",
+          "oklch(38% 0.02384 228.50)",
+          "oklch(50% 0.02384 228.50)",
+          "oklch(62% 0.02384 228.50)",
+          "oklch(74% 0.02384 228.50)",
+          "oklch(86% 0.01335 228.50)",
+          "oklch(95% 0.00477 228.50)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Document and index h1; no separate display role."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Article section h2."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Article h3."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Article prose and agent instruction text."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Introductory index copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Copy, Menu, and language controls."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Panel labels and utility text."
+      },
+      "navigation": {
+        "displayName": "Navigation",
+        "purpose": "Sidebar and contents links."
+      },
+      "navigation-selected": {
+        "displayName": "Navigation selected",
+        "purpose": "Current sidebar item."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Shell examples and technical output."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "agent-icon-proximity",
+        "value": "transform 130ms ease-out",
+        "purpose": "Hover-capable pointers only, with prefers-reduced-motion: no-preference; slots remain stationary."
+      },
+      {
+        "name": "copy-feedback-reset",
+        "value": "1500ms",
+        "purpose": "The existing JavaScript label-reset delay; not a CSS transition."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "header-nowrap-min",
+        "value": "22.5rem"
+      },
+      {
+        "name": "task-columns-and-table-cells",
+        "value": "48rem"
+      },
+      {
+        "name": "docs-navigation",
+        "value": "52rem"
+      },
+      {
+        "name": "contents-in-flow",
+        "value": "75rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Copy button",
+      "kind": "button",
+      "refersTo": "copy-button",
+      "description": "The existing outlined panel control; its caption text is secondary.",
+      "html": "<button class=\"ds-copy\" type=\"button\">Copy</button>",
+      "css": ".ds-copy{font-family:var(--rp-font-sans,Lexend,system-ui,-apple-system,sans-serif);display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;min-width:2.75rem;padding:.65rem 1.15rem;border-radius:var(--rp-radius-action,.75rem);font-size:.95rem;line-height:1.35;font-weight:600;border:1.5px solid var(--rp-border-control,#8c7b68);background:var(--rp-surface-raised,#f5efe6);color:var(--rp-text-secondary,#6f6357);}.ds-copy:focus-visible{outline:3px solid var(--rp-focus,#b5541c);outline-offset:3px;}"
+    },
+    {
+      "name": "Menu button",
+      "kind": "button",
+      "refersTo": "menu-button",
+      "description": "The same outlined control with primary text, used in the compact header.",
+      "html": "<button class=\"ds-menu\" type=\"button\" aria-expanded=\"false\">Menu</button>",
+      "css": ".ds-menu{font-family:var(--rp-font-sans,Lexend,system-ui,-apple-system,sans-serif);display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;min-width:2.75rem;padding:.65rem 1.15rem;border-radius:var(--rp-radius-action,.75rem);font-size:.95rem;line-height:1.35;font-weight:600;border:1.5px solid var(--rp-border-control,#8c7b68);background:var(--rp-surface-raised,#f5efe6);color:var(--rp-text-primary,#221a13);}.ds-menu:focus-visible{outline:3px solid var(--rp-focus,#b5541c);outline-offset:3px;}"
+    },
+    {
+      "name": "Language selection",
+      "kind": "button",
+      "refersTo": "language-selected",
+      "description": "Quiet language choices with a filled selected state.",
+      "html": "<div class=\"ds-languages\" role=\"group\" aria-label=\"Language\"><button type=\"button\" lang=\"pt-BR\" aria-pressed=\"false\">PT</button><button type=\"button\" lang=\"en\" aria-pressed=\"true\">EN</button></div>",
+      "css": ".ds-languages{display:flex;gap:.25rem;}.ds-languages button{font-family:var(--rp-font-sans,Lexend,system-ui,-apple-system,sans-serif);display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;min-width:2.75rem;padding:.65rem 1.15rem;border-radius:var(--rp-radius-action,.75rem);font-size:.95rem;line-height:1.35;font-weight:600;border:0;background:transparent;color:var(--rp-text-primary,#221a13);}.ds-languages button[aria-pressed=\"true\"]{background:var(--rp-selected-surface,#f3e2c9);color:var(--rp-selected-text,#221a13);}.ds-languages button:focus-visible{outline:3px solid var(--rp-focus,#b5541c);outline-offset:3px;}"
+    },
+    {
+      "name": "Sidebar navigation",
+      "kind": "nav",
+      "refersTo": "sidebar-item",
+      "description": "Rounded navigation rows with hover and current-page treatments.",
+      "html": "<nav class=\"ds-sidebar\" aria-label=\"Documentation\"><a href=\"#overview\">Overview</a><a href=\"#getting-started\" aria-current=\"page\">Getting started</a><a href=\"#agents\">Connecting your agent</a></nav>",
+      "css": ".ds-sidebar{font-family:var(--rp-font-sans,Lexend,system-ui,-apple-system,sans-serif);font-size:.875rem;line-height:1.5rem;}.ds-sidebar a{box-sizing:border-box;display:block;min-height:2.75rem;padding:.625rem .75rem;border-radius:.5rem;text-decoration:none;color:var(--rp-text-secondary,#6f6357);}.ds-sidebar a:hover{background:var(--rp-surface-raised,#f5efe6);color:var(--rp-text-primary,#221a13);}.ds-sidebar a[aria-current=\"page\"]{background:var(--rp-selected-surface,#f3e2c9);color:var(--rp-selected-text,#221a13);font-weight:600;}.ds-sidebar a:focus-visible{outline:3px solid var(--rp-focus,#b5541c);outline-offset:3px;}"
+    },
+    {
+      "name": "Agent prompt panel",
+      "kind": "custom",
+      "refersTo": "prompt-container",
+      "description": "A prose prompt with an always-available copy control and native collapsed details.",
+      "html": "<figure class=\"ds-prompt\"><figcaption>Prompt for your agent<button type=\"button\" class=\"ds-prompt-copy\">Copy prompt</button></figcaption><details><summary>View prompt</summary><pre>List the sites this agent can manage. Do not change anything or reveal credentials.</pre></details></figure>",
+      "css": ".ds-prompt{font-family:var(--rp-font-sans,Lexend,system-ui,-apple-system,sans-serif);margin:0;overflow:hidden;border:1px solid var(--rp-border-subtle,#d8ccbb);border-radius:var(--rp-radius-input,.5rem);background:var(--rp-surface-code,#f3ece2);color:var(--rp-text-primary,#221a13);}.ds-prompt figcaption{display:flex;min-height:2.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;padding:.5rem 1rem;border-bottom:1px solid var(--rp-border-subtle,#d8ccbb);background:var(--rp-surface-raised,#f5efe6);font-size:.875rem;line-height:1.25rem;color:var(--rp-text-secondary,#6f6357);}.ds-prompt-copy{font-family:var(--rp-font-sans,Lexend,system-ui,-apple-system,sans-serif);display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;min-width:2.75rem;padding:.65rem 1.15rem;border-radius:var(--rp-radius-action,.75rem);font-size:.95rem;line-height:1.35;font-weight:600;border:1.5px solid var(--rp-border-control,#8c7b68);background:var(--rp-surface-raised,#f5efe6);color:var(--rp-text-secondary,#6f6357);}.ds-prompt summary{box-sizing:border-box;min-height:2.75rem;cursor:pointer;padding:.75rem 1rem;color:var(--rp-link-strong,#914215);}.ds-prompt pre{font-family:var(--rp-font-sans,Lexend,system-ui,-apple-system,sans-serif);margin:0;padding:1rem;font-size:1rem;line-height:1.75rem;white-space:pre-wrap;overflow-wrap:anywhere;}.ds-prompt :is(button,summary):focus-visible{outline:3px solid var(--rp-focus,#b5541c);outline-offset:3px;}"
+    },
+    {
+      "name": "Shell code panel",
+      "kind": "custom",
+      "refersTo": "code-container",
+      "description": "A technical example with a muted label strip and system monospace content.",
+      "html": "<div class=\"ds-code\"><div class=\"ds-code-bar\">shell<button type=\"button\" class=\"ds-code-copy\">Copy</button></div><pre><code>rapadura sites list --json</code></pre></div>",
+      "css": ".ds-code{font-family:var(--rp-font-sans,Lexend,system-ui,-apple-system,sans-serif);margin:0;overflow:hidden;border:1px solid var(--rp-border-subtle,#d8ccbb);border-radius:var(--rp-radius-input,.5rem);background:var(--rp-surface-code,#f3ece2);color:var(--rp-text-primary,#221a13);}.ds-code-bar{display:flex;min-height:2.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;padding:.5rem 1rem;border-bottom:1px solid var(--rp-border-subtle,#d8ccbb);background:var(--rp-surface-raised,#f5efe6);font-size:.875rem;line-height:1.25rem;color:var(--rp-text-secondary,#6f6357);}.ds-code-copy{font-family:var(--rp-font-sans,Lexend,system-ui,-apple-system,sans-serif);display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;min-width:2.75rem;padding:.65rem 1.15rem;border-radius:var(--rp-radius-action,.75rem);font-size:.95rem;line-height:1.35;font-weight:600;border:1.5px solid var(--rp-border-control,#8c7b68);background:var(--rp-surface-raised,#f5efe6);color:var(--rp-text-secondary,#6f6357);}.ds-code pre{margin:0;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;}.ds-code pre,.ds-code code{font-family:var(--rp-font-mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace);font-size:.875rem;line-height:1.5rem;}.ds-code-copy:focus-visible{outline:3px solid var(--rp-focus,#b5541c);outline-offset:3px;}"
+    },
+    {
+      "name": "Information notice",
+      "kind": "card",
+      "refersTo": "info-notice",
+      "description": "The existing low-emphasis information container, without elevation.",
+      "html": "<blockquote class=\"ds-notice\">Keep your agent’s access within the task.</blockquote>",
+      "css": ".ds-notice{font-family:var(--rp-font-sans,Lexend,system-ui,-apple-system,sans-serif);margin:0;border:1px solid transparent;border-radius:var(--rp-radius-card,.875rem);background:var(--rp-info-surface,#e9f1f5);color:var(--rp-info-text,#245e78);padding:.75rem 1rem;font-size:1rem;line-height:1.75rem;}"
+    },
+    {
+      "name": "Inline code",
+      "kind": "custom",
+      "refersTo": "inline-code",
+      "description": "A compact code surface for identifiers in running prose.",
+      "html": "<p class=\"ds-inline\">Check the result with <code>rapadura whoami</code>.</p>",
+      "css": ".ds-inline{font-family:var(--rp-font-sans,Lexend,system-ui,-apple-system,sans-serif);margin:0;color:var(--rp-text-primary,#221a13);font-size:1rem;line-height:1.75rem;}.ds-inline code{font-family:var(--rp-font-mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace);font-size:.875rem;line-height:1.25rem;border:1px solid var(--rp-border-subtle,#d8ccbb);border-radius:.375rem;background:var(--rp-surface-code,#f3ece2);padding:.125rem .375rem;overflow-wrap:anywhere;}"
+    },
+    {
+      "name": "On-this-page navigation",
+      "kind": "nav",
+      "refersTo": "toc-item",
+      "description": "A native details list with a subtle vertical rule and generous link targets.",
+      "html": "<details class=\"ds-toc\" open><summary><svg class=\"ds-chevron\" aria-hidden=\"true\" viewBox=\"0 0 16 16\"><path d=\"m6 4 4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>On this page</summary><ul><li><a href=\"#invite\">Ask for an invite</a></li><li><a href=\"#install\">Install the CLI</a></li><li><a href=\"#publish\">Publish</a></li></ul></details>",
+      "css": ".ds-toc{font-family:var(--rp-font-sans,Lexend,system-ui,-apple-system,sans-serif);font-size:.875rem;line-height:1.5rem;}.ds-toc summary{display:flex;align-items:center;min-height:2.75rem;cursor:pointer;font-weight:500;color:var(--rp-text-primary,#221a13);}.ds-toc ul{list-style:none;margin:0;padding:0;border-left:1px solid var(--rp-border-subtle,#d8ccbb);}.ds-toc a{box-sizing:border-box;display:flex;align-items:center;min-height:2.75rem;padding:.5rem .75rem;text-decoration:none;color:var(--rp-text-secondary,#6f6357);}.ds-toc a:hover{color:var(--rp-link,#b5541c);}.ds-toc :is(summary,a):focus-visible{outline:3px solid var(--rp-focus,#b5541c);outline-offset:3px;} .ds-toc summary{gap:.5rem}.ds-chevron{width:1rem;height:1rem;flex:none}.ds-toc[open]>summary .ds-chevron{transform:rotate(90deg)}"
+    },
+    {
+      "name": "Search field",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "The labelled documentation search field; errors preserve the query and offer retry.",
+      "html": "<label class=\"ds-search-label\" for=\"ds-search-query\">Search documentation</label><input class=\"ds-search-input\" id=\"ds-search-query\" type=\"search\">",
+      "css": ".ds-search-label{display:block;margin-bottom:.75rem;font-family:var(--rp-font-sans,Lexend,system-ui,-apple-system,sans-serif);font-weight:600;color:var(--rp-text-primary,#221a13)}.ds-search-input{box-sizing:border-box;width:100%;max-width:36rem;min-height:2.75rem;padding:.65rem .75rem;border:1.5px solid var(--rp-border-control,#8c7b68);border-radius:var(--rp-radius-input,.5rem);background:var(--rp-surface-page,#fcfaf6);color:var(--rp-text-primary,#221a13);caret-color:var(--rp-focus,#b5541c);font-family:var(--rp-font-sans,Lexend,system-ui,-apple-system,sans-serif);font-size:1rem;line-height:1.5}.ds-search-input:focus-visible{outline:3px solid var(--rp-focus,#b5541c);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Community field guide",
+    "overview": "Warm, clear, practical. The interface pairs a paper-like reading surface with\nrounded Lexend lettering, brown text, and caramel accents. Navigation supplies\nstructure around the article; bordered instruction panels make prompts and\ncommands easy to find without turning the guide into a dashboard.\n\nComponents are approachable and restrained. Depth comes from tonal layers and\nfine borders. Dark mode keeps the same shapes, typography, and layout, using\nwarm dark surfaces and light text rather than introducing another identity.",
+    "keyCharacteristics": [
+      "Warm surfaces with a restrained community identity.",
+      "One sans-serif family for reading; monospace for technical syntax.",
+      "Flat panels, rounded controls, and explicit selection and focus states.",
+      "The same visual grammar across languages, themes, and screen sizes."
+    ],
+    "rules": [
+      {
+        "name": "The Theme Pair Rule",
+        "body": "Apply colors through the existing semantic CSS variables. Frontmatter component colors describe light mode; the dark roles and selection mapping above describe dark mode. Do not freeze a component to its light palette. The shared stylesheet's marketing selector is not applied by the documentation template.",
+        "section": "colors"
+      },
+      {
+        "name": "The Prompt Is Prose Rule",
+        "body": "Agent instructions use Lexend body typography, even inside a preformatted panel. Shell commands and inline identifiers use monospace. Preserve this distinction when adding examples.",
+        "section": "typography"
+      },
+      {
+        "name": "The Panel Depth Rule",
+        "body": "Separate reading panels with the existing surface roles and subtle borders. Do not add floating-card shadows to those panels as a routine refinement.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use the existing semantic color variables and preserve both themes.",
+      "**Do** keep agent prompts in Lexend and technical syntax in monospace.",
+      "**Do** preserve reading measure, local table scrolling, and phone navigation.",
+      "**Do** retain visible focus, selection semantics, and localized copy feedback.",
+      "**Do** keep existing documentation panels flat and separated by tone or borders."
+    ],
+    "donts": [
+      "**Don't** hard-code light surfaces into components that must follow dark mode.",
+      "**Don't** replace underlined article links with color-only cues.",
+      "**Don't** shrink the existing control targets to fit a narrow header.",
+      "**Don't** animate agent icons when reduced motion is requested.",
+      "**Don't** invent component APIs from unused tokens or gallery-only CSS."
+    ]
+  }
+}

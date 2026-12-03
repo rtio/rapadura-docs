@@ -66,6 +66,24 @@ class ArtifactTests(unittest.TestCase):
                                     (self.source, self.source / 'nested'), (self.source, self.root)]:
             with self.assertRaises(ValueError): publisher.prepare(source, destination)
 
+    def test_rejects_missing_media_on_nested_pages(self):
+        for number, media in enumerate(['<video><source src="../media/missing.mp4"></video>',
+                      '<video><track src="../media/missing.vtt"></video>',
+                      '<video poster="../media/missing.jpg"></video>']):
+            with self.subTest(media=media):
+                write(self.source / 'en/index.html', media.encode())
+                destination = self.root / f'missing-media-{number}'
+                with self.assertRaises(ValueError):
+                    publisher.prepare(self.source, destination)
+                self.assertFalse(destination.exists())
+
+    def test_accepts_relative_media_on_nested_pages(self):
+        write(self.source / 'media/poster.jpg', b'public-image')
+        write(self.source / 'en/index.html', b'<img src="../media/poster.jpg" alt="Example">')
+        destination = self.root / 'relative-media'
+        publisher.prepare(self.source, destination)
+        self.assertEqual((destination / 'public/media/poster.jpg').read_bytes(), b'public-image')
+
     def test_prepare_preserves_nonzero_mtimes_and_checks_index_assets(self):
         write(self.source / 'assets/docs-AAA111.css', b'body{}')
         write(self.source / 'assets/docs-AAA111.woff2', b'font')

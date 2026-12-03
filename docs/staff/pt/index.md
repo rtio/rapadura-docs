@@ -1,10 +1,9 @@
 # Visão geral da documentação da equipe
 
-> **Seção autenticada da equipe.** Esta seção em `/docs/staff/` é servida
-> apenas para organizadores (equipe) e o dono da plataforma com sessão
-> autenticada. A documentação pública para membros (hotsites estáticos em
-> `rapadura.space`, perfil público, Explore e galeria de receitas) fica em
-> [/docs/](/docs/).
+> **Guias públicos para recursos da equipe.** Qualquer pessoa pode ler esta
+> seção. Executar as operações descritas continua exigindo o acesso de equipe
+> ou organizador e as concessões do agente correspondentes. Os guias para
+> membros ficam em [/docs/](/docs/).
 
 Como organizador (equipe da organização), a sua conta reúne tudo o que um
 membro convidado pode fazer, mais uma cota maior de projetos e as trilhas de
@@ -56,8 +55,9 @@ limites de bytes, arquivos e taxa continuam valendo).
 ## Prompts para agentes da equipe
 
 Combine a habilidade pública em `/skill.md` com
-`https://agents.rapadura.net/docs/staff/skill.md` (enviando um token Bearer
-de equipe ou dono se o agente buscar o arquivo diretamente).
+`https://agents.rapadura.net/docs/staff/skill.md`. Não é preciso enviar
+um token para ler os guias; operar os recursos da equipe continua exigindo
+o acesso correspondente.
 
 ```prompt
 Confira os meus limites no Rapadura, a minha cota de apps e quais apps Laravel compartilhados eu posso operar (show_limits, list_zones, list_apps, list_approvals). Informe o uso atual, os limites e eventuais aprovações pendentes. Apenas leitura: não altere nada nem revele credenciais ou segredos. Se apps_allowed for false, algum app estiver indisponível ou faltar concessão, pare e me diga qual permissão ou acesso de organizador preciso pedir ao dono da plataforma.

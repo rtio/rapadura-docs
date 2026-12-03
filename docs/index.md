@@ -6,17 +6,8 @@
 <figcaption>Cole no seu agente para começar</figcaption>
 <pre><code class="prompt-text">Configure o rapadura para este agente seguindo https://agents.rapadura.net/docs/setup.md. Peça minha confirmação antes de instalar a CLI ou editar qualquer arquivo de configuração local, e mantenha todos os outros servidores MCP e configurações intactos. Não crie, publique nem altere sites, e nunca imprima ou me peça para colar um token ou credencial. Pare para eu concluir o login no GitHub ou a aprovação do conector MCP hospedado; se a conta responder not_invited, pare e avise para aguardar a aprovação do administrador. Ao terminar, confirme com whoami e liste meus sites com os endereços, ou diga que ainda não tenho nenhum.</code></pre>
 </figure>
-<p class="after">O acesso é por convite: na primeira vez que você entra com o GitHub, o administrador recebe o pedido. Prefere fazer à mão? <a href="pt/agentes.html">Configure o agente</a> ou <a href="pt/comecando.html">use só o terminal</a>.</p>
+<p class="after">O acesso é por convite: na primeira vez que você entra com o GitHub, o administrador recebe o pedido. Prefere fazer à mão? <a href="pt/agentes.html">Configure o agente</a> ou <a href="pt/comecando.html">use só o terminal</a>. <a href="pt/busca.html">Buscar na documentação</a>.</p>
 </div>
-
-<h2>Veja em três minutos</h2>
-<figure class="film" id="filme" style="margin:1.2rem 0 0">
-<video controls preload="none" playsinline width="1920" height="1080" poster="media/rapadura-pt-2.jpg" aria-label="rapadura: É só pedir." style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#000;box-shadow:0 0 0 1px var(--rp-border-subtle)">
-<source src="media/rapadura-pt-2.mp4" type="video/mp4">
-<track kind="captions" src="media/rapadura-pt-2.vtt" srclang="pt-BR" label="Português">
-<a href="media/rapadura-pt-2.mp4">Baixe o filme (MP4, 28 MB, 3 min)</a>
-</video>
-</figure>
 
 <h2>Funciona com qualquer agente</h2>
 <p>Se o agente roda comandos no terminal, ele usa a CLI do rapadura. Se fala MCP, ele se conecta direto, no seu computador ou pela web com login do GitHub. Isso cobre os agentes de uso comum e qualquer outro que siga o protocolo.</p>
@@ -73,17 +64,8 @@ rapadura publish ./site --site meetup-sobral --create</code></pre>
 <figcaption>Paste this into your agent to start</figcaption>
 <pre><code class="prompt-text">Set up rapadura for this agent by following https://agents.rapadura.net/docs/setup.md. Ask for my confirmation before installing the CLI or editing any local configuration file, and keep all other MCP servers and settings untouched. Do not create, publish, or change any sites, and never print or ask me to paste a token or credential. Pause for me to complete the GitHub sign-in or hosted MCP connector approval, and if my account returns not_invited, stop and tell me to wait for administrator approval. When setup is done, confirm with whoami and list my sites with their addresses, or tell me I have none yet.</code></pre>
 </figure>
-<p class="after">Access is by invitation: your first GitHub sign-in sends the administrator a request. Rather do it by hand? <a href="en/agents-setup.html">Set up the agent</a> or <a href="en/getting-started.html">use the terminal only</a>.</p>
+<p class="after">Access is by invitation: your first GitHub sign-in sends the administrator a request. Rather do it by hand? <a href="en/agents-setup.html">Set up the agent</a> or <a href="en/getting-started.html">use the terminal only</a>. <a href="en/search.html">Search the guides</a>.</p>
 </div>
-
-<h2>See it in three minutes</h2>
-<figure class="film" id="film" style="margin:1.2rem 0 0">
-<video controls preload="none" playsinline width="1920" height="1080" poster="media/rapadura-en-2.jpg" aria-label="rapadura: Just ask." style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#000;box-shadow:0 0 0 1px var(--rp-border-subtle)">
-<source src="media/rapadura-en-2.mp4" type="video/mp4">
-<track kind="captions" src="media/rapadura-en-2.vtt" srclang="en" label="English">
-<a href="media/rapadura-en-2.mp4">Download the film (MP4, 28 MB, 3 min)</a>
-</video>
-</figure>
 
 <h2>Works with any agent</h2>
 <p>An agent that runs terminal commands can use the rapadura CLI. An MCP client can connect on your computer or over the web with a GitHub sign-in.</p>
@@ -131,12 +113,3 @@ rapadura publish ./site --site meetup-sobral --create</code></pre>
 <p>The walkthrough is in <a href="en/getting-started.html">Getting started</a>, and the rest of the documentation starts at the <a href="en/index.html">Overview</a>. For agents: <a href="setup.md">setup.md</a>, <a href="skill.md">skill.md</a>, <a href="llms.txt">llms.txt</a>, the <a href="agents.html">agent reference</a> and the <a href="errors.html">error codes</a>.</p>
 </div>
 </section>
-
-<script>
-// The landing switches language in place, so the hidden section's film would keep playing: pause it.
-new MutationObserver(function () {
-  document.querySelectorAll('section.l video').forEach(function (v) {
-    if (!v.paused && !v.offsetParent) v.pause();
-  });
-}).observe(document.documentElement, {attributes: true, attributeFilter: ['data-lang']});
-</script>

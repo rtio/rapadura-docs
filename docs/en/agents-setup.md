@@ -1,9 +1,27 @@
 # Connecting your agent
 
-Your agent can publish and operate the apps you allow it to use. It has its
-own identity and grant. The grant lists the apps it may access and the actions
-it may take. A person must enter secrets, approve requests, review code, and
-administer accounts. Each action records the agent and the person it works for.
+Connect the AI agent you already use. It gets an identity of its own and
+works within your access and its grant. You handle GitHub sign-in, secrets,
+and human approvals.
+
+## The quickest way
+
+Paste this into your agent. It follows the setup path for
+your environment and pauses when you need to sign in or approve a change:
+
+```prompt
+Set up rapadura for this agent by following https://agents.rapadura.net/docs/setup.md. Ask for my confirmation before installing the CLI or editing any local configuration file, and keep all other MCP servers and settings untouched. Do not create, publish, or change any sites, and never print or ask me to paste a token or credential. Pause for me to complete the GitHub sign-in or hosted MCP connector approval, and if my account returns not_invited, stop and tell me to wait for administrator approval. When setup is done, confirm with whoami and list my sites with their addresses, or tell me I have none yet.
+```
+
+Choose the manual path if you prefer:
+
+- **Agent on your computer:** [local MCP](#2-local-mcp-tools-recommended)
+  uses the CLI and your completed GitHub sign-in.
+- **Agent in a browser or hosted app:** [hosted MCP](#3-hosted-mcp-nothing-to-install)
+  connects through the browser, with nothing to install.
+
+Once connected, [try a read-only check](#prompts-to-try). The permission
+reference below explains the boundaries when you need more detail.
 
 ## Ownership and permissions
 
@@ -62,26 +80,12 @@ also grant `operation.read` explicitly.
 
 Secret values are never returned by the management API, including to the
 platform owner. Organization staff/organizers with access to container apps or
-the community Laravel site can sign in at [/docs/staff/](/docs/staff/) for
+the community Laravel site can read the public guides at [/docs/staff/](/docs/staff/) for
 app secret handling, code review and exact plan guides.
 
 ```prompt
 Show the sites and apps this agent can access, their owners where available, and the actions this agent is allowed to take. Distinguish personal apps from the shared community app. Do not change anything or reveal credentials or secrets. Explain any missing grant and which person can change it.
 ```
-
-## The quickest way
-
-Paste this into your agent. It reads the setup instructions, installs what
-your environment allows, walks you through the GitHub sign-in and connects
-itself:
-
-```prompt
-Set up rapadura for this agent by following https://agents.rapadura.net/docs/setup.md. Ask for my confirmation before installing the CLI or editing any local configuration file, and keep all other MCP servers and settings untouched. Do not create, publish, or change any sites, and never print or ask me to paste a token or credential. Pause for me to complete the GitHub sign-in or hosted MCP connector approval, and if my account returns not_invited, stop and tell me to wait for administrator approval. When setup is done, confirm with whoami and list my sites with their addresses, or tell me I have none yet.
-```
-
-The prompt follows the steps below. You can also do them yourself. Options 1
-and 2 need the CLI and a completed `rapadura login`
-([Getting started](getting-started.md)). Option 3 needs no installation.
 
 ## 1. Let the agent use the CLI
 
@@ -118,7 +122,7 @@ it to the current one.
 
 `rapadura mcp` does not use your login token: the first time it starts it
 asks the gateway for an agent token of its own (named `mcp:<hostname>`, all
-your apps, every action an agent may hold, 30 days), keeps it beside your
+your apps, the default agent actions, 30 days), keeps it beside your
 login and renews it a day before it ends. `rapadura agent list` shows it,
 `rapadura agent revoke` or `rapadura logout` ends it. A `rapadura` older
 than 0.17 gets `426 client_outdated` until you upgrade.

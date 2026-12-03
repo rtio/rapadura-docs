@@ -2,8 +2,9 @@
 
 Esta página leva você do zero ao primeiro hotsite publicado. Leva uns cinco
 minutos. Se preferir que o seu agente faça tudo, pule para
-[Conectando seu agente](agentes.md), mas instale a CLI mesmo assim: é ela que
-o agente usa.
+[Conectando seu agente](agentes.md). A CLI é necessária para agentes locais
+ou de terminal; agentes no navegador podem usar o
+[MCP hospedado sem instalar nada](agentes.md#3-mcp-hospedado-sem-instalar-nada).
 
 ## 1. Peça um convite
 

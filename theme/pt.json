@@ -1,7 +1,7 @@
 {
   "NavAria": "Documentação",
   "ViewMarkdown": "ver em Markdown",
-  "Footer": "Dúvidas? Fale com o administrador.",
+  "Footer": "Dúvidas?",
   "OnlyEnglish": "Esta página só existe em inglês. O menu e os outros textos seguem em português.",
   "Prompt": "Peça ao seu agente",
   "Output": "saída",
@@ -10,5 +10,20 @@
   "Copied": "Copiado",
   "OnThisPage": "Nesta página",
   "ViewPrompt": "Ver prompt",
-  "CopyFailed": "Não foi possível copiar. Abra o texto e copie manualmente."
+  "CopyFailed": "Não foi possível copiar. Abra o texto e copie manualmente.",
+  "Help": "Contato de suporte (EN)",
+  "Search": "Buscar",
+  "SearchDocs": "Buscar na documentação",
+  "SearchHint": "Digite uma tarefa, um comando ou um código de erro.",
+  "SearchLoading": "Buscando na documentação…",
+  "SearchNoResults": "Nenhum resultado para “{query}”. Tente menos palavras ou um código de erro.",
+  "SearchOneResult": "1 resultado para “{query}”.",
+  "SearchResults": "Mostrando {shown} de {count} resultados para “{query}”.",
+  "SearchError": "Não foi possível carregar a busca. Tente novamente ou navegue pelos guias.",
+  "SearchClear": "Limpar busca",
+  "SearchRetry": "Tentar novamente",
+  "SearchBrowse": "Navegar pelos guias",
+  "SearchNoJS": "A busca precisa de JavaScript. Você ainda pode navegar pelos guias.",
+  "SearchEnglish": "Em inglês",
+  "SearchResultList": "Resultados da busca"
 }

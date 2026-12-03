@@ -1,7 +1,7 @@
 {
   "NavAria": "Documentation",
   "ViewMarkdown": "view as Markdown",
-  "Footer": "Questions? Ask the administrator.",
+  "Footer": "Questions?",
   "OnlyEnglish": "",
   "Prompt": "Ask your agent",
   "Output": "output",
@@ -10,5 +10,20 @@
   "Copied": "Copied",
   "OnThisPage": "On this page",
   "ViewPrompt": "View prompt",
-  "CopyFailed": "Could not copy. Open the text and copy it manually."
+  "CopyFailed": "Could not copy. Open the text and copy it manually.",
+  "Help": "Contact support",
+  "Search": "Search",
+  "SearchDocs": "Search documentation",
+  "SearchHint": "Enter a task, command, or error code.",
+  "SearchLoading": "Searching documentation…",
+  "SearchNoResults": "No results for “{query}”. Try fewer words or an error code.",
+  "SearchOneResult": "1 result for “{query}”.",
+  "SearchResults": "Showing {shown} of {count} results for “{query}”.",
+  "SearchError": "Could not load search. Try again or browse the guides.",
+  "SearchClear": "Clear search",
+  "SearchRetry": "Try again",
+  "SearchBrowse": "Browse the guides",
+  "SearchNoJS": "Search needs JavaScript. You can still browse the guides.",
+  "SearchEnglish": "In English",
+  "SearchResultList": "Search results"
 }

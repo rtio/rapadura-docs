@@ -404,7 +404,10 @@ body .menu[hidden] {
   align-items: center;
   --tw-font-weight: var(--font-weight-medium);
   font-weight: var(--font-weight-medium);
+  gap: .5rem;
 }
+.docs-chevron { width:1rem; height:1rem; flex:none; }
+.toc[open] > summary .docs-chevron { transform:rotate(90deg); }
 .toc ul {
   margin: 0px;
   list-style-type: none;
@@ -464,6 +467,8 @@ body .menu[hidden] {
 }
 .docs-body :where(p,ul,ol) {
   margin-bottom: calc(var(--spacing) * 4);
+  max-width:36rem;
+  text-wrap:pretty;
 }
 .docs-body ul {
   list-style-type: disc;
@@ -643,6 +648,35 @@ body .menu[hidden] {
   flex-basis: 100%;
   color: var(--rp-text-primary);
 }
+.docs-search-link {
+  display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+  min-height:2.75rem; margin-bottom:1.5rem; padding:.5rem .75rem;
+  border:1px solid var(--rp-border-control); border-radius:var(--rp-radius-input);
+  color:var(--rp-link-strong); text-decoration:none;
+}
+.docs-search-link:hover { background:var(--rp-surface-raised); }
+.docs-search-link kbd { font-family:var(--rp-font-mono); color:var(--rp-text-secondary); }
+.docs-search fieldset { display:grid; gap:.75rem; min-width:0; }
+.docs-search label { font-weight:600; }
+.docs-search input {
+  width:100%; max-width:36rem; min-width:0; min-height:2.75rem;
+  padding:.65rem .75rem; border:1.5px solid var(--rp-border-control);
+  border-radius:var(--rp-radius-input); background:var(--rp-surface-page);
+  color:var(--rp-text-primary); caret-color:var(--rp-focus);
+  font-family:var(--rp-font-sans); font-size:1rem; line-height:1.5;
+}
+.docs-search input:focus-visible { outline:3px solid var(--rp-focus); outline-offset:3px; }
+.search-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+.search-submit, .search-retry {
+  border:1.5px solid var(--rp-border-control); background:var(--rp-surface-raised);
+}
+.search-clear { color:var(--rp-link-strong); text-decoration:underline; text-underline-offset:2px; }
+.search-status { margin-top:1rem; color:var(--rp-text-secondary); }
+.docs-body .search-results { list-style:none; padding:0; }
+.search-results li { margin-block:1.5rem; }
+.search-results a { display:inline-block; padding-block:.35rem; font-weight:600; }
+.search-results small { display:block; font-size:.875rem; color:var(--rp-text-secondary); }
+.search-results p { margin:.25rem 0 0; }
 body.landing .wrap {
   grid-template-columns: minmax(0,1fr);
 }

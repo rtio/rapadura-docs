@@ -13,3 +13,4 @@ markdown_extensions:
   - toc
 hooks:
   - scripts/site.py
+  - scripts/search.py

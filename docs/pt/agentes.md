@@ -1,10 +1,28 @@
 # Conectando seu agente
 
-Seu agente pode publicar e operar os apps que você permitir. Ele tem uma
-identidade e uma concessão próprias: quais apps pode acessar e quais ações
-pode executar. Segredos, aprovações, revisões de código e administração de
-contas continuam com uma pessoa. A auditoria registra o agente e a pessoa
-para quem ele trabalha.
+Conecte o agente de IA que você já usa. Ele recebe uma identidade própria e
+atua dentro do seu acesso e da concessão dele. O login no GitHub, a entrada
+de segredos e as aprovações humanas continuam com você.
+
+## O jeito mais rápido
+
+Cole isto no seu agente. Ele segue a configuração adequada
+ao seu ambiente e para quando você precisa entrar ou aprovar uma mudança:
+
+```prompt
+Configure o rapadura para este agente seguindo https://agents.rapadura.net/docs/setup.md. Peça minha confirmação antes de instalar a CLI ou editar qualquer arquivo de configuração local, e mantenha todos os outros servidores MCP e configurações intactos. Não crie, publique nem altere sites, e nunca imprima ou me peça para colar um token ou credencial. Pare para eu concluir o login no GitHub ou a aprovação do conector MCP hospedado; se a conta responder not_invited, pare e avise para aguardar a aprovação do administrador. Ao terminar, confirme com whoami e liste meus sites com os endereços, ou diga que ainda não tenho nenhum.
+```
+
+Se preferir configurar à mão, escolha a modalidade:
+
+- **Agente no seu computador:** o [MCP local](#2-ferramentas-mcp-locais-recomendado)
+  usa a CLI e o login do GitHub já concluído.
+- **Agente no navegador ou em um app hospedado:** o
+  [MCP hospedado](#3-mcp-hospedado-sem-instalar-nada) conecta pelo navegador,
+  sem instalar nada.
+
+Depois de conectar, [teste uma consulta somente de leitura](#prompts-para-testar).
+A referência de permissões abaixo explica os limites quando precisar de detalhes.
 
 ## Dono e permissões
 
@@ -64,26 +82,12 @@ explicitamente.
 
 A API de gerenciamento nunca devolve valores de segredos, nem ao dono da
 plataforma. Organizadores e equipe com acesso a apps em contêiner ou ao site
-Laravel da comunidade podem entrar em [/docs/staff/](/docs/staff/) para os
+Laravel da comunidade podem ler os guias públicos em [/docs/staff/](/docs/staff/) para os
 guias de segredos, revisão de código e planos exatos.
 
 ```prompt
 Mostre os sites e apps que este agente pode acessar, os donos quando disponíveis e as ações permitidas pela concessão. Diferencie apps pessoais do app compartilhado da comunidade. Não altere nada nem revele credenciais ou segredos. Explique qual permissão falta e qual pessoa pode ajustá-la.
 ```
-
-## O jeito mais rápido
-
-Cole isto no seu agente. Ele lê as instruções de configuração, instala o que
-o seu ambiente permitir, acompanha você no login do GitHub e se conecta
-sozinho:
-
-```prompt
-Configure o rapadura para este agente seguindo https://agents.rapadura.net/docs/setup.md. Peça minha confirmação antes de instalar a CLI ou editar qualquer arquivo de configuração local, e mantenha todos os outros servidores MCP e configurações intactos. Não crie, publique nem altere sites, e nunca imprima ou me peça para colar um token ou credencial. Pare para eu concluir o login no GitHub ou a aprovação do conector MCP hospedado; se a conta responder not_invited, pare e avise para aguardar a aprovação do administrador. Ao terminar, confirme com whoami e liste meus sites com os endereços, ou diga que ainda não tenho nenhum.
-```
-
-Ele segue os passos abaixo; você também pode fazer à mão. As maneiras 1 e 2
-precisam da CLI instalada e de um `rapadura login` ([Começando](comecando.md));
-a terceira não precisa instalar nada.
 
 ## 1. Deixe o agente usar a CLI
 
@@ -119,7 +123,7 @@ projeto atual.
 
 O `rapadura mcp` não usa o seu token de login: na primeira vez que inicia,
 pede ao gateway um token de agente só dele (chamado `mcp:<hostname>`, todos
-os seus apps, toda ação que um agente pode ter, 30 dias), guarda ao lado do
+os seus apps, as ações padrão de agente, 30 dias), guarda ao lado do
 seu login e renova um dia antes de acabar. `rapadura agent list` mostra,
 `rapadura agent revoke` ou `rapadura logout` encerra. Um `rapadura` mais
 antigo que 0.17 recebe `426 client_outdated` até você atualizar.

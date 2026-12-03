@@ -6,6 +6,8 @@ from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
+expect.set_options(timeout=3000)
+
 SITE = Path("site").resolve()
 ORIGIN = "https://docs.example.test"
 
@@ -37,7 +39,7 @@ class PresentationTests(unittest.TestCase):
         context.route("**/*", serve)
         self.page = context.new_page()
 
-    def test_intro_prompts_and_posters(self):
+    def test_intro_prompts_without_unavailable_media(self):
         self.page.goto(ORIGIN + "/docs/")
         for lang in ("en", "pt"):
             with self.subTest(lang=lang):
@@ -48,14 +50,7 @@ class PresentationTests(unittest.TestCase):
                 button.click()
                 self.assertEqual(self.page.evaluate("navigator.clipboard.readText()"),
                                  intro.locator("pre code").text_content().rstrip("\n"))
-                video = self.page.locator(f".l-{lang} video")
-                width = video.evaluate("""async video => {
-                    const poster = new Image();
-                    poster.src = video.poster;
-                    await poster.decode();
-                    return poster.naturalWidth;
-                }""")
-                self.assertEqual(width, 1920)
+                expect(self.page.locator(f".l-{lang} video")).to_have_count(0)
 
     def test_link_previews_alternates_and_language_switch(self):
         self.page.goto(ORIGIN + "/docs/en/profiles.html")
@@ -64,9 +59,10 @@ class PresentationTests(unittest.TestCase):
         expect(self.page.locator('head link[hreflang="x-default"]')).to_have_attribute("href", "https://agents.rapadura.net/docs/en/profiles.html")
         expect(self.page.locator('nav.side section').first.locator('a.active')).to_have_attribute('href', '/docs/en/profiles.html')
         self.page.goto(ORIGIN + "/docs/")
-        for lang, contact in (("pt", "Dúvidas? Fale com o administrador."), ("en", "Questions? Ask the administrator.")):
+        for lang, contact in (("pt", "Contato de suporte (EN)"), ("en", "Contact support")):
             self.page.locator(f'[data-set-lang="{lang}"]').click()
-            expect(self.page.locator('.foot')).to_contain_text(contact, use_inner_text=True)
+            expect(self.page.locator('.foot').get_by_role('link', name=contact)).to_have_attribute(
+                'href', '/docs/en/assistant-pages.html#availability-and-help')
 
     def test_sidebar_and_footer(self):
         self.page.goto(ORIGIN + "/docs/en/getting-started.html")
@@ -75,7 +71,7 @@ class PresentationTests(unittest.TestCase):
         expect(section.locator("h2")).to_have_css("margin-bottom", "16px")
         expect(section.locator("li a").first).to_have_css("height", "44px")
         links = self.page.locator(".side .small a, .foot a")
-        self.assertEqual(links.count(), 4)
+        self.assertGreaterEqual(links.count(), 4)
         for theme in ("light", "dark"):
             self.page.emulate_media(color_scheme=theme)
             for link in links.all():
@@ -94,6 +90,72 @@ class PresentationTests(unittest.TestCase):
         menu.click()
         expect(menu).to_have_attribute("aria-expanded", "true")
         expect(section).to_be_visible()
+
+    def test_portuguese_api_fallback(self):
+        self.page.goto(ORIGIN + '/docs/pt/index.html')
+        self.page.locator('nav.side').get_by_role('link', name='Exemplos de API (EN)', exact=True).click()
+        expect(self.page.locator('.only-en')).to_be_visible()
+        expect(self.page.get_by_role('navigation', name='Documentação', exact=True)).to_be_visible()
+        expect(self.page.locator('[data-set-lang="pt"]')).to_have_attribute('aria-pressed', 'true')
+        expect(self.page.locator('.docs-body')).to_have_attribute('lang', 'en')
+        self.page.locator('[data-set-lang="en"]').click()
+        self.page.reload()
+        expect(self.page.locator('html')).to_have_attribute('data-lang', 'en')
+        self.page.locator('[data-set-lang="pt"]').click()
+        self.page.reload()
+        expect(self.page.locator('.only-en')).to_be_visible()
+
+    def test_search_finds_error_without_staff_results(self):
+        self.page.goto(ORIGIN + '/docs/en/search.html?q=grant_denied')
+        links = self.page.locator('.search-results a')
+        expect(links.first).to_be_visible()
+        self.assertTrue(all('/staff/' not in href for href in links.evaluate_all('(links)=>links.map(a=>a.getAttribute("href"))')))
+
+    def test_portuguese_search_normalizes_accents(self):
+        self.page.goto(ORIGIN + '/docs/pt/busca.html?q=permissoes')
+        expect(self.page.locator('.search-results a[href="/docs/pt/agentes.html"]')).to_be_visible()
+
+    def test_search_empty_state_renders_query_as_text(self):
+        self.page.goto(ORIGIN + '/docs/en/search.html')
+        self.page.get_by_role('searchbox').fill('<img src=x onerror=alert(1)>')
+        self.page.get_by_role('button', name='Search', exact=True).click()
+        expect(self.page.locator('.search-status')).to_contain_text('No results')
+        expect(self.page.locator('.search-results img')).to_have_count(0)
+        expect(self.page.get_by_role('button', name='Clear search', exact=True)).to_be_visible()
+
+    def test_search_failure_can_retry(self):
+        attempts = []
+        def index(route):
+            attempts.append(1)
+            if len(attempts) == 1:
+                return route.fulfill(status=503, body='unavailable')
+            return route.fulfill(path=SITE / 'search/en.json', content_type='application/json')
+        self.page.route('**/docs/search/en.json', index)
+        self.page.goto(ORIGIN + '/docs/en/search.html?q=grant_denied')
+        expect(self.page.locator('.search-status')).to_contain_text('Could not load')
+        self.page.get_by_role('button', name='Try again', exact=True).click()
+        expect(self.page.locator('.search-results a').first).to_be_visible()
+        expect(self.page.get_by_role('searchbox')).to_have_value('grant_denied')
+
+    def test_clearing_search_ignores_pending_results(self):
+        pending = []
+        self.page.route('**/docs/search/en.json', lambda route: pending.append(route))
+        self.page.goto(ORIGIN + '/docs/en/search.html?q=grant_denied')
+        expect(self.page.locator('.search-status')).to_contain_text('Searching')
+        self.page.get_by_role('button', name='Clear search', exact=True).click()
+        self.assertEqual(len(pending), 1)
+        pending[0].fulfill(path=SITE / 'search/en.json', content_type='application/json')
+        self.page.evaluate('async()=>{await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)}')
+        expect(self.page.get_by_role('searchbox')).to_have_value('')
+        expect(self.page.locator('.search-results a')).to_have_count(0)
+        expect(self.page.locator('.search-status')).to_contain_text('Enter a task')
+
+    def test_search_shortcut_preserves_typing(self):
+        self.page.goto(ORIGIN + '/docs/en/getting-started.html')
+        self.page.keyboard.press('/')
+        expect(self.page.get_by_role('searchbox')).to_be_focused()
+        self.page.keyboard.type('publish/')
+        expect(self.page.get_by_role('searchbox')).to_have_value('publish/')
 
 
 if __name__ == "__main__":

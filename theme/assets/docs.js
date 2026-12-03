@@ -5,18 +5,26 @@ function enhanceDocs() {
     document.body.classList.add('docs-enhanced');
     const code = (lang)=>lang?.startsWith('pt') ? 'pt' : 'en';
     const langOf = (element)=>{
-        const section = element.closest('[lang]');
-        return section && section !== root ? code(section.getAttribute('lang')) : code(root.dataset.lang || root.lang);
+        const section = element.closest('section.l[lang]');
+        return section ? code(section.getAttribute('lang')) : code(root.dataset.lang || root.lang);
     };
     const relabel = ()=>{
         document.querySelectorAll('button.copy').forEach((button)=>{
             if (!button.hasAttribute('data-busy')) button.textContent = labels[langOf(button)][button.dataset.kind === 'prompt' ? 'CopyPrompt' : 'Copy'];
+            button.lang = langOf(button) === 'pt' ? 'pt-BR' : 'en';
         });
         document.querySelectorAll('.prompt-details summary').forEach((summary)=>{
             summary.textContent = labels[langOf(summary)].ViewPrompt;
+            summary.lang = langOf(summary) === 'pt' ? 'pt-BR' : 'en';
         });
         document.querySelectorAll('.copy-status[data-feedback]').forEach((status)=>{
             status.textContent = labels[langOf(status)][status.dataset.feedback === 'done' ? 'Copied' : 'CopyFailed'];
+            status.lang = langOf(status) === 'pt' ? 'pt-BR' : 'en';
+        });
+        document.querySelectorAll('[data-docs-toc-label]').forEach((label)=>{
+            const lang = code(root.dataset.lang || root.lang);
+            label.textContent = labels[lang].OnThisPage;
+            label.lang = lang === 'pt' ? 'pt-BR' : 'en';
         });
     };
     const remember = (lang)=>{
@@ -31,9 +39,9 @@ function enhanceDocs() {
         relabel();
     };
     if (root.hasAttribute('data-lang')) {
-        let lang = null;
+        let lang = new URLSearchParams(location.search).get('lang');
         try {
-            lang = localStorage.getItem('rapadura-lang');
+            if (lang !== 'pt' && lang !== 'en') lang = localStorage.getItem('rapadura-lang');
         } catch  {}
         if (lang !== 'pt' && lang !== 'en') lang = code((navigator.languages ?? [
             navigator.language
@@ -43,6 +51,11 @@ function enhanceDocs() {
                 const selected = button.dataset.setLang === 'pt' ? 'pt' : 'en';
                 setLang(selected);
                 remember(selected);
+                if (!root.hasAttribute('data-docs-landing')) {
+                    const url = new URL(location.href);
+                    url.searchParams.set('lang', selected);
+                    history.replaceState(history.state, '', url);
+                }
             }));
         window.addEventListener('pageshow', (event)=>{
             if (!event.persisted) return;
@@ -51,8 +64,16 @@ function enhanceDocs() {
                 if (remembered === 'pt' || remembered === 'en') setLang(remembered);
             } catch  {}
         });
-    }
+    } else remember(code(root.lang));
     document.querySelectorAll('[data-lang-to]').forEach((link)=>link.addEventListener('click', ()=>remember(link.dataset.langTo)));
+    document.addEventListener('keydown', (event)=>{
+        if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+        if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+        event.preventDefault();
+        const input = document.querySelector('[data-docs-search] input');
+        if (input) input.focus();
+        else location.href = document.body.dataset.docsBase + (code(root.dataset.lang || root.lang) === 'pt' ? 'pt/busca.html' : 'en/search.html');
+    });
     document.querySelectorAll('.content .codeblock:not(.output), .content figure.prompt').forEach((block)=>{
         const pre = block.querySelector('pre');
         const strip = block.querySelector('.bar, figcaption');

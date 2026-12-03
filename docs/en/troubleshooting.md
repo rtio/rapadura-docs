@@ -3,6 +3,13 @@
 Every error carries a **stable code** and a message. Most also include a hint.
 This page covers common errors. See [error codes](../errors.md) for the full list.
 
+## Get help
+
+For access, membership, or publishing problems, use the
+[documented support contact](assistant-pages.md#availability-and-help).
+Include your GitHub username and the operation ID when available. Never
+send tokens, credentials, or secret values.
+
 ## `not logged in` / `unauthorized`
 
 You have not signed in on this machine, or the token expired or was revoked.

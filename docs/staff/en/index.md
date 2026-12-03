@@ -1,9 +1,8 @@
 # Staff documentation overview
 
-> **Authenticated staff section.** This section at `/docs/staff/` is served
-> only to signed-in organization staff/organizers and the platform owner.
-> Public member documentation (static hotsites on `rapadura.space`, public
-> profiles, Explore and starter recipes) lives at [/docs/](/docs/).
+> **Public guides for staff capabilities.** Anyone can read this section.
+> Running the operations it describes still requires the corresponding staff
+> or organizer access and agent grants. Member guides are at [/docs/](/docs/).
 
 As an organization organizer (staff), your account includes everything an
 invited member can do plus higher project capacity and the staff lanes below.
@@ -52,9 +51,9 @@ safeguards still apply).
 
 ## Prompts for staff agents
 
-Point your agent at `https://agents.rapadura.net/docs/staff/skill.md` (with
-a staff or owner Bearer token if fetching directly) alongside the public
-member skill at `/skill.md`.
+Point your agent at `https://agents.rapadura.net/docs/staff/skill.md`
+alongside the member skill at `/skill.md`. Reading either guide needs no token;
+performing a staff operation still requires the appropriate access.
 
 ```prompt
 Check my Rapadura limits, apps allowance, and which shared Laravel apps I can operate (show_limits, list_zones, list_apps, list_approvals). Report my current usage, caps, and any pending approvals. Read only: do not change anything or reveal credentials or secrets. If apps_allowed is false, an app is unavailable, or a grant is missing, stop and tell me which permission or organizer access I need to request from the platform owner.

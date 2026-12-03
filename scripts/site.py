@@ -36,8 +36,15 @@ def on_page_context(context, *, page, config, nav):
         other = "pt" if language == "en" else "en"
         counterparts = [url for links in menus[other].values() for url in links]
         choices[language] = local if language == lang else paths[counterparts.index(local)] if local in counterparts else f"{language}/index.html"
+    shared = "/" not in local or local.startswith("cli/") or all(
+        any(local in group for group in menu.values()) for menu in menus.values())
+    if lang == 'en' and not any(local in group for group in menus['en'].values()):
+        shared = True
+    if page.meta.get('search_page'):
+        choices = {'en': 'en/search.html', 'pt': 'pt/busca.html'}
+        shared = False
     return dict(context, menu=menus, labels=LABELS, section=section, language=lang,
-                landing=local == "index.html", shared="/" not in local or local.startswith("cli/"),
+                landing=local == "index.html", shared=shared, search_page=bool(page.meta.get('search_page')),
                 local=local, choices=choices, base="/docs/staff/" if section == "staff" else "/docs/")
 
 

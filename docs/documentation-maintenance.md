@@ -80,5 +80,7 @@ against reusing any password, token, or existing credential.
 Run `scripts/check.sh "$(mktemp -d)/context"` and review the generated site
 in light and dark themes at desktop and phone widths. Check the language
 switch, keyboard navigation and copy feedback. CI validates pull requests.
-A successful push to main publishes a commit-tagged GHCR image. The cluster
-selects the image by digest. Publishing an image needs no cluster credential.
+A successful push to main publishes the image to GHCR under two tags: the
+commit, and a release tag `main-<commit time>-<commit>`. The cluster follows
+the release tags, deploys the newest and pins it by digest. Publishing an
+image needs no cluster credential.

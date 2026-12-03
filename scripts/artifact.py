@@ -35,11 +35,16 @@ class _AssetLinkParser(HTMLParser):
                 self.refs.append(attr_map['href'])
         elif tag == 'script' and attr_map.get('src'):
             self.refs.append(attr_map['src'])
+        elif tag in {'img', 'video', 'audio', 'source', 'track'}:
+            if attr_map.get('src'):
+                self.refs.append(attr_map['src'])
+            if tag == 'video' and attr_map.get('poster'):
+                self.refs.append(attr_map['poster'])
 
 
-def _check_index_assets(index_path, file_names):
+def _check_page_assets(page_path, file_names, relative_path):
     parser = _AssetLinkParser()
-    parser.feed(index_path.read_text(encoding='utf-8', errors='replace'))
+    parser.feed(page_path.read_text(encoding='utf-8', errors='replace'))
     for raw in parser.refs:
         parsed = urllib.parse.urlsplit(raw.strip())
         if parsed.scheme or parsed.netloc or not parsed.path:
@@ -49,6 +54,8 @@ def _check_index_assets(index_path, file_names):
             asset_path = asset_path[len('/docs/'):]
         elif asset_path.startswith('/'):
             continue
+        else:
+            asset_path = posixpath.join(posixpath.dirname(relative_path), asset_path)
         rel = posixpath.normpath(asset_path)
         if rel in ('', '.', '..') or rel.startswith('../') or rel not in file_names:
             raise ValueError(f'missing referenced documentation asset: {rel}')
@@ -75,7 +82,9 @@ def prepare(source, destination):
     file_names = {name for name, _ in files}
     if not REQUIRED.issubset(file_names):
         raise ValueError('missing required public documentation')
-    _check_index_assets(source / 'index.html', file_names)
+    for name, path in files:
+        if path.suffix == '.html':
+            _check_page_assets(path, file_names, name)
     if destination.exists() or destination.is_symlink():
         raise ValueError('build context must not already exist')
     # Never place the output inside the source (or the source inside output).

@@ -9,15 +9,6 @@
 <p class="after">O acesso é por convite: na primeira vez que você entra com o GitHub, o administrador recebe o pedido. Prefere fazer à mão? <a href="pt/agentes.html">Configure o agente</a> ou <a href="pt/comecando.html">use só o terminal</a>.</p>
 </div>
 
-<h2>Veja em três minutos</h2>
-<figure class="film" id="filme" style="margin:1.2rem 0 0">
-<video controls preload="none" playsinline width="1920" height="1080" poster="media/rapadura-pt-2.jpg" aria-label="rapadura: É só pedir." style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#000;box-shadow:0 0 0 1px var(--rp-border-subtle)">
-<source src="media/rapadura-pt-2.mp4" type="video/mp4">
-<track kind="captions" src="media/rapadura-pt-2.vtt" srclang="pt-BR" label="Português">
-<a href="media/rapadura-pt-2.mp4">Baixe o filme (MP4, 28 MB, 3 min)</a>
-</video>
-</figure>
-
 <h2>Funciona com qualquer agente</h2>
 <p>Se o agente roda comandos no terminal, ele usa a CLI do rapadura. Se fala MCP, ele se conecta direto, no seu computador ou pela web com login do GitHub. Isso cobre os agentes de uso comum e qualquer outro que siga o protocolo.</p>
 <ul class="agents">
@@ -76,15 +67,6 @@ rapadura publish ./site --site meetup-sobral --create</code></pre>
 <p class="after">Access is by invitation: your first GitHub sign-in sends the administrator a request. Rather do it by hand? <a href="en/agents-setup.html">Set up the agent</a> or <a href="en/getting-started.html">use the terminal only</a>.</p>
 </div>
 
-<h2>See it in three minutes</h2>
-<figure class="film" id="film" style="margin:1.2rem 0 0">
-<video controls preload="none" playsinline width="1920" height="1080" poster="media/rapadura-en-2.jpg" aria-label="rapadura: Just ask." style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#000;box-shadow:0 0 0 1px var(--rp-border-subtle)">
-<source src="media/rapadura-en-2.mp4" type="video/mp4">
-<track kind="captions" src="media/rapadura-en-2.vtt" srclang="en" label="English">
-<a href="media/rapadura-en-2.mp4">Download the film (MP4, 28 MB, 3 min)</a>
-</video>
-</figure>
-
 <h2>Works with any agent</h2>
 <p>An agent that runs terminal commands can use the rapadura CLI. An MCP client can connect on your computer or over the web with a GitHub sign-in.</p>
 <ul class="agents">
@@ -131,12 +113,3 @@ rapadura publish ./site --site meetup-sobral --create</code></pre>
 <p>The walkthrough is in <a href="en/getting-started.html">Getting started</a>, and the rest of the documentation starts at the <a href="en/index.html">Overview</a>. For agents: <a href="setup.md">setup.md</a>, <a href="skill.md">skill.md</a>, <a href="llms.txt">llms.txt</a>, the <a href="agents.html">agent reference</a> and the <a href="errors.html">error codes</a>.</p>
 </div>
 </section>
-
-<script>
-// The landing switches language in place, so the hidden section's film would keep playing: pause it.
-new MutationObserver(function () {
-  document.querySelectorAll('section.l video').forEach(function (v) {
-    if (!v.paused && !v.offsetParent) v.pause();
-  });
-}).observe(document.documentElement, {attributes: true, attributeFilter: ['data-lang']});
-</script>

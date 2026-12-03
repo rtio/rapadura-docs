@@ -37,7 +37,7 @@ class PresentationTests(unittest.TestCase):
         context.route("**/*", serve)
         self.page = context.new_page()
 
-    def test_intro_prompts_and_posters(self):
+    def test_intro_prompts_without_unavailable_media(self):
         self.page.goto(ORIGIN + "/docs/")
         for lang in ("en", "pt"):
             with self.subTest(lang=lang):
@@ -48,14 +48,7 @@ class PresentationTests(unittest.TestCase):
                 button.click()
                 self.assertEqual(self.page.evaluate("navigator.clipboard.readText()"),
                                  intro.locator("pre code").text_content().rstrip("\n"))
-                video = self.page.locator(f".l-{lang} video")
-                width = video.evaluate("""async video => {
-                    const poster = new Image();
-                    poster.src = video.poster;
-                    await poster.decode();
-                    return poster.naturalWidth;
-                }""")
-                self.assertEqual(width, 1920)
+                expect(self.page.locator(f".l-{lang} video")).to_have_count(0)
 
     def test_link_previews_alternates_and_language_switch(self):
         self.page.goto(ORIGIN + "/docs/en/profiles.html")
@@ -94,6 +87,7 @@ class PresentationTests(unittest.TestCase):
         menu.click()
         expect(menu).to_have_attribute("aria-expanded", "true")
         expect(section).to_be_visible()
+
 
 
 if __name__ == "__main__":

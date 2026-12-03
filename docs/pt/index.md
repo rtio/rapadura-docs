@@ -9,17 +9,6 @@ cuida das versões, da volta de versão e dos logs. Foi feito para você usar
 direto no terminal **ou pelo seu agente de IA** (Claude Code, Cursor, Codex,
 Claude Desktop, claude.ai).
 
-Prefere ver antes? Este filme de três minutos mostra o que você pode pedir ao
-seu agente no rapadura.
-
-<figure class="film" id="filme" style="margin:1.5rem 0">
-<video controls preload="metadata" playsinline width="1920" height="1080" poster="../media/rapadura-pt-2.jpg" aria-label="rapadura: É só pedir." style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--rp-radius-card);background:#000">
-<source src="../media/rapadura-pt-2.mp4" type="video/mp4">
-<track kind="captions" src="../media/rapadura-pt-2.vtt" srclang="pt-BR" label="Português">
-<a href="../media/rapadura-pt-2.mp4">Baixe o filme (MP4, 28 MB, 3 min)</a>
-</video>
-</figure>
-
 **Quero…**
 
 - [Conectar um agente](agentes.md) com uma credencial própria.

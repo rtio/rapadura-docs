@@ -52,6 +52,21 @@ class PresentationTests(unittest.TestCase):
                                  intro.locator("pre code").text_content().rstrip("\n"))
                 expect(self.page.locator(f".l-{lang} video")).to_have_count(0)
 
+    def test_agent_icons_load_without_legacy_media(self):
+        # Production serves /docs/media/ from the legacy gateway, outside
+        # this artifact. Bundled agent icons must load without that backend.
+        self.page.route("**/docs/media/**", lambda route: route.fulfill(status=404))
+        self.page.goto(ORIGIN + "/docs/")
+        for lang in ("en", "pt"):
+            with self.subTest(lang=lang):
+                self.page.locator(f'[data-set-lang="{lang}"]').click()
+                icons = self.page.locator(f".l-{lang} .agents img")
+                expect(icons).to_have_count(10)
+                for icon in icons.all():
+                    expect(icon).to_be_visible()
+                    self.assertTrue(icon.evaluate("img => img.complete && img.naturalWidth > 0"),
+                                    icon.get_attribute("src"))
+
     def test_link_previews_alternates_and_language_switch(self):
         self.page.goto(ORIGIN + "/docs/en/profiles.html")
         expect(self.page.locator('meta[property="og:locale"]')).to_have_attribute("content", "en_US", timeout=1000)

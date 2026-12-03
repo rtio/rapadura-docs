@@ -4,6 +4,13 @@ Todo erro vem com um **código estável**, uma mensagem e, quase sempre, uma
 dica. A lista completa, em inglês, está em [errors.md](../errors.md). Aqui vão os
 que mais aparecem.
 
+## Precisa de ajuda?
+
+Para problemas de acesso, participação ou publicação, use o
+[contato de suporte documentado (EN)](../en/assistant-pages.md#availability-and-help).
+Informe seu usuário do GitHub e o ID da operação, se houver. Nunca envie
+tokens, credenciais ou valores de segredos.
+
 ## `not logged in` / `unauthorized`
 
 Você ainda não entrou nesta máquina, ou o token expirou ou foi revogado.

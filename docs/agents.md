@@ -7,7 +7,7 @@ follow [setup.md](setup.md).
 This reference focuses on invited member capabilities (static hotsites on
 `rapadura.space`, starter recipes, public profiles and Explore). Organization
 staff and organizers with access to container apps or the community Laravel
-site can sign in at [/docs/staff/](/docs/staff/) for the staff guides and
+site can read the public guides at [/docs/staff/](/docs/staff/) for the staff guides and
 `/docs/staff/skill.md`.
 
 ## 1. CLI (any agent that can run commands)

@@ -2,7 +2,8 @@
 
 This guide helps you publish a hotsite in about five minutes. To ask your
 agent to publish it, see [Connecting your agent](agents-setup.md). Install the
-CLI first: your agent uses it too.
+CLI for terminal/local use. A browser or hosted agent can use
+[hosted MCP without installing it](agents-setup.md#3-hosted-mcp-nothing-to-install).
 
 ## 1. Ask for an invite
 

@@ -38,6 +38,7 @@ class ImageTests(unittest.TestCase):
                           ("/docs/staff/en/apps.html", "staff/en/apps.html"),
                           ("/docs/staff/en/apps.md", "staff/en/apps.md"),
                           ("/docs/assets/docs.js", "assets/docs.js"),
+                          ("/docs/assets/agents/claudecode-color.svg", "assets/agents/claudecode-color.svg"),
                           *((f"/{name}", name) for name in ("llms.txt", "skill.md", "robots.txt", "sitemap.xml", "favicon.svg"))]:
             with self.subTest(url=url):
                 status, headers, body = self.get(url, **{"If-Modified-Since": "Thu, 31 Dec 2037 23:59:59 GMT"})
@@ -47,6 +48,8 @@ class ImageTests(unittest.TestCase):
                 self.assertNotIn("ETag", headers)
                 if file.endswith(".js"):
                     self.assertIn("javascript", headers["Content-Type"])
+                if file.endswith(".svg"):
+                    self.assertEqual(headers["Content-Type"], "image/svg+xml")
 
     def test_routes_and_host_isolation(self):
         self.assertEqual(self.get("/docs/en/index.html?lang=en")[1]["Location"], "/docs/en/?lang=en")

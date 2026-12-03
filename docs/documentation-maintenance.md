@@ -12,6 +12,10 @@ member and staff Markdown diffs and commit them here. Operator runbooks, the
 recipe service contract, recipe source and published recipe revisions stay in
 the private service repository.
 
+Keep bundled images and icons under `theme/assets/`, which MkDocs publishes
+at `/docs/assets/`. The edge serves `/docs/media/` from the legacy gateway
+separately, so files bundled there do not reach readers through the docs image.
+
 ### Agent prompt examples
 
 Every `prompt` example in the documentation must state five elements explicitly:

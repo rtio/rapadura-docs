@@ -35,7 +35,13 @@ function enhanceDocs() {
     const setLang = (lang)=>{
         root.dataset.lang = lang;
         if (root.hasAttribute('data-docs-landing')) root.lang = lang === 'pt' ? 'pt-BR' : 'en';
-        document.querySelectorAll('[data-set-lang]').forEach((button)=>button.setAttribute('aria-pressed', String(button.getAttribute('data-set-lang') === lang)));
+        document.querySelectorAll('[data-set-lang]').forEach((control)=>{
+            const selected = control.dataset.setLang === lang;
+            if (control instanceof HTMLAnchorElement) {
+                if (selected) control.setAttribute('aria-current', 'page');
+                else control.removeAttribute('aria-current');
+            } else control.setAttribute('aria-pressed', String(selected));
+        });
         relabel();
     };
     if (root.hasAttribute('data-lang')) {
@@ -47,12 +53,18 @@ function enhanceDocs() {
             navigator.language
         ]).find((language)=>/^(pt|en)/i.test(language))?.toLowerCase());
         setLang(lang === 'pt' ? 'pt' : 'en');
-        document.querySelectorAll('[data-set-lang]').forEach((button)=>button.addEventListener('click', ()=>{
-                const selected = button.dataset.setLang === 'pt' ? 'pt' : 'en';
+        document.querySelectorAll('[data-set-lang]').forEach((control)=>control.addEventListener('click', (event)=>{
+                const link = control instanceof HTMLAnchorElement;
+                if (link) {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                }
+                const selected = control.dataset.setLang === 'pt' ? 'pt' : 'en';
                 setLang(selected);
                 remember(selected);
-                if (!root.hasAttribute('data-docs-landing')) {
+                if (link || !root.hasAttribute('data-docs-landing')) {
                     const url = new URL(location.href);
+                    if (link) url.pathname = document.body.dataset.docsBase;
                     url.searchParams.set('lang', selected);
                     history.replaceState(history.state, '', url);
                 }

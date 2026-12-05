@@ -175,8 +175,8 @@ monospace. Preserve this distinction when adding examples.
   height for the navigation sheet and heading scroll offsets.
 - The member index omits the side rails and centers the introduction, guide
   links, and footer on one grid. From 58rem, the introduction sits beside its
-  setup prompt. On smaller screens the prompt follows the lead and precedes
-  the guide links. The three task examples form columns from 48rem.
+  setup prompt. On smaller screens the invitation note and guide links precede
+  the prompt. The three task examples form columns from 48rem.
 - Tables scroll within the article and remain keyboard-focusable. Below
   48rem, cells have a 10rem minimum width. Code and prompt text wrap within
   their panels rather than widening the page.
@@ -201,8 +201,8 @@ corner and `lg` is the sidebar-item corner; neither replaces `rounded.action`.
 Structural rules and panel edges use one-pixel borders. Copy and Menu specify
 a stronger border (1.5px in CSS; rasterization may snap it). Keyboard focus is
 a three-pixel outline with a three-pixel offset; tables put that outline
-inside their scroll box. The agent icon dock has a one-rem outer corner, with
-smaller rounded icon backplates; do not turn every panel into that silhouette.
+inside their scroll box. The agent dock uses the card radius and its icon backplates use
+the input radius.
 
 ## Components
 
@@ -231,9 +231,9 @@ Without JavaScript, sidebar navigation remains available in the document.
 
 Bordered containers have a raised label strip, a code-toned content surface,
 and one-rem content padding. Agent prompts use a figure caption and prose
-text; generated task prompts start collapsed in native details. The index's
-prominent setup prompt is intentionally expanded. Copy stays available without
-opening a task prompt. Plain technical output has no copy action.
+text. Task prompts and the member setup prompt start collapsed in native
+details. Copy stays visible in the caption. When scripting is disabled, the
+member landing offers a link that reveals the prompt for manual copying. Plain technical output has no copy action.
 
 Copy feedback temporarily changes the label and holds its width steady.
 Success is announced through a live status region; failure exposes the prompt

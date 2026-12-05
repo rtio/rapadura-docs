@@ -13,7 +13,7 @@ def write_search_indexes(site: Path) -> None:
         relative = path.relative_to(site)
         section = 'staff' if relative.parts[0] == 'staff' else ''
         local = relative.relative_to('staff') if section else relative
-        if local.as_posix() == 'index.html' or local.name in {'search.html', 'busca.html'}:
+        if local.as_posix() in {'index.html', 'index.en.html'} or local.name in {'search.html', 'busca.html'}:
             continue
         soup = BeautifulSoup(path.read_bytes(), 'html.parser', from_encoding='utf-8')
         article = soup.select_one('.docs-body')

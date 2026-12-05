@@ -47,9 +47,16 @@ class PresentationTests(unittest.TestCase):
                 intro = self.page.locator(f".l-{lang} .hero-prompt")
                 button = intro.get_by_role("button")
                 expect(button).to_have_count(1, timeout=1000)
+                disclosure = intro.locator("details")
+                expect(disclosure).to_have_count(1)
+                expect(disclosure.locator("pre")).to_be_hidden()
                 button.click()
+                expect(disclosure.locator("pre")).to_be_hidden()
                 self.assertEqual(self.page.evaluate("navigator.clipboard.readText()"),
                                  intro.locator("pre code").text_content().rstrip("\n"))
+                disclosure.locator("summary").press("Enter")
+                expect(disclosure.locator("pre")).to_be_visible()
+                expect(button).to_be_visible()
                 expect(self.page.locator(f".l-{lang} video")).to_have_count(0)
 
     def test_member_landing_setup_layout_and_links(self):
@@ -78,6 +85,44 @@ class PresentationTests(unittest.TestCase):
                     self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
                     for link in links.all():
                         self.assertGreaterEqual(link.bounding_box()["height"], 44)
+                        self.assertLessEqual(link.bounding_box()["y"] + 44, 900)
+
+    def test_member_landing_without_scripts(self):
+        context = self.browser.new_context(java_script_enabled=False)
+        self.addCleanup(context.close)
+        context.route("**/*", serve)
+        page = context.new_page()
+        page.goto(ORIGIN + "/docs/")
+        for label, lang in (("EN", "en"), ("PT", "pt")):
+            page.get_by_role("link", name=label, exact=True).click()
+            expect(page.locator("html")).to_have_attribute("data-lang", lang)
+            expect(page.get_by_role("link", name=label, exact=True)).to_have_attribute("aria-current", "page")
+            prompt = page.locator(f".l-{lang} .hero-prompt")
+            expect(prompt.locator("pre")).to_be_hidden()
+            manual = "Copy manually" if lang == "en" else "Copiar manualmente"
+            prompt.get_by_role("link", name=manual).click()
+            expect(prompt.locator("pre")).to_be_visible()
+
+    def test_member_landing_denied_clipboard(self):
+        self.page.add_init_script("Object.defineProperty(navigator, 'clipboard', {value: undefined})")
+        self.page.goto(ORIGIN + "/docs/?lang=en")
+        prompt = self.page.locator(".l-en .hero-prompt")
+        expect(prompt.locator("pre")).to_be_hidden()
+        prompt.get_by_role("button").click()
+        expect(prompt.locator("pre")).to_be_visible()
+        expect(prompt.get_by_role("status")).to_contain_text("copy it manually")
+
+    def test_terminal_steps_can_be_copied_separately(self):
+        self.page.goto(ORIGIN + "/docs/")
+        for lang in ("en", "pt"):
+            self.page.locator(f'[data-set-lang="{lang}"]').click()
+            blocks = self.page.locator(f".l-{lang} .terminal .codeblock")
+            self.assertEqual(blocks.count(), 3)
+            for block, command in zip(blocks.all(), ("curl ", "rapadura login", "rapadura publish ")):
+                block.get_by_role("button").click()
+                copied = self.page.evaluate("navigator.clipboard.readText()")
+                self.assertTrue(copied.startswith(command))
+                self.assertEqual(len(copied.splitlines()), 1)
 
     def test_agent_icons_load_without_legacy_media(self):
         # Production serves /docs/media/ from the legacy gateway, outside

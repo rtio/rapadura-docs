@@ -13,7 +13,7 @@ your environment and pauses when you need to sign in or approve a change:
 Set up rapadura for this agent by following https://agents.rapadura.net/docs/setup.md. Ask for my confirmation before installing the CLI or editing any local configuration file, and keep all other MCP servers and settings untouched. Do not create, publish, or change any sites, and never print or ask me to paste a token or credential. Pause for me to complete the GitHub sign-in or hosted MCP connector approval, and if my account returns not_invited, stop and tell me to wait for administrator approval. When setup is done, confirm with whoami and list my sites with their addresses, or tell me I have none yet.
 ```
 
-Choose the manual path if you prefer:
+## Manual setup
 
 - **Agent on your computer:** [local MCP](#2-local-mcp-tools-recommended)
   uses the CLI and your completed GitHub sign-in.
@@ -111,7 +111,7 @@ The CLI is also an MCP server. Register it once to give the agent tools such
 as `publish_site`, `list_sites`, and `rollback_site`. The agent can upload
 folders directly from your disk.
 
-**Claude Code**
+### Claude Code
 
 ```sh
 claude mcp add --scope user rapadura -- rapadura mcp
@@ -127,13 +127,17 @@ login and renews it a day before it ends. `rapadura agent list` shows it,
 `rapadura agent revoke` or `rapadura logout` ends it. A `rapadura` older
 than 0.17 gets `426 client_outdated` until you upgrade.
 
-**Cursor** (in `~/.cursor/mcp.json` or the project's `.cursor/mcp.json`)
+### Cursor
+
+Add this entry to `~/.cursor/mcp.json` or the project's `.cursor/mcp.json`.
 
 ```json
 { "mcpServers": { "rapadura": { "command": "rapadura", "args": ["mcp"] } } }
 ```
 
-**Codex CLI** (in `~/.codex/config.toml`)
+### Codex CLI
+
+Add this entry to `~/.codex/config.toml`.
 
 ```toml
 [mcp_servers.rapadura]
@@ -141,23 +145,38 @@ command = "rapadura"
 args = ["mcp"]
 ```
 
-**Claude Desktop** (in `claude_desktop_config.json`)
+### Claude Desktop
+
+Add this entry to `claude_desktop_config.json`.
 
 ```json
 { "mcpServers": { "rapadura": { "command": "rapadura", "args": ["mcp"] } } }
 ```
 
-**VS Code** (`.vscode/mcp.json` in the workspace, or **MCP: Add Server** for
-your user profile)
+### VS Code
+
+`.vscode/mcp.json` in the workspace, or **MCP: Add Server** for
+your user profile.
 
 ```json
 { "servers": { "rapadura": { "type": "stdio", "command": "rapadura", "args": ["mcp"] } } }
 ```
 
-**Gemini CLI** (`~/.gemini/settings.json`) and **Windsurf**
-(`~/.codeium/windsurf/mcp_config.json`) use the same block as Cursor and
-Claude Desktop. **Any other MCP client**: a stdio server with the command
-`rapadura` and the argument `mcp`.
+### Gemini CLI
+
+Add the rapadura entry from the [Cursor example](#cursor) to `~/.gemini/settings.json`.
+
+### Windsurf
+
+Add the rapadura entry from the [Cursor example](#cursor) to `~/.codeium/windsurf/mcp_config.json`.
+
+### Zed
+
+In Zed’s MCP settings, choose **Add Local Server**. Name it `rapadura`, with `rapadura` as the command and `mcp` as the argument. [Zed MCP guide](https://zed.dev/docs/ai/mcp).
+
+### Other MCP clients
+
+Configure a stdio server with `rapadura` as the command and `mcp` as its argument.
 
 If the agent cannot find the command, use the full path
 (`~/.local/bin/rapadura`).
@@ -170,7 +189,9 @@ browser (OAuth, the way claude.ai works) or with a dedicated agent token
 created by `rapadura agent create`. Your personal `rapadura login` token
 is refused on this endpoint with `agent_token_required`.
 
-**claude.ai and Claude Desktop (custom connector)**
+### claude.ai
+
+Use the custom connector in claude.ai or Claude Desktop.
 
 1. In claude.ai open **Settings → Connectors** and choose **Add custom
    connector**.
@@ -193,7 +214,7 @@ that connection, and you connect it again. Nothing is granted to the
 connector that your own CLI login could not do, and every action is logged
 under your name.
 
-**Claude Code**
+### Claude Code over HTTP
 
 Add the server without a header and sign in through the browser:
 

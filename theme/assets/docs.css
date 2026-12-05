@@ -451,6 +451,8 @@ body .menu[hidden] {
   line-height: 1.25;
   --tw-tracking: -0.015em;
   letter-spacing: -0.015em;
+}
+.docs-body :is(h2, h3)[id] {
   scroll-margin-top: calc(var(--docs-top, var(--top-h)) + 1rem);
 }
 .docs-body h3 {
@@ -718,15 +720,18 @@ body.landing .content {
   background: var(--rp-surface-raised);
 }
 .docs-body .agents li {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  gap: .5rem;
   width: 4.65rem;
   margin: 0;
   text-align: center;
   font-size: .75rem;
   line-height: 1.25;
+}
+.agents a {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .5rem;
+  min-height: 2.75rem;
 }
 .agents img {
   display: block;
@@ -809,9 +814,11 @@ body.landing .content:has(.member-home) {
   min-height: 2.75rem;
 }
 .member-home .compatibility {
+  margin-top: 2rem;
   padding-block: 2rem;
   border-block: 1px solid var(--rp-border-subtle);
 }
+.member-home .hero + h2,
 .member-home .compatibility h2,
 .member-home .lanes h3 { margin-top: 0; }
 .member-home .agents {

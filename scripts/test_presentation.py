@@ -194,7 +194,8 @@ class PresentationTests(unittest.TestCase):
                     self.assertGreaterEqual(url["height"], 44)
                     self.assertGreaterEqual(help_box["height"], 44)
                     if width <= 390:
-                        self.assertGreaterEqual(help_box["y"], url["y"] + url["height"])
+                        self.assertAlmostEqual(help_box["x"], url["x"], delta=1)
+                        self.assertGreaterEqual(help_box["y"] - (url["y"] + url["height"]), 8)
                         self.assertAlmostEqual(help_link.locator("..").bounding_box()["x"], label["x"], delta=1)
                     else:
                         self.assertAlmostEqual(help_box["y"], url["y"], delta=1)

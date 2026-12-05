@@ -559,12 +559,7 @@ body .menu[hidden] {
 }
 .foot {
   margin-top: calc(var(--spacing) * 16);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  column-gap: calc(var(--spacing) * 6);
-  row-gap: 0;
+  container-type: inline-size;
   border-top-style: var(--tw-border-style);
   border-top-width: 1px;
   border-color: var(--rp-border-subtle);
@@ -573,11 +568,30 @@ body .menu[hidden] {
   line-height: var(--tw-leading, var(--text-sm--line-height));
   color: var(--rp-text-secondary);
 }
-.foot-site {
+.foot-layout {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 6);
+}
+.foot-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  column-gap: calc(var(--spacing) * 3);
+  column-gap: calc(var(--spacing) * 4);
+}
+@container (max-width: 34rem) {
+  .foot-layout {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: calc(var(--spacing) * 2) calc(var(--spacing) * 5);
+  }
+  .foot-row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: inherit;
+    justify-items: start;
+  }
 }
 .foot a {
   display: inline-flex;

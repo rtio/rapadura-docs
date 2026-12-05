@@ -56,7 +56,14 @@
 </section>
 {% endif %}</div>
 <footer class="foot">
-  <div class="foot-site"><span>rapadura</span><a href="https://agents.rapadura.net">https://agents.rapadura.net</a></div>
-  <span>{% if landing or shared %}{% for lang in ['pt','en'] %}<span class="l-{{ lang }}" lang="{{ 'pt-BR' if lang == 'pt' else 'en' }}">{{ labels[lang].Footer }} <a href="/docs/en/assistant-pages.html#availability-and-help">{{ labels[lang].Help }}</a></span>{% endfor %}{% else %}{{ labels[language].Footer }} <a href="/docs/en/assistant-pages.html#availability-and-help">{{ labels[language].Help }}</a>{% endif %}</span>
+  <div class="foot-layout">
+    <div class="foot-row"><span>rapadura</span><a href="https://agents.rapadura.net">https://agents.rapadura.net</a></div>
+    {% for lang in (['pt', 'en'] if landing or shared else [language]) %}
+    <div class="foot-row l-{{ lang }}" lang="{{ 'pt-BR' if lang == 'pt' else 'en' }}">
+      <span>{{ labels[lang].Footer }}</span>
+      <a href="/docs/en/assistant-pages.html#availability-and-help">{{ labels[lang].Help }}</a>
+    </div>
+    {% endfor %}
+  </div>
 </footer></main></div>
 </body></html>

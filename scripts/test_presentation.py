@@ -52,6 +52,33 @@ class PresentationTests(unittest.TestCase):
                                  intro.locator("pre code").text_content().rstrip("\n"))
                 expect(self.page.locator(f".l-{lang} video")).to_have_count(0)
 
+    def test_member_landing_setup_layout_and_links(self):
+        self.page.goto(ORIGIN + "/docs/")
+        for lang, label, destinations in (
+            ("en", "Getting started guides", ["agents-setup", "getting-started", "search"]),
+            ("pt", "Guias para começar", ["agentes", "comecando", "busca"]),
+        ):
+            self.page.locator(f'[data-set-lang="{lang}"]').click()
+            home = self.page.locator(f".l-{lang}").filter(has=self.page.locator(".hero-prompt"))
+            guides = self.page.get_by_role("navigation", name=label)
+            links = guides.get_by_role("link")
+            self.assertEqual(links.count(), len(destinations))
+            for link, destination in zip(links.all(), destinations):
+                expect(link).to_have_attribute("href", f"{lang}/{destination}.html")
+
+            for width in (320, 820, 1280):
+                with self.subTest(lang=lang, width=width):
+                    self.page.set_viewport_size({"width": width, "height": 900})
+                    title = home.get_by_role("heading", level=1).bounding_box()
+                    prompt = home.locator(".hero-prompt").bounding_box()
+                    if width == 1280:
+                        self.assertGreaterEqual(prompt["x"], title["x"] + title["width"])
+                    else:
+                        self.assertGreaterEqual(prompt["y"], title["y"] + title["height"])
+                    self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                    for link in links.all():
+                        self.assertGreaterEqual(link.bounding_box()["height"], 44)
+
     def test_agent_icons_load_without_legacy_media(self):
         # Production serves /docs/media/ from the legacy gateway, outside
         # this artifact. Bundled agent icons must load without that backend.

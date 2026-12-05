@@ -173,9 +173,10 @@ monospace. Preserve this distinction when adding examples.
 - Between 22.5rem and 52rem, the header uses a 4.5rem minimum-height model;
   narrower screens use a 7.5rem fallback. JavaScript measures actual header
   height for the navigation sheet and heading scroll offsets.
-- The introductory index omits the side rails. Its lead is limited to 36rem
-  and its prominent prompt to 48rem; task columns begin at 48rem. These are
-  existing index patterns, not a required composition for every page.
+- The member index omits the side rails and centers the introduction, guide
+  links, and footer on one grid. From 58rem, the introduction sits beside its
+  setup prompt. On smaller screens the prompt follows the lead and precedes
+  the guide links. The three task examples form columns from 48rem.
 - Tables scroll within the article and remain keyboard-focusable. Below
   48rem, cells have a 10rem minimum width. Code and prompt text wrap within
   their panels rather than widening the page.
@@ -213,8 +214,8 @@ use the raised surface and control border. The selected language is a filled
 Cane/Molasses choice with the correct theme's selection text; unselected
 choices remain quiet. Compact header padding narrows without reducing height.
 
-Focus uses the shared visible outline. Copy/Menu do not have a separate
-authored hover-fill variant; do not invent one in the documentation. Language
+Focus uses the shared visible outline. The member index uses the caramel
+action fill and its hover color for the setup prompt’s Copy button. Language
 state is expressed with `aria-pressed` or `aria-current` as appropriate.
 
 ### Navigation
@@ -260,7 +261,8 @@ separate indexes; the search page introduces no new visual identity.
 
 ### Agent icon dock
 
-The existing index groups agent icons in a wrapping, bordered dock. Pointer
+The member index groups agent icons in a bordered dock. The ten slots form
+two rows of five from 28rem and wrap to fit narrower screens. Pointer
 proximity scales icons only with hover support and no reduced-motion request;
 the transform transition is 130ms ease-out. Slots stay stationary.
 

@@ -714,7 +714,7 @@ body.landing .content {
   box-sizing: border-box;
   padding: 1.35rem .55rem .65rem;
   border: 1px solid var(--rp-border-subtle);
-  border-radius: 1rem;
+  border-radius: var(--rp-radius-card);
   background: var(--rp-surface-raised);
 }
 .docs-body .agents li {
@@ -734,7 +734,7 @@ body.landing .content {
   width: 2.75rem;
   height: 2.75rem;
   padding: .45rem;
-  border-radius: .65rem;
+  border-radius: var(--rp-radius-input);
   background: #faf8f5;
   transform-origin: center bottom;
 }
@@ -771,6 +771,9 @@ body.landing .content:has(.member-home) {
 }
 .member-home .lede { line-height: 1.6; }
 .member-home .hero-prompt { width: 100%; }
+.member-home .prompt-hint { margin: 1rem 1rem 0; }
+.member-home .first-task { margin: .75rem 0 0; color: var(--rp-text-secondary); }
+.member-home .setup-action { min-width: 0; }
 .member-home .hero-prompt figcaption {
   gap: .5rem 1rem;
   font-weight: 600;
@@ -824,7 +827,7 @@ body.landing .content:has(.member-home) {
 .member-home .ask { color: var(--rp-text-secondary); }
 .member-home .lanes p:last-child { margin-block: auto 0; }
 .member-home .staff-note {
-  max-width: 72ch;
+  max-width: 58ch;
   margin-top: 2rem;
 }
 .member-home .terminal { max-width: var(--measure); }
@@ -848,7 +851,7 @@ body.landing .content:has(.member-home) {
     padding-top: 1.5rem;
   }
   .member-home .intro { grid-area: intro; }
-  .member-home .hero-prompt { grid-area: prompt; }
+  .member-home .setup-action { grid-area: prompt; }
   .member-home .setup-paths { grid-area: paths; }
   .member-home .compatibility { align-items: center; }
 }

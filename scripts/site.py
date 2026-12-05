@@ -7,6 +7,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from bs4 import BeautifulSoup
+from mkdocs.structure.files import File, InclusionLevel
 
 ROOT = Path(__file__).resolve().parents[1]
 MENU = json.loads((ROOT / "theme/menu.json").read_text())
@@ -21,6 +22,13 @@ def on_config(config):
 
     config.mdx_configs.setdefault("toc", {})["slugify"] = heading_id
     return config
+
+
+def on_files(files, *, config):
+    # The static server can select English before any client script runs.
+    files.append(File.generated(config, "index.en.md", abs_src_path=str(ROOT / "docs/index.md"),
+                                inclusion=InclusionLevel.NOT_IN_NAV))
+    return files
 
 
 def on_page_context(context, *, page, config, nav):
@@ -44,7 +52,9 @@ def on_page_context(context, *, page, config, nav):
         choices = {'en': 'en/search.html', 'pt': 'pt/busca.html'}
         shared = False
     return dict(context, menu=menus, labels=LABELS, section=section, language=lang,
-                landing=local == "index.html", shared=shared, search_page=bool(page.meta.get('search_page')),
+                member_landing=path in ("index.html", "index.en.html"),
+                landing_lang="en" if path == "index.en.html" else "pt",
+                landing=local in ("index.html", "index.en.html"), shared=shared, search_page=bool(page.meta.get('search_page')),
                 local=local, choices=choices, base="/docs/staff/" if section == "staff" else "/docs/")
 
 
@@ -82,7 +92,7 @@ def on_post_build(config):
         if source.name != "documentation-maintenance.md":
             shutil.copyfile(source, site / source.relative_to(ROOT / "docs"))
     urls = {p.relative_to(site).as_posix().removesuffix("index.html")
-            for p in site.rglob("*.html") if "staff" not in p.relative_to(site).parts}
+            for p in site.rglob("*.html") if "staff" not in p.relative_to(site).parts and p.name != "index.en.html"}
     urls.update(GALLERIES)
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for url in sorted(urls):

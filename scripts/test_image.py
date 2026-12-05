@@ -33,7 +33,9 @@ class ImageTests(unittest.TestCase):
             conn.close()
 
     def test_published_bytes_and_cache(self):
-        for url, file in [("/docs/", "index.html"), ("/docs/en/", "en/index.html"),
+        for url, file in [("/docs/", "index.html"),
+                          ("/docs/?lang=en", "index.en.html"), ("/docs/?lang=pt", "index.html"),
+                          ("/docs/?lang=unknown", "index.html"), ("/docs/en/", "en/index.html"),
                           ("/docs/en/getting-started", "en/getting-started.html"),
                           ("/docs/staff/en/apps.html", "staff/en/apps.html"),
                           ("/docs/staff/en/apps.md", "staff/en/apps.md"),

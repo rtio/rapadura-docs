@@ -62,8 +62,8 @@ class PresentationTests(unittest.TestCase):
     def test_member_landing_setup_layout_and_links(self):
         self.page.goto(ORIGIN + "/docs/")
         for lang, label, destinations in (
-            ("en", "Getting started guides", ["agents-setup", "getting-started", "search"]),
-            ("pt", "Guias para começar", ["agentes", "comecando", "busca"]),
+            ("en", "Getting started guides", ["agents-setup.html#manual-setup", "getting-started.html", "search.html"]),
+            ("pt", "Guias para começar", ["agentes.html#configuracao-manual", "comecando.html", "busca.html"]),
         ):
             self.page.locator(f'[data-set-lang="{lang}"]').click()
             home = self.page.locator(f".l-{lang}").filter(has=self.page.locator(".hero-prompt"))
@@ -71,7 +71,7 @@ class PresentationTests(unittest.TestCase):
             links = guides.get_by_role("link")
             self.assertEqual(links.count(), len(destinations))
             for link, destination in zip(links.all(), destinations):
-                expect(link).to_have_attribute("href", f"{lang}/{destination}.html")
+                expect(link).to_have_attribute("href", f"{lang}/{destination}")
 
             for width in (320, 820, 1280):
                 with self.subTest(lang=lang, width=width):
@@ -138,6 +138,28 @@ class PresentationTests(unittest.TestCase):
                     expect(icon).to_be_visible()
                     self.assertTrue(icon.evaluate("img => img.complete && img.naturalWidth > 0"),
                                     icon.get_attribute("src"))
+
+    def test_agent_shortcuts_open_localized_instructions(self):
+        self.page.set_viewport_size({"width": 390, "height": 844})
+        for lang in ("en", "pt"):
+            self.page.goto(ORIGIN + "/docs/?lang=" + lang)
+            home = self.page.locator(f".member-home.l-{lang}")
+            dock = home.locator(".agents")
+            self.assertLess(home.locator(".lanes").bounding_box()["y"], dock.bounding_box()["y"])
+            links = dock.get_by_role("link")
+            self.assertEqual(links.count(), 10)
+            for link in links.all():
+                label = link.inner_text()
+                with self.subTest(lang=lang, label=label):
+                    self.assertGreaterEqual(link.bounding_box()["height"], 44)
+                    link.focus()
+                    link.press("Enter")
+                    target = self.page.locator(":target")
+                    expect(target).to_be_visible()
+                    self.assertIn(label.casefold(), target.inner_text().casefold())
+                    self.assertIn(f"/docs/{lang}/", self.page.url)
+                    self.assertGreaterEqual(target.bounding_box()["y"], self.page.locator(".top").bounding_box()["height"])
+                    self.page.go_back()
 
     def test_link_previews_alternates_and_language_switch(self):
         self.page.goto(ORIGIN + "/docs/en/profiles.html")

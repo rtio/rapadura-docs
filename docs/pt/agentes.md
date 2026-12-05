@@ -13,7 +13,7 @@ ao seu ambiente e para quando você precisa entrar ou aprovar uma mudança:
 Configure o rapadura para este agente seguindo https://agents.rapadura.net/docs/setup.md. Peça minha confirmação antes de instalar a CLI ou editar qualquer arquivo de configuração local, e mantenha todos os outros servidores MCP e configurações intactos. Não crie, publique nem altere sites, e nunca imprima ou me peça para colar um token ou credencial. Pare para eu concluir o login no GitHub ou a aprovação do conector MCP hospedado; se a conta responder not_invited, pare e avise para aguardar a aprovação do administrador. Ao terminar, confirme com whoami e liste meus sites com os endereços, ou diga que ainda não tenho nenhum.
 ```
 
-Se preferir configurar à mão, escolha a modalidade:
+## Configuração manual
 
 - **Agente no seu computador:** o [MCP local](#2-ferramentas-mcp-locais-recomendado)
   usa a CLI e o login do GitHub já concluído.
@@ -112,7 +112,7 @@ A própria CLI é um servidor MCP. Registre uma vez e o agente passa a ter as
 ferramentas `publish_site`, `list_sites`, `rollback_site` e companhia, com
 upload direto das pastas do seu disco.
 
-**Claude Code**
+### Claude Code
 
 ```sh
 claude mcp add --scope user rapadura -- rapadura mcp
@@ -128,13 +128,17 @@ seu login e renova um dia antes de acabar. `rapadura agent list` mostra,
 `rapadura agent revoke` ou `rapadura logout` encerra. Um `rapadura` mais
 antigo que 0.17 recebe `426 client_outdated` até você atualizar.
 
-**Cursor** (em `~/.cursor/mcp.json` ou no `.cursor/mcp.json` do projeto)
+### Cursor
+
+Adicione esta entrada em `~/.cursor/mcp.json` ou no `.cursor/mcp.json` do projeto.
 
 ```json
 { "mcpServers": { "rapadura": { "command": "rapadura", "args": ["mcp"] } } }
 ```
 
-**Codex CLI** (em `~/.codex/config.toml`)
+### Codex CLI
+
+Adicione esta entrada em `~/.codex/config.toml`.
 
 ```toml
 [mcp_servers.rapadura]
@@ -142,23 +146,38 @@ command = "rapadura"
 args = ["mcp"]
 ```
 
-**Claude Desktop** (em `claude_desktop_config.json`)
+### Claude Desktop
+
+Adicione esta entrada em `claude_desktop_config.json`.
 
 ```json
 { "mcpServers": { "rapadura": { "command": "rapadura", "args": ["mcp"] } } }
 ```
 
-**VS Code** (`.vscode/mcp.json` no projeto, ou **MCP: Add Server** para o
-seu perfil)
+### VS Code
+
+`.vscode/mcp.json` no projeto, ou **MCP: Add Server** para o
+seu perfil.
 
 ```json
 { "servers": { "rapadura": { "type": "stdio", "command": "rapadura", "args": ["mcp"] } } }
 ```
 
-**Gemini CLI** (`~/.gemini/settings.json`) e **Windsurf**
-(`~/.codeium/windsurf/mcp_config.json`) usam o mesmo bloco do Cursor e do
-Claude Desktop. **Qualquer outro cliente MCP**: um servidor stdio com o
-comando `rapadura` e o argumento `mcp`.
+### Gemini CLI
+
+Adicione a entrada do rapadura do [exemplo do Cursor](#cursor) em `~/.gemini/settings.json`.
+
+### Windsurf
+
+Adicione a entrada do rapadura do [exemplo do Cursor](#cursor) em `~/.codeium/windsurf/mcp_config.json`.
+
+### Zed
+
+Nas configurações de MCP do Zed, escolha **Add Local Server**. Dê o nome `rapadura` ao servidor, com o comando `rapadura` e o argumento `mcp`. [Guia de MCP do Zed](https://zed.dev/docs/ai/mcp).
+
+### Outros clientes MCP
+
+Configure um servidor stdio com o comando `rapadura` e o argumento `mcp`.
 
 Se o agente reclamar que não achou o comando, use o caminho completo
 (`~/.local/bin/rapadura`).
@@ -171,7 +190,9 @@ jeito que o claude.ai funciona) ou com um token próprio criado por
 `rapadura agent create`. O token pessoal de `rapadura login` é recusado
 nesse endpoint com `agent_token_required`.
 
-**claude.ai e Claude Desktop (conector personalizado)**
+### claude.ai
+
+No claude.ai ou no Claude Desktop, use o conector personalizado.
 
 1. No claude.ai, abra **Settings → Connectors** e escolha **Add custom
    connector**.
@@ -194,7 +215,7 @@ mesmo instante (uma cópia dele em outras mãos), o gateway encerra essa
 conexão, e você conecta de novo. O conector não ganha nada que o seu
 próprio login da CLI não faça, e cada ação fica registrada no seu nome.
 
-**Claude Code**
+### Claude Code via HTTP
 
 Adicione o servidor sem cabeçalho e entre pelo navegador:
 

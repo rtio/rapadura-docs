@@ -261,7 +261,9 @@ separate indexes; the search page introduces no new visual identity.
 
 ### Agent icon dock
 
-The member index groups agent icons in a bordered dock. The ten slots form
+After the task examples, the member index groups agent setup links in a
+bordered dock. Each icon and label share one link to the relevant heading
+in the reader’s language. The ten slots form
 two rows of five from 28rem and wrap to fit narrower screens. Pointer
 proximity scales icons only with hover support and no reduced-motion request;
 the transform transition is 130ms ease-out. Slots stay stationary.

@@ -561,8 +561,10 @@ body .menu[hidden] {
   margin-top: calc(var(--spacing) * 16);
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   column-gap: calc(var(--spacing) * 6);
-  row-gap: calc(var(--spacing) * 2);
+  row-gap: 0;
   border-top-style: var(--tw-border-style);
   border-top-width: 1px;
   border-color: var(--rp-border-subtle);
@@ -570,15 +572,18 @@ body .menu[hidden] {
   font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
   color: var(--rp-text-secondary);
-  & a {
-    display: inline-flex;
-  }
-  & a {
-    min-height: calc(var(--spacing) * 11);
-  }
-  & a {
-    align-items: center;
-  }
+}
+.foot-site {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(var(--spacing) * 3);
+}
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: calc(var(--spacing) * 11);
+  overflow-wrap: anywhere;
 }
 .codeblock, .prompt {
   margin-block: calc(var(--spacing) * 5);

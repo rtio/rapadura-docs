@@ -173,6 +173,32 @@ class PresentationTests(unittest.TestCase):
             expect(self.page.locator('.foot').get_by_role('link', name=contact)).to_have_attribute(
                 'href', '/docs/en/assistant-pages.html#availability-and-help')
 
+    def test_footer_alignment(self):
+        for lang, contact in (("pt", "Contato de suporte (EN)"), ("en", "Contact support")):
+            self.page.goto(ORIGIN + "/docs/?lang=" + lang)
+            self.page.evaluate("document.fonts.ready")
+            footer = self.page.locator(".foot")
+            brand = footer.get_by_text("rapadura", exact=True)
+            address = footer.get_by_role("link", name="https://agents.rapadura.net")
+            help_link = footer.get_by_role("link", name=contact)
+            for width in (320, 390, 820, 1280):
+                with self.subTest(lang=lang, width=width):
+                    self.page.set_viewport_size({"width": width, "height": 900})
+                    label, url, help_box = (item.bounding_box() for item in (brand, address, help_link))
+                    text_top = """element => {
+                        const range = document.createRange();
+                        range.selectNodeContents(element);
+                        return range.getBoundingClientRect().top;
+                    }"""
+                    self.assertAlmostEqual(brand.evaluate(text_top), address.evaluate(text_top), delta=1)
+                    self.assertGreaterEqual(url["height"], 44)
+                    self.assertGreaterEqual(help_box["height"], 44)
+                    if width <= 390:
+                        self.assertGreaterEqual(help_box["y"], url["y"] + url["height"])
+                        self.assertAlmostEqual(help_link.locator("..").bounding_box()["x"], label["x"], delta=1)
+                    else:
+                        self.assertAlmostEqual(help_box["y"], url["y"], delta=1)
+
     def test_sidebar_and_footer(self):
         self.page.goto(ORIGIN + "/docs/en/getting-started.html")
         expect(self.page.locator(".menu")).to_be_hidden(timeout=1000)

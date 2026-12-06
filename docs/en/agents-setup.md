@@ -199,7 +199,8 @@ Use the custom connector in claude.ai or Claude Desktop.
    Leave the advanced OAuth client id and secret empty: the connector
    registers itself with the gateway.
 3. Click **Add**, then **Connect**. A rapadura page opens: sign in with
-   GitHub (the same invitation as the CLI applies) and press **Approve**.
+   GitHub (the same invitation as the CLI applies), untick anything the
+   connector should not do (see below) and press **Approve**.
 4. Back in claude.ai, enable the connector in a chat and ask away. Claude
    Desktop shows the same connectors once you are signed in to claude.ai.
 
@@ -213,6 +214,27 @@ even at the same moment (a copy of it in other hands), the gateway ends
 that connection, and you connect it again. Nothing is granted to the
 connector that your own CLI login could not do, and every action is logged
 under your name.
+
+### What a connector may do
+
+The consent page lists what the client asked for, one checkbox per scope,
+all ticked. Untick what you do not want the connector to do before you press
+**Approve**: it gets only what stays ticked.
+
+| Scope | The connector may | Actions |
+|---|---|---|
+| `mcp:read` | See your hotsites and apps, their variables (never the value of a secret), their limits and their operations. Always included; it cannot be unticked. | `site.read`, `env.read`, `caps.read`, `operation.read` |
+| `mcp:publish` | Create, publish, roll back and restore your hotsites and apps, and file domain and approval requests for the owner. | `site.create`, `site.publish`, `site.rollback`, `site.restore`, `domain.request`, `approval.request` |
+| `mcp:write` | Set the variables and cron jobs of your apps. | `env.write`, `cron.write` |
+| `mcp:admin` | Delete your hotsites and apps, and run artisan on the Laravel apps you were granted. | `site.delete`, `artisan.run` |
+
+claude.ai and most clients ask for `mcp`, which means all four. A client can
+ask for less by naming scopes, for example `scope=mcp:read mcp:publish`;
+`mcp:read` is always part of it. A scope the gateway does not know is
+refused with `invalid_scope`. Whatever the connector tries beyond what you
+approved is refused with `403 grant_denied`, naming the action. A renewal
+keeps exactly what you approved and never adds to it. To change it,
+disconnect the connector and connect it again.
 
 ### Claude Code over HTTP
 

@@ -131,7 +131,11 @@ OAuth, so there is no token to paste. Guide the person:
 - **claude.ai and the Claude apps**: Settings → Connectors → Add custom
   connector. Name `rapadura`, URL `https://agents.rapadura.net/mcp`, leave
   the OAuth client fields empty, then Add and Connect. A rapadura page opens:
-  sign in with GitHub and press Approve. Enable the connector in a chat.
+  sign in with GitHub, untick what the agent should not do (deleting sites
+  and running artisan are `mcp:admin`, variables and cron jobs `mcp:write`)
+  and press Approve. Enable the connector in a chat. A tool that answers
+  `grant_denied` needs a scope the person left unticked: tell them, do not
+  retry.
 - **Any other client that adds remote MCP servers**: add the URL above and
   sign in with GitHub when the client asks. A client that only accepts a
   header can use `Authorization: Bearer <token>` with a token the person

@@ -200,7 +200,8 @@ No claude.ai ou no Claude Desktop, use o conector personalizado.
    Deixe o client id e o secret de OAuth (opções avançadas) em branco: o
    conector se registra sozinho no gateway.
 3. Clique em **Add** e depois em **Connect**. Abre uma página do rapadura:
-   entre com o GitHub (vale o mesmo convite da CLI) e aperte **Approve**.
+   entre com o GitHub (vale o mesmo convite da CLI), desmarque o que o
+   conector não deve fazer (veja abaixo) e aperte **Approve**.
 4. De volta ao claude.ai, ative o conector numa conversa e peça o que
    quiser. O Claude Desktop mostra os mesmos conectores quando você está
    logado no claude.ai.
@@ -214,6 +215,27 @@ uma vez só: quando o mesmo refresh token volta depois de usado, mesmo no
 mesmo instante (uma cópia dele em outras mãos), o gateway encerra essa
 conexão, e você conecta de novo. O conector não ganha nada que o seu
 próprio login da CLI não faça, e cada ação fica registrada no seu nome.
+
+### O que um conector pode fazer
+
+A página de consentimento lista o que o cliente pediu, uma caixa por escopo,
+todas marcadas. Desmarque o que você não quer que o conector faça antes de
+apertar **Approve**: ele recebe só o que ficou marcado.
+
+| Escopo | O conector pode | Ações |
+|---|---|---|
+| `mcp:read` | Ver seus hotsites e apps, as variáveis deles (nunca o valor de um secret), os limites e as operações. Sempre incluído; não dá para desmarcar. | `site.read`, `env.read`, `caps.read`, `operation.read` |
+| `mcp:publish` | Criar, publicar, voltar versão e restaurar seus hotsites e apps, e abrir pedidos de domínio e de aprovação para o owner. | `site.create`, `site.publish`, `site.rollback`, `site.restore`, `domain.request`, `approval.request` |
+| `mcp:write` | Definir as variáveis e os cron jobs dos seus apps. | `env.write`, `cron.write` |
+| `mcp:admin` | Apagar seus hotsites e apps, e rodar artisan nos apps Laravel que você recebeu. | `site.delete`, `artisan.run` |
+
+O claude.ai e a maioria dos clientes pedem `mcp`, que vale pelos quatro. Um
+cliente pode pedir menos nomeando escopos, por exemplo
+`scope=mcp:read mcp:publish`; o `mcp:read` sempre vem junto. Um escopo que o
+gateway não conhece é recusado com `invalid_scope`. O que o conector tentar
+além do que você aprovou é recusado com `403 grant_denied`, com o nome da
+ação. A renovação mantém exatamente o que você aprovou e nunca acrescenta
+nada. Para mudar, desconecte o conector e conecte de novo.
 
 ### Claude Code via HTTP
 

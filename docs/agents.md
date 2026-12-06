@@ -79,7 +79,16 @@ is its own authorization server. A 401 on `/mcp` points at
 `/oauth/register` (RFC 7591), send the person to `/oauth/authorize` with PKCE
 S256, and exchange the code at `/oauth/token` for a one-hour access token plus
 a rotating refresh token good for 90 days. The person signs in with GitHub
-under the same invite-only rule and approves on a consent page. In claude.ai:
+under the same invite-only rule and approves on a consent page, which can
+grant less than the client asked for. The scopes are `mcp:read` (`site.read`,
+`env.read`, `caps.read`, `operation.read`; always granted), `mcp:publish`
+(`site.create`, `site.publish`, `site.rollback`, `site.restore`,
+`domain.request`, `approval.request`), `mcp:write` (`env.write`,
+`cron.write`) and `mcp:admin` (`site.delete`, `artisan.run`). A bare `mcp`,
+or no scope, asks for all four; an unknown scope is `invalid_scope`. The
+token response's `scope` names what the person granted (`mcp` when a bare
+request was granted in full), and a refresh never widens it: asking for a
+scope that was not granted is `invalid_scope`. In claude.ai:
 Settings → Connectors → Add custom connector → URL
 `https://agents.rapadura.net/mcp` → Connect → sign in → Approve. Claude Code:
 `claude mcp add --transport http rapadura https://agents.rapadura.net/mcp`,

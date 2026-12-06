@@ -94,9 +94,10 @@ Too many requests in a short time. Wait the seconds in the `Retry-After`
 header (the hint says the same) and try again. The gateway counts sign-in
 requests and attempts with an invalid token per address; an IPv6 address
 counts as its whole /64, so switching addresses inside the same network does
-not renew the budget. Logins started across the whole gateway also have a
-per-minute ceiling: when many people sign in at once, `rapadura login` may ask
-you to wait a few seconds.
+not renew the budget. An IPv4-mapped IPv6 address (`::ffff:203.0.113.7`)
+counts as the IPv4 address it carries, not as a /64. Logins started across
+the whole gateway also have a per-minute ceiling: when many people sign in
+at once, `rapadura login` may ask you to wait a few seconds.
 
 ## `publish_in_progress`
 

@@ -412,8 +412,12 @@ the transaction is rolled back (`store/operations.go`, `AcceptOperation`).
 | a failure after acceptance: `archive_forbidden_file`, `archive_invalid`, `disk_space_low` (the lane's own measurement while it stages), `storage_quota_exceeded`, `build_failed`, `activation_failed`, `health_failed`, `stale_attempt`, `refused` | after `begin` (`core.go` Publish: the archive check, `diskSpaceLow`, the storage check; the lanes), ends the operation `failed` (`finishWith`) | yes | the stored error, again | a **new** key once the cause is fixed |
 | `operation_cancelled` (409), a cancel of a running or queued operation | `cancel` (`store/operations.go`, `CancelOperation`; `RequestStop`) | yes (`cancelled`) | the cancel's answer, again | a **new** key if still wanted |
 | `uncertain_result` (502) | the change ends `needs_attention` (`finishErr`) | yes | `operation_not_final` until a person resolves it | not by a retry: a person looks first |
-| `rate_limited` (429) | the limiter in front of the handlers (`http.go`, `bearer` and `limited`; per address, an IPv6 client by its /64), or the gateway-wide cap on device logins started per minute (`deviceStart`) | no | starts the change once the wait has passed | the same key after `Retry-After` |
+| `rate_limited` (429) | the limiters in front of the handlers (`http.go`): per token and per person on an authenticated change, and per address on failed authentications (`bearer`); per address on sign-in (`limited`). An IPv6 client counts by its /64, an IPv4-mapped one as its IPv4 address | no | starts the change once the wait has passed | the same key after `Retry-After` |
 | success (201, 200) | | yes | the stored receipt; no second change. One exception, for a publish: its admission runs before the archive is read, so a replay while the person is at their pending limit answers `429 capacity_exhausted` with `retry_after` until a place frees, then the receipt (never a second change) | none, or the same key after `retry_after` |
+
+A device login refused by the gateway-wide cap on logins started per minute
+(`deviceStart`, `limiter="device_starts"`) is not a change and has no request
+key to replay: wait the `Retry-After` seconds, then start the login again.
 
 The rule: a recorded key replays what the operation ended with, so a retry
 with that key cannot succeed after a failure. Where the table says "no", the

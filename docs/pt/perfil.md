@@ -229,9 +229,27 @@ guardada pelo rapadura. Quando nenhuma das duas está disponível, a capa é
 desenhada a partir do endereço do projeto (as cores e o padrão, com as
 iniciais do título), igual para todo visitante. Em todos os casos a página do
 perfil serve a capa do próprio host e não carrega nada do seu site.
-O primeiro projeto é o cartão grande, e os três primeiros aparecem ao lado
-do seu nome numa tela larga. Quem visita pode copiar o endereço do seu
-perfil na página.
+O primeiro projeto tem o cartão maior na lista de projetos. Quem visita
+pode copiar o endereço do seu perfil na página.
 
 Se o serviço responder `profile_disabled`, os perfis públicos estão
 desligados neste servidor por enquanto; fale com o administrador.
+
+## Monte uma exposição
+
+Abra um perfil público para ver até três projetos no **Curator’s wall**.
+Cada obra traz o crédito de quem a criou. Selecione o título para visitar
+o projeto original.
+
+Escolha **Arrange wall** para montar sua exposição com os projetos desse
+perfil. Use **Add a project** para acrescentar uma obra. Se o projeto que
+você procura estiver mais adiante na lista, escolha **Load more works**.
+Arraste um quadro sobre outro para colocá-lo naquela posição ou use
+**Earlier** e **Later**, inclusive no celular ou pelo teclado. **Remove**
+retira a obra do seu mural.
+
+Escolha **Save exhibition** e guarde o **Exhibition link** nos favoritos
+ou compartilhe o endereço. Ele guarda sua seleção e a ordem das obras.
+Quem abrir o link verá as capas, os títulos e os créditos atuais dos
+projetos que continuam no perfil público. Cada visitante pode montar
+outra exposição a partir desse link.

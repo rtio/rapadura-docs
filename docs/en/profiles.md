@@ -235,5 +235,17 @@ cover from its own host and loads nothing from your site. The first project
 is the large card, and the first three are shown beside your name on a wide
 screen. Visitors can copy your profile's address from the page.
 
+## Make a poster from a project
+
+Open a public profile with a listed project. In **Print studio**, choose a
+**Project**, or choose **Make a print** on a project in the collection. On a
+desktop you can also drag its cover onto the worktable.
+
+Choose an **Ink** and a **Layout**, then adjust **Crop** to zoom in. With a
+keyboard, focus the crop slider and use the arrow keys. **Save poster**
+downloads the preview as a 1,200 × 1,500 PNG with the project title, maker’s
+name, profile handle and project address printed on the sheet. Visitors can
+do this without signing in. The edits happen in their browser.
+
 If the service answers `profile_disabled`, public profiles are switched off
 on this server for now; ask the administrator.

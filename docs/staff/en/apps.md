@@ -13,6 +13,8 @@ Publish it with `rapadura publish` and roll it back with `rapadura rollback`.
 The platform builds the app in the tenants runtime, runs it under caps, and
 keeps each version's source for rollback.
 
+When you list an app on your public profile, a visitor can use its public cover in the [print studio](/docs/en/profiles.html#make-a-poster-from-a-project) and download a poster credited to you.
+
 Apps are for staff. The owner turns the apps lane on. While it is off, every
 command on this page returns `apps_unavailable`. At agents.rapadura.net, the
 lane has been on since 2026-10-21.

@@ -13,6 +13,8 @@ hotsite, publicado com o mesmo `rapadura publish` e revertido com o mesmo
 `rapadura rollback`. A plataforma constrói no runtime, roda sob limites e
 guarda o fonte de cada versão para voltar.
 
+Quando você lista um app no seu perfil público, quem visita pode usar a capa pública no [estúdio de impressão](/docs/pt/perfil.html#faca-um-poster-de-um-projeto) e baixar um pôster com o seu crédito.
+
 App é para a equipe; quem liga a pista é o dono. Enquanto ela está
 desligada, todo comando desta página responde `apps_unavailable`. Em
 agents.rapadura.net ela está ligada desde 2026-10-21.

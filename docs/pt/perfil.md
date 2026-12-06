@@ -233,5 +233,18 @@ O primeiro projeto é o cartão grande, e os três primeiros aparecem ao lado
 do seu nome numa tela larga. Quem visita pode copiar o endereço do seu
 perfil na página.
 
+## Faça um pôster de um projeto
+
+Abra um perfil público que tenha um projeto listado. Em **Print studio**,
+escolha o **Project** ou use **Make a print** no projeto da coleção. No
+computador, você também pode arrastar a capa para a mesa.
+
+Escolha a tinta em **Ink** e a composição em **Layout**. Use **Crop** para
+aproximar o recorte. Com o teclado, vá até o controle de recorte e use as
+setas. **Save poster** baixa a prévia em PNG de 1.200 × 1.500 pixels, com o
+título do projeto, o nome de quem o criou, o identificador do perfil e o
+endereço do projeto impressos na folha. Quem visita pode fazer isso sem
+entrar na conta. A edição acontece no navegador.
+
 Se o serviço responder `profile_disabled`, os perfis públicos estão
 desligados neste servidor por enquanto; fale com o administrador.

@@ -360,6 +360,39 @@ class PresentationTests(unittest.TestCase):
         pt_marks = self.page.locator('.search-results mark').evaluate_all('els => els.map(el => el.textContent.toLowerCase())')
         self.assertTrue(pt_marks and all(t in ('permissões', 'permissoes') for t in pt_marks), f'misaligned pt search marks: {pt_marks}')
 
+        synthetic_ctx = self.browser.new_context(viewport={'width': 1440, 'height': 900})
+        self.addCleanup(synthetic_ctx.close)
+        def serve_ellipsis(route):
+            if route.request.url.endswith('/docs/search/en.json'):
+                payload = {
+                    'schemaVersion': 1,
+                    'entries': [
+                        {
+                            'title': 'Ellipsis offset fixture',
+                            'text': ('…' * 50) + ' check grant_denied details',
+                            'url': '/docs/en/errors.html',
+                            'language': 'en',
+                        },
+                        {
+                            'title': 'Long ellipsis offset fixture',
+                            'text': 'intro ' + ('…' * 80) + ' check grant_denied details',
+                            'url': '/docs/en/getting-started.html',
+                            'language': 'en',
+                        },
+                    ],
+                }
+                return route.fulfill(status=200, content_type='application/json', body=__import__('json').dumps(payload))
+            return serve(route)
+        synthetic_ctx.route('**/*', serve_ellipsis)
+        syn_page = synthetic_ctx.new_page()
+        syn_page.goto(ORIGIN + '/docs/en/search.html?q=grant_denied')
+        syn_marks = syn_page.locator('.search-results mark')
+        expect(syn_marks).to_have_count(2)
+        self.assertEqual(
+            syn_marks.evaluate_all('els => els.map(el => el.textContent)'),
+            ['grant_denied', 'grant_denied'],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

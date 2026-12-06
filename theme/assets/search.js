@@ -124,7 +124,9 @@
                     item.append(note);
                 }
                 const excerpt = document.createElement('p');
-                const match = entry.matchText.indexOf(words[0]);
+                const {norm: textNorm, map: textMap} = fold(entry.text);
+                const matchNorm = textNorm.indexOf(words[0]);
+                const match = matchNorm >= 0 && matchNorm < textMap.length ? textMap[matchNorm][0] : 0;
                 let start = Math.max(0, match - 60);
                 const nextSpace = entry.text.indexOf(' ', start);
                 if (start && nextSpace >= 0 && nextSpace < match) start = nextSpace + 1;

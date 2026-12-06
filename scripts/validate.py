@@ -42,6 +42,33 @@ def validate():
             details = prompt.find_parent("details", class_="prompt-details")
             if not details or details.has_attr("open") or not details.find_parent("figure", class_="prompt"):
                 errors.append(f"{path}: missing collapsed prompt controls")
+        footer = soup.select_one("footer.foot")
+        if footer is not None and footer.find_parent("main") is not None:
+            errors.append(f"{path}: footer sits inside <main>")
+        toc = soup.select_one("details.toc")
+        if toc is not None and toc.find_parent("nav", class_="toc-nav") is None:
+            errors.append(f"{path}: TOC is outside <nav class='toc-nav'>")
+        if (path.startswith(("cli/", "staff/cli/")) or path in ("cli/rapadura.html", "staff/cli/rapadura.html")) and soup.select_one(".docs-body h1") is None:
+            errors.append(f"{path}: CLI reference page lacks <h1>")
+        if path in ("en/index.html", "pt/index.html"):
+            split_ols = [ol for ol in soup.select(".docs-body ol") if len(ol.find_all("li", recursive=False)) == 1]
+            if split_ols:
+                errors.append(f"{path}: split single-item ordered list")
+        for table in soup.select(".docs-body table"):
+            wrap = table.find_parent("div", class_="table-scroll")
+            if wrap is None or not wrap.get("role") == "region" or not wrap.has_attr("tabindex"):
+                errors.append(f"{path}: table lacks keyboard-focusable .table-scroll region")
+
+    docs_css = Path("theme/assets/docs.css").read_text()
+    if "#faf8f5" in docs_css:
+        errors.append("theme/assets/docs.css: hardcoded #faf8f5 literal remains")
+    if re.search(r"b,\s*strong\s*\{[^}]*font-weight:\s*bolder", docs_css):
+        errors.append("theme/assets/docs.css: b, strong uses bolder instead of semibold weight")
+    badge_css = Path("theme/badge.css").read_text()
+    if "outline:2px" in badge_css.replace(" ", "") or "outline: 2px" in badge_css:
+        errors.append("theme/badge.css: focus outline must be 3px")
+    if re.search(r"\.rpd-badge__eyebrow\{[^}]*font-size:\s*0?\.6", badge_css):
+        errors.append("theme/badge.css: eyebrow font-size below 0.75rem floor")
 
     recipes = set(Path("validation/recipe-paths.txt").read_text().splitlines())
     for source, href in links:

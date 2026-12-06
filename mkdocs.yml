@@ -11,6 +11,7 @@ markdown_extensions:
   - tables
   - fenced_code
   - toc
+  - md_in_html
 hooks:
   - scripts/site.py
   - scripts/search.py

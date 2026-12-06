@@ -35,6 +35,9 @@ rapadura update --check   # what is recommended; changes nothing
 rapadura update           # download, verify and install it
 ```
 
+<details markdown="1">
+<summary>Update details, Windows/manual downloads, and optional CLI headers</summary>
+
 `rapadura update` replaces only the CLI binary: your login and configuration
 stay as they are, and the previous binary is kept as `rapadura.previous`. It
 downloads from the release host your build was released for, over HTTPS, and
@@ -69,6 +72,8 @@ release digest, set `RAPADURA_SHA256` when running a saved copy of the installer
 it must match the selected platform's binary. This also checks the manifest
 against that pin. Checksums alone do not protect against a compromised host
 that serves both files (or a modified installer).
+
+</details>
 
 ## 3. Sign in with GitHub
 

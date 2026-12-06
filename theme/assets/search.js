@@ -12,6 +12,53 @@
     const retry = search.querySelector('.search-retry');
     const normalize = value => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
     const message = (key, values = {}) => labels[key].replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ''));
+    const fold = (value) => {
+        let norm = '';
+        const map = [];
+        for (let i = 0; i < value.length; ) {
+            const cp = value.codePointAt(i);
+            const next = i + (cp > 0xffff ? 2 : 1);
+            const part = value.slice(i, next).normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+            for (let j = 0; j < part.length; j++) map.push([i, next]);
+            norm += part;
+            i = next;
+        }
+        return {norm, map};
+    };
+    const appendHighlighted = (parent, text, words) => {
+        const {norm, map} = fold(text);
+        const rawRanges = [];
+        for (const word of words) {
+            if (!word) continue;
+            let pos = 0;
+            while (pos < norm.length) {
+                const idx = norm.indexOf(word, pos);
+                if (idx < 0) break;
+                const endIdx = idx + word.length;
+                if (idx < map.length && endIdx > idx && endIdx - 1 < map.length) {
+                    rawRanges.push([map[idx][0], map[endIdx - 1][1]]);
+                }
+                pos = idx + word.length;
+            }
+        }
+        if (!rawRanges.length) { parent.append(document.createTextNode(text)); return; }
+        rawRanges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+        const merged = [];
+        for (const range of rawRanges) {
+            const last = merged[merged.length - 1];
+            if (last && range[0] <= last[1]) last[1] = Math.max(last[1], range[1]);
+            else merged.push([...range]);
+        }
+        let cursor = 0;
+        for (const [start, end] of merged) {
+            if (start > cursor) parent.append(document.createTextNode(text.slice(cursor, start)));
+            const mark = document.createElement('mark');
+            mark.textContent = text.slice(start, end);
+            parent.append(mark);
+            cursor = end;
+        }
+        if (cursor < text.length) parent.append(document.createTextNode(text.slice(cursor)));
+    };
     let index;
     let generation = 0;
     let debounce;
@@ -68,7 +115,7 @@
                 const destination = new URL(entry.url, location.origin);
                 if (language === 'pt' && entry.language === 'en') destination.searchParams.set('lang', 'pt');
                 link.href = destination.pathname + destination.search;
-                link.textContent = entry.title;
+                appendHighlighted(link, entry.title, words);
                 link.lang = entry.language === 'pt' ? 'pt-BR' : 'en';
                 item.append(link);
                 if (entry.language !== language) {
@@ -77,15 +124,18 @@
                     item.append(note);
                 }
                 const excerpt = document.createElement('p');
-                const match = entry.matchText.indexOf(words[0]);
+                const {norm: textNorm, map: textMap} = fold(entry.text);
+                const matchNorm = textNorm.indexOf(words[0]);
+                const match = matchNorm >= 0 && matchNorm < textMap.length ? textMap[matchNorm][0] : 0;
                 let start = Math.max(0, match - 60);
                 const nextSpace = entry.text.indexOf(' ', start);
                 if (start && nextSpace >= 0 && nextSpace < match) start = nextSpace + 1;
                 let end = Math.min(entry.text.length, start + 220);
                 const lastSpace = entry.text.lastIndexOf(' ', end);
                 if (end < entry.text.length && lastSpace > start) end = lastSpace;
-                excerpt.textContent = (start ? '…' : '') + entry.text.slice(start, end)
-                    + (entry.text.length > end ? '…' : '');
+                if (start) excerpt.append(document.createTextNode('…'));
+                appendHighlighted(excerpt, entry.text.slice(start, end), words);
+                if (entry.text.length > end) excerpt.append(document.createTextNode('…'));
                 excerpt.lang = link.lang;
                 item.append(excerpt);
                 results.append(item);

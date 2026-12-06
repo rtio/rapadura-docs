@@ -231,9 +231,24 @@ is a picture of the project's public first page taken by an isolated capture
 service and kept by rapadura. When neither is available, the cover is drawn
 from the project's address (its colours and pattern, with the initials of its
 title), the same for every visitor. In every case the profile page serves the
-cover from its own host and loads nothing from your site. The first project
-is the large card, and the first three are shown beside your name on a wide
-screen. Visitors can copy your profile's address from the page.
+cover from its own host and loads nothing from your site. The first project has the large card in the project list. Visitors can copy your profile's address from the page.
 
 If the service answers `profile_disabled`, public profiles are switched off
 on this server for now; ask the administrator.
+
+## Curate an exhibition
+
+Open a maker’s public profile to see up to three projects hanging on the
+**Curator’s wall**. Each frame has the maker’s credit. Select the project
+title to visit the original.
+
+Choose **Arrange wall** to make your own exhibition from this profile.
+Use **Add a project** to hang another piece. If the project you want is
+further down the list, choose **Load more works**. Drag a frame onto another
+frame to move it there, or use **Earlier** and **Later**, including on a phone
+or with a keyboard. **Remove** takes a piece off your wall.
+
+Choose **Save exhibition**, then bookmark or share the **Exhibition link**.
+The address remembers your selection and order. Anyone opening it sees
+the current covers, titles and credits of the projects still on the public
+profile. Each visitor can start a new arrangement from your link.

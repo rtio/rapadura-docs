@@ -36,7 +36,7 @@ rapadura update --check   # o recomendado; não muda nada
 rapadura update           # baixa, verifica e instala
 ```
 
-<details>
+<details markdown="1">
 <summary>Detalhes de atualização, download manual no Windows e cabeçalhos da CLI</summary>
 
 `rapadura update` troca só o binário da CLI: seu login e sua configuração

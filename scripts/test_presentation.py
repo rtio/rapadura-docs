@@ -311,6 +311,18 @@ class PresentationTests(unittest.TestCase):
 
     def test_mobile_drawer_containment_staff_badge_and_reflow(self):
         self.page.set_viewport_size({'width': 390, 'height': 844})
+        self.page.goto(ORIGIN + '/docs/en/getting-started.html')
+        en_details = self.page.locator('.docs-body details').first
+        en_details.locator('summary').click()
+        expect(en_details.locator('a[href="https://agents.rapadura.net/dl/"]')).to_be_visible()
+        self.assertNotIn('[', en_details.inner_text())
+
+        self.page.goto(ORIGIN + '/docs/pt/comecando.html')
+        pt_details = self.page.locator('.docs-body details').first
+        pt_details.locator('summary').click()
+        expect(pt_details.locator('a[href="https://agents.rapadura.net/dl/"]')).to_be_visible()
+        self.assertNotIn('[', pt_details.inner_text())
+
         self.page.goto(ORIGIN + '/docs/staff/en/')
         expect(self.page.locator('.tag-staff')).to_be_visible()
         self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'), 390)
@@ -325,8 +337,34 @@ class PresentationTests(unittest.TestCase):
         self.assertTrue(self.page.locator('main.content').evaluate('el => el.inert === false'))
 
         menu.click()
+        self.page.evaluate('document.body.click()')
+        expect(self.page.locator('html')).not_to_have_class('nav-open')
+        expect(menu).to_be_focused()
+
+        menu.click()
         self.page.set_viewport_size({'width': 1280, 'height': 900})
         expect(self.page.locator('body')).not_to_have_class('nav-open')
+
+        target_id = self.page.evaluate('''async () => {
+            const links = Array.from(document.querySelectorAll('.toc a[href^="#"]'));
+            const pairs = links
+                .map(a => [a.getAttribute('href').slice(1), document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))])
+                .filter(([, el]) => Boolean(el));
+            let prev = pairs[0], next = pairs[pairs.length - 1];
+            for (let i = 0; i < pairs.length - 1; i++) {
+                if (pairs[i + 1][1].offsetTop - pairs[i][1].offsetTop > 350) {
+                    prev = pairs[i];
+                    next = pairs[i + 1];
+                    break;
+                }
+            }
+            window.scrollTo(0, next[1].offsetTop - 20);
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+            window.scrollTo(0, Math.max(0, prev[1].offsetTop + 20));
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+            return decodeURIComponent(prev[0]);
+        }''')
+        expect(self.page.locator(f'.toc a[href="#{target_id}"]')).to_have_attribute('aria-current', 'location')
 
         self.page.set_viewport_size({'width': 320, 'height': 568})
         self.page.goto(ORIGIN + '/docs/en/rules.html')
@@ -357,6 +395,7 @@ class PresentationTests(unittest.TestCase):
         self.assertTrue(all(t == 'grant_denied' for t in texts), f'misaligned search marks: {texts}')
 
         self.page.goto(ORIGIN + '/docs/pt/busca.html?q=permissoes')
+        expect(self.page.locator('.search-results mark').first).to_be_visible()
         pt_marks = self.page.locator('.search-results mark').evaluate_all('els => els.map(el => el.textContent.toLowerCase())')
         self.assertTrue(pt_marks and all(t in ('permissões', 'permissoes') for t in pt_marks), f'misaligned pt search marks: {pt_marks}')
 

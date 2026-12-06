@@ -35,7 +35,7 @@ rapadura update --check   # what is recommended; changes nothing
 rapadura update           # download, verify and install it
 ```
 
-<details>
+<details markdown="1">
 <summary>Update details, Windows/manual downloads, and optional CLI headers</summary>
 
 `rapadura update` replaces only the CLI binary: your login and configuration

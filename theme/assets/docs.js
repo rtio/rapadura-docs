@@ -253,18 +253,18 @@ function enhanceDocs() {
         document.addEventListener('click', (event)=>{
             if (!document.body.classList.contains('nav-open')) return;
             const target = event.target instanceof Element ? event.target : null;
-            if (target && !navWrap?.contains(target) && !header?.contains(target)) toggle(false);
+            if (target && !navWrap?.contains(target) && !header?.contains(target)) toggle(false, {restoreFocus: true});
         });
         mobileQuery.addEventListener('change', ()=>{
             if (!mobileQuery.matches && document.body.classList.contains('nav-open')) toggle(false);
         });
     }
     const tocLinks = Array.from(document.querySelectorAll('.toc a[href^="#"]'));
-    if (tocLinks.length && 'IntersectionObserver' in window) {
-        const headingById = new Map(tocLinks.map((a)=>{
+    if (tocLinks.length) {
+        const headingPairs = tocLinks.map((a)=>{
             const id = decodeURIComponent(a.getAttribute('href').slice(1));
             return [id, document.getElementById(id)];
-        }));
+        }).filter((pair)=>pair[1]);
         const setCurrent = (activeId)=>{
             for (const link of tocLinks) {
                 const match = decodeURIComponent(link.getAttribute('href').slice(1)) === activeId;
@@ -272,11 +272,30 @@ function enhanceDocs() {
                 else link.removeAttribute('aria-current');
             }
         };
-        const observer = new IntersectionObserver((entries)=>{
-            const visible = entries.filter((e)=>e.isIntersecting).sort((a, b)=>a.boundingClientRect.top - b.boundingClientRect.top);
-            if (visible.length) setCurrent(visible[0].target.id);
-        }, {rootMargin: '-20% 0px -70% 0px'});
-        for (const el of headingById.values()) if (el) observer.observe(el);
+        const updateCurrent = ()=>{
+            if (!headingPairs.length) return;
+            const threshold = Math.max(96, window.innerHeight * 0.25);
+            let currentId = headingPairs[0][0];
+            for (const [id, el] of headingPairs) {
+                if (el.getBoundingClientRect().top <= threshold) currentId = id;
+                else break;
+            }
+            setCurrent(currentId);
+        };
+        let scheduled = 0;
+        const scheduleUpdate = ()=>{
+            if (scheduled) return;
+            scheduled = requestAnimationFrame(()=>{
+                scheduled = 0;
+                updateCurrent();
+            });
+        };
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(scheduleUpdate, {rootMargin: '-20% 0px -70% 0px'});
+            for (const [, el] of headingPairs) observer.observe(el);
+        }
+        window.addEventListener('scroll', scheduleUpdate, {passive: true});
+        updateCurrent();
     }
     document.querySelectorAll('.side').forEach((side)=>{
         const active = side.querySelector('a.active');

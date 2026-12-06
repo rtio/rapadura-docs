@@ -92,6 +92,16 @@ O disco do servidor chegou ao espaço livre que ele preserva para todo
 mundo; a sua publicação foi recusada antes de qualquer mudança. Tente mais
 tarde. O administrador vê isso no log do gateway; avise se persistir.
 
+## `rate_limited`
+
+Pedidos demais em pouco tempo. Espere os segundos do cabeçalho `Retry-After`
+(a dica diz o mesmo) e tente de novo. O gateway conta os pedidos de login e as
+tentativas com token inválido por endereço; um endereço IPv6 conta como o
+/64 inteiro dele, então trocar de endereço dentro da mesma rede não renova a
+cota. Os logins iniciados no gateway inteiro também têm um teto por minuto:
+se muita gente entra ao mesmo tempo, `rapadura login` pode pedir para esperar
+alguns segundos.
+
 ## `publish_in_progress`
 
 Uma mudança no ambiente segura a trava local deste site. Espere e confira o

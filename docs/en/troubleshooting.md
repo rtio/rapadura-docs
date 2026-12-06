@@ -88,6 +88,16 @@ The server has reached its reserved free disk space. Your publish was refused
 before anything changed. Try again later. The administrator can see this in the
 gateway log. Tell them if it persists.
 
+## `rate_limited`
+
+Too many requests in a short time. Wait the seconds in the `Retry-After`
+header (the hint says the same) and try again. The gateway counts sign-in
+requests and attempts with an invalid token per address; an IPv6 address
+counts as its whole /64, so switching addresses inside the same network does
+not renew the budget. Logins started across the whole gateway also have a
+per-minute ceiling: when many people sign in at once, `rapadura login` may ask
+you to wait a few seconds.
+
 ## `publish_in_progress`
 
 An environment change holds this site's local lock. Wait and inspect its

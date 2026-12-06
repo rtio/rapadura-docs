@@ -51,11 +51,12 @@ spacing:
   "5": "1.25rem"
   "6": "1.5rem"
   "8": "2rem"
-  "10": "2.5rem"
+  "12": "3rem"
   "16": "4rem"
   "20": "5rem"
+  "22": "5.5rem"
 components:
-  copy-button: {backgroundColor: "{colors.surface-raised}", textColor: "{colors.text-secondary}", typography: "{typography.label}", rounded: "{rounded.action}", padding: "0.65rem 1.15rem"}
+  copy-button: {backgroundColor: "{colors.surface-raised}", textColor: "{colors.text-primary}", typography: "{typography.label}", rounded: "{rounded.action}", padding: "0.65rem 1.15rem"}
   menu-button: {backgroundColor: "{colors.surface-raised}", textColor: "{colors.text-primary}", typography: "{typography.label}", rounded: "{rounded.action}", padding: "0.65rem 1.15rem"}
   language-selected: {backgroundColor: "{colors.cane-100}", textColor: "{colors.text-primary}", typography: "{typography.label}", rounded: "{rounded.action}", padding: "0.65rem 1.15rem"}
   sidebar-item: {textColor: "{colors.text-secondary}", typography: "{typography.navigation}", rounded: "{rounded.lg}", padding: "0.625rem 0.75rem"}
@@ -137,7 +138,8 @@ by the documentation template.
 fallbacks. **Code font:** the system monospace stack. The larger, rounded
 letters carry the warmth; weight, spacing, and hierarchy supply precision.
 
-- **Headline:** document and index h1; use the `headline` role, including its
+- **Brand text & strong inline emphasis:** semibold (`600`), never bolder (`700`). Band sizes: desktop brand text `1.25rem` (`1.125rem` in compact header), dock labels `0.8125rem` (`1.4` line-height), secondary setup notes `0.9375rem`.
+- **Headline:** document and index h1 (including promoted CLI reference headings); use the `headline` role, including its
   tighter tracking. The current index does not introduce a larger display size.
 - **Title / subtitle:** h2 and h3. Headings use semibold weight and balanced
   wrapping; h4–h6 retain the body size with semibold emphasis.
@@ -177,9 +179,8 @@ monospace. Preserve this distinction when adding examples.
   links, and footer on one grid. From 58rem, the introduction sits beside its
   setup prompt. On smaller screens the invitation note and guide links precede
   the prompt. The three task examples form columns from 48rem.
-- Tables scroll within the article and remain keyboard-focusable. Below
-  48rem, cells have a 10rem minimum width. Code and prompt text wrap within
-  their panels rather than widening the page.
+- On the member and staff hubs, footer (`contentinfo`) sits outside `<main>` inside the aligned layout column. On doc pages, `<nav class="toc-nav">` wraps `<details class="toc">` as a top-level landmark supporting nested `h3` headings and scroll-spy `aria-current="location"`.
+- Tables sit inside `<div class="table-scroll" tabindex="0" role="region" aria-label="...">` with non-breaking inline code cells (`white-space: nowrap`) and horizontal keyboard scrolling. Code and prompt text wrap within their panels without `overflow: hidden` clipping their focus outlines.
 
 ## Elevation & Depth
 
@@ -262,16 +263,15 @@ separate indexes; the search page introduces no new visual identity.
 ### Agent icon dock
 
 After the task examples, the member index groups agent setup links in a
-bordered dock. Each icon and label share one link to the relevant heading
+bordered dock (`--docs-icon-plate`: `--rp-surface-page` in light, `--rp-cane-100` in dark so monochrome marks keep contrast without hardcoded hex fills). Each icon and label (`0.8125rem`, `1.4` line-height) share one link to the relevant heading
 in the reader’s language. The ten slots form
 two rows of five from 28rem and wrap to fit narrower screens. Pointer
 proximity scales icons only with hover support and no reduced-motion request;
-the transform transition is 130ms ease-out. Slots stay stationary.
+the transform transition is 130ms ease-out (`requestAnimationFrame` throttled). Slots stay stationary. Task examples also attach `.ask-copy` quick-copy buttons.
 
 Recipe-gallery selectors exist in the stylesheet, but their page markup is
-supplied outside this local build. The search field is the local input
-pattern; no dialog, tooltip, or chip API is established here. The standalone
-network badge has its own system-font contract in `theme/badge.css`; do not apply it to article text.
+supplied outside this local build. Search highlights matched words safely via DOM `<mark>` nodes. The standalone
+network badge has its own system-font contract in `theme/badge.css` (`3px` focus outline matching light `#914215` / dark `#e8884a`, `.rpd-badge__eyebrow >= 0.75rem`); do not apply it to article text.
 
 ## Do's and Don'ts
 

@@ -293,6 +293,54 @@ class PresentationTests(unittest.TestCase):
         self.page.keyboard.type('publish/')
         expect(self.page.get_by_role('searchbox')).to_have_value('publish/')
 
+    def test_typography_weight_landmarks_and_lists(self):
+        self.page.goto(ORIGIN + '/docs/en/')
+        weights = self.page.locator('.docs-body strong').evaluate_all(
+            'els => els.map(el => Number(getComputedStyle(el).fontWeight))'
+        )
+        self.assertTrue(weights)
+        self.assertTrue(all(w <= 600 for w in weights), f'unexpected strong weight: {weights}')
+        expect(self.page.locator('.docs-body ol').first.locator('li')).to_have_count(3)
+
+        self.page.goto(ORIGIN + '/docs/cli/rapadura.html')
+        expect(self.page.locator('.docs-body h1')).to_have_count(1)
+
+        self.page.goto(ORIGIN + '/docs/en/getting-started.html')
+        expect(self.page.locator('nav.toc-nav details.toc')).to_have_count(1)
+        self.assertTrue(self.page.locator('footer.foot').evaluate('el => el.closest("main") === null'))
+
+    def test_mobile_drawer_containment_staff_badge_and_reflow(self):
+        self.page.set_viewport_size({'width': 390, 'height': 844})
+        self.page.goto(ORIGIN + '/docs/staff/en/')
+        expect(self.page.locator('.tag-staff')).to_be_visible()
+        self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'), 390)
+
+        self.page.goto(ORIGIN + '/docs/en/getting-started.html')
+        menu = self.page.get_by_role('button', name='Menu')
+        menu.click()
+        expect(self.page.locator('html')).to_have_class('nav-open')
+        self.assertTrue(self.page.locator('main.content').evaluate('el => el.inert === true'))
+        self.page.keyboard.press('Escape')
+        expect(menu).to_be_focused()
+        self.assertTrue(self.page.locator('main.content').evaluate('el => el.inert === false'))
+
+        menu.click()
+        self.page.set_viewport_size({'width': 1280, 'height': 900})
+        expect(self.page.locator('body')).not_to_have_class('nav-open')
+
+        self.page.set_viewport_size({'width': 320, 'height': 568})
+        self.page.goto(ORIGIN + '/docs/en/rules.html')
+        self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'), 320)
+
+    def test_ask_quote_copy_and_search_highlights(self):
+        self.page.goto(ORIGIN + '/docs/?lang=en')
+        self.page.locator('.l-en .ask-copy').first.click()
+        copied = self.page.evaluate('navigator.clipboard.readText()')
+        self.assertIn('Draft the PHP Sobral meetup site', copied)
+
+        self.page.goto(ORIGIN + '/docs/en/search.html?q=grant_denied')
+        expect(self.page.locator('.search-results mark').first).to_be_visible()
+
 
 if __name__ == "__main__":
     unittest.main()

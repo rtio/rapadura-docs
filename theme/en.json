@@ -25,5 +25,8 @@
   "SearchBrowse": "Browse the guides",
   "SearchNoJS": "Search needs JavaScript. You can still browse the guides.",
   "SearchEnglish": "In English",
-  "SearchResultList": "Search results"
+  "SearchResultList": "Search results",
+  "LandingDescription": "Connect your AI agent or CLI to rapadura to publish static sites on rapadura.space with HTTPS and instant rollbacks.",
+  "TableLabel": "Scrollable table",
+  "CopyExample": "Copy example"
 }

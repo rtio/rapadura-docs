@@ -12,6 +12,32 @@
     const retry = search.querySelector('.search-retry');
     const normalize = value => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
     const message = (key, values = {}) => labels[key].replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ''));
+    const appendHighlighted = (parent, text, words) => {
+        const normText = normalize(text);
+        const ranges = [];
+        for (const word of words) {
+            if (!word) continue;
+            let pos = 0;
+            while (pos < normText.length) {
+                const idx = normText.indexOf(word, pos);
+                if (idx < 0) break;
+                ranges.push([idx, idx + word.length]);
+                pos = idx + word.length;
+            }
+        }
+        if (!ranges.length) { parent.textContent = text; return; }
+        ranges.sort((a, b) => a[0] - b[0]);
+        let cursor = 0;
+        for (const [start, end] of ranges) {
+            if (start < cursor) continue;
+            if (start > cursor) parent.append(document.createTextNode(text.slice(cursor, start)));
+            const mark = document.createElement('mark');
+            mark.textContent = text.slice(start, end);
+            parent.append(mark);
+            cursor = end;
+        }
+        if (cursor < text.length) parent.append(document.createTextNode(text.slice(cursor)));
+    };
     let index;
     let generation = 0;
     let debounce;
@@ -68,7 +94,7 @@
                 const destination = new URL(entry.url, location.origin);
                 if (language === 'pt' && entry.language === 'en') destination.searchParams.set('lang', 'pt');
                 link.href = destination.pathname + destination.search;
-                link.textContent = entry.title;
+                appendHighlighted(link, entry.title, words);
                 link.lang = entry.language === 'pt' ? 'pt-BR' : 'en';
                 item.append(link);
                 if (entry.language !== language) {
@@ -84,8 +110,8 @@
                 let end = Math.min(entry.text.length, start + 220);
                 const lastSpace = entry.text.lastIndexOf(' ', end);
                 if (end < entry.text.length && lastSpace > start) end = lastSpace;
-                excerpt.textContent = (start ? '…' : '') + entry.text.slice(start, end)
-                    + (entry.text.length > end ? '…' : '');
+                const snippet = (start ? '…' : '') + entry.text.slice(start, end) + (entry.text.length > end ? '…' : '');
+                appendHighlighted(excerpt, snippet, words);
                 excerpt.lang = link.lang;
                 item.append(excerpt);
                 results.append(item);

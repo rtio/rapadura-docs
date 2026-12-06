@@ -236,7 +236,10 @@ function enhanceDocs() {
             menu.setAttribute('aria-expanded', String(next));
             setInert(next);
             if (next) {
-                const firstLink = navWrap?.querySelector('.side a:not([hidden])');
+                const firstLink = Array.from(navWrap?.querySelectorAll('.side a:not([hidden])') || []).find((el)=>{
+                    const rect = el.getBoundingClientRect();
+                    return rect.width > 0 && rect.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+                });
                 firstLink?.focus();
             } else if (restoreFocus) {
                 menu.focus();

@@ -332,6 +332,16 @@ class PresentationTests(unittest.TestCase):
         self.page.goto(ORIGIN + '/docs/en/rules.html')
         self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'), 320)
 
+        self.page.set_viewport_size({'width': 390, 'height': 844})
+        for lang in ('en', 'pt'):
+            with self.subTest(shared_drawer_lang=lang):
+                self.page.goto(f'{ORIGIN}/docs/cli/rapadura.html?lang={lang}')
+                shared_menu = self.page.get_by_role('button', name='Menu')
+                shared_menu.click()
+                expect(self.page.locator(f'.side.l-{lang} a').first).to_be_focused()
+                self.page.keyboard.press('Escape')
+                expect(shared_menu).to_be_focused()
+
     def test_ask_quote_copy_and_search_highlights(self):
         self.page.goto(ORIGIN + '/docs/?lang=en')
         self.page.locator('.l-en .ask-copy').first.click()
@@ -339,7 +349,16 @@ class PresentationTests(unittest.TestCase):
         self.assertIn('Draft the PHP Sobral meetup site', copied)
 
         self.page.goto(ORIGIN + '/docs/en/search.html?q=grant_denied')
-        expect(self.page.locator('.search-results mark').first).to_be_visible()
+        marks = self.page.locator('.search-results mark')
+        expect(marks.first).to_be_visible()
+        excerpts = self.page.locator('.search-results p').evaluate_all('els => els.map(el => el.textContent)')
+        self.assertTrue(any(text.startswith('…') for text in excerpts))
+        texts = marks.evaluate_all('els => els.map(el => el.textContent.toLowerCase())')
+        self.assertTrue(all(t == 'grant_denied' for t in texts), f'misaligned search marks: {texts}')
+
+        self.page.goto(ORIGIN + '/docs/pt/busca.html?q=permissoes')
+        pt_marks = self.page.locator('.search-results mark').evaluate_all('els => els.map(el => el.textContent.toLowerCase())')
+        self.assertTrue(pt_marks and all(t in ('permissões', 'permissoes') for t in pt_marks), f'misaligned pt search marks: {pt_marks}')
 
 
 if __name__ == "__main__":

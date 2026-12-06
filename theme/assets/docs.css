@@ -267,6 +267,9 @@ body {
   line-height: var(--tw-leading, var(--text-sm--line-height));
   color: var(--rp-text-secondary);
 }
+.codeblock .copy {
+  margin-inline-start: auto;
+}
 .langs {
   margin-left: auto;
   display: flex;
@@ -588,6 +591,9 @@ body .menu[hidden] {
   font-weight: var(--font-weight-medium);
   color: var(--rp-text-secondary);
 }
+.codeblock .copy {
+  margin-inline-start: auto;
+}
 .foot {
   grid-column: 2;
   width: 100%;
@@ -599,6 +605,9 @@ body .menu[hidden] {
   font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
   color: var(--rp-text-secondary);
+}
+.codeblock .copy {
+  margin-inline-start: auto;
 }
 .foot-layout {
   display: flex;
@@ -661,6 +670,9 @@ body .menu[hidden] {
   font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
   color: var(--rp-text-secondary);
+}
+.codeblock .copy {
+  margin-inline-start: auto;
 }
 .prompt .prompt-label strong {
   color: var(--rp-text-primary);
@@ -773,6 +785,9 @@ body.landing:has(.member-home) .foot {
   font-size: var(--text-lg);
   line-height: calc(var(--spacing) * 8);
   color: var(--rp-text-secondary);
+}
+.codeblock .copy {
+  margin-inline-start: auto;
 }
 .hero-prompt {
   max-width: var(--container-3xl);
@@ -958,6 +973,9 @@ html[data-lang=en] .l-pt, html[data-lang=pt] .l-en {
   margin-block: calc(var(--spacing) * 4);
   color: var(--rp-text-secondary);
 }
+.codeblock .copy {
+  margin-inline-start: auto;
+}
 .rg-tools {
   margin-bottom: calc(var(--spacing) * 8);
   display: grid;
@@ -970,6 +988,9 @@ html[data-lang=en] .l-pt, html[data-lang=pt] .l-en {
   font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
   color: var(--rp-text-secondary);
+}
+.codeblock .copy {
+  margin-inline-start: auto;
 }
 .rg-empty {
   border-radius: var(--rp-radius-card);
@@ -1010,6 +1031,9 @@ html[data-lang=en] .l-pt, html[data-lang=pt] .l-en {
   line-height: var(--tw-leading, var(--text-sm--line-height));
   color: var(--rp-text-secondary);
 }
+.codeblock .copy {
+  margin-inline-start: auto;
+}
 .rg-summary, .rg-state, .rg-note-m {
   margin-block: calc(var(--spacing) * 4);
 }
@@ -1017,6 +1041,9 @@ html[data-lang=en] .l-pt, html[data-lang=pt] .l-en {
   font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
   color: var(--rp-text-secondary);
+}
+.codeblock .copy {
+  margin-inline-start: auto;
 }
 .rg-label, .rg-feat {
   --tw-font-weight: var(--font-weight-semibold);

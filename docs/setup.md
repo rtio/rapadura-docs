@@ -134,8 +134,11 @@ OAuth, so there is no token to paste. Guide the person:
   sign in with GitHub, untick what the agent should not do (deleting sites
   and running artisan are `mcp:admin`, variables and cron jobs `mcp:write`)
   and press Approve. Enable the connector in a chat. A tool that answers
-  `grant_denied` needs a scope the person left unticked: tell them, do not
-  retry.
+  `grant_denied` means the connector's grant does not cover that action:
+  the person left its scope unticked, the connector did not request it, or
+  it is an action no connector holds (a recipe's). Report the denial and its
+  hint to the person as they are, and do not retry; a missing scope comes
+  only by connecting the connector again.
 - **Any other client that adds remote MCP servers**: add the URL above and
   sign in with GitHub when the client asks. A client that only accepts a
   header can use `Authorization: Bearer <token>` with a token the person

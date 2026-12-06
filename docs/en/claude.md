@@ -58,7 +58,7 @@ If a response gets lost, ask Claude to check the status by operation ID or reque
 
 A refused request says why, for example `invalid_request: a file exceeds the 32768 byte limit.` Fix that and send a new attempt.
 
-When Claude checks a publish's status, it also shows a card that follows the publish until it is live, failed or held. See [the publish card](assistant-pages.md#the-publish-card).
+Claude also shows cards in the chat: one that follows a publish until it is live, failed or held, one for a page, and one for your pages and site slots. See [cards in the chat](assistant-pages.md#cards-in-the-chat).
 
 The [shared page guide](assistant-pages.md) has more on publishing states and recovery.
 

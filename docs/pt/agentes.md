@@ -231,8 +231,9 @@ apertar **Approve**: ele recebe só o que ficou marcado.
 
 O claude.ai e a maioria dos clientes pedem `mcp`, que vale pelos quatro. Um
 cliente pode pedir menos nomeando escopos, por exemplo
-`scope=mcp:read mcp:publish`; o `mcp:read` sempre vem junto. Um escopo que o
-gateway não conhece é recusado com `invalid_scope`. O que o conector tentar
+`scope=mcp:read mcp:publish`; o `mcp:read` sempre vem junto. Um escopo `mcp:`
+que o gateway não conhece é recusado com `invalid_scope`; os outros
+(`openid`, `offline_access`) são ignorados. O que o conector tentar
 além do que você aprovou é recusado com `403 grant_denied`, com o nome da
 ação. A renovação mantém exatamente o que você aprovou e nunca acrescenta
 nada. Para mudar, desconecte o conector e conecte de novo.

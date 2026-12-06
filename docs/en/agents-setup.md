@@ -230,8 +230,9 @@ all ticked. Untick what you do not want the connector to do before you press
 
 claude.ai and most clients ask for `mcp`, which means all four. A client can
 ask for less by naming scopes, for example `scope=mcp:read mcp:publish`;
-`mcp:read` is always part of it. A scope the gateway does not know is
-refused with `invalid_scope`. Whatever the connector tries beyond what you
+`mcp:read` is always part of it. An `mcp:` scope the gateway does not know
+is refused with `invalid_scope`; other scopes (`openid`, `offline_access`)
+are ignored. Whatever the connector tries beyond what you
 approved is refused with `403 grant_denied`, naming the action. A renewal
 keeps exactly what you approved and never adds to it. To change it,
 disconnect the connector and connect it again.

@@ -85,7 +85,9 @@ grant less than the client asked for. The scopes are `mcp:read` (`site.read`,
 (`site.create`, `site.publish`, `site.rollback`, `site.restore`,
 `domain.request`, `approval.request`), `mcp:write` (`env.write`,
 `cron.write`) and `mcp:admin` (`site.delete`, `artisan.run`). A bare `mcp`,
-or no scope, asks for all four; an unknown scope is `invalid_scope`. The
+or no scope of the `mcp` family, asks for all four; an unknown `mcp:*` scope
+is `invalid_scope`, and other tokens (`openid`, `offline_access`) are
+ignored. The
 token response's `scope` names what the person granted (`mcp` when a bare
 request was granted in full), and a refresh never widens it: asking for a
 scope that was not granted is `invalid_scope`. In claude.ai:

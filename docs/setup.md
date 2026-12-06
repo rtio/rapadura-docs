@@ -131,7 +131,17 @@ OAuth, so there is no token to paste. Guide the person:
 - **claude.ai and the Claude apps**: Settings → Connectors → Add custom
   connector. Name `rapadura`, URL `https://agents.rapadura.net/mcp`, leave
   the OAuth client fields empty, then Add and Connect. A rapadura page opens:
-  sign in with GitHub and press Approve. Enable the connector in a chat.
+  sign in with GitHub, untick what the agent should not do (deleting sites
+  and running artisan are `mcp:admin`, variables and cron jobs `mcp:write`)
+  and press Approve. Enable the connector in a chat. A tool that answers
+  `grant_denied` means the connector's grant does not cover that action:
+  the person left its scope unticked, the connector did not request it, or
+  it is an action no connector holds (a recipe's). Report the denial and its
+  hint to the person as they are, and do not retry with the same grant; a
+  missing scope comes only by connecting the connector again. Send the
+  action again only once the person says the new connection granted that
+  scope; a reconnect that did not request it, or left it unticked, is
+  denied the same way.
 - **Any other client that adds remote MCP servers**: add the URL above and
   sign in with GitHub when the client asks. A client that only accepts a
   header can use `Authorization: Bearer <token>` with a token the person

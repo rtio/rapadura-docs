@@ -49,6 +49,8 @@ If a response gets lost, ask ChatGPT to check the publish status. Records are ke
 
 A refused request says why, for example `invalid_request: a file exceeds the 32768 byte limit.` Fix that and send a new attempt.
 
+When ChatGPT checks a publish's status, it also shows a card that follows the publish until it is live, failed or held. See [the publish card](assistant-pages.md#the-publish-card).
+
 The [shared page guide](assistant-pages.md) has more on publishing states and recovery.
 
 ## Disconnect

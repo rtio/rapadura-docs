@@ -44,6 +44,19 @@ auto-deploy hooks. The endpoint verifies `X-Hub-Signature-256` against the exact
 body, limits the body to 1 MiB, validates IDs and installation App ID, and dedups
 the signed body's SHA-256 per App transactionally. Unsigned delivery IDs are not
 used as authority. Unknown/non-revoking events do not grant or restore access.
+A delivery whose signature verifies is rate limited per address (an IPv6
+sender by its /64) in a table of its own, 60 a minute, counted as
+`rapadura_rate_limited_total{limiter="hooks"}`. Only GitHub can write to that
+table, so a flood on the public sign-in endpoints cannot refuse a revocation.
+Any other request to the endpoint spends the anonymous per-address budget.
+GitHub does not redeliver a refused delivery by itself. If
+`rapadura_rate_limited_total{limiter="hooks"}` rose, open the GitHub App's
+settings, **Advanced**, **Recent Deliveries**, find the deliveries answered
+`429`, and use **Redeliver** on each once the minute has passed; a revocation
+is applied on the redelivery, and a duplicate body is deduplicated. GitHub
+keeps deliveries there for three days, so redeliver within that window.
+Check that each redelivery is answered `2xx`; if it is refused again, wait
+another minute and redeliver it once more.
 GitHub does not authenticate a delivery timestamp in this contract: a delayed
 first delivery can conservatively revoke newer consent. Fresh provider checks
 still run on every use, so deduplication never substitutes for authorization.

@@ -58,9 +58,24 @@ def on_page_context(context, *, page, config, nav):
                 local=local, choices=choices, base="/docs/staff/" if section == "staff" else "/docs/")
 
 
+def _promote_cli_headings(soup):
+    if soup.find("h1") is not None or soup.find("h2") is None:
+        return
+    for level, target in (("h2", "h1"), ("h3", "h2"), ("h4", "h3"), ("h5", "h4")):
+        for heading in soup.find_all(level):
+            heading.name = target
+
+
+def _nearest_heading_text(node):
+    heading = node.find_previous(["h1", "h2", "h3", "h4"])
+    return heading.get_text(" ", strip=True) if heading else ""
+
+
 def on_page_content(html, *, page, config, files):
     soup = BeautifulSoup(html, "html.parser")
     labels = LABELS["pt" if "pt" in Path(page.file.src_uri).parts else "en"]
+    if page.file.src_uri.startswith(("cli/", "staff/cli/")) or page.file.dest_uri in ("cli/rapadura.html", "staff/cli/rapadura.html"):
+        _promote_cli_headings(soup)
     for pre in list(soup.select("pre:has(> code)")):
         if pre.find_parent("figure", class_="prompt") is not None:
             continue
@@ -72,17 +87,51 @@ def on_page_content(html, *, page, config, files):
         pre.wrap(wrapper)
         heading = soup.new_tag("figcaption" if prompt else "div")
         heading["class"] = "bar"
-        heading.string = labels["Prompt"] if prompt else labels["Output"] if language == "text" else {"sh": "shell", "bash": "shell"}.get(language, language)
+        if prompt:
+            context = _nearest_heading_text(wrapper)
+            title = soup.new_tag("span")
+            title["class"] = "prompt-label"
+            strong = soup.new_tag("strong")
+            strong.string = labels["Prompt"]
+            title.append(strong)
+            if context:
+                ctx = soup.new_tag("span")
+                ctx.string = f" · {context}"
+                title.append(ctx)
+            heading.append(title)
+        else:
+            heading.string = labels["Output"] if language == "text" else {"sh": "shell", "bash": "shell"}.get(language, language)
         wrapper.insert(0, heading)
         if prompt:
             details = soup.new_tag("details")
             details["class"] = "prompt-details"
             pre.wrap(details)
             summary = soup.new_tag("summary")
-            summary.string = labels["ViewPrompt"]
+            chevron = BeautifulSoup(
+                '<svg class="docs-chevron" aria-hidden="true" viewBox="0 0 16 16">'
+                '<path d="m6 4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" '
+                'stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                "html.parser",
+            )
+            label_span = soup.new_tag("span")
+            label_span["data-docs-view-prompt"] = ""
+            label_span.string = labels["ViewPrompt"]
+            summary.append(chevron)
+            summary.append(label_span)
             details.insert(0, summary)
-    for table in soup.find_all("table"):
-        table["tabindex"] = "0"
+    seen_tables = {}
+    for table in list(soup.find_all("table")):
+        if table.find_parent("div", class_="table-scroll") is not None:
+            continue
+        base_label = _nearest_heading_text(table) or labels["TableLabel"]
+        seen_tables[base_label] = seen_tables.get(base_label, 0) + 1
+        suffix = f" ({seen_tables[base_label]})" if seen_tables[base_label] > 1 else ""
+        region = soup.new_tag("div")
+        region["class"] = "table-scroll"
+        region["tabindex"] = "0"
+        region["role"] = "region"
+        region["aria-label"] = f"{base_label}{suffix}"
+        table.wrap(region)
     return str(soup)
 
 

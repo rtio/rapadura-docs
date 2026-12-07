@@ -2,10 +2,11 @@
    reads the same on every site; only the tone follows the footer behind it. */
 .rpd-badge{display:inline-flex;align-items:center;gap:.7rem;padding:.55rem 1.05rem .55rem .6rem;border:1px solid;border-radius:14px;line-height:1.15;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:400;text-decoration:none;text-transform:none;letter-spacing:0;white-space:nowrap;vertical-align:middle;transition:background-color .2s ease,border-color .2s ease}
 .rpd-badge:hover,.rpd-badge:focus{text-decoration:none}
-.rpd-badge:focus-visible{outline:2px solid #e8884a;outline-offset:3px}
+.rpd-badge:focus-visible{outline:3px solid #914215;outline-offset:3px}
+.rpd-badge--dark:focus-visible{outline-color:#e8884a}
 .rpd-badge__mark{width:30px;height:30px;flex:none;display:block}
 .rpd-badge__text{display:flex;flex-direction:column;gap:.18rem;text-align:left}
-.rpd-badge__eyebrow{font-size:.64rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.68}
+.rpd-badge__eyebrow{font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
 .rpd-badge__name{font-size:.92rem;font-weight:600;letter-spacing:-.005em}
 .rpd-badge--dark,.rpd-badge--dark:hover,.rpd-badge--dark:focus{color:#fff}
 .rpd-badge--dark{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.06)}

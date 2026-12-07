@@ -25,5 +25,8 @@
   "SearchBrowse": "Navegar pelos guias",
   "SearchNoJS": "A busca precisa de JavaScript. Você ainda pode navegar pelos guias.",
   "SearchEnglish": "Em inglês",
-  "SearchResultList": "Resultados da busca"
+  "SearchResultList": "Resultados da busca",
+  "LandingDescription": "Conecte seu agente de IA ou a CLI ao rapadura para publicar hotsites estáticos em rapadura.space com HTTPS e volta de versão.",
+  "TableLabel": "Tabela com rolagem",
+  "CopyExample": "Copiar exemplo"
 }

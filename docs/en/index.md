@@ -26,23 +26,17 @@ inspect and explain. You make the decision or enter the secrets.
 
 1. **Install the CLI**
 
-   ```sh
-   curl -fsSL https://agents.rapadura.net/install.sh | sh
-   ```
+    <pre><code class="language-sh">curl -fsSL https://agents.rapadura.net/install.sh | sh</code></pre>
 
 2. **Sign in with GitHub** (invite from the administrator required)
 
-   ```sh
-   rapadura login
-   ```
+    <pre><code class="language-sh">rapadura login</code></pre>
 
 3. **Publish a folder that has an `index.html`**
 
-   ```sh
-   rapadura publish ./my-site --site meetup-sobral --create --title "Meetup Sobral"
-   ```
+    <pre><code class="language-sh">rapadura publish ./my-site --site meetup-sobral --create --title "Meetup Sobral"</code></pre>
 
-   Seconds later the site is live at `https://meetup-sobral.rapadura.space`.
+    Seconds later the site is live at `https://meetup-sobral.rapadura.space`.
 
 Want your agent to do it for you? See [Connecting your agent](agents-setup.md).
 

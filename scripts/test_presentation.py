@@ -293,6 +293,145 @@ class PresentationTests(unittest.TestCase):
         self.page.keyboard.type('publish/')
         expect(self.page.get_by_role('searchbox')).to_have_value('publish/')
 
+    def test_typography_weight_landmarks_and_lists(self):
+        self.page.goto(ORIGIN + '/docs/en/')
+        weights = self.page.locator('.docs-body strong').evaluate_all(
+            'els => els.map(el => Number(getComputedStyle(el).fontWeight))'
+        )
+        self.assertTrue(weights)
+        self.assertTrue(all(w <= 600 for w in weights), f'unexpected strong weight: {weights}')
+        expect(self.page.locator('.docs-body ol').first.locator('li')).to_have_count(3)
+
+        self.page.goto(ORIGIN + '/docs/cli/rapadura.html')
+        expect(self.page.locator('.docs-body h1')).to_have_count(1)
+
+        self.page.goto(ORIGIN + '/docs/en/getting-started.html')
+        expect(self.page.locator('nav.toc-nav details.toc')).to_have_count(1)
+        self.assertTrue(self.page.locator('footer.foot').evaluate('el => el.closest("main") === null'))
+
+    def test_mobile_drawer_containment_staff_badge_and_reflow(self):
+        self.page.set_viewport_size({'width': 390, 'height': 844})
+        self.page.goto(ORIGIN + '/docs/en/getting-started.html')
+        en_details = self.page.locator('.docs-body details').first
+        en_details.locator('summary').click()
+        expect(en_details.locator('a[href="https://agents.rapadura.net/dl/"]')).to_be_visible()
+        self.assertNotIn('[', en_details.inner_text())
+
+        self.page.goto(ORIGIN + '/docs/pt/comecando.html')
+        pt_details = self.page.locator('.docs-body details').first
+        pt_details.locator('summary').click()
+        expect(pt_details.locator('a[href="https://agents.rapadura.net/dl/"]')).to_be_visible()
+        self.assertNotIn('[', pt_details.inner_text())
+
+        self.page.goto(ORIGIN + '/docs/staff/en/')
+        expect(self.page.locator('.tag-staff')).to_be_visible()
+        self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'), 390)
+
+        self.page.goto(ORIGIN + '/docs/en/getting-started.html')
+        menu = self.page.get_by_role('button', name='Menu')
+        menu.click()
+        expect(self.page.locator('html')).to_have_class('nav-open')
+        self.assertTrue(self.page.locator('main.content').evaluate('el => el.inert === true'))
+        self.page.keyboard.press('Escape')
+        expect(menu).to_be_focused()
+        self.assertTrue(self.page.locator('main.content').evaluate('el => el.inert === false'))
+
+        menu.click()
+        self.page.evaluate('document.body.click()')
+        expect(self.page.locator('html')).not_to_have_class('nav-open')
+        expect(menu).to_be_focused()
+
+        menu.click()
+        self.page.set_viewport_size({'width': 1280, 'height': 900})
+        expect(self.page.locator('body')).not_to_have_class('nav-open')
+
+        target_id = self.page.evaluate('''async () => {
+            const links = Array.from(document.querySelectorAll('.toc a[href^="#"]'));
+            const pairs = links
+                .map(a => [a.getAttribute('href').slice(1), document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))])
+                .filter(([, el]) => Boolean(el));
+            let prev = pairs[0], next = pairs[pairs.length - 1];
+            for (let i = 0; i < pairs.length - 1; i++) {
+                if (pairs[i + 1][1].offsetTop - pairs[i][1].offsetTop > 350) {
+                    prev = pairs[i];
+                    next = pairs[i + 1];
+                    break;
+                }
+            }
+            window.scrollTo(0, next[1].offsetTop - 20);
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+            window.scrollTo(0, Math.max(0, prev[1].offsetTop + 20));
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+            return decodeURIComponent(prev[0]);
+        }''')
+        expect(self.page.locator(f'.toc a[href="#{target_id}"]')).to_have_attribute('aria-current', 'location')
+
+        self.page.set_viewport_size({'width': 320, 'height': 568})
+        self.page.goto(ORIGIN + '/docs/en/rules.html')
+        self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'), 320)
+
+        self.page.set_viewport_size({'width': 390, 'height': 844})
+        for lang in ('en', 'pt'):
+            with self.subTest(shared_drawer_lang=lang):
+                self.page.goto(f'{ORIGIN}/docs/cli/rapadura.html?lang={lang}')
+                shared_menu = self.page.get_by_role('button', name='Menu')
+                shared_menu.click()
+                expect(self.page.locator(f'.side.l-{lang} a').first).to_be_focused()
+                self.page.keyboard.press('Escape')
+                expect(shared_menu).to_be_focused()
+
+    def test_ask_quote_copy_and_search_highlights(self):
+        self.page.goto(ORIGIN + '/docs/?lang=en')
+        self.page.locator('.l-en .ask-copy').first.click()
+        copied = self.page.evaluate('navigator.clipboard.readText()')
+        self.assertIn('Draft the PHP Sobral meetup site', copied)
+
+        self.page.goto(ORIGIN + '/docs/en/search.html?q=grant_denied')
+        marks = self.page.locator('.search-results mark')
+        expect(marks.first).to_be_visible()
+        excerpts = self.page.locator('.search-results p').evaluate_all('els => els.map(el => el.textContent)')
+        self.assertTrue(any(text.startswith('…') for text in excerpts))
+        texts = marks.evaluate_all('els => els.map(el => el.textContent.toLowerCase())')
+        self.assertTrue(all(t == 'grant_denied' for t in texts), f'misaligned search marks: {texts}')
+
+        self.page.goto(ORIGIN + '/docs/pt/busca.html?q=permissoes')
+        expect(self.page.locator('.search-results mark').first).to_be_visible()
+        pt_marks = self.page.locator('.search-results mark').evaluate_all('els => els.map(el => el.textContent.toLowerCase())')
+        self.assertTrue(pt_marks and all(t in ('permissões', 'permissoes') for t in pt_marks), f'misaligned pt search marks: {pt_marks}')
+
+        synthetic_ctx = self.browser.new_context(viewport={'width': 1440, 'height': 900})
+        self.addCleanup(synthetic_ctx.close)
+        def serve_ellipsis(route):
+            if route.request.url.endswith('/docs/search/en.json'):
+                payload = {
+                    'schemaVersion': 1,
+                    'entries': [
+                        {
+                            'title': 'Ellipsis offset fixture',
+                            'text': ('…' * 50) + ' check grant_denied details',
+                            'url': '/docs/en/errors.html',
+                            'language': 'en',
+                        },
+                        {
+                            'title': 'Long ellipsis offset fixture',
+                            'text': 'intro ' + ('…' * 80) + ' check grant_denied details',
+                            'url': '/docs/en/getting-started.html',
+                            'language': 'en',
+                        },
+                    ],
+                }
+                return route.fulfill(status=200, content_type='application/json', body=__import__('json').dumps(payload))
+            return serve(route)
+        synthetic_ctx.route('**/*', serve_ellipsis)
+        syn_page = synthetic_ctx.new_page()
+        syn_page.goto(ORIGIN + '/docs/en/search.html?q=grant_denied')
+        syn_marks = syn_page.locator('.search-results mark')
+        expect(syn_marks).to_have_count(2)
+        self.assertEqual(
+            syn_marks.evaluate_all('els => els.map(el => el.textContent)'),
+            ['grant_denied', 'grant_denied'],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

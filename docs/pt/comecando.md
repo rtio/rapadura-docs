@@ -36,6 +36,9 @@ rapadura update --check   # o recomendado; não muda nada
 rapadura update           # baixa, verifica e instala
 ```
 
+<details markdown="1">
+<summary>Detalhes de atualização, download manual no Windows e cabeçalhos da CLI</summary>
+
 `rapadura update` troca só o binário da CLI: seu login e sua configuração
 ficam como estão, e o binário anterior é mantido em `rapadura.previous`. Ele
 baixa do host de releases para o qual a sua build foi publicada, por HTTPS, e
@@ -73,6 +76,8 @@ do instalador; ele precisa corresponder ao binário da plataforma escolhida.
 Isso também confere o manifesto com esse valor. Checksums sozinhos não protegem
 contra um servidor comprometido que fornece os dois arquivos (ou um instalador
 alterado).
+
+</details>
 
 ## 3. Entre com o GitHub
 

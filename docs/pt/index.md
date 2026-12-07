@@ -27,23 +27,17 @@ inspeciona e explica; a decisão ou a entrada de um segredo continua com você.
 
 1. **Instale a CLI**
 
-   ```sh
-   curl -fsSL https://agents.rapadura.net/install.sh | sh
-   ```
+    <pre><code class="language-sh">curl -fsSL https://agents.rapadura.net/install.sh | sh</code></pre>
 
 2. **Entre com o GitHub** (precisa de convite do administrador)
 
-   ```sh
-   rapadura login
-   ```
+    <pre><code class="language-sh">rapadura login</code></pre>
 
 3. **Publique uma pasta com `index.html`**
 
-   ```sh
-   rapadura publish ./meu-site --site meetup-sobral --create --title "Meetup Sobral"
-   ```
+    <pre><code class="language-sh">rapadura publish ./meu-site --site meetup-sobral --create --title "Meetup Sobral"</code></pre>
 
-   Em segundos o site está em `https://meetup-sobral.rapadura.space`.
+    Em segundos o site está em `https://meetup-sobral.rapadura.space`.
 
 Quer que o seu agente faça isso por você? Veja [Conectando seu agente](agentes.md).
 

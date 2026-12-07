@@ -37,6 +37,16 @@ Use a request key of 1–128 printable ASCII characters. Use different keys for 
 
 A page may still report an older live version when the latest update failed or remains pending. Do not describe a held, unknown, or failed receipt as a newly live version.
 
+## Cards in the chat
+
+In clients that show apps inside the chat (ChatGPT, and Claude on the web and desktop), some answers come with a card beside them. Clients that don't show apps, such as Claude Code, get the same text as before.
+
+- **Publish card.** Checking a publish's status shows the page, the operation and its state. The card checks again by itself until the version is live, failed or held, for up to 60 checks. If it stops before the end, **Check again** asks once more.
+- **Page card.** Showing a page, or publishing one, shows its title, its address and what is live now ("Version 3 is live." or "Reserved. Nothing is published yet."). After a publish, the card follows it like the publish card and then shows the new version. A held publish leaves the earlier version live, and the card says both.
+- **Pages and slots.** Listing your pages shows each one with its state and version; **More pages** loads the next batch. Asking for your publishing options shows how many site slots you use of your limit (a reservation takes a slot too), your storage, and the file limits.
+
+A live page gets an **Open page** (or **Open**) button, which opens it in your browser. The cards read only your own pages and operations, through the same connection and permission as the assistant. They never open or preview the published page inside the chat.
+
 ## Recovery and conflicts
 
 Check operation status by operation ID or request key, or list your own recent operations. Final operation history is retained for seven days. Resolve uncertain outcomes through status and page inspection; do not retry automatically after the record expires. For a version conflict, inspect the latest page version, rebuild the complete file set, and submit a new attempt with that version and a fresh request key. Ask a Rapadura administrator for help with held operations.

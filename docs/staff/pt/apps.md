@@ -13,8 +13,8 @@ hotsite, publicado com o mesmo `rapadura publish` e revertido com o mesmo
 `rapadura rollback`. A plataforma constrói no runtime, roda sob limites e
 guarda o fonte de cada versão para voltar.
 
-Se você listar um app no seu perfil público, quem visitar a página pode
-incluí-lo em uma [exposição pessoal](/docs/pt/perfil.html#monte-uma-exposicao). Cada obra traz seu crédito e um link para o app.
+Se você listar um app no seu perfil público, ele pode aparecer no
+[destaque](/docs/pt/perfil.html#o-destaque) do perfil quando está entre os seus quatro primeiros projetos, com um link para o app.
 
 App é para a equipe; quem liga a pista é o dono. Enquanto ela está
 desligada, todo comando desta página responde `apps_unavailable`. Em

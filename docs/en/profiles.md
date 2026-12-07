@@ -236,19 +236,19 @@ cover from its own host and loads nothing from your site. The first project has 
 If the service answers `profile_disabled`, public profiles are switched off
 on this server for now; ask the administrator.
 
-## Curate an exhibition
+## The spotlight
 
-Open a maker’s public profile to see up to three projects hanging on the
-**Curator’s wall**. Each frame has the maker’s credit. Select the project
-title to visit the original.
+A profile opens with a spotlight: one of the maker’s first four projects,
+with its cover across the page and its name over it. **Open site** visits
+the project.
 
-Choose **Arrange wall** to make your own exhibition from this profile.
-Use **Add a project** to hang another piece. If the project you want is
-further down the list, choose **Load more works**. Drag a frame onto another
-frame to move it there, or use **Earlier** and **Later**, including on a phone
-or with a keyboard. **Remove** takes a piece off your wall.
+The pictures under it are the other projects in the spotlight. Select one
+to show it instead. On a phone the cover is shown whole with the name under
+it, and the pictures sit in one row.
 
-Choose **Save exhibition**, then bookmark or share the **Exhibition link**.
-The address remembers your selection and order. Anyone opening it sees
-the current covers, titles and credits of the projects still on the public
-profile. Each visitor can start a new arrangement from your link.
+The spotlight follows the order of the project list. Nothing is saved when a
+visitor changes which project it shows.
+
+Earlier, a visitor could arrange an exhibition on a **Curator’s wall** and
+share an **Exhibition link**. That is gone: an address that ends in `#wall=`
+now opens the profile as it is.

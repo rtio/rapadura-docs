@@ -13,8 +13,8 @@ Publish it with `rapadura publish` and roll it back with `rapadura rollback`.
 The platform builds the app in the tenants runtime, runs it under caps, and
 keeps each version's source for rollback.
 
-When you list an app on your public profile, visitors can include it in a
-[personal exhibition](/docs/en/profiles.html#curate-an-exhibition). Each piece credits you and links to the live app.
+When you list an app on your public profile, it can appear in the profile's
+[spotlight](/docs/en/profiles.html#the-spotlight) when it is among your first four projects, with a link to the live app.
 
 Apps are for staff. The owner turns the apps lane on. While it is off, every
 command on this page returns `apps_unavailable`. At agents.rapadura.net, the

@@ -235,21 +235,19 @@ pode copiar o endereço do seu perfil na página.
 Se o serviço responder `profile_disabled`, os perfis públicos estão
 desligados neste servidor por enquanto; fale com o administrador.
 
-## Monte uma exposição
+## O destaque
 
-Abra um perfil público para ver até três projetos no **Curator’s wall**.
-Cada obra traz o crédito de quem a criou. Selecione o título para visitar
-o projeto original.
+O perfil abre com um destaque: um dos quatro primeiros projetos de quem o
+criou, com a capa de um lado ao outro da página e o nome por cima. **Open
+site** visita o projeto.
 
-Escolha **Arrange wall** para montar sua exposição com os projetos desse
-perfil. Use **Add a project** para acrescentar uma obra. Se o projeto que
-você procura estiver mais adiante na lista, escolha **Load more works**.
-Arraste um quadro sobre outro para colocá-lo naquela posição ou use
-**Earlier** e **Later**, inclusive no celular ou pelo teclado. **Remove**
-retira a obra do seu mural.
+As imagens embaixo são os outros projetos do destaque. Selecione uma para
+mostrar esse projeto no lugar. No celular a capa aparece inteira com o nome
+embaixo, e as imagens ficam numa linha só.
 
-Escolha **Save exhibition** e guarde o **Exhibition link** nos favoritos
-ou compartilhe o endereço. Ele guarda sua seleção e a ordem das obras.
-Quem abrir o link verá as capas, os títulos e os créditos atuais dos
-projetos que continuam no perfil público. Cada visitante pode montar
-outra exposição a partir desse link.
+O destaque segue a ordem da lista de projetos. Nada é gravado quando quem
+visita troca o projeto mostrado.
+
+Antes, quem visitava podia montar uma exposição no **Curator’s wall** e
+compartilhar um **Exhibition link**. Isso não existe mais: um endereço que
+termina em `#wall=` agora abre o perfil como ele está.

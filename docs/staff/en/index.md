@@ -10,6 +10,8 @@ Platform-owner cluster administration and infrastructure runbooks (`rapadurad`,
 `docs/en/admin.md` and `docs/operations/*`) stay in the repository for the
 platform owner.
 
+To use your staff account in the browser, open the [sign-in page](https://agents.rapadura.net/auth/login), select **Continue with GitHub**, and choose the account with staff access. If the workspace shows your personal account, select **Switch GitHub account** in the sidebar first.
+
 ## Organizer allowances and defaults
 
 Live production defaults for an organizer account (`rapadura limits` shows

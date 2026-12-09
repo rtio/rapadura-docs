@@ -11,6 +11,8 @@ equipe abaixo. A administração do cluster e os runbooks do dono da plataforma
 (`rapadurad`, `docs/en/admin.md` e `docs/operations/*`) permanecem no
 repositório, separados da documentação da equipe.
 
+Para usar sua conta da equipe no navegador, abra a [página de login](https://agents.rapadura.net/auth/login), selecione **Continue with GitHub** e escolha a conta que tem acesso de organizador. Se o painel mostrar sua conta pessoal, selecione **Switch GitHub account** no menu lateral antes de entrar de novo.
+
 ## Cotas e padrões de organizador
 
 Valores de produção em vigor para uma conta de organizador (`rapadura limits`

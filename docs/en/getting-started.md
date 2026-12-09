@@ -111,6 +111,8 @@ List the sites this agent can manage, their owners and the allowed actions. Do n
 
 ### Your page
 
+Open the [Rapadura sign-in page](https://agents.rapadura.net/auth/login), select **Continue with GitHub**, and choose the GitHub account that has your invitation. To change accounts later, select **Switch GitHub account** in the workspace sidebar. This ends your current Rapadura session. You can then choose another account or leave the browser signed out. Switching accounts on github.com alone keeps the current Rapadura session active.
+
 Everything about your account is on **<https://agents.rapadura.net/me>**:
 sign in with the same GitHub account and see your sites (state, version,
 last publish, domains), every machine and agent that holds a token in your

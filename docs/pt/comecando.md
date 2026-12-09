@@ -114,6 +114,8 @@ Liste os sites que este agente pode gerenciar, seus donos e as ações permitida
 
 ### A sua página
 
+Abra a [página de login do Rapadura](https://agents.rapadura.net/auth/login), selecione **Continue with GitHub** e escolha a conta que recebeu o convite. Para trocar de conta depois, selecione **Switch GitHub account** no menu lateral do painel. Isso encerra a sessão atual do Rapadura. Você pode escolher outra conta ou sair sem entrar de novo. Trocar de conta apenas no github.com mantém a sessão atual do Rapadura.
+
 Tudo sobre a sua conta está em **<https://agents.rapadura.net/me>**: entre
 com a mesma conta do GitHub e veja os seus sites (estado, versão, última
 publicação, domínios), cada máquina e agente que tem um token no seu nome,

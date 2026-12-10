@@ -84,6 +84,43 @@ the network's stylesheet; with it on the page, the gateway adds no other.
 </a>
 ```
 
+## Resource hints for the home page
+
+A browser learns which stylesheets and scripts a page needs only when its
+HTML arrives. On publish, the gateway reads the `<head>` of the root
+`index.html` and repeats that list in a `Link` response header on the home
+page, so a proxy in front of the site can pass it on before the page itself
+(Cloudflare does, as a `103 Early Hints`, on a domain it proxies). Your
+files are not changed.
+
+| in the `<head>` | in the header |
+|---|---|
+| a stylesheet of the site | `rel=preload; as=style` |
+| a script of the site | `rel=preload; as=script`, or `rel=modulepreload` for `type="module"` |
+| `<link rel="preload" as="font" crossorigin>` of the site | the same preload |
+| a stylesheet or script from another host, or `<link rel="preconnect">` | `rel=preconnect` to that host |
+
+At most 8 hints, in the page's order. A stylesheet or script of the site is
+left out when it has `integrity` or `crossorigin`, when the stylesheet is
+for `print` or a media query, when the script is `async` or `nomodule`, and
+when its path has anything but letters, digits, `. _ ~ - /` and a simple
+`?name=value`. A font preload is the one reference that needs `crossorigin`:
+without it, or with `integrity` or `media`, it is left out, and its path
+follows the same rule. For another host only the host name counts, whatever
+comes after it: the address starts with `https://` or `//` and names a
+domain, with no port. With
+the [SPA fallback](#single-page-apps-spa-routing) only references that start
+with `/` are hinted, because the same page answers at every depth. A page
+with a `<base>` tag, a site that redirects `/index.html`, and the version
+previews get no header. To turn the hints off for a site, say so in the
+`<head>` and publish:
+
+```html
+<meta name="rapadura-hints" content="off">
+```
+
+Check what a site sends with `curl -sI https://php-sobral-2026.rapadura.space/ | grep -i '^link'`.
+
 ## With a site generator
 
 Run the build and publish **the output directory**, never the project root.

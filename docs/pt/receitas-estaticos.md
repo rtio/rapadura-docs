@@ -86,6 +86,43 @@ outro.
 </a>
 ```
 
+## Dicas de recursos para a página inicial
+
+O navegador só descobre quais folhas de estilo e scripts uma página usa
+quando o HTML chega. Ao publicar, o gateway lê o `<head>` do `index.html`
+da raiz e repete essa lista num header de resposta `Link` na página
+inicial, para que um proxy na frente do site possa adiantá-la antes da
+própria página (o Cloudflare faz isso, como `103 Early Hints`, num domínio
+que ele intermedeia). Seus arquivos não mudam.
+
+| no `<head>` | no header |
+|---|---|
+| uma folha de estilo do site | `rel=preload; as=style` |
+| um script do site | `rel=preload; as=script`, ou `rel=modulepreload` para `type="module"` |
+| `<link rel="preload" as="font" crossorigin>` do site | o mesmo preload |
+| uma folha de estilo ou script de outro host, ou `<link rel="preconnect">` | `rel=preconnect` para esse host |
+
+No máximo 8 dicas, na ordem da página. Uma folha de estilo ou script do
+site fica de fora quando tem `integrity` ou `crossorigin`, quando a folha
+de estilo é para `print` ou para uma *media query*, quando o script é
+`async` ou `nomodule`, e quando o caminho tem algo além de letras, dígitos,
+`. _ ~ - /` e um `?nome=valor` simples. O preload de fonte é a única
+referência que precisa de `crossorigin`: sem ele, ou com `integrity` ou
+`media`, fica de fora, e o caminho segue a mesma regra. Para outro host só
+o nome do host conta, venha o que vier depois: o endereço começa com
+`https://` ou `//` e indica um domínio, sem porta. Com o
+[fallback de SPA](#aplicacoes-de-pagina-unica-rotas-spa) só entram
+referências que começam com `/`, porque a mesma página responde em qualquer
+profundidade. Uma página com a tag `<base>`, um site que redireciona
+`/index.html` e as prévias de versão não recebem o header. Para desligar as
+dicas de um site, diga no `<head>` e publique:
+
+```html
+<meta name="rapadura-hints" content="off">
+```
+
+Confira o que um site envia com `curl -sI https://php-sobral-2026.rapadura.space/ | grep -i '^link'`.
+
 ## Com um gerador de sites
 
 Rode o build e publique **a pasta de saída**, nunca a raiz do projeto.

@@ -111,6 +111,17 @@ resultado antes de enviar outra mudança. A concorrência geral usa
 
 ## Acesso, operações e configuração
 
+Em [Operations](https://agents.rapadura.net/me/operations), a lista compacta
+de operações recentes mostra primeiro as mudanças em espera, os pedidos de
+aprovação pendentes, as falhas e as operações que exigem atenção.
+Selecione o nome da ação para ver os detalhes e acompanhar o andamento.
+
+Uma publicação em espera (`held`) parou antes de colocar a nova versão no ar.
+Selecione **Review request** para abrir a página
+[Requests](https://agents.rapadura.net/me/requests). Se o número do
+pedido aparecer, use-o para conferir a decisão na lista.
+Cabe a uma pessoa aprovar ou negar o pedido.
+
 Use o prompt abaixo para qualquer linha, sem credenciais nem valores de
 segredos. O agente só inspeciona o que sua concessão permite.
 

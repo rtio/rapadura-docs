@@ -117,8 +117,8 @@ Liste os sites que este agente pode gerenciar, seus donos e as ações permitida
 Abra a [página de login do Rapadura](https://agents.rapadura.net/auth/login), selecione **Continue with GitHub** e escolha a conta que recebeu o convite. Para trocar de conta depois, selecione **Switch GitHub account** no menu lateral do painel. Isso encerra a sessão atual do Rapadura. Você pode escolher outra conta ou sair sem entrar de novo. Trocar de conta apenas no github.com mantém a sessão atual do Rapadura.
 
 Tudo sobre a sua conta está em **<https://agents.rapadura.net/me>**: entre
-com a mesma conta do GitHub e veja os seus sites (estado, versão, última
-publicação, domínios), cada máquina e agente que tem um token no seu nome,
+com a mesma conta do GitHub e veja os seus sites, cada máquina e agente
+que tem um token no seu nome,
 com um botão **Revoke** para cada um, o que os seus agentes fizeram e o que
 a política recusou, e os pedidos que você fez com o próximo passo de cada
 um. Nada ali é sobre outra pessoa. A mesma visão pela CLI é
@@ -130,6 +130,13 @@ que valem para você (5 sites guardados por padrão, 500 MB de armazenamento,
 100 MB por envio, 20 versões guardadas, mais vagas bônus) e o que fazer
 primeiro. O `rapadura login` mostra o mesmo resumo ao terminar, e os limites
 continuam na página depois.
+
+Em [Sites](https://agents.rapadura.net/me/sites), confira o estado, a versão,
+a data da última publicação, os domínios e, quando disponível, o tamanho da
+versão no ar. Selecione o endereço do site para gerenciá-lo. O link
+**Open live site** abre o site em outra aba e só aparece se o site já foi
+publicado e não foi apagado. No celular, você também pode ver os detalhes
+e apagar ou restaurar o site.
 
 ## 4. Publique
 

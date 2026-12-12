@@ -84,6 +84,13 @@ The server also refuses `.git` in an archive made elsewhere. The upload refuses
 `.env*`, keys, and credential files. See [Rules and limits](/docs/en/rules.html). The build
 recreates `vendor/` and `node_modules/`.
 
+In [Sites](https://agents.rapadura.net/me/sites), apps appear alongside
+hotsites. Check the state, version, last publish time, domains and, when
+available, the size of the live version. Select the hostname to manage the
+app. The separate **Open live site** link opens the app in a new tab.
+It appears only for published apps that haven't been deleted. On a phone,
+you can still view the details and delete or restore an app.
+
 ### php8.4 and Laravel
 
 Your `public/` is the document root (or the tree itself without one).
@@ -406,10 +413,16 @@ rapadura approvals approve 12      # promote the recorded image if its plan stil
 rapadura approvals deny 12         # do not promote; remove the held source
 ```
 
-Or in the browser: your page **<https://agents.rapadura.net/me>** shows a
-section *Code from your agents* with an Approve and a Deny button for each
-request. You decide for your apps; the owner of the platform can decide
-too. No tool decides, and a tool call to decide is refused.
+[Operations](https://agents.rapadura.net/me/operations) shows a compact list
+of recent operations. Held changes, pending approvals, failures and
+operations that need attention appear first. Select the action name to see
+the details and follow progress.
+
+A held publish stopped before making the new version live. Select
+**Review request** to open [Requests](https://agents.rapadura.net/me/requests).
+If you see a request number, use it to find the matching decision.
+Under **Code from your agents**, you or the platform owner can select
+**Approve** or **Deny**. Agents cannot approve or deny requests.
 
 - **Approve** promotes the image recorded at upload, through the health
   check and switch; it does not rebuild it. The exact plan is checked again:
@@ -424,10 +437,10 @@ too. No tool decides, and a tool call to decide is refused.
   `set variable MAIL_HOST (approved #12)`, and the redeploy.
   **If the app is busy** when you approve a publish (another publish or
   change of it is running, or the server's build slot stays taken), the
-  request stays approved and waits: the answer, your `/me` page and the audit say
-  why, and the gateway tries it again every minute and applies it as soon
-  as it can, as your approval. *Try now* on `/me` (or approving again)
-  tries at once; Deny drops it.
+  request stays approved. The response, **Requests** and the audit log
+  explain the delay. Rapadura retries every minute and applies the change
+  as soon as it can under your approval. Select **Try now** in **Requests**
+  or approve again to retry immediately. **Deny** drops the request.
 - **Deny** marks the version `denied` and removes its source. A held job
   list never runs, and a held change to the environment is not made.
   An isolated build may already have run; denial prevents promotion.

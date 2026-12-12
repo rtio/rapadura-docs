@@ -107,6 +107,16 @@ outcome before submitting another change. General concurrent changes use
 
 ## Access, operations and configuration
 
+[Operations](https://agents.rapadura.net/me/operations) shows a compact list
+of recent operations. Held changes, pending approvals, failures and
+operations that need attention appear first. Select the action name to see
+the details and follow progress.
+
+A held publish stopped before making the new version live. Select
+**Review request** to open [Requests](https://agents.rapadura.net/me/requests).
+If you see a request number, use it to find the matching decision.
+A person must approve or deny it.
+
 Use the diagnostic prompt below for any row, without credentials or secret
 values. The agent can inspect only what its grant permits.
 

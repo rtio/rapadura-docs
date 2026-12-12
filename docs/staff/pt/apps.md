@@ -442,6 +442,10 @@ antes do início ou pedir que ela pare no próximo ponto seguro. O que já
 foi feito continua valendo. Se a operação exigir atenção, confira o
 andamento e fale com o dono da plataforma antes de tentar de novo.
 
+Para os comandos de recuperação exclusivos do dono da plataforma, use
+`rapadura admin` no pod do gateway e `rapadurad admin` no devbox.
+A versão disponível para membros não inclui o comando `admin`.
+
 Uma publicação em espera (`held`) parou antes de colocar a nova versão no ar.
 Selecione **Review request** para abrir a página
 [Requests](https://agents.rapadura.net/me/requests). Se o número do

@@ -72,6 +72,12 @@ For **Waiting for owner approval**, select **Track request** to check
 the status. Only the Rapadura owner can decide it, using **Review owner
 request** to open [Approvals](https://agents.rapadura.net/approvals).
 
+The owner examples below use the devbox name, `rapadurad admin`.
+In the gateway pod, use `rapadura admin`. The CLI members download
+has no `admin` command. For a held domain migration, the owner must
+correct the cause and use `admin domains retry` with the operation ID.
+The gateway refuses `admin ops resolve` for a domain migration.
+
 ```sh
 rapadura ops show op_01JB…        # state, reason, steps, what to do next
 rapadura ops list --host meetup.rapadura.space --state running

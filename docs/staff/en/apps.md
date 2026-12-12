@@ -427,6 +427,10 @@ starts or ask it to stop at the next safe point. Completed work stays in
 place. If the operation needs attention, check the progress and contact
 the Rapadura owner before trying again.
 
+For owner recovery commands, use `rapadura admin` in the gateway pod
+and `rapadurad admin` on the devbox. The member download has no
+`admin` command.
+
 A held publish stopped before making the new version live. Select
 **Review request** to open [Requests](https://agents.rapadura.net/me/requests).
 If you see a request number, use it to find the matching decision.

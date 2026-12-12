@@ -9,6 +9,8 @@ from xml.etree import ElementTree as ET
 from bs4 import BeautifulSoup
 from mkdocs.structure.files import File, InclusionLevel
 
+from search import index_content, write_search_indexes
+
 ROOT = Path(__file__).resolve().parents[1]
 MENU = json.loads((ROOT / "theme/menu.json").read_text())
 LABELS = {lang: json.loads((ROOT / f"theme/{lang}.json").read_text()) for lang in ("en", "pt")}
@@ -22,6 +24,10 @@ def on_config(config):
 
     config.mdx_configs.setdefault("toc", {})["slugify"] = heading_id
     return config
+
+
+def on_pre_build(config):
+    config.extra["search_articles"] = {}
 
 
 def on_files(files, *, config):
@@ -132,7 +138,11 @@ def on_page_content(html, *, page, config, files):
         region["role"] = "region"
         region["aria-label"] = f"{base_label}{suffix}"
         table.wrap(region)
-    return str(soup)
+    # The template inserts this fragment into .docs-body. Serialize before
+    # indexing, since index_content removes scripts and styles from the tree.
+    rendered = str(soup)
+    config.extra["search_articles"][page.file.dest_uri] = index_content(soup)
+    return rendered
 
 
 def on_post_build(config):
@@ -149,3 +159,4 @@ def on_post_build(config):
     ET.ElementTree(sitemap).write(site / "sitemap.xml", encoding="utf-8", xml_declaration=True)
     for filename in ("sitemap.xml.gz", "menu.json", "en.json", "pt.json"):
         (site / filename).unlink(missing_ok=True)
+    write_search_indexes(site, config.extra["search_articles"])

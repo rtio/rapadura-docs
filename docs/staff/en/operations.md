@@ -68,6 +68,10 @@ name to see details and progress. For a held publish, **Review request**
 opens [Requests](https://agents.rapadura.net/me/requests) and shows the
 request number when available. A person decides whether to approve it.
 
+For **Waiting for owner approval**, select **Track request** to check
+the status. Only the Rapadura owner can decide it, using **Review owner
+request** to open [Approvals](https://agents.rapadura.net/approvals).
+
 ```sh
 rapadura ops show op_01JB…        # state, reason, steps, what to do next
 rapadura ops list --host meetup.rapadura.space --state running

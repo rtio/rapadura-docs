@@ -116,6 +116,16 @@ de operações recentes mostra primeiro as mudanças em espera, os pedidos de
 aprovação pendentes, as falhas e as operações que exigem atenção.
 Selecione o nome da ação para ver os detalhes e acompanhar o andamento.
 
+Quando aparecer **Waiting for owner approval**, selecione **Track request**
+para acompanhar o pedido. Só o dono da plataforma pode decidir. Para isso,
+ele seleciona **Review owner request** e abre a página
+[Approvals](https://agents.rapadura.net/approvals).
+
+Se você iniciou a mudança, os detalhes mostram como cancelar a operação
+antes do início ou pedir que ela pare no próximo ponto seguro. O que já
+foi feito continua valendo. Se a operação exigir atenção, confira o
+andamento e fale com o dono da plataforma antes de tentar de novo.
+
 Uma publicação em espera (`held`) parou antes de colocar a nova versão no ar.
 Selecione **Review request** para abrir a página
 [Requests](https://agents.rapadura.net/me/requests). Se o número do

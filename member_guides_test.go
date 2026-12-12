@@ -84,46 +84,29 @@ func TestMemberLandingLeadsWithTheMemberPath(t *testing.T) {
 	}
 }
 
-func TestCLIPassiveTelemetryDocumented(t *testing.T) {
-	dsWant(t, mdRead(t, "en/rules.md"), "en/rules.md",
-		"rapadura-cli/", "rapadura-mcp/", "rapadura-cli-update/",
-		"Rapadura-Client-Context", "fmt=human|json", "env=tty|pipe|ci",
-		"claude-desktop|claude-code|cursor|other", "Offline commands make zero network requests",
-	)
-	dsWant(t, mdRead(t, "pt/regras.md"), "pt/regras.md",
-		"rapadura-cli/", "rapadura-mcp/", "rapadura-cli-update/",
-		"Rapadura-Client-Context", "fmt=human|json", "env=tty|pipe|ci",
-		"claude-desktop|claude-code|cursor|other", "Comandos offline não fazem nenhuma requisição de rede",
-	)
-	dsWant(t, mdRead(t, "en/getting-started.md"), "en/getting-started.md",
-		"rules.md#cli-request-headers-and-privacy", "Rapadura-Client-Context",
-	)
-	dsWant(t, mdRead(t, "pt/comecando.md"), "pt/comecando.md",
-		"regras.md#cabecalhos-da-cli-e-privacidade", "Rapadura-Client-Context",
-	)
-}
-
-func TestCLIOptInTelemetryDocumented(t *testing.T) {
-	dsWant(t, mdRead(t, "en/rules.md"), "en/rules.md",
-		"Opt-in CLI telemetry", "rapadura telemetry on", "rapadura telemetry off",
-		"rapadura telemetry status", "rapadura telemetry show",
-		"DO_NOT_TRACK=1", "RAPADURA_TELEMETRY=0", "POST /v1/telemetry/cli",
-		"duration_bucket", "update_package_managed", "archive_forbidden",
-		"mcp_startup_failed", "Offline commands make zero network requests",
-	)
-	dsWant(t, mdRead(t, "pt/regras.md"), "pt/regras.md",
-		"Telemetria opcional da CLI", "rapadura telemetry on", "rapadura telemetry off",
-		"rapadura telemetry status", "rapadura telemetry show",
-		"DO_NOT_TRACK=1", "RAPADURA_TELEMETRY=0", "POST /v1/telemetry/cli",
-		"duration_bucket", "update_package_managed", "archive_forbidden",
-		"mcp_startup_failed", "Comandos offline não fazem nenhuma requisição de rede",
-	)
-	dsWant(t, mdRead(t, "en/getting-started.md"), "en/getting-started.md",
-		"rapadura telemetry show", "rapadura telemetry on|off|status", "DO_NOT_TRACK=1", "RAPADURA_TELEMETRY=0",
-	)
-	dsWant(t, mdRead(t, "pt/comecando.md"), "pt/comecando.md",
-		"rapadura telemetry show", "rapadura telemetry on|off|status", "DO_NOT_TRACK=1", "RAPADURA_TELEMETRY=0",
-	)
+func TestCLITelemetryDocumented(t *testing.T) {
+	for _, guide := range []struct {
+		rules, start, privacyLink, title, offline string
+	}{
+		{"en/rules.md", "en/getting-started.md", "rules.md#cli-request-headers-and-privacy",
+			"Opt-in CLI telemetry", "Offline commands make zero network requests"},
+		{"pt/regras.md", "pt/comecando.md", "regras.md#cabecalhos-da-cli-e-privacidade",
+			"Telemetria opcional da CLI", "Comandos offline não fazem nenhuma requisição de rede"},
+	} {
+		dsWant(t, mdRead(t, guide.rules), guide.rules,
+			"rapadura-cli/", "rapadura-mcp/", "rapadura-cli-update/",
+			"Rapadura-Client-Context", "fmt=human|json", "env=tty|pipe|ci",
+			"claude-desktop|claude-code|cursor|other", guide.offline,
+			guide.title, "rapadura telemetry on", "rapadura telemetry off",
+			"rapadura telemetry status", "rapadura telemetry show",
+			"DO_NOT_TRACK=1", "RAPADURA_TELEMETRY=0", "POST /v1/telemetry/cli",
+			"duration_bucket", "update_package_managed", "archive_forbidden", "mcp_startup_failed",
+		)
+		dsWant(t, mdRead(t, guide.start), guide.start,
+			guide.privacyLink, "Rapadura-Client-Context",
+			"rapadura telemetry show", "rapadura telemetry on|off|status", "DO_NOT_TRACK=1", "RAPADURA_TELEMETRY=0",
+		)
+	}
 }
 
 func TestCustomDomainDocsCoverOwnerApprovalAndDNSOnly(t *testing.T) {

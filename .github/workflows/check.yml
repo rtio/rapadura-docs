@@ -25,7 +25,9 @@ jobs:
           (docker build -t rapadura-docs:check "$RUNNER_TEMP/context" &&
             python3 scripts/test_image.py) &
           image=$!
-          (uv run --no-sync playwright install --with-deps --only-shell chromium &&
+          # The hosted Ubuntu image has the browser libraries. Fetch the
+          # locked Playwright shell and let the real launch verify them.
+          (uv run --no-sync playwright install --only-shell chromium &&
             uv run --no-sync python scripts/test_presentation.py) &
           browser=$!
 

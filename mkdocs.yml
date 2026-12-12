@@ -14,4 +14,3 @@ markdown_extensions:
   - md_in_html
 hooks:
   - scripts/site.py
-  - scripts/search.py

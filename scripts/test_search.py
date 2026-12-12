@@ -1,15 +1,21 @@
 """Check the actual MkDocs search artifacts and their language/access boundaries."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
 
+from search import write_search_indexes
+
 
 class SearchIndexTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if site := os.environ.get('RAPADURA_SEARCH_SITE'):
+            cls.site = Path(site)
+            return
         temporary = tempfile.TemporaryDirectory()
         cls.addClassCleanup(temporary.cleanup)
         cls.site = Path(temporary.name) / 'site'
@@ -24,6 +30,19 @@ class SearchIndexTests(unittest.TestCase):
         data = json.loads(path.read_text())
         self.assertEqual(data['schemaVersion'], 1)
         return data['entries']
+
+    def test_incremental_build_indexes_unchanged_pages_from_disk(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'old.html').write_text(
+                '<header>Not indexed</header><div class="docs-body"><h1>Old</h1>'
+                '<style>hidden</style><script>ignored()</script> text</div>')
+            (root / 'new.html').write_text('<div class="docs-body">New</div>')
+            (root / 'other.html').write_text('<header>No article</header>')
+            write_search_indexes(root, {'new.html': (None, 'New')})
+            entries = json.loads((root / 'search/en.json').read_text())['entries']
+            self.assertEqual([(e['title'], e['text']) for e in entries],
+                             [('new', 'New'), ('Old', 'Old text')])
 
     def test_member_results_exclude_staff(self):
         entries = self.index('', 'en')

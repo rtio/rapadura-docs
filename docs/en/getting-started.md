@@ -114,8 +114,8 @@ List the sites this agent can manage, their owners and the allowed actions. Do n
 Open the [Rapadura sign-in page](https://agents.rapadura.net/auth/login), select **Continue with GitHub**, and choose the GitHub account that has your invitation. To change accounts later, select **Switch GitHub account** in the workspace sidebar. This ends your current Rapadura session. You can then choose another account or leave the browser signed out. Switching accounts on github.com alone keeps the current Rapadura session active.
 
 Everything about your account is on **<https://agents.rapadura.net/me>**:
-sign in with the same GitHub account and see your sites (state, version,
-last publish, domains), every machine and agent that holds a token in your
+sign in with the same GitHub account and see your sites,
+every machine and agent that holds a token in your
 name, with a **Revoke** button for each, what your agents did and what the
 policy refused, and the requests you filed with what to do next. Nothing on
 it is about anyone else. The same view from the CLI is
@@ -127,6 +127,13 @@ that bind you (5 retained sites by default, 500 MB storage, 100 MB per upload,
 20 retained versions, plus bonus slots) and what to do first. `rapadura login`
 prints the same summary when it finishes, and the limits stay on the page
 afterwards.
+
+In [Sites](https://agents.rapadura.net/me/sites), you can see each site's
+state, version, last publish time, domains and, when available, the size of
+the live version. Select the hostname to manage the site. The separate
+**Open live site** link opens the public site in a new tab. It appears only
+for published sites that haven't been deleted. On a phone, you can still
+view the details and delete or restore a site.
 
 ## 4. Publish
 

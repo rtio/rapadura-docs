@@ -63,6 +63,21 @@ does not undo" below).
 
 ### Following a change
 
+In [Operations](https://agents.rapadura.net/me/operations), select the action
+name to see details and progress. For a held publish, **Review request**
+opens [Requests](https://agents.rapadura.net/me/requests) and shows the
+request number when available. A person decides whether to approve it.
+
+For **Waiting for owner approval**, select **Track request** to check
+the status. Only the Rapadura owner can decide it, using **Review owner
+request** to open [Approvals](https://agents.rapadura.net/approvals).
+
+The owner examples below use the devbox name, `rapadurad admin`.
+In the gateway pod, use `rapadura admin`. The CLI members download
+has no `admin` command. For a held domain migration, the owner must
+correct the cause and use `admin domains retry` with the operation ID.
+The gateway refuses `admin ops resolve` for a domain migration.
+
 ```sh
 rapadura ops show op_01JB…        # state, reason, steps, what to do next
 rapadura ops list --host meetup.rapadura.space --state running
@@ -89,7 +104,7 @@ shows it next to the request: `rapadura approvals` prints `operation: <id>
 (<state>)` with what the state asks of a person, the lists (`GET
 /v1/approvals`, the approvals tools) carry `operation_state` and
 `operation_next`, and the web pages show the same on `/approvals` (the owner's
-requests and recent decisions) and `/me` ("Code from your agents" and "My
+requests and recent decisions) and `/me/requests` ("Code from your agents" and "My
 requests"): a request that waits reads `awaiting_approval`, an approved one
 `queued`, `running`, then `succeeded` or `failed`, one that needs a person
 `needs_attention` with how the owner resolves it.

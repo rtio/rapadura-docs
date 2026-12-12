@@ -84,6 +84,13 @@ servidor também recusa `.git` em um arquivo criado por outro meio. O envio
 recusa `.env*`, chaves e arquivos de credenciais. Veja [Regras e limites](/docs/pt/regras.html).
 O build recria `vendor/` e `node_modules/`.
 
+Em [Sites](https://agents.rapadura.net/me/sites), os apps aparecem ao lado
+dos hotsites com o estado, a versão, a data da última publicação, os domínios
+e, quando disponível, o tamanho da versão no ar. Selecione o endereço do app
+para gerenciá-lo. O link **Open live site** abre o app em outra aba e só
+aparece se o app já foi publicado e não foi apagado. No celular, você também
+pode ver os detalhes e apagar ou restaurar o app.
+
 ### php8.4 e Laravel
 
 Seu `public/` é a raiz do site (ou a árvore inteira, sem ele). Um app
@@ -420,11 +427,31 @@ rapadura approvals approve 12      # promove a imagem registrada se o plano aind
 rapadura approvals deny 12         # não promove; remove o código guardado
 ```
 
-Ou no navegador: a sua página **<https://agents.rapadura.net/me>** mostra
-uma seção *Code from your agents* com os botões Approve e Deny em cada
-pedido. Você decide pelos seus apps; o dono da plataforma também pode
-decidir. Nenhuma ferramenta decide, e uma chamada de ferramenta para
-decidir é recusada.
+Em [Operations](https://agents.rapadura.net/me/operations), a lista compacta
+de operações recentes mostra primeiro as mudanças em espera, os pedidos de
+aprovação pendentes, as falhas e as operações que exigem atenção.
+Selecione o nome da ação para ver os detalhes e acompanhar o andamento.
+
+Quando aparecer **Waiting for owner approval**, selecione **Track request**
+para acompanhar o pedido. Só o dono da plataforma pode decidir. Para isso,
+ele seleciona **Review owner request** e abre a página
+[Approvals](https://agents.rapadura.net/approvals).
+
+Se você iniciou a mudança, os detalhes mostram como cancelar a operação
+antes do início ou pedir que ela pare no próximo ponto seguro. O que já
+foi feito continua valendo. Se a operação exigir atenção, confira o
+andamento e fale com o dono da plataforma antes de tentar de novo.
+
+Para os comandos de recuperação exclusivos do dono da plataforma, use
+`rapadura admin` no pod do gateway e `rapadurad admin` no devbox.
+A versão disponível para membros não inclui o comando `admin`.
+
+Uma publicação em espera (`held`) parou antes de colocar a nova versão no ar.
+Selecione **Review request** para abrir a página
+[Requests](https://agents.rapadura.net/me/requests). Se o número do
+pedido aparecer, use-o para conferir a decisão na lista.
+Em **Code from your agents**, você ou o dono da plataforma pode escolher
+**Approve** ou **Deny**. Agentes não podem aprovar nem negar pedidos.
 
 - **Aprovar** promove a imagem registrada no envio, com checagem de saúde
   e troca; não refaz o build. O plano exato é conferido de novo: se a versão
@@ -441,10 +468,11 @@ decidir é recusada.
   redeploy.
   **Se o app estiver ocupado** quando você aprova uma publicação (outra
   publicação ou mudança dele em andamento, ou a vaga de build do servidor
-  tomada), o pedido continua aprovado e espera: a resposta, a sua página `/me` e a
-  auditoria dizem por quê, e o gateway tenta de novo a cada minuto e o
-  aplica assim que puder, como aprovação sua. *Try now* na `/me` (ou
-  aprovar de novo) tenta na hora; Negar descarta.
+  tomada), o pedido continua aprovado. A resposta, a página **Requests** e
+  o registro de auditoria explicam a espera. O Rapadura tenta de novo a cada
+  minuto e aplica a mudança assim que puder com a sua aprovação. Para tentar
+  na hora, selecione **Try now** em **Requests** ou aprove de novo.
+  **Deny** descarta o pedido.
 - **Negar** marca a versão como `denied` e remove o código dela. Uma lista
   de tarefas guardada nunca roda, e uma mudança no ambiente guardada não é
   feita.

@@ -91,6 +91,19 @@ para gerenciá-lo. O link **Open live site** abre o app em outra aba e só
 aparece se o app já foi publicado e não foi apagado. No celular, você também
 pode ver os detalhes e apagar ou restaurar o app.
 
+Ao selecionar **Next** ou **Previous**, você vê os novos resultados e o
+foco do teclado vai para o endereço do primeiro site. O leitor de tela
+anuncia o intervalo exibido. O endereço da lista guarda os filtros e a
+página. Você pode recarregar a lista ou voltar dos detalhes de um app
+sem perder o lugar. Se mudar a busca ou um filtro, você volta à primeira
+página. Se a página deixar de existir, a lista mostra a última disponível.
+
+A página **Sites** avisa quando você atinge ou ultrapassa o limite de
+sites. Você ainda pode publicar nos apps e hotsites que já tem e restaurar
+os apagados. Para criar outro app ou hotsite, você precisa de uma vaga.
+Um app ou hotsite apagado continua ocupando a vaga até o dono da
+plataforma removê-lo de vez.
+
 ### php8.4 e Laravel
 
 Seu `public/` é a raiz do site (ou a árvore inteira, sem ele). Um app

@@ -377,6 +377,12 @@ The token determines whether a request is from your agent. Run `rapadura
 agent list` to see your agents' tokens. A script with your own login token
 acts as you. An agent with its own token follows the rules below.
 
+To check a change, open [Activity](https://agents.rapadura.net/me/activity).
+Under **Actions by you and your agents**, **Actor type** shows whether
+Rapadura recorded a person or an agent. **Via** shows the channel, such as
+`cli` or `mcp`. Either field can say **Not recorded** even when the other
+has a value. A browser sign-in can show `web` with no recorded actor type.
+
 An agent can be steered by what it reads: a web page, an issue, a file
 in a repository. On an app with a secret, new code from an agent could
 read that secret and send it away. So, once an app has **at least one
@@ -418,9 +424,13 @@ of recent operations. Held changes, pending approvals, failures and
 operations that need attention appear first. Select the action name to see
 the details and follow progress.
 
-For **Waiting for owner approval**, select **Track request** to check
-the status. Only the Rapadura owner can decide it, using **Review owner
-request** to open [Approvals](https://agents.rapadura.net/approvals).
+**Operation state** matches the exact state. Choose a state and select
+**Filter operations**.
+
+- For **Built, waiting for approval**, choose `succeeded`. The build finished
+  with reason `held`. This publish did not make the version live.
+- For **Waiting for approval**, choose `awaiting_approval`. The operation
+  needs approval before it can run.
 
 If you started the change, the details show how to cancel it before it
 starts or ask it to stop at the next safe point. Completed work stays in
@@ -431,11 +441,28 @@ For owner recovery commands, use `rapadura admin` in the gateway pod
 and `rapadurad admin` on the devbox. The member download has no
 `admin` command.
 
-A held publish stopped before making the new version live. Select
-**Review request** to open [Requests](https://agents.rapadura.net/me/requests).
-If you see a request number, use it to find the matching decision.
-Under **Code from your agents**, you or the platform owner can select
-**Approve** or **Deny**. Agents cannot approve or deny requests.
+In **Operations**, select **Review request #12** for the example above.
+For **Waiting for owner approval**, use **Track request #12** to check the
+status. Both links open [Requests](https://agents.rapadura.net/me/requests)
+at `/me/requests?request=12`. Without a number, **Open Requests** shows
+the list. Only the Rapadura owner can decide an owner request, using
+**Review owner request #12** or **Open owner review** to open
+[Approvals](https://agents.rapadura.net/approvals).
+
+**Requests** checks your current access and brings the matching number into
+view. For an agent's change you can decide, **Linked request** marks the
+row under **Code from your agents** even if the number also appears in
+**My requests**. If the marker is in **My requests**, read the result
+there. You have no decision to make on that request.
+
+If the check fails, decisions stay disabled. Select
+**Check current requests** and verify the result before trying again. For
+a missing or invalid number, see [Follow a request](../../en/troubleshooting.md#follow-a-request).
+
+Opening a link never selects or submits a decision. Compare the number,
+app and exact change with the receipt, especially if several builds target
+the same app. You or the platform owner can select **Approve** or **Deny**
+and confirm. Agents cannot approve or deny requests.
 
 - **Approve** promotes the image recorded at upload, through the health
   check and switch; it does not rebuild it. The exact plan is checked again:

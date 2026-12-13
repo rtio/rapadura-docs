@@ -390,6 +390,13 @@ Se um pedido é "do seu agente" depende do token que ele leva
 o cliente se dá: um script com o seu token de login é você, e um agente
 com token próprio fica sob as regras abaixo.
 
+Para conferir uma mudança, abra [Activity](https://agents.rapadura.net/me/activity).
+Em **Actions by you and your agents**, **Actor type** indica se o Rapadura
+registrou uma pessoa ou um agente. **Via** mostra o canal, como `cli` ou
+`mcp`. Cada campo pode mostrar **Not recorded** mesmo quando o outro tem
+valor. Um login pelo navegador pode mostrar `web` em **Via** e
+**Not recorded** em **Actor type**.
+
 Um agente pode ser guiado pelo que lê: uma página da web, uma issue, um
 arquivo num repositório. Num app com segredo, código novo de um agente
 poderia ler esse segredo e mandá-lo para fora. Por isso, quando um app
@@ -432,10 +439,13 @@ de operações recentes mostra primeiro as mudanças em espera, os pedidos de
 aprovação pendentes, as falhas e as operações que exigem atenção.
 Selecione o nome da ação para ver os detalhes e acompanhar o andamento.
 
-Quando aparecer **Waiting for owner approval**, selecione **Track request**
-para acompanhar o pedido. Só o dono da plataforma pode decidir. Para isso,
-ele seleciona **Review owner request** e abre a página
-[Approvals](https://agents.rapadura.net/approvals).
+O filtro **Operation state** usa o estado exato da operação. Escolha o
+estado e selecione **Filter operations**.
+
+- Para encontrar **Built, waiting for approval**, escolha `succeeded`.
+  O build terminou com o motivo `held`, sem colocar a nova versão no ar.
+- Para encontrar **Waiting for approval**, escolha `awaiting_approval`.
+  A operação precisa de aprovação para começar.
 
 Se você iniciou a mudança, os detalhes mostram como cancelar a operação
 antes do início ou pedir que ela pare no próximo ponto seguro. O que já
@@ -446,12 +456,30 @@ Para os comandos de recuperação exclusivos do dono da plataforma, use
 `rapadura admin` no pod do gateway e `rapadurad admin` no devbox.
 A versão disponível para membros não inclui o comando `admin`.
 
-Uma publicação em espera (`held`) parou antes de colocar a nova versão no ar.
-Selecione **Review request** para abrir a página
-[Requests](https://agents.rapadura.net/me/requests). Se o número do
-pedido aparecer, use-o para conferir a decisão na lista.
-Em **Code from your agents**, você ou o dono da plataforma pode escolher
-**Approve** ou **Deny**. Agentes não podem aprovar nem negar pedidos.
+Em **Operations**, selecione **Review request #12** para o exemplo acima.
+Quando aparecer **Waiting for owner approval**, use **Track request #12**
+para acompanhar o pedido. Os dois links abrem
+[Requests](https://agents.rapadura.net/me/requests) em `/me/requests?request=12`.
+Sem número, **Open Requests** abre a lista. Só o dono da plataforma pode
+decidir um pedido que exige a aprovação dele. Ele usa **Review owner request #12**
+ou **Open owner review** para abrir [Approvals](https://agents.rapadura.net/approvals).
+
+A página **Requests** confere seu acesso atual e traz o número do pedido
+para a tela. Se uma mudança do agente espera sua decisão, **Linked request**
+marca a linha em **Code from your agents**, mesmo que o número também apareça
+em **My requests**. Se a marca ficar em **My requests**, confira o resultado
+ali. Não há decisão para você tomar nesse pedido.
+
+Se a verificação falhar, as decisões continuam desabilitadas. Selecione
+**Check current requests** e confira o resultado antes de tentar de novo.
+Se o número não aparecer ou for inválido, veja
+[Acompanhar um pedido](../../pt/problemas.md#acompanhar-um-pedido).
+
+Abrir o link não seleciona nem envia uma decisão. Confira se o número, o
+app e a mudança exata batem com o recibo, principalmente se houver vários
+builds para o mesmo app. Você ou o dono da plataforma pode escolher
+**Approve** ou **Deny** e confirmar. Agentes não podem aprovar nem negar
+pedidos.
 
 - **Aprovar** promove a imagem registrada no envio, com checagem de saúde
   e troca; não refaz o build. O plano exato é conferido de novo: se a versão

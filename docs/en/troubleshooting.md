@@ -112,19 +112,62 @@ of recent operations. Held changes, pending approvals, failures and
 operations that need attention appear first. Select the action name to see
 the details and follow progress.
 
-For **Waiting for owner approval**, select **Track request** to check
-the status. Only the Rapadura owner can decide it, using **Review owner
-request** to open [Approvals](https://agents.rapadura.net/approvals).
-
 If you started the change, the details show how to cancel it before it
 starts or ask it to stop at the next safe point. Completed work stays in
 place. If the operation needs attention, check the progress and contact
 the Rapadura owner before trying again.
 
-A held publish stopped before making the new version live. Select
-**Review request** to open [Requests](https://agents.rapadura.net/me/requests).
-If you see a request number, use it to find the matching decision.
-A person must approve or deny it.
+### Find a change waiting for approval
+
+**Operation state** matches the exact state. Choose a state and select
+**Filter operations**.
+
+- For **Waiting for approval**, choose `awaiting_approval`. The operation
+  needs approval before it can run.
+- For **Built, waiting for approval**, choose `succeeded`. The build
+  finished with reason `held`. This publish did not make the version live.
+
+### Follow a request
+
+In **Operations**, follow the link with the request number on your receipt.
+For example, **Review request #12** opens
+[Requests](https://agents.rapadura.net/me/requests) at
+`/me/requests?request=12`. For **Waiting for owner approval**, use
+**Track request #12** to check the status on the same page. Without a
+number, **Open Requests** shows the list.
+
+**Requests** checks which requests your account can see, brings the matching
+number into view and marks it **Linked request**. If the number appears
+twice, the marker goes to the row where you can decide. Opening the link
+never selects or submits a decision. A person must confirm it.
+
+Only the Rapadura owner can decide a request marked
+**Waiting for owner approval**.
+The owner uses **Review owner request #12** or, without a number,
+**Open owner review** to open [Approvals](https://agents.rapadura.net/approvals).
+
+If you can't find a decision, read the message at the top of **Requests**.
+
+- *"Request #12 is in My requests. There is no decision for you on this
+  request."* Read the status and result in **My requests**.
+- *"Request #12 is no longer in your current requests."* Check the number
+  against your receipt. Another request for the same site may be a different
+  change.
+- *"This link has an invalid request number."* Reopen the request from
+  **Operations**.
+
+If the check fails, decisions stay disabled. Select **Check current requests**
+and verify whether an earlier submission went through before trying again.
+
+### Who performed an action?
+
+Open [Activity](https://agents.rapadura.net/me/activity) and look under
+**Actions by you and your agents**. **Actor type** tells you whether Rapadura
+recorded a person or an agent. **Via** shows the channel. Either field can
+say **Not recorded** even when the other has a value. A browser sign-in
+can show `web` under **Via** and **Not recorded** under **Actor type**.
+
+### Check an error
 
 Use the diagnostic prompt below for any row, without credentials or secret
 values. The agent can inspect only what its grant permits.

@@ -116,21 +116,64 @@ de operações recentes mostra primeiro as mudanças em espera, os pedidos de
 aprovação pendentes, as falhas e as operações que exigem atenção.
 Selecione o nome da ação para ver os detalhes e acompanhar o andamento.
 
-Quando aparecer **Waiting for owner approval**, selecione **Track request**
-para acompanhar o pedido. Só o dono da plataforma pode decidir. Para isso,
-ele seleciona **Review owner request** e abre a página
-[Approvals](https://agents.rapadura.net/approvals).
-
 Se você iniciou a mudança, os detalhes mostram como cancelar a operação
 antes do início ou pedir que ela pare no próximo ponto seguro. O que já
 foi feito continua valendo. Se a operação exigir atenção, confira o
 andamento e fale com o dono da plataforma antes de tentar de novo.
 
-Uma publicação em espera (`held`) parou antes de colocar a nova versão no ar.
-Selecione **Review request** para abrir a página
-[Requests](https://agents.rapadura.net/me/requests). Se o número do
-pedido aparecer, use-o para conferir a decisão na lista.
-Cabe a uma pessoa aprovar ou negar o pedido.
+### Encontrar uma mudança que espera aprovação
+
+O filtro **Operation state** usa o estado exato da operação. Escolha o
+estado e selecione **Filter operations**.
+
+- Para encontrar **Waiting for approval**, escolha `awaiting_approval`.
+  A operação precisa de aprovação para começar.
+- Para encontrar **Built, waiting for approval**, escolha `succeeded`.
+  O build terminou com o motivo `held`, sem colocar a nova versão no ar.
+
+### Acompanhar um pedido
+
+Em **Operations**, siga o link com o número do pedido que aparece no recibo.
+Por exemplo, **Review request #12** abre
+[Requests](https://agents.rapadura.net/me/requests) em
+`/me/requests?request=12`. Quando aparecer **Waiting for owner approval**,
+use **Track request #12** para acompanhar o pedido na mesma página.
+Sem número, **Open Requests** abre a lista.
+
+A página **Requests** confere quais pedidos sua conta pode ver, traz o número
+do pedido para a tela e o marca com **Linked request**. Se o número aparecer
+duas vezes, a marca fica na linha em que você pode decidir. Abrir o link
+não seleciona nem envia uma decisão. Uma pessoa precisa confirmá-la.
+
+Só o dono da plataforma pode decidir um pedido marcado como
+**Waiting for owner approval**.
+Ele usa **Review owner request #12** ou, se não houver número,
+**Open owner review** para abrir [Approvals](https://agents.rapadura.net/approvals).
+
+Se não encontrar uma decisão, confira a mensagem no topo de **Requests**.
+
+- *"Request #12 is in My requests. There is no decision for you on this
+  request."* Confira o estado e o resultado em **My requests**. Não há
+  decisão para você tomar nesse pedido.
+- *"Request #12 is no longer in your current requests."* Esse número não
+  consta na lista atual. Confira o recibo. Outro pedido para o mesmo
+  site pode ser de outra mudança.
+- *"This link has an invalid request number."* O número no link é inválido.
+  Volte a **Operations** e abra o pedido por lá.
+
+Se a verificação falhar, as decisões continuam desabilitadas. Selecione
+**Check current requests** e confira se a decisão anterior foi registrada
+antes de tentar de novo.
+
+### Quem fez a ação?
+
+Abra [Activity](https://agents.rapadura.net/me/activity) e procure a seção
+**Actions by you and your agents**. **Actor type** indica se o Rapadura
+registrou uma pessoa ou um agente. **Via** mostra o canal. Cada campo pode
+mostrar **Not recorded** mesmo quando o outro tem valor. Um login pelo
+navegador pode mostrar `web` em **Via** e **Not recorded** em **Actor type**.
+
+### Conferir um erro
 
 Use o prompt abaixo para qualquer linha, sem credenciais nem valores de
 segredos. O agente só inspeciona o que sua concessão permite.

@@ -26,10 +26,9 @@ response to any change includes the ID in the `Rapadura-Operation` header:
 }
 ```
 
-**A change is done only when its state is `succeeded`.** The gateway never
-reports an accepted change as done; a client that sees `queued` or `running`
-must wait (`rapadura ops wait <id>`, or `get_operation` in MCP) before it
-tells anyone the site is live.
+For `queued` or `running`, wait with `rapadura ops wait <id>` or check
+`get_operation` in MCP. Even when the operation has `succeeded`, check its
+reason and receipt before reporting that a version is live.
 
 | state | meaning |
 |---|---|
@@ -46,10 +45,9 @@ tells anyone the site is live.
 `gateway_restarted`, `stale_attempt`, `uncertain_result`, `conflict`,
 `quota`, `timeout`, `degraded`, `held`.
 
-`held` is the reason of a publish (or a job list) that is **done and waits for a
-person**: the operation is `succeeded` and the version is built, but it is
-**NOT live**; the result names the request and the next actions say to wait
-for the decision. Treat `succeeded` with reason `held` as "not live yet".
+For a publish, `succeeded` with reason `held` means the build finished
+without making the version live. A held job list also waits for a person's
+decision. The result names the request.
 
 The actions are `site.create`, `site.publish`, `site.rollback`,
 `site.delete`, `site.restore`, `site.purge`, `cron.set`, `caps.set`,
@@ -64,13 +62,37 @@ does not undo" below).
 ### Following a change
 
 In [Operations](https://agents.rapadura.net/me/operations), select the action
-name to see details and progress. For a held publish, **Review request**
-opens [Requests](https://agents.rapadura.net/me/requests) and shows the
-request number when available. A person decides whether to approve it.
+name to see details and progress. **Operation state** matches the exact
+state. A held build and the request to promote it have separate operations.
+Choose a state and select **Filter operations**.
 
-For **Waiting for owner approval**, select **Track request** to check
-the status. Only the Rapadura owner can decide it, using **Review owner
-request** to open [Approvals](https://agents.rapadura.net/approvals).
+- `succeeded` includes **Built, waiting for approval**. The build finished
+  with reason `held`. Its receipt records what happened at build time.
+- `awaiting_approval` finds operations that need approval before they run
+  (**Waiting for approval**).
+
+For current decisions, follow the request number from the operation.
+For example, **Review request #12** opens
+[Requests](https://agents.rapadura.net/me/requests) at `/me/requests?request=12`.
+For **Waiting for owner approval**, **Track request #12** opens the same
+page to check the status. Without a number, **Open Requests** shows the
+list. Only the Rapadura owner can decide an owner request, using
+**Review owner request #12** or **Open owner review** to open
+[Approvals](https://agents.rapadura.net/approvals).
+
+**Requests** checks what your account can see and brings the matching
+number into view. If you can act on it, **Linked request** marks the
+decision. Otherwise it marks the matching entry in **My requests**.
+Opening the link never selects or submits a decision. If the check fails,
+decisions stay disabled. Select **Check current requests** and verify the
+result of any previous submission before retrying. For a missing or invalid
+number, see [Follow a request](../../en/troubleshooting.md#follow-a-request).
+
+To check who acted, open [Activity](https://agents.rapadura.net/me/activity).
+Under **Actions by you and your agents**, **Actor type** records a person or
+an agent. **Via** records the channel. Either field can say **Not recorded**
+independently. A browser sign-in can show `web` under **Via** with no
+recorded actor type.
 
 The owner examples below use the devbox name, `rapadurad admin`.
 In the gateway pod, use `rapadura admin`. The CLI members download

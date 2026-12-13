@@ -135,6 +135,18 @@ the live version. Select the hostname to manage the site. The separate
 for published sites that haven't been deleted. On a phone, you can still
 view the details and delete or restore a site.
 
+**Next** and **Previous** bring the new results into view and move keyboard
+focus to the first site's hostname. Screen readers announce the range of
+sites shown. The address keeps your filters and page, so you can reload
+the list or go back from a site's details without losing your place.
+Changing the search or a filter takes you to page one. If your page no
+longer exists, you see the last available page.
+
+**Sites** warns you when you reach or exceed your site limit. You can
+still publish to existing sites and restore deleted ones. To create a
+new site, you need a free slot. A deleted site keeps its slot until the
+Rapadura owner purges it.
+
 ## 4. Publish
 
 Put the site's public files in a directory with an `index.html` at its root.

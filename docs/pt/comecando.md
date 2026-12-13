@@ -138,6 +138,18 @@ versão no ar. Selecione o endereço do site para gerenciá-lo. O link
 publicado e não foi apagado. No celular, você também pode ver os detalhes
 e apagar ou restaurar o site.
 
+Ao selecionar **Next** ou **Previous**, você vê os novos resultados e o
+foco do teclado vai para o endereço do primeiro site. O leitor de tela
+anuncia o intervalo exibido. O endereço da lista guarda os filtros e a
+página. Você pode recarregar a lista ou voltar dos detalhes de um site
+sem perder o lugar. Se mudar a busca ou um filtro, você volta à primeira
+página. Se a página deixar de existir, a lista mostra a última disponível.
+
+A página **Sites** avisa quando você atinge ou ultrapassa o limite de
+sites. Você ainda pode publicar nos sites que já tem e restaurar os
+apagados. Para criar outro site, você precisa de uma vaga. Um site apagado
+continua ocupando a vaga até o dono da plataforma removê-lo de vez.
+
 ## 4. Publique
 
 Tenha uma pasta com os arquivos públicos do site e um `index.html` na raiz.

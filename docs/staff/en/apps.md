@@ -91,6 +91,18 @@ app. The separate **Open live site** link opens the app in a new tab.
 It appears only for published apps that haven't been deleted. On a phone,
 you can still view the details and delete or restore an app.
 
+**Next** and **Previous** bring the new results into view and move keyboard
+focus to the first site's hostname. Screen readers announce the range of
+sites shown. The address keeps your filters and page, so you can reload
+the list or go back from an app's details without losing your place.
+Changing the search or a filter takes you to page one. If your page no
+longer exists, you see the last available page.
+
+**Sites** warns you when you reach or exceed your site limit. You can
+still publish to existing apps and hotsites and restore deleted ones.
+Creating an app or hotsite requires a free slot. A deleted app or hotsite
+keeps its slot until the Rapadura owner purges it.
+
 ### php8.4 and Laravel
 
 Your `public/` is the document root (or the tree itself without one).

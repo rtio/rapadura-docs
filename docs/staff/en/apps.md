@@ -712,6 +712,10 @@ hotsite tools `list_versions`, `rollback_site`,
 `site_logs`, `delete_site`, `restore_site` on an app. `list_zones` says
 whether the lane is on (`apps.enabled`) and which runtimes exist.
 
+Use `site_traffic` only for live static sites. It counts HTTP response classes
+without returning visitor data. It refuses apps because container output can
+include arbitrary text. Review app logs privately before sharing excerpts.
+
 Agents need explicit opt-in grant actions for managed databases and one-off
 commands (`db.read`, `db.request`, `app.run`), and any app with a managed
 database enables the agent code gate just like a user secret. On an app with a

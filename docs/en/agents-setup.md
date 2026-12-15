@@ -280,7 +280,14 @@ token header keeps working.
 | `list_domains`, `remove_domain` | the custom domains attached to a static site, and detaching one at once (no approval; the agent should confirm with you first) |
 | `show_limits` | your limits, what you use of them (sites, storage, changes in flight, uploads) and what is reserved; 0 is no limit |
 | `plan_change` | what a change would be before you make it: the plan and its digest, whether it waits for a person and why, what it holds under and what cannot be undone; nothing is stored |
-| `site_logs` | last lines of the access log |
+| `site_traffic` | recent HTTP status counts for a live static site, without visitor details |
+| `site_logs` | raw log lines that may include visitor addresses and query strings |
+
+For a traffic summary, ask for `site_traffic` with the site's `host` and an
+optional `lines` count (default 200, maximum 2,000). It groups responses from
+1xx to 5xx. The sample size includes skipped lines with no usable status.
+This sample cannot tell you how many people visited or cover a specific time
+period. If the tool is unavailable, avoid sharing raw logs as a substitute.
 
 Every write returns a **receipt** read back from the server. It includes the
 address, version, changes, warnings, and operation. An accepted or running

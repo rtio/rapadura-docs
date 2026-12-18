@@ -20,6 +20,11 @@ To show the app in Explore, [opt it in separately](/docs/en/profiles.html#opt-a-
 Then [search for its title](/docs/en/profiles.html#find-projects-in-explore)
 with **Project kind** set to **Apps**.
 
+Signed-in members can [like the app](/docs/en/profiles.html#like-a-project)
+once per account. One click on the heart adds or removes a like without
+leaving the page. The profile and Explore share a public count. Neither
+page lists who liked the app.
+
 Apps are for staff. The owner turns the apps lane on. While it is off, every
 command on this page returns `apps_unavailable`. At agents.rapadura.net, the
 lane has been on since 2026-10-21.

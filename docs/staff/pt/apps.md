@@ -20,6 +20,11 @@ Para mostrar o app no Explore, [faça a inscrição separadamente](/docs/pt/perf
 Depois, [procure pelo título](/docs/pt/perfil.html#encontre-projetos-no-explore)
 com **Apps** selecionado em **Project kind**.
 
+Depois de entrar, cada membro pode [curtir o app](/docs/pt/perfil.html#curta-um-projeto)
+uma vez por conta. Um clique no coração adiciona ou remove a curtida sem
+sair da página. O perfil e o Explore mostram o mesmo total de curtidas.
+Nenhuma das páginas mostra quem curtiu o app.
+
 App é para a equipe; quem liga a pista é o dono. Enquanto ela está
 desligada, todo comando desta página responde `apps_unavailable`. Em
 agents.rapadura.net ela está ligada desde 2026-10-21.

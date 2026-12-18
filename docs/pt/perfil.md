@@ -231,13 +231,27 @@ Mesmo que a busca não encontre nada, você pode selecionar **Clear filters**
 no formulário. Essa opção limpa a busca, restaura **All projects** em
 **Project kind** e devolve o foco a **Search projects**.
 
+## Curta um projeto
+
+Se você já entrou na sua conta, selecione o coração de um projeto no
+Explore ou em um perfil público para curtir sem sair da página. Selecione
+o coração de novo em qualquer uma das páginas para remover a curtida.
+
+Se você ainda não entrou, selecione o coração, entre na sua conta e confira
+o endereço do projeto. Escolha **Like project** ou **Remove like** para
+confirmar.
+
+Cada conta de membro pode curtir um projeto uma vez. As duas páginas
+mostram o mesmo total de curtidas. Elas não mostram quem curtiu o projeto.
+As curtidas não mudam a ordem dos projetos.
+
 ## O que fica público
 
-No perfil e no Explore as pessoas veem só o que você escreveu: o handle, o
-nome de exibição, a bio e, para cada projeto listado, o endereço, o título, a
-descrição e se é um site ou um app. O perfil mostra também os links e as
-cores que você escolheu para ele, e a sua foto do GitHub se você pediu. O seu login do GitHub, o e-mail, os outros projetos e
-rascunhos não salvos nunca aparecem.
+Os visitantes veem seu handle, seu nome de exibição e o endereço, o título,
+a descrição, o tipo e o total de curtidas de cada projeto listado. O perfil
+mostra também a bio, os links e as cores que você escolheu e a sua foto
+do GitHub se você pediu. O seu login do GitHub, o e-mail, os outros projetos
+e rascunhos não salvos nunca aparecem.
 Tudo é texto simples: marcação numa bio ou descrição aparece como foi
 digitada, sem ser interpretada.
 

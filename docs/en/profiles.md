@@ -234,13 +234,25 @@ To start over, choose **Clear filters** in the search form, even if nothing
 matched. This clears the search, resets **Project kind** to **All projects**
 and returns focus to **Search projects**.
 
+## Like a project
+
+When you’re signed in, select the heart on a project in Explore or on a
+public profile to like it without leaving the page. Select the heart again
+in either place to remove your like.
+
+If you’re signed out, select the heart, sign in and check the project
+address. Choose **Like project** or **Remove like** to confirm.
+
+Each member account can like a project once. Both pages show the same
+public count. They don’t list who liked the project. Likes don’t change
+the order of projects.
+
 ## What is public
 
-On your profile and in Explore people see only what you wrote: your handle,
-display name, bio and, for each listed project, its address, title,
-description and whether it is a site or an app. Your profile also shows the
-links and colours you chose for it, and your GitHub picture if you asked
-for it. Your GitHub login, email, other projects and unsaved
+Visitors see your handle, display name and each listed project's address,
+title, description, type and like count. Your profile also shows your bio,
+the links and colours you chose and your GitHub picture if you asked for
+it. Your GitHub login, email, other projects and unsaved
 drafts are never shown. Everything is plain text:
 markup in a bio or description is shown as typed, not rendered.
 

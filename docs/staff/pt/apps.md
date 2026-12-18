@@ -746,6 +746,11 @@ ferramentas de hotsite `list_versions`, `rollback_site`, `site_logs`,
 `delete_site`, `restore_site` num app. `list_zones` diz se a pista está
 ligada (`apps.enabled`) e quais runtimes existem.
 
+Use `site_traffic` apenas para sites estáticos no ar. A ferramenta conta as
+respostas por classe de status HTTP sem expor dados de visitantes. Ela recusa
+apps porque os contêineres podem registrar qualquer texto. Revise os logs
+do app em particular antes de compartilhar trechos.
+
 Agentes precisam de ações opt-in explícitas na concessão para bancos
 gerenciados e comandos avulsos (`db.read`, `db.request`, `app.run`), e todo app
 com banco gerenciado ativa a barreira de código de agentes exatamente como um

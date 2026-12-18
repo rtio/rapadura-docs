@@ -281,7 +281,15 @@ explica o motivo; o cabeçalho com token continua funcionando.
 | `list_domains`, `remove_domain` | os domínios próprios ligados a um site estático, e desligar um na hora (sem aprovação; o agente deve confirmar com você antes) |
 | `show_limits` | seus limites, quanto você usa deles (sites, armazenamento, mudanças em andamento, envios) e o que está reservado; 0 é sem limite |
 | `plan_change` | o que uma mudança seria antes de fazê-la: o plano e o digest dele, se espera uma pessoa e por quê, sob o que fica retida e o que não pode ser desfeito; nada é gravado |
-| `site_logs` | últimas linhas do log de acesso |
+| `site_traffic` | contagem recente por classe de status HTTP de um site estático no ar, sem dados dos visitantes |
+| `site_logs` | linhas do log que podem incluir endereços dos visitantes e parâmetros da URL |
+
+Para resumir o tráfego, peça `site_traffic` com o `host` do site e, se quiser,
+o número de linhas em `lines` (padrão de 200, máximo de 2.000). A ferramenta
+agrupa as respostas de 1xx a 5xx. O tamanho da amostra inclui as linhas
+ignoradas por falta de um status válido. A amostra não indica o número de
+visitantes nem cobre um período específico. Se a ferramenta estiver
+indisponível, evite enviar os logs brutos no lugar do resumo.
 
 Toda escrita devolve um **recibo** lido de volta do servidor. Ele traz o
 endereço, a versão, o que mudou, avisos e a operação. Uma operação aceita ou

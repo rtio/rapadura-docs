@@ -43,7 +43,8 @@ Tools for invited members: `whoami` (who is signed in, and their own overview:
 sites, tokens and connectors, recent actions and refusals, requests),
 `list_zones`, `list_sites`, `show_site`, `create_site`, `publish_site` (with
 `path` or inline `files`), `list_versions`, `rollback_site`, `delete_site`,
-`restore_site`, `site_logs`; custom domains: `request_domain` (asks the owner
+`restore_site`, `site_traffic` (recent HTTP status counts for a live static site,
+without visitor data), `site_logs` (raw lines that can include personal data); custom domains: `request_domain` (asks the owner
 to map a custom domain to a static site), `list_domains`, `remove_domain`
 (detaches one at once, no approval needed); approvals: `list_approvals`;
 operations: `get_operation`, `list_operations`, `cancel_operation`; your

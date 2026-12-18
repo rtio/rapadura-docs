@@ -182,10 +182,22 @@ O Explore lista um projeto só quando tudo isto vale:
 2. o projeto aparece nesse perfil (selecionado, ou incluído no modo `all`);
 3. você mesmo inscreveu o projeto no Explore.
 
-Publicar um site ou selecioná-lo no perfil **não** o coloca no Explore. No
-navegador, abra **Public profile**, expanda **Explore listing for** do
-projeto, marque **Discover … in Explore**, escreva o título (até 120
-caracteres) e a descrição (até 280) do Explore e salve. No terminal:
+Publicar um site ou selecioná-lo no perfil **não** o coloca no Explore.
+
+Em **Public profile**, abra a seção **Explore listing for** que mostra o
+endereço do projeto. O endereço aparece de novo acima dos campos para você
+distinguir um projeto do outro. Marque a caixa **Discover**, escreva o
+título (até 120 caracteres) e a descrição (até 280) e selecione
+**Save Explore listing**.
+
+O editor avisa quando está salvando as alterações e quando está lendo a
+versão salva. Se ele não conseguir confirmar que salvou as alterações,
+**copie o rascunho** e anote se marcou **Discover** antes de selecionar
+**Reload saved listing**. Ao recarregar, o editor substitui o rascunho
+pela versão salva sem enviar as alterações de novo. Confira o que ficou
+salvo e refaça só o que faltar.
+
+No terminal, use a revisão que o `listing show` mostrar (`0` neste exemplo).
 
 ```sh
 rapadura listing show meetup-sobral.rapadura.space
@@ -204,6 +216,20 @@ próprio endereço.
 ```prompt
 Coloque o meu site meetup-sobral.rapadura.space no Explore do rapadura com o título "Meetup Sobral 2026" e uma descrição de uma linha que você proponha a partir do conteúdo do site. Primeiro confira com rapadura profile show e rapadura listing show se o meu perfil está ligado e se o site aparece nele; não altere o meu perfil nem outro site. Se o perfil estiver desligado, o site não aparecer nele, faltar acesso ou um administrador tiver escondido a listagem, pare e me diga o que falta e quem precisa agir. Mostre o título e a descrição propostos e espere minha confirmação antes de rodar rapadura listing set com a revisão atual. Depois, confirme a listagem gravada com rapadura listing show.
 ```
+
+## Encontre projetos no Explore
+
+No [Explore](https://rapadura.net/explore), digite parte do título ou da
+descrição em **Search projects**. Em **Project kind**, escolha **Static sites**
+ou **Apps** para ver só os projetos desse tipo.
+
+A contagem mostra quantos projetos já aparecem na página. Se o aviso ao
+lado do número indicar que há mais resultados, selecione **More projects**
+para ver os próximos.
+
+Mesmo que a busca não encontre nada, você pode selecionar **Clear filters**
+no formulário. Essa opção limpa a busca, restaura **All projects** em
+**Project kind** e devolve o foco a **Search projects**.
 
 ## O que fica público
 

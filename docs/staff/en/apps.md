@@ -16,6 +16,10 @@ keeps each version's source for rollback.
 When you list an app on your public profile, it can appear in the profile's
 [spotlight](/docs/en/profiles.html#the-spotlight) when it is among your first four projects, with a link to the live app.
 
+To show the app in Explore, [opt it in separately](/docs/en/profiles.html#opt-a-project-into-explore).
+Then [search for its title](/docs/en/profiles.html#find-projects-in-explore)
+with **Project kind** set to **Apps**.
+
 Apps are for staff. The owner turns the apps lane on. While it is off, every
 command on this page returns `apps_unavailable`. At agents.rapadura.net, the
 lane has been on since 2026-10-21.

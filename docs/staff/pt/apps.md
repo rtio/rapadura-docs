@@ -16,6 +16,10 @@ guarda o fonte de cada versão para voltar.
 Se você listar um app no seu perfil público, ele pode aparecer no
 [destaque](/docs/pt/perfil.html#o-destaque) do perfil quando está entre os seus quatro primeiros projetos, com um link para o app.
 
+Para mostrar o app no Explore, [faça a inscrição separadamente](/docs/pt/perfil.html#inscreva-um-projeto-no-explore).
+Depois, [procure pelo título](/docs/pt/perfil.html#encontre-projetos-no-explore)
+com **Apps** selecionado em **Project kind**.
+
 App é para a equipe; quem liga a pista é o dono. Enquanto ela está
 desligada, todo comando desta página responde `apps_unavailable`. Em
 agents.rapadura.net ela está ligada desde 2026-10-21.

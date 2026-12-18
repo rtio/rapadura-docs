@@ -186,10 +186,21 @@ Explore lists a project only when all of these hold:
 3. you opted the project into Explore yourself.
 
 Publishing a site or selecting it on your profile does **not** put it in
-Explore. In the browser, open **Public profile**, expand **Explore listing
-for** the project, check **Discover … in Explore**, write the Explore title
-(up to 120 characters) and description (up to 280) and save. In the
-terminal:
+Explore.
+
+On **Public profile**, find your project's address after **Explore listing for**
+and expand that section. The heading above the fields repeats the address
+so you can tell projects apart. Tick the **Discover** checkbox, enter a title
+(up to 120 characters) and a description (up to 280), then choose
+**Save Explore listing**.
+
+The editor tells you when it's saving your changes and when it's reading
+the saved listing. If it can't confirm the save, **copy your draft** and
+note whether you ticked **Discover** before choosing **Reload saved listing**.
+Reloading replaces your draft with the saved version without submitting it
+again. Check what was saved and reapply only the changes that are missing.
+
+In the terminal, use the revision from `listing show` (`0` in this example).
 
 ```sh
 rapadura listing show meetup-sobral.rapadura.space
@@ -208,6 +219,20 @@ at its own address.
 ```prompt
 Put my site meetup-sobral.rapadura.space in rapadura Explore with the title "Meetup Sobral 2026" and a one-line description you propose from the site's content. First check with rapadura profile show and rapadura listing show that my profile is enabled and the site appears on it; do not change my profile or any other site. If the profile is off, the site is not listed on it, access is denied, or an administrator hid the listing, stop and tell me what is missing and who needs to act. Show me the proposed title and description and wait for my confirmation before running rapadura listing set with the current revision. Afterward, confirm the saved listing with rapadura listing show.
 ```
+
+## Find projects in Explore
+
+On [Explore](https://rapadura.net/explore), enter part of a title or
+description in **Search projects**. Use **Project kind** to show only
+**Static sites** or **Apps**.
+
+The count shows how many projects you've loaded so far. If the message
+beside it says more are available, choose **More projects** to load the
+next group.
+
+To start over, choose **Clear filters** in the search form, even if nothing
+matched. This clears the search, resets **Project kind** to **All projects**
+and returns focus to **Search projects**.
 
 ## What is public
 

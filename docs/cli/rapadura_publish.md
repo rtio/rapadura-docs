@@ -5,7 +5,9 @@ Publish a directory as a new live version of a hotsite or an app
 ### Synopsis
 
 Publish zips the directory (skipping .git, node_modules, vendor and similar),
-uploads it, and prints a receipt with the live URL. For a static hotsite it
+uploads it, and prints a receipt. New static pages start private. Use Copy
+private link or Make public in the dashboard. Edits keep the same link.
+For a static hotsite it
 refuses credentials and server-side code, and the directory should contain
 index.html at its root. For an app (rapadura app create) the code is the
 point: the source is built in a container in the tenants runtime (composer

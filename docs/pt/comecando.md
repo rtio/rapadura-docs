@@ -168,24 +168,22 @@ rapadura publish ./dist --site meetup-sobral --create --title "Meetup Sobral 202
 - `--create` cria o site se ele ainda não existir.
 - `--title` é só um rótulo amigável que aparece nos recibos.
 
-A resposta é um **recibo**: o endereço, o número da versão, quantos arquivos
-subiram e os próximos passos.
+O **recibo** mostra a versão e a quantidade de arquivos. Toda página estática
+nova começa **privada**. As atualizações mantêm o acesso atual. Os sites
+públicos existentes continuam públicos.
 
-```text
-Packed 12 files (0.4 MB), uploading...
-Created meetup-sobral.rapadura.space
-Meetup Sobral 2026 is live at https://meetup-sobral.rapadura.space (version 1).
-  live: https://meetup-sobral.rapadura.space
-  version: 1 (12 files, 0.4 MB)
-  version url: https://meetup-sobral--v1.rapadura.space
-  next: Open https://meetup-sobral.rapadura.space to confirm the result.
-  next: Publish again to the same site to update it. Roll back any time with: rapadura rollback meetup-sobral.rapadura.space 1
-  next: Version 1 keeps its own address for as long as it is retained: https://meetup-sobral--v1.rapadura.space
-```
+Abra o site em [Sites](https://agents.rapadura.net/me/sites) e escolha
+**Copiar link privado**. Qualquer pessoa com o link completo pode ver a página
+atual sem entrar na conta e encaminhar o link. Use um navegador com JavaScript
+e cookies ativados. Quando a sessão expirar, abra o link original de novo.
+**Redefinir link privado** encerra as sessões de visualização de todos e
+substitui o link. Quem baixou uma cópia continua com ela.
 
-Um site sob uma zona da plataforma funciona na hora. A primeira visita em
-HTTPS de um domínio próprio pode levar alguns segundos enquanto o certificado
-é emitido.
+Quando quiser abrir o acesso, escolha **Tornar pública** e confira a versão e
+o endereço. Qualquer pessoa poderá abrir esse endereço e ver as próximas
+atualizações. Os links anteriores também abrem a página pública. A inclusão
+no Explore é uma escolha separada. **Tornar privada** fecha o acesso público
+e gera um novo link privado.
 
 ## 5. Atualize, volte, inspecione
 
@@ -198,8 +196,14 @@ rapadura sites show meetup-sobral                                    # detalhes 
 rapadura logs meetup-sobral -n 50                                    # últimos acessos
 ```
 
-Cada versão também tem um endereço próprio e permanente
-(`meetup-sobral--v3.rapadura.space`), mostrado no recibo e em `rapadura versions`.
+Um endereço de versão como `meetup-sobral--v1.rapadura.space` só funciona
+se a página estiver pública e a versão já tiver sido pública e ainda estiver armazenada.
+
+Use o mesmo link privado depois de editar a página ou restaurar uma versão.
+Ele sempre abre a versão atual. Ao tornar a página pública, os rascunhos
+anteriores continuam protegidos. Para restaurar um deles, torne a página
+privada, volte à versão desejada, confira o resultado e escolha **Tornar
+pública** quando quiser liberar o acesso.
 
 Para tirar um site do ar:
 

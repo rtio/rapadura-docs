@@ -4,7 +4,7 @@ Reserve a hostname for a new static hotsite
 
 ### Synopsis
 
-Reserve a hostname for a new static hotsite.
+Reserve a hostname for a new static hotsite. New static sites start private.
 
 With a slug the site gets that name. Without one, a gateway that has a hosting
 zone generates a fun name there (pipoca-dourada.rapadura.space) and prints it;

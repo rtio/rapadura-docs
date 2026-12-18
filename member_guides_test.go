@@ -66,8 +66,8 @@ func TestMemberLandingLeadsWithTheMemberPath(t *testing.T) {
 	for rel, wants := range map[string][]string{
 		"en/index.md":           {"rapadura.space", "profiles.md", "/docs/en/recipes.html", "https://rapadura.net/explore", "organizers"},
 		"pt/index.md":           {"rapadura.space", "perfil.md", "/docs/pt/receitas.html", "https://rapadura.net/explore", "organizadores"},
-		"en/getting-started.md": {"meetup-sobral.rapadura.space", "meetup-sobral--v1.rapadura.space", "profiles.md"},
-		"pt/comecando.md":       {"meetup-sobral.rapadura.space", "meetup-sobral--v1.rapadura.space", "perfil.md"},
+		"en/getting-started.md": {"meetup-sobral.rapadura.space", "meetup-sobral--v1.rapadura.space", "profiles.md", "Copy private link", "Reset private link", "Make public", "Make private"},
+		"pt/comecando.md":       {"meetup-sobral.rapadura.space", "meetup-sobral--v1.rapadura.space", "perfil.md", "Copiar link privado", "Redefinir link privado", "Tornar pública", "Tornar privada"},
 		"staff/en/apps.md":      {"organizers"},
 		"staff/pt/apps.md":      {"organizadores"},
 		"staff/en/laravel.md":   {"organizers"},

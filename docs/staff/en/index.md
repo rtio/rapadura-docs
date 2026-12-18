@@ -12,6 +12,12 @@ platform owner.
 
 To use your staff account in the browser, open the [sign-in page](https://agents.rapadura.net/auth/login), select **Continue with GitHub**, and choose the account with staff access. If the workspace shows your personal account, select **Switch GitHub account** in the sidebar first.
 
+New static pages start private, including those created by an assistant.
+Open the page in [Sites](https://agents.rapadura.net/me/sites) and choose
+**Copy private link**. Anyone with that link can view and forward it without
+signing in. The same link follows updates and rollbacks. Choose **Make public**
+to open the current version and future updates to everyone. This change leaves staff apps and existing public sites as they are.
+
 ## Organizer allowances and defaults
 
 Live production defaults for an organizer account (`rapadura limits` shows

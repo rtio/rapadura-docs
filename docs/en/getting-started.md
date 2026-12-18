@@ -165,22 +165,21 @@ rapadura publish ./dist --site meetup-sobral --create --title "Meetup Sobral 202
 - `--create` creates the site if it does not exist yet.
 - `--title` is only a friendly label shown in receipts.
 
-The **receipt** shows the address, version number, file count, and next steps.
+The **receipt** shows the version and file count. New static sites start
+**Private**. Publishing an update keeps the current audience. Existing public
+sites stay public.
 
-```text
-Packed 12 files (0.4 MB), uploading...
-Created meetup-sobral.rapadura.space
-Meetup Sobral 2026 is live at https://meetup-sobral.rapadura.space (version 1).
-  live: https://meetup-sobral.rapadura.space
-  version: 1 (12 files, 0.4 MB)
-  version url: https://meetup-sobral--v1.rapadura.space
-  next: Open https://meetup-sobral.rapadura.space to confirm the result.
-  next: Publish again to the same site to update it. Roll back any time with: rapadura rollback meetup-sobral.rapadura.space 1
-  next: Version 1 keeps its own address for as long as it is retained: https://meetup-sobral--v1.rapadura.space
-```
+Open the site in [Sites](https://agents.rapadura.net/me/sites) and choose
+**Copy private link**. Anyone with the full link can view the current page
+without signing in and can forward it to others. Use a browser with JavaScript
+and cookies enabled. Reopen the original link when your viewing session expires.
+**Reset private link** ends everyone's viewing sessions and replaces the link.
+People keep any copies they downloaded.
 
-A site under a platform zone is served at once. A custom domain's first
-HTTPS visit may take a few seconds while its certificate is issued.
+When you're ready, choose **Make public** and check the version and address.
+Anyone can then open that address and see future updates. Previous links
+still open the public page. Listing it in Explore is a separate choice.
+**Make private** closes public access and gives the page a fresh private link.
 
 ## 5. Update, roll back, inspect
 
@@ -193,8 +192,13 @@ rapadura sites show meetup-sobral                              # one site in det
 rapadura logs meetup-sobral -n 50                              # recent requests
 ```
 
-Every version also has its own permanent address
-(`meetup-sobral--v3.rapadura.space`), shown in the receipt and in `rapadura versions`.
+A version address such as `meetup-sobral--v1.rapadura.space` only works
+while the page is public and that version was public and is still retained.
+
+Share the same private link after an edit or rollback. It always opens the
+current version. Publishing a page publicly keeps earlier private drafts
+off public version addresses. To restore one of those drafts, make the page
+private, roll back, review the result and choose **Make public** when ready.
 
 To take a site offline:
 

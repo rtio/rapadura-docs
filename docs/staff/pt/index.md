@@ -13,6 +13,14 @@ repositório, separados da documentação da equipe.
 
 Para usar sua conta da equipe no navegador, abra a [página de login](https://agents.rapadura.net/auth/login), selecione **Continue with GitHub** e escolha a conta que tem acesso de organizador. Se o painel mostrar sua conta pessoal, selecione **Switch GitHub account** no menu lateral antes de entrar de novo.
 
+Novas páginas estáticas começam privadas, inclusive as criadas por assistentes.
+Abra a página em [Sites](https://agents.rapadura.net/me/sites) e escolha
+**Copiar link privado**. Qualquer pessoa com o link pode acessar a página sem
+entrar na conta e encaminhar o link. Ele acompanha as atualizações e as
+restaurações. Escolha **Tornar pública** para liberar a versão atual e as
+próximas atualizações para todos. Os apps da equipe e os sites públicos
+existentes mantêm o acesso anterior.
+
 ## Cotas e padrões de organizador
 
 Valores de produção em vigor para uma conta de organizador (`rapadura limits`

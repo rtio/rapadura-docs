@@ -25,9 +25,13 @@ Never paste a token or password into a prompt. If sign-in stops working, reconne
 
 Claude has these tools: `list_pages`, `get_page`, `publishing_options`, `reserve_page`, `publish_page`, `get_publish_status` and `list_publish_operations`. They only see pages you own.
 
-To create a page, reserve an address and then publish to it. A reservation uses one of your site slots. It is not public until you publish.
+To create a page, reserve an address and then publish to it. A reservation uses one of your site slots.
 
-Pages are public. Anyone with the address can open them, so don't publish secrets or personal data.
+New static pages start private, including those created by an assistant.
+Open the page in [Sites](https://agents.rapadura.net/me/sites) and choose
+**Copy private link**. Anyone with that link can view and forward it without
+signing in. The same link follows updates and rollbacks. Choose **Make public**
+to open the current version and future updates to everyone. Keep secrets and personal data out of your page.
 
 ## Files and limits
 

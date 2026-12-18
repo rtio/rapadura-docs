@@ -30,9 +30,13 @@ Check the plugin's approval setting. With **Always allow**, ChatGPT publishes wi
 
 ## Publish a page
 
-To create a page, reserve an address and then publish to it. A reservation uses one of your site slots. It is not public until you publish.
+To create a page, reserve an address and then publish to it. A reservation uses one of your site slots.
 
-Pages are public. Anyone with the address can open them, so don't publish secrets or personal data.
+New static pages start private, including those created by an assistant.
+Open the page in [Sites](https://agents.rapadura.net/me/sites) and choose
+**Copy private link**. Anyone with that link can view and forward it without
+signing in. The same link follows updates and rollbacks. Choose **Make public**
+to open the current version and future updates to everyone. Keep secrets and personal data out of your page.
 
 - Text files only, sent as literal UTF-8: `.html`, `.css`, `.js`, `.svg`, `.json` and `.txt`. Binary files and Base64 aren't accepted.
 - The set must include `index.html` at the root.

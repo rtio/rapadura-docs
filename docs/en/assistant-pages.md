@@ -6,7 +6,13 @@ Use the platform-specific [Claude guide](claude.md) or [ChatGPT guide](chatgpt.m
 
 ## Before publishing
 
-Pages are public at their URLs. Do not publish secrets, personal data, or content you do not intend to make public. You need an approved Rapadura account admitted to the configured GitHub organization. A pending invitation is not admission.
+New static pages start private, including those created by an assistant.
+Open the page in [Sites](https://agents.rapadura.net/me/sites) and choose
+**Copy private link**. Anyone with that link can view and forward it without
+signing in. The same link follows updates and rollbacks. Choose **Make public**
+to open the current version and future updates to everyone. Keep secrets and personal data out of your page.
+
+You need an approved Rapadura account admitted to the configured GitHub organization. A pending invitation is not admission.
 
 The membership checker polls every 60 seconds and accepts only a complete successful result. Evidence expires after 120 seconds; stale evidence causes access to be refused. The 120-second bound is Rapadura's use of membership evidence, not a guarantee about upstream GitHub propagation. When removal is observed, Rapadura revokes the person's Pages access while leaving published pages online. Rejoining permits a new authorization; it does not revive revoked tokens.
 
@@ -45,7 +51,7 @@ In clients that show apps inside the chat (ChatGPT, and Claude on the web and de
 - **Page card.** Showing a page, or publishing one, shows its title, its address and what is live now ("Version 3 is live." or "Reserved. Nothing is published yet."). After a publish, the card follows it like the publish card and then shows the new version. A held publish leaves the earlier version live, and the card says both.
 - **Pages and slots.** Listing your pages shows each one with its state and version; **More pages** loads the next batch. Asking for your publishing options shows how many site slots you use of your limit (a reservation takes a slot too), your storage, and the file limits.
 
-A live page gets an **Open page** (or **Open**) button, which opens it in your browser. The cards read only your own pages and operations, through the same connection and permission as the assistant. They never open or preview the published page inside the chat.
+A live public page gets an **Open page** (or **Open**) button, which opens it in your browser. The cards read only your own pages and operations, through the same connection and permission as the assistant. They never open or preview the published page inside the chat.
 
 ## Recovery and conflicts
 

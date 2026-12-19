@@ -241,15 +241,57 @@ class PresentationTests(unittest.TestCase):
         self.page.reload()
         expect(self.page.locator('.only-en')).to_be_visible()
 
-    def test_search_finds_error_without_staff_results(self):
+    def test_search_highlights_error_without_staff_results(self):
         self.page.goto(ORIGIN + '/docs/en/search.html?q=grant_denied')
         links = self.page.locator('.search-results a')
         expect(links.first).to_be_visible()
         self.assertTrue(all('/staff/' not in href for href in links.evaluate_all('(links)=>links.map(a=>a.getAttribute("href"))')))
+        marks = self.page.locator('.search-results mark')
+        expect(marks.first).to_be_visible()
+        excerpts = self.page.locator('.search-results p').evaluate_all('els => els.map(el => el.textContent)')
+        self.assertTrue(any(text.startswith('…') for text in excerpts))
+        texts = marks.evaluate_all('els => els.map(el => el.textContent.toLowerCase())')
+        self.assertTrue(all(t == 'grant_denied' for t in texts), f'misaligned search marks: {texts}')
+
+        synthetic_ctx = self.browser.new_context(viewport={'width': 1440, 'height': 900})
+        self.addCleanup(synthetic_ctx.close)
+        def serve_ellipsis(route):
+            if route.request.url.endswith('/docs/search/en.json'):
+                payload = {
+                    'schemaVersion': 1,
+                    'entries': [
+                        {
+                            'title': 'Ellipsis offset fixture',
+                            'text': ('…' * 50) + ' check grant_denied details',
+                            'url': '/docs/en/errors.html',
+                            'language': 'en',
+                        },
+                        {
+                            'title': 'Long ellipsis offset fixture',
+                            'text': 'intro ' + ('…' * 80) + ' check grant_denied details',
+                            'url': '/docs/en/getting-started.html',
+                            'language': 'en',
+                        },
+                    ],
+                }
+                return route.fulfill(status=200, content_type='application/json', body=__import__('json').dumps(payload))
+            return serve(route)
+        synthetic_ctx.route('**/*', serve_ellipsis)
+        syn_page = synthetic_ctx.new_page()
+        syn_page.goto(ORIGIN + '/docs/en/search.html?q=grant_denied')
+        syn_marks = syn_page.locator('.search-results mark')
+        expect(syn_marks).to_have_count(2)
+        self.assertEqual(
+            syn_marks.evaluate_all('els => els.map(el => el.textContent)'),
+            ['grant_denied', 'grant_denied'],
+        )
 
     def test_portuguese_search_normalizes_accents(self):
         self.page.goto(ORIGIN + '/docs/pt/busca.html?q=permissoes')
         expect(self.page.locator('.search-results a[href="/docs/pt/agentes.html"]')).to_be_visible()
+        expect(self.page.locator('.search-results mark').first).to_be_visible()
+        pt_marks = self.page.locator('.search-results mark').evaluate_all('els => els.map(el => el.textContent.toLowerCase())')
+        self.assertTrue(pt_marks and all(t in ('permissões', 'permissoes') for t in pt_marks), f'misaligned pt search marks: {pt_marks}')
 
     def test_search_empty_state_renders_query_as_text(self):
         self.page.goto(ORIGIN + '/docs/en/search.html')
@@ -380,58 +422,11 @@ class PresentationTests(unittest.TestCase):
                 self.page.keyboard.press('Escape')
                 expect(shared_menu).to_be_focused()
 
-    def test_ask_quote_copy_and_search_highlights(self):
+    def test_ask_quote_copy(self):
         self.page.goto(ORIGIN + '/docs/?lang=en')
         self.page.locator('.l-en .ask-copy').first.click()
         copied = self.page.evaluate('navigator.clipboard.readText()')
         self.assertIn('Draft the PHP Sobral meetup site', copied)
-
-        self.page.goto(ORIGIN + '/docs/en/search.html?q=grant_denied')
-        marks = self.page.locator('.search-results mark')
-        expect(marks.first).to_be_visible()
-        excerpts = self.page.locator('.search-results p').evaluate_all('els => els.map(el => el.textContent)')
-        self.assertTrue(any(text.startswith('…') for text in excerpts))
-        texts = marks.evaluate_all('els => els.map(el => el.textContent.toLowerCase())')
-        self.assertTrue(all(t == 'grant_denied' for t in texts), f'misaligned search marks: {texts}')
-
-        self.page.goto(ORIGIN + '/docs/pt/busca.html?q=permissoes')
-        expect(self.page.locator('.search-results mark').first).to_be_visible()
-        pt_marks = self.page.locator('.search-results mark').evaluate_all('els => els.map(el => el.textContent.toLowerCase())')
-        self.assertTrue(pt_marks and all(t in ('permissões', 'permissoes') for t in pt_marks), f'misaligned pt search marks: {pt_marks}')
-
-        synthetic_ctx = self.browser.new_context(viewport={'width': 1440, 'height': 900})
-        self.addCleanup(synthetic_ctx.close)
-        def serve_ellipsis(route):
-            if route.request.url.endswith('/docs/search/en.json'):
-                payload = {
-                    'schemaVersion': 1,
-                    'entries': [
-                        {
-                            'title': 'Ellipsis offset fixture',
-                            'text': ('…' * 50) + ' check grant_denied details',
-                            'url': '/docs/en/errors.html',
-                            'language': 'en',
-                        },
-                        {
-                            'title': 'Long ellipsis offset fixture',
-                            'text': 'intro ' + ('…' * 80) + ' check grant_denied details',
-                            'url': '/docs/en/getting-started.html',
-                            'language': 'en',
-                        },
-                    ],
-                }
-                return route.fulfill(status=200, content_type='application/json', body=__import__('json').dumps(payload))
-            return serve(route)
-        synthetic_ctx.route('**/*', serve_ellipsis)
-        syn_page = synthetic_ctx.new_page()
-        syn_page.goto(ORIGIN + '/docs/en/search.html?q=grant_denied')
-        syn_marks = syn_page.locator('.search-results mark')
-        expect(syn_marks).to_have_count(2)
-        self.assertEqual(
-            syn_marks.evaluate_all('els => els.map(el => el.textContent)'),
-            ['grant_denied', 'grant_denied'],
-        )
-
 
 if __name__ == "__main__":
     unittest.main()

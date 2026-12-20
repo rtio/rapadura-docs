@@ -5,11 +5,11 @@
 > ou organizador e as concessões do agente correspondentes. Os guias para
 > membros ficam em [/docs/](/docs/).
 
-Como organizador (equipe da organização), a sua conta reúne tudo o que um
-membro convidado pode fazer, mais uma cota maior de projetos e as trilhas de
-equipe abaixo. A administração do cluster e os runbooks do dono da plataforma
-(`rapadurad`, `docs/en/admin.md` e `docs/operations/*`) permanecem no
-repositório, separados da documentação da equipe.
+Organizadores podem fazer tudo o que um membro convidado pode fazer. Confira
+os limites e as permissões da sua conta antes de criar um app em contêiner
+ou usar o site da comunidade. A administração do cluster e os runbooks do
+dono da plataforma (`rapadurad`, `docs/en/admin.md` e `docs/operations/*`)
+permanecem no repositório, separados da documentação da equipe.
 
 Para usar sua conta da equipe no navegador, abra a [página de login](https://agents.rapadura.net/auth/login), selecione **Continue with GitHub** e escolha a conta que tem acesso de organizador. Se o painel mostrar sua conta pessoal, selecione **Switch GitHub account** no menu lateral antes de entrar de novo.
 
@@ -23,8 +23,21 @@ existentes mantêm o acesso anterior.
 
 ## Cotas e padrões de organizador
 
-Valores de produção em vigor para uma conta de organizador (`rapadura limits`
-mostra os seus números exatos):
+Confira seus limites em **Overview** no painel. Use `rapadura limits` para
+compará-los com o uso atual. Cada app em contêiner ocupa uma vaga de site
+e uma de app.
+
+Em `rapadura whoami --full --json`, `max_apps` indica quantos apps em
+contêiner você pode ter. Para membros e organizadores, `0` significa que
+não há vagas de app. Para o dono da plataforma, `0` significa que não há
+limite de apps. Ele também pode ter quantos sites quiser. Os limites de
+tamanho de envio e de arquivo continuam valendo.
+
+Veja em **Laravel apps** ou com `rapadura artisan apps` a quais apps
+compartilhados você tem acesso. O dono da plataforma libera o acesso a
+cada um separadamente.
+
+Estas são as cotas padrão de membros e organizadores.
 
 | o quê | membro | organizador (equipe) |
 |---|---|---|
@@ -35,9 +48,6 @@ mostra os seus números exatos):
 | armazenamento por pessoa | 500 MB (`RAPADURA_MAX_BYTES_PER_USER_MB=500`) | 500 MB (o dono pode ajustar por conta) |
 | tamanho máximo do envio / arquivo | 100 MB (`RAPADURA_MAX_ARCHIVE_MB=100`) | 100 MB |
 | site Laravel da comunidade (`suite`) | sem acesso | liberado por app pelo dono |
-
-O dono da plataforma não tem limite de contagem de projetos ou apps (os
-limites de bytes, arquivos e taxa continuam valendo).
 
 ## Guias nesta seção
 

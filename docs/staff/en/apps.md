@@ -62,11 +62,14 @@ lane has been on since 2026-10-21.
   no longer has it. `rapadura versions` lists them.
 
 Not (yet): custom domains on apps, a database server (SQLite in `/data`
-is the default; a MariaDB sidecar is the owner's call, later), more than 1
-app per staff account by default (`RAPADURA_APPS_MAX_PER_USER=1`; the owner
-can raise an account's allowance), previews per version.
+is the default; a MariaDB sidecar is the owner's call, later), previews
+per version.
 
 ## Create and publish
+
+Check [your account's limits](index.md#organizer-allowances-and-defaults)
+with `rapadura limits`. Creating an app requires both a free project slot
+and a free container app slot. Access to a shared Laravel app is separate.
 
 ```prompt
 Prepare to publish my ./agenda source as an app named agenda with the php8.4 runtime. Check this agent's access, app limits, and whether approval will be required first, and ask for my confirmation before creating or publishing the app. Do not request secrets, include .env or credential files, or change another app. If access is denied, limits block the publish, files are refused, or the result is uncertain, stop and tell me what failed and who needs to act. After I confirm, use a request key and follow the operation; if approval is required, report the built version and request ID without claiming it is live, and otherwise report the verified live URL and version from the receipt.
@@ -95,10 +98,14 @@ recreates `vendor/` and `node_modules/`.
 
 In [Sites](https://agents.rapadura.net/me/sites), apps appear alongside
 hotsites. Check the state, version, last publish time, domains and, when
-available, the size of the live version. Select the hostname to manage the
-app. The separate **Open live site** link opens the app in a new tab.
-It appears only for published apps that haven't been deleted. On a phone,
-you can still view the details and delete or restore an app.
+available, the size of the live version. On a phone, check the title or
+alternate public address that matched your search before deleting or
+restoring a project. Select its original hostname to manage it.
+
+**Public** and **Private** describe sharing on static sites.
+**Not yet published** means there is no current version to share. **Open live site**
+opens a published public site or app in a new tab. Deleted projects have
+no live link.
 
 **Next** and **Previous** bring the new results into view and move keyboard
 focus to the first site's hostname. Screen readers announce the range of
@@ -109,8 +116,8 @@ longer exists, you see the last available page.
 
 **Sites** warns you when you reach or exceed your site limit. You can
 still publish to existing apps and hotsites and restore deleted ones.
-Creating an app or hotsite requires a free slot. A deleted app or hotsite
-keeps its slot until the Rapadura owner purges it.
+A hotsite uses only a project slot. Deleted projects still count toward
+their limits until the Rapadura owner purges them.
 
 ### php8.4 and Laravel
 
@@ -445,8 +452,11 @@ of recent operations. Held changes, pending approvals, failures and
 operations that need attention appear first. Select the action name to see
 the details and follow progress.
 
-**Operation state** matches the exact state. Choose a state and select
-**Filter operations**.
+If a link has an invalid or repeated filter, correct the marked field.
+Enter one hostname in **Full hostname** or select one exact state in
+**Operation state**. Any valid filter stays in place. Choose
+**Filter operations** to apply the correction or **Clear filters** to
+start over.
 
 - For **Built, waiting for approval**, choose `succeeded`. The build finished
   with reason `held`. This publish did not make the version live.
@@ -469,6 +479,10 @@ at `/me/requests?request=12`. Without a number, **Open Requests** shows
 the list. Only the Rapadura owner can decide an owner request, using
 **Review owner request #12** or **Open owner review** to open
 [Approvals](https://agents.rapadura.net/approvals).
+
+If the page fails to load after you submit a decision, select **Reload this page**.
+It keeps the current valid request number or **Operations** filters.
+Check whether Rapadura recorded the decision before submitting it again.
 
 **Requests** checks your current access and brings the matching number into
 view. For an agent's change you can decide, **Linked request** marks the

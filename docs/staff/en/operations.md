@@ -64,7 +64,12 @@ does not undo" below).
 In [Operations](https://agents.rapadura.net/me/operations), select the action
 name to see details and progress. **Operation state** matches the exact
 state. A held build and the request to promote it have separate operations.
-Choose a state and select **Filter operations**.
+
+If a link has an invalid or repeated filter, correct the marked field.
+Enter a single **Full hostname**, such as `meetup.rapadura.space`, or
+choose one **Operation state** from the list. The other valid filter stays
+in place. Select **Filter operations** to load results or **Clear filters**
+to remove both filters.
 
 - `succeeded` includes **Built, waiting for approval**. The build finished
   with reason `held`. Its receipt records what happened at build time.
@@ -79,6 +84,10 @@ page to check the status. Without a number, **Open Requests** shows the
 list. Only the Rapadura owner can decide an owner request, using
 **Review owner request #12** or **Open owner review** to open
 [Approvals](https://agents.rapadura.net/approvals).
+
+If the page fails to load, select **Reload this page** to return to the
+current valid request number or filtered operations list. Check the
+result against the receipt before resubmitting a change or decision.
 
 **Requests** checks what your account can see and brings the matching
 number into view. If you can act on it, **Linked request** marks the

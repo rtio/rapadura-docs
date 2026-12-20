@@ -117,6 +117,20 @@ starts or ask it to stop at the next safe point. Completed work stays in
 place. If the operation needs attention, check the progress and contact
 the Rapadura owner before trying again.
 
+### Check before submitting again
+
+If the page fails to load, a previous submission may still have gone
+through. Select **Reload this page**. It keeps the current valid request
+number in **Requests** or the filters in **Operations**. Check the status
+of that request or operation before trying again.
+
+If a link has an invalid or repeated filter, **Operations** waits to load
+results. Correct the marked field. Any valid filter stays in place.
+In **Full hostname**, enter a single host such as `meetup-sobral.rapadura.space`
+without `https://` or a path. In **Operation state**, choose one state
+from the list. Select **Filter operations** to apply the correction or
+**Clear filters** to remove both filters.
+
 ### Find a change waiting for approval
 
 **Operation state** matches the exact state. Choose a state and select
@@ -200,10 +214,9 @@ message to the administrator.
 
 ## `forbidden` on container apps or `not_found` on the community Laravel site
 
-Container apps (`kind app`) and `rapadura artisan` on the community site are
-restricted to organization staff/organizers and the platform owner. Invited
-member accounts publish static hotsites on `rapadura.space`. If you are an
-organizer who needs staff access, ask the administrator.
+Check `rapadura limits` for container app slots and `rapadura artisan apps`
+for access to the community Laravel site. An organizer can have one kind
+of access without the other. Ask the platform owner for the one you need.
 
 ## The site does not open over HTTPS right after publishing
 

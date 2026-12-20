@@ -131,12 +131,24 @@ que valem para você (5 sites guardados por padrão, 500 MB de armazenamento,
 primeiro. O `rapadura login` mostra o mesmo resumo ao terminar, e os limites
 continuam na página depois.
 
-Em [Sites](https://agents.rapadura.net/me/sites), confira o estado, a versão,
+Veja em **Overview** no painel ou com `rapadura limits` quantos apps em
+contêiner sua conta pode ter. Cada app ocupa uma vaga de app e uma de site.
+Uma conta `staff` pode ter zero vagas de app e ainda criar sites estáticos
+até o limite de sites. O dono da plataforma não tem limite de sites nem de
+apps. Confira à parte, em **Laravel apps**, a quais apps compartilhados
+você tem acesso.
+
+Em [Sites](https://agents.rapadura.net/me/sites), veja o estado, a versão,
 a data da última publicação, os domínios e, quando disponível, o tamanho da
-versão no ar. Selecione o endereço do site para gerenciá-lo. O link
-**Open live site** abre o site em outra aba e só aparece se o site já foi
-publicado e não foi apagado. No celular, você também pode ver os detalhes
-e apagar ou restaurar o site.
+versão no ar. O título ou o endereço público alternativo que corresponde
+à busca aparece até no celular. Confira esse dado antes de apagar ou
+restaurar um site. Para gerenciá-lo, selecione o endereço original, mesmo
+que o endereço público tenha mudado.
+
+Em uma página estática, **Pública** ou **Privada** indica quem pode vê-la
+depois da publicação. Se aparecer **Not yet published**, publique uma versão
+antes de compartilhar. O link **Open live site** abre a página em outra aba
+e só aparece em sites públicos que já foram publicados e não foram apagados.
 
 Ao selecionar **Next** ou **Previous**, você vê os novos resultados e o
 foco do teclado vai para o endereço do primeiro site. O leitor de tela
@@ -166,7 +178,7 @@ rapadura publish ./dist --site meetup-sobral --create --title "Meetup Sobral 202
   `rapadura zones` mostra as zonas e os limites que valem para você. Um site
   criado antes em outra zona mantém o endereço; use o nome completo dele.
 - `--create` cria o site se ele ainda não existir.
-- `--title` é só um rótulo amigável que aparece nos recibos.
+- `--title` define o título pelo qual você pode buscar o site em **Sites**.
 
 O **recibo** mostra a versão e a quantidade de arquivos. Toda página estática
 nova começa **privada**. As atualizações mantêm o acesso atual. Os sites

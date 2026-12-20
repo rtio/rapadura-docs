@@ -84,6 +84,24 @@ func TestMemberLandingLeadsWithTheMemberPath(t *testing.T) {
 	}
 }
 
+func TestWorkspaceGuidesNameTheControls(t *testing.T) {
+	check := func(rel string, labels ...string) {
+		t.Helper()
+		// A label can wrap across lines in the Markdown source.
+		page := strings.Join(strings.Fields(mdRead(t, rel)), " ")
+		dsWant(t, page, rel, labels...)
+	}
+	for _, rel := range []string{"en/getting-started.md", "pt/comecando.md", "staff/en/index.md", "staff/pt/index.md"} {
+		check(rel, "**Overview**", "`rapadura limits`", "**Laravel apps**")
+	}
+	for _, rel := range []string{"en/getting-started.md", "pt/comecando.md", "staff/en/apps.md", "staff/pt/apps.md"} {
+		check(rel, "**Not yet published**", "**Open live site**")
+	}
+	for _, rel := range []string{"en/troubleshooting.md", "pt/problemas.md", "staff/en/apps.md", "staff/pt/apps.md", "staff/en/operations.md"} {
+		check(rel, "**Reload this page**", "**Full hostname**", "**Operation state**", "**Filter operations**", "**Clear filters**")
+	}
+}
+
 func TestCLIPassiveTelemetryDocumented(t *testing.T) {
 	dsWant(t, mdRead(t, "en/rules.md"), "en/rules.md",
 		"rapadura-cli/", "rapadura-mcp/", "rapadura-cli-update/",

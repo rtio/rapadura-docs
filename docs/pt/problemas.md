@@ -121,6 +121,20 @@ antes do início ou pedir que ela pare no próximo ponto seguro. O que já
 foi feito continua valendo. Se a operação exigir atenção, confira o
 andamento e fale com o dono da plataforma antes de tentar de novo.
 
+### Confira antes de enviar de novo
+
+Mesmo que a página não carregue, o Rapadura pode ter registrado sua
+solicitação. Selecione **Reload this page**. O painel mantém o número
+válido do pedido atual em **Requests** ou os filtros em **Operations**.
+Confira o estado do pedido ou da operação antes de tentar de novo.
+
+Se o link tiver um filtro inválido ou repetido, **Operations** aguarda a
+correção para buscar os resultados. Corrija o campo indicado. O painel
+mantém o filtro válido. Em **Full hostname**, informe um único nome de
+host, como `meetup-sobral.rapadura.space`, sem `https://` nem caminho.
+Em **Operation state**, escolha um estado da lista. Use **Filter operations**
+para aplicar a correção ou **Clear filters** para limpar os dois filtros.
+
 ### Encontrar uma mudança que espera aprovação
 
 O filtro **Operation state** usa o estado exato da operação. Escolha o
@@ -207,10 +221,10 @@ mensagem completa ao administrador.
 
 ## `forbidden` em apps ou `not_found` no site Laravel da comunidade
 
-Apps em contêiner (`kind app`) e `rapadura artisan` no site da comunidade
-são exclusivos da equipe/organizadores e do dono da plataforma. Contas de
-membros convidados publicam hotsites estáticos em `rapadura.space`. Se você
-é organizador e precisa desse acesso, fale com o administrador.
+Confira as vagas de apps em contêiner com `rapadura limits` e o acesso ao
+site Laravel da comunidade com `rapadura artisan apps`. Um organizador
+pode ter um desses acessos sem ter o outro. Peça ao dono da plataforma o
+acesso de que precisa.
 
 ## O site não abre em HTTPS logo depois de publicar
 

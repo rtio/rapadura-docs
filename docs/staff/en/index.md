@@ -4,8 +4,8 @@
 > Running the operations it describes still requires the corresponding staff
 > or organizer access and agent grants. Member guides are at [/docs/](/docs/).
 
-As an organization organizer (staff), your account includes everything an
-invited member can do plus higher project capacity and the staff lanes below.
+Organizers can do everything an invited member can do. Check your account's
+limits and grants before creating a container app or using the community site.
 Platform-owner cluster administration and infrastructure runbooks (`rapadurad`,
 `docs/en/admin.md` and `docs/operations/*`) stay in the repository for the
 platform owner.
@@ -20,8 +20,19 @@ to open the current version and future updates to everyone. This change leaves s
 
 ## Organizer allowances and defaults
 
-Live production defaults for an organizer account (`rapadura limits` shows
-your exact numbers):
+Check **Overview** in the workspace for your limits. Run `rapadura limits`
+to compare them with current usage. Each container app counts toward
+both the site limit and the app limit.
+
+In `rapadura whoami --full --json`, `max_apps` is the maximum number of
+container apps you can keep. For members and organizers, `0` means no app
+slots. For the platform owner, `0` means unlimited. The owner also has
+no site limit. Upload and file size limits still apply.
+
+Check **Laravel apps** or run `rapadura artisan apps` to see which shared
+apps you can use. The owner grants access separately for each one.
+
+These are the default allowances for members and organizers.
 
 | what | member | organizer (staff) |
 |---|---|---|
@@ -32,9 +43,6 @@ your exact numbers):
 | storage per user | 500 MB (`RAPADURA_MAX_BYTES_PER_USER_MB=500`) | 500 MB (owner can adjust per account) |
 | max upload / archive size | 100 MB (`RAPADURA_MAX_ARCHIVE_MB=100`) | 100 MB |
 | community Laravel site (`suite`) | no access | granted per app by the owner |
-
-The platform owner has no project or app count cap (byte, file and rate
-safeguards still apply).
 
 ## Guides in this section
 

@@ -128,12 +128,23 @@ that bind you (5 retained sites by default, 500 MB storage, 100 MB per upload,
 prints the same summary when it finishes, and the limits stay on the page
 afterwards.
 
-In [Sites](https://agents.rapadura.net/me/sites), you can see each site's
-state, version, last publish time, domains and, when available, the size of
-the live version. Select the hostname to manage the site. The separate
-**Open live site** link opens the public site in a new tab. It appears only
-for published sites that haven't been deleted. On a phone, you can still
-view the details and delete or restore a site.
+Check **Overview** in the workspace or run `rapadura limits` to see how
+many container apps your account can have. Each app uses both an app slot
+and a site slot. A `staff` account can have zero app slots and still
+create static sites within its site limit. The platform owner has no limit
+on either count. Check **Laravel apps** separately for shared app access.
+
+In [Sites](https://agents.rapadura.net/me/sites), check the state, version,
+last publish time, domains and, when available, the size of the live version.
+When you search by title or an alternate public address, the matching
+text appears even on a phone. Check it before deleting or restoring a
+site. Select the original hostname to manage the site, even if its public
+address has changed.
+
+On a static site, **Public** or **Private** tells you who can view the
+page once you publish it. If you see **Not yet published**, publish a
+version before sharing. **Open live site** opens the public page in a new
+tab and appears only for published, public sites that haven't been deleted.
 
 **Next** and **Previous** bring the new results into view and move keyboard
 focus to the first site's hostname. Screen readers announce the range of
@@ -163,7 +174,7 @@ rapadura publish ./dist --site meetup-sobral --create --title "Meetup Sobral 202
   `rapadura zones` lists the zones and limits that apply to you. A site
   created earlier under another zone keeps its address; name it in full.
 - `--create` creates the site if it does not exist yet.
-- `--title` is only a friendly label shown in receipts.
+- `--title` sets the title you can search for in **Sites**.
 
 The **receipt** shows the version and file count. New static sites start
 **Private**. Publishing an update keeps the current audience. Existing public

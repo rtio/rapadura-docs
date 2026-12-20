@@ -62,11 +62,15 @@ agents.rapadura.net ela está ligada desde 2026-10-21.
   tem mais. `rapadura versions` lista.
 
 Ainda não: domínios próprios em apps, um servidor de banco (o SQLite em
-`/data` é o padrão; um MariaDB ao lado é decisão do dono, depois), mais de
-1 app por conta de equipe por padrão (`RAPADURA_APPS_MAX_PER_USER=1`; o dono
-pode ajustar por conta), prévias por versão.
+`/data` é o padrão; um MariaDB ao lado é decisão do dono, depois), prévias
+por versão.
 
 ## Criar e publicar
+
+Confira [os limites da sua conta](index.md#cotas-e-padroes-de-organizador)
+com `rapadura limits`. Para criar um app, você precisa de uma vaga de
+projeto e uma de app em contêiner. O acesso a apps Laravel compartilhados
+é separado.
 
 ```prompt
 Prepare a publicação do meu código ./agenda como um app chamado agenda com runtime php8.4. Confira primeiro o acesso deste agente, os limites de apps e se será necessária aprovação, e peça minha confirmação antes de criar ou publicar o app. Não peça segredos, não inclua arquivos .env ou de credenciais nem altere outro app. Se faltar acesso, os limites impedirem a publicação, algum arquivo for recusado ou o resultado for incerto, pare e me diga o que falhou e quem precisa agir. Após minha confirmação, use uma chave de pedido e acompanhe a operação; se precisar de aprovação, informe a versão compilada e o número do pedido sem dizer que está no ar; caso contrário, informe a URL e a versão confirmadas no recibo.
@@ -95,10 +99,14 @@ O build recria `vendor/` e `node_modules/`.
 
 Em [Sites](https://agents.rapadura.net/me/sites), os apps aparecem ao lado
 dos hotsites com o estado, a versão, a data da última publicação, os domínios
-e, quando disponível, o tamanho da versão no ar. Selecione o endereço do app
-para gerenciá-lo. O link **Open live site** abre o app em outra aba e só
-aparece se o app já foi publicado e não foi apagado. No celular, você também
-pode ver os detalhes e apagar ou restaurar o app.
+e, quando disponível, o tamanho da versão no ar. No celular, confira o título
+ou o endereço público alternativo que corresponde à busca antes de apagar
+ou restaurar um projeto. Para gerenciá-lo, selecione o endereço original.
+
+**Pública** e **Privada** indicam quem pode ver uma página estática.
+**Not yet published** significa que ainda não há versão para compartilhar.
+O link **Open live site** abre o site ou app público já publicado em outra
+aba. Projetos apagados ficam sem esse link.
 
 Ao selecionar **Next** ou **Previous**, você vê os novos resultados e o
 foco do teclado vai para o endereço do primeiro site. O leitor de tela
@@ -109,9 +117,8 @@ página. Se a página deixar de existir, a lista mostra a última disponível.
 
 A página **Sites** avisa quando você atinge ou ultrapassa o limite de
 sites. Você ainda pode publicar nos apps e hotsites que já tem e restaurar
-os apagados. Para criar outro app ou hotsite, você precisa de uma vaga.
-Um app ou hotsite apagado continua ocupando a vaga até o dono da
-plataforma removê-lo de vez.
+os apagados. Um hotsite só ocupa uma vaga de projeto. Projetos apagados
+continuam contando para os limites até o dono da plataforma removê-los de vez.
 
 ### php8.4 e Laravel
 
@@ -461,8 +468,11 @@ de operações recentes mostra primeiro as mudanças em espera, os pedidos de
 aprovação pendentes, as falhas e as operações que exigem atenção.
 Selecione o nome da ação para ver os detalhes e acompanhar o andamento.
 
-O filtro **Operation state** usa o estado exato da operação. Escolha o
-estado e selecione **Filter operations**.
+Se o link tiver um filtro repetido ou inválido, corrija o campo indicado.
+Em **Full hostname**, informe um único nome de host completo. Em
+**Operation state**, escolha o estado exato. O painel mantém o filtro
+válido. Use **Filter operations** para aplicar a correção ou
+**Clear filters** para recomeçar.
 
 - Para encontrar **Built, waiting for approval**, escolha `succeeded`.
   O build terminou com o motivo `held`, sem colocar a nova versão no ar.
@@ -485,6 +495,11 @@ para acompanhar o pedido. Os dois links abrem
 Sem número, **Open Requests** abre a lista. Só o dono da plataforma pode
 decidir um pedido que exige a aprovação dele. Ele usa **Review owner request #12**
 ou **Open owner review** para abrir [Approvals](https://agents.rapadura.net/approvals).
+
+Se a página não carregar após o envio de uma decisão, selecione
+**Reload this page**. O painel mantém o número válido do pedido atual ou os
+filtros de **Operations**. Confira se o Rapadura registrou a decisão antes
+de enviá-la de novo.
 
 A página **Requests** confere seu acesso atual e traz o número do pedido
 para a tela. Se uma mudança do agente espera sua decisão, **Linked request**

@@ -453,6 +453,10 @@ the details and follow progress.
 - For **Waiting for approval**, choose `awaiting_approval`. The operation
   needs approval before it can run.
 
+If a link has an invalid or repeated hostname or state, correct each
+marked field and select **Filter operations**. Other valid entries stay
+in place. **Clear filters** opens the unfiltered list.
+
 If you started the change, the details show how to cancel it before it
 starts or ask it to stop at the next safe point. Completed work stays in
 place. If the operation needs attention, check the progress and contact
@@ -469,6 +473,10 @@ at `/me/requests?request=12`. Without a number, **Open Requests** shows
 the list. Only the Rapadura owner can decide an owner request, using
 **Review owner request #12** or **Open owner review** to open
 [Approvals](https://agents.rapadura.net/approvals).
+
+If the page fails to load, **Reload this page** keeps the request number
+or the filters on the operations list. Check the result before retrying
+a change.
 
 **Requests** checks your current access and brings the matching number into
 view. For an agent's change you can decide, **Linked request** marks the

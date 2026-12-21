@@ -127,6 +127,11 @@ the Rapadura owner before trying again.
 - For **Built, waiting for approval**, choose `succeeded`. The build
   finished with reason `held`. This publish did not make the version live.
 
+If a link contains an invalid or repeated filter, **Operations** marks
+**Full hostname**, **Operation state**, or both. Correct the marked fields
+and select **Filter operations**. Valid entries stay in place. The list
+loads only after you fix the filters or select **Clear filters**.
+
 ### Follow a request
 
 In **Operations**, follow the link with the request number on your receipt.
@@ -155,6 +160,10 @@ If you can't find a decision, read the message at the top of **Requests**.
   change.
 - *"This link has an invalid request number."* Reopen the request from
   **Operations**.
+
+If you see **Cannot load this page**, select **Reload this page** to
+reopen the same numbered request or filtered operations list. Check
+the result before submitting a change again.
 
 If the check fails, decisions stay disabled. Select **Check current requests**
 and verify whether an earlier submission went through before trying again.

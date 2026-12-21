@@ -469,6 +469,10 @@ estado e selecione **Filter operations**.
 - Para encontrar **Waiting for approval**, escolha `awaiting_approval`.
   A operação precisa de aprovação para começar.
 
+Se o link tiver nome de host ou estado inválido ou repetido, corrija
+cada campo marcado e selecione **Filter operations**. Os valores válidos
+ficam preenchidos. **Clear filters** abre a lista sem filtros.
+
 Se você iniciou a mudança, os detalhes mostram como cancelar a operação
 antes do início ou pedir que ela pare no próximo ponto seguro. O que já
 foi feito continua valendo. Se a operação exigir atenção, confira o
@@ -485,6 +489,10 @@ para acompanhar o pedido. Os dois links abrem
 Sem número, **Open Requests** abre a lista. Só o dono da plataforma pode
 decidir um pedido que exige a aprovação dele. Ele usa **Review owner request #12**
 ou **Open owner review** para abrir [Approvals](https://agents.rapadura.net/approvals).
+
+Se a página não carregar, **Reload this page** mantém o número do pedido
+ou os filtros da lista de operações. Confira o resultado antes de reenviar
+uma mudança.
 
 A página **Requests** confere seu acesso atual e traz o número do pedido
 para a tela. Se uma mudança do agente espera sua decisão, **Linked request**

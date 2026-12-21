@@ -131,6 +131,12 @@ estado e selecione **Filter operations**.
 - Para encontrar **Built, waiting for approval**, escolha `succeeded`.
   O build terminou com o motivo `held`, sem colocar a nova versão no ar.
 
+Se o link tiver um filtro inválido ou repetido, **Operations** marca
+**Full hostname**, **Operation state** ou os dois. Corrija os campos
+marcados e selecione **Filter operations**. Os valores válidos ficam
+preenchidos. A lista só carrega depois que você corrigir os filtros ou
+selecionar **Clear filters**.
+
 ### Acompanhar um pedido
 
 Em **Operations**, siga o link com o número do pedido que aparece no recibo.
@@ -160,6 +166,10 @@ Se não encontrar uma decisão, confira a mensagem no topo de **Requests**.
   site pode ser de outra mudança.
 - *"This link has an invalid request number."* O número no link é inválido.
   Volte a **Operations** e abra o pedido por lá.
+
+Se aparecer **Cannot load this page**, selecione **Reload this page**
+para reabrir o pedido pelo mesmo número ou a lista de operações com os
+mesmos filtros. Confira o resultado antes de reenviar uma mudança.
 
 Se a verificação falhar, as decisões continuam desabilitadas. Selecione
 **Check current requests** e confira se a decisão anterior foi registrada
